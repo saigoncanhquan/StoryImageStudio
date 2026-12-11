@@ -1,0 +1,2167 @@
+{
+  "title": "Ngọn hải đăng qua đêm",
+  "cast": {
+    "mai": {
+      "species": "fox",
+      "coat": "#ba5c39",
+      "scarf": "#137e80"
+    },
+    "lam": {
+      "species": "rabbit",
+      "coat": "#ccc3aa",
+      "scarf": "#bc423e"
+    },
+    "binh": {
+      "species": "bear",
+      "coat": "#755245",
+      "scarf": "#e7ae49"
+    }
+  },
+  "environments": {
+    "wharf": {
+      "label": "Bến cá",
+      "tone": "coast",
+      "seed": 410,
+      "prompt": "storybook paper-cut landscape of a fishing wharf with moored boats, soft coastal daylight, layered scenery, empty of people, no text"
+    },
+    "market": {
+      "label": "Chợ vịnh",
+      "tone": "dawn",
+      "seed": 411,
+      "prompt": "storybook paper-cut landscape of a seaside market with canvas stalls, soft coastal daylight, layered scenery, empty of people, no text"
+    },
+    "marsh": {
+      "label": "Đầm lau",
+      "tone": "coast",
+      "seed": 412,
+      "prompt": "storybook paper-cut landscape of a reedy tidal marsh, soft coastal daylight, layered scenery, empty of people, no text"
+    },
+    "bridge": {
+      "label": "Cầu đá",
+      "tone": "coast",
+      "seed": 413,
+      "prompt": "storybook paper-cut landscape of an old stone bridge, soft coastal daylight, layered scenery, empty of people, no text"
+    },
+    "orchard": {
+      "label": "Vườn mận",
+      "tone": "dawn",
+      "seed": 414,
+      "prompt": "storybook paper-cut landscape of a plum orchard, soft coastal daylight, layered scenery, empty of people, no text"
+    },
+    "tunnel": {
+      "label": "Hầm vách đá",
+      "tone": "night",
+      "seed": 415,
+      "prompt": "storybook paper-cut landscape of a coastal rock tunnel, moonlight, layered scenery, empty of people, no text"
+    },
+    "cliff": {
+      "label": "Vách gió",
+      "tone": "coast",
+      "seed": 416,
+      "prompt": "storybook paper-cut landscape of a windy cliff overlooking a bay, soft coastal daylight, layered scenery, empty of people, no text"
+    },
+    "tower": {
+      "label": "Chân hải đăng",
+      "tone": "night",
+      "seed": 417,
+      "prompt": "storybook paper-cut landscape of the foot of a lighthouse, moonlight, layered scenery, empty of people, no text"
+    },
+    "lantern_room": {
+      "label": "Phòng đèn",
+      "tone": "night",
+      "seed": 418,
+      "prompt": "storybook paper-cut landscape of a lighthouse lantern room, moonlight, layered scenery, empty of people, no text"
+    },
+    "return": {
+      "label": "Bãi triều",
+      "tone": "dawn",
+      "seed": 419,
+      "prompt": "storybook paper-cut landscape of a beach at low tide, soft coastal daylight, layered scenery, empty of people, no text"
+    }
+  },
+  "props": {
+    "map": {
+      "kind": "paper"
+    },
+    "tideboard": {
+      "kind": "paper"
+    },
+    "rope": {
+      "kind": "tool"
+    },
+    "signal": {
+      "kind": "light"
+    },
+    "oar": {
+      "kind": "tool"
+    },
+    "basket": {
+      "kind": "tool"
+    },
+    "lantern": {
+      "kind": "light"
+    },
+    "note": {
+      "kind": "paper"
+    },
+    "chalk": {
+      "kind": "tool"
+    },
+    "staff": {
+      "kind": "tool"
+    },
+    "boots": {
+      "kind": "tool"
+    },
+    "marker": {
+      "kind": "tool"
+    },
+    "flag": {
+      "kind": "paper"
+    },
+    "chisel": {
+      "kind": "tool"
+    },
+    "current": {
+      "kind": "tool"
+    },
+    "branch": {
+      "kind": "tool"
+    },
+    "key": {
+      "kind": "tool"
+    },
+    "lock": {
+      "kind": "tool"
+    },
+    "fruit": {
+      "kind": "tool"
+    },
+    "beam": {
+      "kind": "tool"
+    },
+    "latch": {
+      "kind": "tool"
+    },
+    "coat": {
+      "kind": "tool"
+    },
+    "compass": {
+      "kind": "tool"
+    },
+    "gear": {
+      "kind": "tool"
+    },
+    "lens": {
+      "kind": "light"
+    },
+    "crank": {
+      "kind": "tool"
+    },
+    "tower": {
+      "kind": "tower"
+    }
+  },
+  "shots": [
+    {
+      "id": "001",
+      "caption": "Mai nhặt mảnh hải đồ mắc dưới cầu",
+      "setting": "wharf",
+      "actors": [
+        "mai",
+        "lam",
+        "binh"
+      ],
+      "prop": "map",
+      "camera": "wide",
+      "lighting": "coast",
+      "placement": {
+        "mai": {
+          "pose": "reach",
+          "expression": "curious",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "lam": {
+          "pose": "point",
+          "expression": "focused",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "step",
+          "expression": "worried",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "mai",
+        "lighthouse": "dark"
+      }
+    },
+    {
+      "id": "002",
+      "caption": "Lam đối chiếu nét mực với bảng thủy triều",
+      "setting": "wharf",
+      "actors": [
+        "lam",
+        "mai",
+        "binh"
+      ],
+      "prop": "tideboard",
+      "camera": "medium",
+      "lighting": "coast",
+      "placement": {
+        "lam": {
+          "pose": "kneel",
+          "expression": "focused",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "mai": {
+          "pose": "carry",
+          "expression": "worried",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "look",
+          "expression": "surprised",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "mai",
+        "lighthouse": "dark"
+      }
+    },
+    {
+      "id": "003",
+      "caption": "Bình kéo thuyền khỏi sợi dây sắp đứt",
+      "setting": "wharf",
+      "actors": [
+        "binh",
+        "mai",
+        "lam"
+      ],
+      "prop": "rope",
+      "camera": "close_up",
+      "lighting": "coast",
+      "placement": {
+        "binh": {
+          "pose": "brace",
+          "expression": "worried",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "mai": {
+          "pose": "listen",
+          "expression": "surprised",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "lam": {
+          "pose": "reach",
+          "expression": "relieved",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "mai",
+        "lighthouse": "dark"
+      }
+    },
+    {
+      "id": "004",
+      "caption": "Cả nhóm thấy ngọn hải đăng vụt tắt",
+      "setting": "wharf",
+      "actors": [
+        "mai",
+        "lam",
+        "binh"
+      ],
+      "prop": "signal",
+      "camera": "overhead",
+      "lighting": "coast",
+      "placement": {
+        "mai": {
+          "pose": "point",
+          "expression": "surprised",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "lam": {
+          "pose": "step",
+          "expression": "relieved",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "kneel",
+          "expression": "curious",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "mai",
+        "lighthouse": "dark"
+      }
+    },
+    {
+      "id": "005",
+      "caption": "Mai trao hải đồ cho Lam để rảnh tay chèo",
+      "setting": "wharf",
+      "actors": [
+        "mai",
+        "lam",
+        "binh"
+      ],
+      "prop": "oar",
+      "camera": "over_shoulder",
+      "lighting": "coast",
+      "placement": {
+        "mai": {
+          "pose": "carry",
+          "expression": "relieved",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "lam": {
+          "pose": "look",
+          "expression": "curious",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "brace",
+          "expression": "focused",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "dark"
+      }
+    },
+    {
+      "id": "006",
+      "caption": "Lam mở hải đồ trên sạp trống",
+      "setting": "market",
+      "actors": [
+        "lam",
+        "mai",
+        "binh"
+      ],
+      "prop": "map",
+      "camera": "medium",
+      "lighting": "dawn",
+      "placement": {
+        "lam": {
+          "pose": "listen",
+          "expression": "focused",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "mai": {
+          "pose": "reach",
+          "expression": "worried",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "point",
+          "expression": "surprised",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "dark"
+      }
+    },
+    {
+      "id": "007",
+      "caption": "Bình đổi giỏ cá lấy cuộn dây thừng",
+      "setting": "market",
+      "actors": [
+        "binh",
+        "mai",
+        "lam"
+      ],
+      "prop": "basket",
+      "camera": "close_up",
+      "lighting": "dawn",
+      "placement": {
+        "binh": {
+          "pose": "step",
+          "expression": "worried",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "mai": {
+          "pose": "kneel",
+          "expression": "surprised",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "lam": {
+          "pose": "carry",
+          "expression": "relieved",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "dark"
+      }
+    },
+    {
+      "id": "008",
+      "caption": "Mai thử chiếc đèn bão của người gác chợ",
+      "setting": "market",
+      "actors": [
+        "mai",
+        "lam",
+        "binh"
+      ],
+      "prop": "lantern",
+      "camera": "overhead",
+      "lighting": "dawn",
+      "placement": {
+        "mai": {
+          "pose": "look",
+          "expression": "surprised",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "lam": {
+          "pose": "brace",
+          "expression": "relieved",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "listen",
+          "expression": "curious",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "dark"
+      }
+    },
+    {
+      "id": "009",
+      "caption": "Cả nhóm phát hiện nét vẽ mặt sau bản đồ",
+      "setting": "market",
+      "actors": [
+        "mai",
+        "lam",
+        "binh"
+      ],
+      "prop": "note",
+      "camera": "over_shoulder",
+      "lighting": "dawn",
+      "placement": {
+        "mai": {
+          "pose": "reach",
+          "expression": "relieved",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "lam": {
+          "pose": "point",
+          "expression": "curious",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "step",
+          "expression": "focused",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "dark"
+      }
+    },
+    {
+      "id": "010",
+      "caption": "Lam đánh dấu lối tắt vào đầm lau",
+      "setting": "market",
+      "actors": [
+        "lam",
+        "mai",
+        "binh"
+      ],
+      "prop": "chalk",
+      "camera": "wide",
+      "lighting": "dawn",
+      "placement": {
+        "lam": {
+          "pose": "kneel",
+          "expression": "curious",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "mai": {
+          "pose": "carry",
+          "expression": "focused",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "look",
+          "expression": "worried",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "dark"
+      }
+    },
+    {
+      "id": "011",
+      "caption": "Mai dò bùn bằng gậy trước khi bước",
+      "setting": "marsh",
+      "actors": [
+        "mai",
+        "lam",
+        "binh"
+      ],
+      "prop": "staff",
+      "camera": "close_up",
+      "lighting": "coast",
+      "placement": {
+        "mai": {
+          "pose": "brace",
+          "expression": "worried",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "lam": {
+          "pose": "listen",
+          "expression": "surprised",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "reach",
+          "expression": "relieved",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "dark"
+      }
+    },
+    {
+      "id": "012",
+      "caption": "Lam nhảy qua rãnh nước đang đầy",
+      "setting": "marsh",
+      "actors": [
+        "lam",
+        "mai",
+        "binh"
+      ],
+      "prop": "boots",
+      "camera": "overhead",
+      "lighting": "coast",
+      "placement": {
+        "lam": {
+          "pose": "point",
+          "expression": "surprised",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "mai": {
+          "pose": "step",
+          "expression": "relieved",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "kneel",
+          "expression": "curious",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "dark"
+      }
+    },
+    {
+      "id": "013",
+      "caption": "Bình kéo Lam khỏi bờ đất sạt",
+      "setting": "marsh",
+      "actors": [
+        "binh",
+        "mai",
+        "lam"
+      ],
+      "prop": "rope",
+      "camera": "over_shoulder",
+      "lighting": "coast",
+      "placement": {
+        "binh": {
+          "pose": "carry",
+          "expression": "relieved",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "mai": {
+          "pose": "look",
+          "expression": "curious",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "lam": {
+          "pose": "brace",
+          "expression": "focused",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "dark"
+      }
+    },
+    {
+      "id": "014",
+      "caption": "Cả nhóm tìm cọc tiêu lẫn trong đám lau",
+      "setting": "marsh",
+      "actors": [
+        "mai",
+        "lam",
+        "binh"
+      ],
+      "prop": "marker",
+      "camera": "wide",
+      "lighting": "coast",
+      "placement": {
+        "mai": {
+          "pose": "listen",
+          "expression": "curious",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "lam": {
+          "pose": "reach",
+          "expression": "focused",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "point",
+          "expression": "worried",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "dark"
+      }
+    },
+    {
+      "id": "015",
+      "caption": "Mai buộc khăn vào cọc để đánh dấu đường về",
+      "setting": "marsh",
+      "actors": [
+        "mai",
+        "lam",
+        "binh"
+      ],
+      "prop": "flag",
+      "camera": "medium",
+      "lighting": "coast",
+      "placement": {
+        "mai": {
+          "pose": "step",
+          "expression": "focused",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "lam": {
+          "pose": "kneel",
+          "expression": "worried",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "carry",
+          "expression": "surprised",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "dark"
+      }
+    },
+    {
+      "id": "016",
+      "caption": "Bình kiểm tra vết nứt giữa cầu",
+      "setting": "bridge",
+      "actors": [
+        "binh",
+        "mai",
+        "lam"
+      ],
+      "prop": "chisel",
+      "camera": "overhead",
+      "lighting": "coast",
+      "placement": {
+        "binh": {
+          "pose": "look",
+          "expression": "surprised",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "mai": {
+          "pose": "brace",
+          "expression": "relieved",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "lam": {
+          "pose": "listen",
+          "expression": "curious",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "dark"
+      }
+    },
+    {
+      "id": "017",
+      "caption": "Lam nhìn xuống dòng nước chảy xiết",
+      "setting": "bridge",
+      "actors": [
+        "lam",
+        "mai",
+        "binh"
+      ],
+      "prop": "current",
+      "camera": "over_shoulder",
+      "lighting": "coast",
+      "placement": {
+        "lam": {
+          "pose": "reach",
+          "expression": "relieved",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "mai": {
+          "pose": "point",
+          "expression": "curious",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "step",
+          "expression": "focused",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "dark"
+      }
+    },
+    {
+      "id": "018",
+      "caption": "Mai căng dây qua trụ cầu",
+      "setting": "bridge",
+      "actors": [
+        "mai",
+        "lam",
+        "binh"
+      ],
+      "prop": "rope",
+      "camera": "wide",
+      "lighting": "coast",
+      "placement": {
+        "mai": {
+          "pose": "kneel",
+          "expression": "curious",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "lam": {
+          "pose": "carry",
+          "expression": "focused",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "look",
+          "expression": "worried",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "dark"
+      }
+    },
+    {
+      "id": "019",
+      "caption": "Lam chuyền giỏ đồ cho Bình bên kia",
+      "setting": "bridge",
+      "actors": [
+        "lam",
+        "mai",
+        "binh"
+      ],
+      "prop": "basket",
+      "camera": "medium",
+      "lighting": "coast",
+      "placement": {
+        "lam": {
+          "pose": "brace",
+          "expression": "focused",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "mai": {
+          "pose": "listen",
+          "expression": "worried",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "reach",
+          "expression": "surprised",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "dark"
+      }
+    },
+    {
+      "id": "020",
+      "caption": "Cả nhóm tháo dây và nghe tiếng đá rơi",
+      "setting": "bridge",
+      "actors": [
+        "mai",
+        "lam",
+        "binh"
+      ],
+      "prop": "rope",
+      "camera": "close_up",
+      "lighting": "coast",
+      "placement": {
+        "mai": {
+          "pose": "point",
+          "expression": "worried",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "lam": {
+          "pose": "step",
+          "expression": "surprised",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "kneel",
+          "expression": "relieved",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "dark"
+      }
+    },
+    {
+      "id": "021",
+      "caption": "Mai trèo lên cây để tìm đỉnh tháp",
+      "setting": "orchard",
+      "actors": [
+        "mai",
+        "lam",
+        "binh"
+      ],
+      "prop": "branch",
+      "camera": "over_shoulder",
+      "lighting": "dawn",
+      "placement": {
+        "mai": {
+          "pose": "carry",
+          "expression": "relieved",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "lam": {
+          "pose": "look",
+          "expression": "curious",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "brace",
+          "expression": "focused",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "dark"
+      }
+    },
+    {
+      "id": "022",
+      "caption": "Bình hứng quả rơi vào giỏ",
+      "setting": "orchard",
+      "actors": [
+        "binh",
+        "mai",
+        "lam"
+      ],
+      "prop": "basket",
+      "camera": "wide",
+      "lighting": "dawn",
+      "placement": {
+        "binh": {
+          "pose": "listen",
+          "expression": "curious",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "mai": {
+          "pose": "reach",
+          "expression": "focused",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "lam": {
+          "pose": "point",
+          "expression": "worried",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "dark"
+      }
+    },
+    {
+      "id": "023",
+      "caption": "Lam phát hiện chìa khóa trong hốc cây",
+      "setting": "orchard",
+      "actors": [
+        "lam",
+        "mai",
+        "binh"
+      ],
+      "prop": "key",
+      "camera": "medium",
+      "lighting": "dawn",
+      "placement": {
+        "lam": {
+          "pose": "step",
+          "expression": "focused",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "mai": {
+          "pose": "kneel",
+          "expression": "worried",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "carry",
+          "expression": "surprised",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "dark"
+      }
+    },
+    {
+      "id": "024",
+      "caption": "Mai thử chìa khóa lên ổ khóa cánh cổng",
+      "setting": "orchard",
+      "actors": [
+        "mai",
+        "lam",
+        "binh"
+      ],
+      "prop": "lock",
+      "camera": "close_up",
+      "lighting": "dawn",
+      "placement": {
+        "mai": {
+          "pose": "look",
+          "expression": "worried",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "lam": {
+          "pose": "brace",
+          "expression": "surprised",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "listen",
+          "expression": "relieved",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "dark"
+      }
+    },
+    {
+      "id": "025",
+      "caption": "Cả nhóm chia quả rồi đi qua cổng",
+      "setting": "orchard",
+      "actors": [
+        "mai",
+        "lam",
+        "binh"
+      ],
+      "prop": "fruit",
+      "camera": "overhead",
+      "lighting": "dawn",
+      "placement": {
+        "mai": {
+          "pose": "reach",
+          "expression": "surprised",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "lam": {
+          "pose": "point",
+          "expression": "relieved",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "step",
+          "expression": "curious",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "dark"
+      }
+    },
+    {
+      "id": "026",
+      "caption": "Mai thắp đèn bão ở cửa hầm",
+      "setting": "tunnel",
+      "actors": [
+        "mai",
+        "lam",
+        "binh"
+      ],
+      "prop": "lantern",
+      "camera": "wide",
+      "lighting": "night",
+      "placement": {
+        "mai": {
+          "pose": "kneel",
+          "expression": "curious",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "lam": {
+          "pose": "carry",
+          "expression": "focused",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "look",
+          "expression": "worried",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "dark"
+      }
+    },
+    {
+      "id": "027",
+      "caption": "Lam tìm dấu mũi tên trên vách",
+      "setting": "tunnel",
+      "actors": [
+        "lam",
+        "mai",
+        "binh"
+      ],
+      "prop": "chalk",
+      "camera": "medium",
+      "lighting": "night",
+      "placement": {
+        "lam": {
+          "pose": "brace",
+          "expression": "focused",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "mai": {
+          "pose": "listen",
+          "expression": "worried",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "reach",
+          "expression": "surprised",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "dark"
+      }
+    },
+    {
+      "id": "028",
+      "caption": "Bình chống thanh gỗ dưới trần nghiêng",
+      "setting": "tunnel",
+      "actors": [
+        "binh",
+        "mai",
+        "lam"
+      ],
+      "prop": "beam",
+      "camera": "close_up",
+      "lighting": "night",
+      "placement": {
+        "binh": {
+          "pose": "point",
+          "expression": "worried",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "mai": {
+          "pose": "step",
+          "expression": "surprised",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "lam": {
+          "pose": "kneel",
+          "expression": "relieved",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "dark"
+      }
+    },
+    {
+      "id": "029",
+      "caption": "Lam luồn qua khe đá để mở chốt",
+      "setting": "tunnel",
+      "actors": [
+        "lam",
+        "mai",
+        "binh"
+      ],
+      "prop": "latch",
+      "camera": "overhead",
+      "lighting": "night",
+      "placement": {
+        "lam": {
+          "pose": "carry",
+          "expression": "surprised",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "mai": {
+          "pose": "look",
+          "expression": "relieved",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "brace",
+          "expression": "curious",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "dark"
+      }
+    },
+    {
+      "id": "030",
+      "caption": "Mai kéo Bình qua trước khi thanh gỗ trượt",
+      "setting": "tunnel",
+      "actors": [
+        "mai",
+        "lam",
+        "binh"
+      ],
+      "prop": "rope",
+      "camera": "over_shoulder",
+      "lighting": "night",
+      "placement": {
+        "mai": {
+          "pose": "listen",
+          "expression": "relieved",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "lam": {
+          "pose": "reach",
+          "expression": "curious",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "point",
+          "expression": "focused",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "dark"
+      }
+    },
+    {
+      "id": "031",
+      "caption": "Bình giữ áo mưa cho Lam trước gió",
+      "setting": "cliff",
+      "actors": [
+        "binh",
+        "mai",
+        "lam"
+      ],
+      "prop": "coat",
+      "camera": "medium",
+      "lighting": "coast",
+      "placement": {
+        "binh": {
+          "pose": "step",
+          "expression": "focused",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "mai": {
+          "pose": "kneel",
+          "expression": "worried",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "lam": {
+          "pose": "carry",
+          "expression": "surprised",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "dark"
+      }
+    },
+    {
+      "id": "032",
+      "caption": "Mai dùng la bàn tìm hướng lên đỉnh",
+      "setting": "cliff",
+      "actors": [
+        "mai",
+        "lam",
+        "binh"
+      ],
+      "prop": "compass",
+      "camera": "close_up",
+      "lighting": "coast",
+      "placement": {
+        "mai": {
+          "pose": "look",
+          "expression": "worried",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "lam": {
+          "pose": "brace",
+          "expression": "surprised",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "listen",
+          "expression": "relieved",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "dark"
+      }
+    },
+    {
+      "id": "033",
+      "caption": "Lam trượt chân trên lối đá ướt",
+      "setting": "cliff",
+      "actors": [
+        "lam",
+        "mai",
+        "binh"
+      ],
+      "prop": "boots",
+      "camera": "overhead",
+      "lighting": "coast",
+      "placement": {
+        "lam": {
+          "pose": "reach",
+          "expression": "surprised",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "mai": {
+          "pose": "point",
+          "expression": "relieved",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "step",
+          "expression": "curious",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "dark"
+      }
+    },
+    {
+      "id": "034",
+      "caption": "Bình neo sợi dây để Mai kéo Lam lên",
+      "setting": "cliff",
+      "actors": [
+        "binh",
+        "mai",
+        "lam"
+      ],
+      "prop": "rope",
+      "camera": "over_shoulder",
+      "lighting": "coast",
+      "placement": {
+        "binh": {
+          "pose": "kneel",
+          "expression": "relieved",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "mai": {
+          "pose": "carry",
+          "expression": "curious",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "lam": {
+          "pose": "look",
+          "expression": "focused",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "dark"
+      }
+    },
+    {
+      "id": "035",
+      "caption": "Cả nhóm nhìn ra vịnh đang chìm trong sương",
+      "setting": "cliff",
+      "actors": [
+        "mai",
+        "lam",
+        "binh"
+      ],
+      "prop": "signal",
+      "camera": "wide",
+      "lighting": "coast",
+      "placement": {
+        "mai": {
+          "pose": "brace",
+          "expression": "curious",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "lam": {
+          "pose": "listen",
+          "expression": "focused",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "reach",
+          "expression": "worried",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "dark"
+      }
+    },
+    {
+      "id": "036",
+      "caption": "Lam mở cửa tháp bằng chìa trong vườn",
+      "setting": "tower",
+      "actors": [
+        "lam",
+        "mai",
+        "binh"
+      ],
+      "prop": "key",
+      "camera": "close_up",
+      "lighting": "night",
+      "placement": {
+        "lam": {
+          "pose": "point",
+          "expression": "worried",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "mai": {
+          "pose": "step",
+          "expression": "surprised",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "kneel",
+          "expression": "relieved",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "dark"
+      }
+    },
+    {
+      "id": "037",
+      "caption": "Mai tìm bánh răng rơi dưới cầu thang",
+      "setting": "tower",
+      "actors": [
+        "mai",
+        "lam",
+        "binh"
+      ],
+      "prop": "gear",
+      "camera": "overhead",
+      "lighting": "night",
+      "placement": {
+        "mai": {
+          "pose": "carry",
+          "expression": "surprised",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "lam": {
+          "pose": "look",
+          "expression": "relieved",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "brace",
+          "expression": "curious",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "dark"
+      }
+    },
+    {
+      "id": "038",
+      "caption": "Bình lần theo dây kéo bị tuột",
+      "setting": "tower",
+      "actors": [
+        "binh",
+        "mai",
+        "lam"
+      ],
+      "prop": "rope",
+      "camera": "over_shoulder",
+      "lighting": "night",
+      "placement": {
+        "binh": {
+          "pose": "listen",
+          "expression": "relieved",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "mai": {
+          "pose": "reach",
+          "expression": "curious",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "lam": {
+          "pose": "point",
+          "expression": "focused",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "lit"
+      }
+    },
+    {
+      "id": "039",
+      "caption": "Lam lau muối khỏi tấm kính dẫn sáng",
+      "setting": "tower",
+      "actors": [
+        "lam",
+        "mai",
+        "binh"
+      ],
+      "prop": "lens",
+      "camera": "wide",
+      "lighting": "night",
+      "placement": {
+        "lam": {
+          "pose": "step",
+          "expression": "curious",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "mai": {
+          "pose": "kneel",
+          "expression": "focused",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "carry",
+          "expression": "worried",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "lit"
+      }
+    },
+    {
+      "id": "040",
+      "caption": "Cả nhóm thử kéo dây nhưng cơ cấu mắc kẹt",
+      "setting": "tower",
+      "actors": [
+        "mai",
+        "lam",
+        "binh"
+      ],
+      "prop": "crank",
+      "camera": "medium",
+      "lighting": "night",
+      "placement": {
+        "mai": {
+          "pose": "look",
+          "expression": "focused",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "lam": {
+          "pose": "brace",
+          "expression": "worried",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "listen",
+          "expression": "surprised",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "lit"
+      }
+    },
+    {
+      "id": "041",
+      "caption": "Mai lắp bánh răng trở lại trục",
+      "setting": "lantern_room",
+      "actors": [
+        "mai",
+        "lam",
+        "binh"
+      ],
+      "prop": "gear",
+      "camera": "overhead",
+      "lighting": "night",
+      "placement": {
+        "mai": {
+          "pose": "reach",
+          "expression": "surprised",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "lam": {
+          "pose": "point",
+          "expression": "relieved",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "step",
+          "expression": "curious",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "lit"
+      }
+    },
+    {
+      "id": "042",
+      "caption": "Lam kê chân đèn bằng miếng gỗ",
+      "setting": "lantern_room",
+      "actors": [
+        "lam",
+        "mai",
+        "binh"
+      ],
+      "prop": "beam",
+      "camera": "over_shoulder",
+      "lighting": "night",
+      "placement": {
+        "lam": {
+          "pose": "kneel",
+          "expression": "relieved",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "mai": {
+          "pose": "carry",
+          "expression": "curious",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "look",
+          "expression": "focused",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "lit"
+      }
+    },
+    {
+      "id": "043",
+      "caption": "Bình quay tay quay cho chùm sáng quét qua vịnh",
+      "setting": "lantern_room",
+      "actors": [
+        "binh",
+        "mai",
+        "lam"
+      ],
+      "prop": "crank",
+      "camera": "wide",
+      "lighting": "night",
+      "placement": {
+        "binh": {
+          "pose": "brace",
+          "expression": "curious",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "mai": {
+          "pose": "listen",
+          "expression": "focused",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "lam": {
+          "pose": "reach",
+          "expression": "worried",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "lit"
+      }
+    },
+    {
+      "id": "044",
+      "caption": "Mai hướng đèn về con thuyền lạc luồng",
+      "setting": "lantern_room",
+      "actors": [
+        "mai",
+        "lam",
+        "binh"
+      ],
+      "prop": "lantern",
+      "camera": "medium",
+      "lighting": "night",
+      "placement": {
+        "mai": {
+          "pose": "point",
+          "expression": "focused",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "lam": {
+          "pose": "step",
+          "expression": "worried",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "kneel",
+          "expression": "surprised",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "lit"
+      }
+    },
+    {
+      "id": "045",
+      "caption": "Lam vẫy cờ báo thuyền đã tìm đúng lối",
+      "setting": "lantern_room",
+      "actors": [
+        "lam",
+        "mai",
+        "binh"
+      ],
+      "prop": "flag",
+      "camera": "close_up",
+      "lighting": "night",
+      "placement": {
+        "lam": {
+          "pose": "carry",
+          "expression": "worried",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "mai": {
+          "pose": "look",
+          "expression": "surprised",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "brace",
+          "expression": "relieved",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "lit"
+      }
+    },
+    {
+      "id": "046",
+      "caption": "Bình đón dây buộc thuyền từ người lái",
+      "setting": "return",
+      "actors": [
+        "binh",
+        "mai",
+        "lam"
+      ],
+      "prop": "rope",
+      "camera": "over_shoulder",
+      "lighting": "dawn",
+      "placement": {
+        "binh": {
+          "pose": "listen",
+          "expression": "relieved",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "mai": {
+          "pose": "reach",
+          "expression": "curious",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "lam": {
+          "pose": "point",
+          "expression": "focused",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "lit"
+      }
+    },
+    {
+      "id": "047",
+      "caption": "Mai trao đèn bão cho người gác bến",
+      "setting": "return",
+      "actors": [
+        "mai",
+        "lam",
+        "binh"
+      ],
+      "prop": "lantern",
+      "camera": "wide",
+      "lighting": "dawn",
+      "placement": {
+        "mai": {
+          "pose": "step",
+          "expression": "curious",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "lam": {
+          "pose": "kneel",
+          "expression": "focused",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "carry",
+          "expression": "worried",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "lit"
+      }
+    },
+    {
+      "id": "048",
+      "caption": "Lam trả hải đồ vào hộp chống nước",
+      "setting": "return",
+      "actors": [
+        "lam",
+        "mai",
+        "binh"
+      ],
+      "prop": "map",
+      "camera": "medium",
+      "lighting": "dawn",
+      "placement": {
+        "lam": {
+          "pose": "look",
+          "expression": "focused",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "mai": {
+          "pose": "brace",
+          "expression": "worried",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "listen",
+          "expression": "surprised",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "lit"
+      }
+    },
+    {
+      "id": "049",
+      "caption": "Cả nhóm rửa bùn trên bãi cạn",
+      "setting": "return",
+      "actors": [
+        "mai",
+        "lam",
+        "binh"
+      ],
+      "prop": "boots",
+      "camera": "close_up",
+      "lighting": "dawn",
+      "placement": {
+        "mai": {
+          "pose": "reach",
+          "expression": "worried",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "lam": {
+          "pose": "point",
+          "expression": "surprised",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "step",
+          "expression": "relieved",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "lit"
+      }
+    },
+    {
+      "id": "050",
+      "caption": "Mai, Lam và Bình ngồi nhìn tháp đèn tắt lúc bình minh",
+      "setting": "return",
+      "actors": [
+        "mai",
+        "lam",
+        "binh"
+      ],
+      "prop": "tower",
+      "camera": "overhead",
+      "lighting": "dawn",
+      "placement": {
+        "mai": {
+          "pose": "kneel",
+          "expression": "surprised",
+          "yaw": 12,
+          "depth": 0,
+          "scale": 1
+        },
+        "lam": {
+          "pose": "carry",
+          "expression": "relieved",
+          "yaw": -20,
+          "depth": 0,
+          "scale": 0.92
+        },
+        "binh": {
+          "pose": "look",
+          "expression": "curious",
+          "yaw": -20,
+          "depth": 0.33,
+          "scale": 0.92
+        }
+      },
+      "state": {
+        "map_owner": "lam",
+        "lighthouse": "daylight"
+      }
+    }
+  ]
+}

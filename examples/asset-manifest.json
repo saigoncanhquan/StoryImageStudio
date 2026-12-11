@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "beacon-cast",
+      "files": [
+        "sprite.py",
+        "production.py"
+      ],
+      "source": "Minh họa gốc của StoryImageStudio",
+      "license": "Tài nguyên gốc trong workspace"
+    },
+    {
+      "id": "production-environments-props",
+      "files": [
+        "examples/production.json",
+        "production.py"
+      ],
+      "source": "Minh họa gốc của StoryImageStudio",
+      "license": "Tài nguyên gốc trong workspace"
+    }
+  ]
+}

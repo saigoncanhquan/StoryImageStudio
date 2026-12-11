@@ -1,0 +1,51 @@
+{
+  "cpu": "Intel Core i5-7500T",
+  "os_build": 19045,
+  "python": "3.13.6",
+  "pillow": "12.2.0",
+  "story": "examples/beacon.json",
+  "runs": [
+    {
+      "directory": "sprite-20261211-225650-e47a0901",
+      "engine": "sprite",
+      "frames": 50,
+      "size": [
+        1920,
+        1080
+      ],
+      "render_seconds": 3.438,
+      "seconds_per_frame": 0.0688,
+      "unique_images": 50,
+      "cached": false,
+      "plates": null
+    },
+    {
+      "directory": "sprite-20261211-225656-6daa2144",
+      "engine": "sprite",
+      "frames": 50,
+      "size": [
+        1920,
+        1080
+      ],
+      "render_seconds": 2.363,
+      "seconds_per_frame": 0.0473,
+      "unique_images": 50,
+      "cached": true,
+      "plates": null
+    },
+    {
+      "directory": "sprite-20261211-225700-7b53c7e9",
+      "engine": "sprite",
+      "frames": 30,
+      "size": [
+        1080,
+        1920
+      ],
+      "render_seconds": 1.4,
+      "seconds_per_frame": 0.0467,
+      "unique_images": 30,
+      "cached": true,
+      "plates": null
+    }
+  ]
+}

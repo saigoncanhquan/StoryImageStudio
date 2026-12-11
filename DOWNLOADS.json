@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "godot": {
+    "filename": "Godot_v4.8-stable_win64.exe.zip",
+    "url": "https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_win64.exe.zip",
+    "destination": "tools/godot",
+    "download_directory": "downloads",
+    "published_size": "66.8 MB",
+    "sha256": "a7e86c1dcbf8a1846f5f26c3d35a2bdd222459b5fc74c52f13f4422941e38001",
+    "extract": "Giải nén ZIP vào tools/godot. Giữ hai EXE trong cùng thư mục."
+  },
+  "models": [
+    {
+      "id": "sdxs",
+      "backend": "cpu",
+      "repo": "rupeshs/sdxs-512-0.9-openvino",
+      "revision": "f6cacf7",
+      "published_size": "3.01 GB",
+      "filename": "model_index.json",
+      "url": "https://huggingface.co/rupeshs/sdxs-512-0.9-openvino/tree/f6cacf7",
+      "destination": "models/cpu/sdxs-512-0.9-openvino",
+      "note": "Snapshot Optimum/OpenVINO",
+      "status": "manual"
+    },
+    {
+      "id": "lcm",
+      "backend": "cpu",
+      "repo": "rupeshs/sd15-lcm-square-openvino-int8",
+      "revision": "2601cbe",
+      "published_size": "4.17 GB",
+      "filename": "config.json",
+      "url": "https://huggingface.co/rupeshs/sd15-lcm-square-openvino-int8/tree/2601cbe",
+      "destination": "models/cpu/sd15-lcm-square-openvino-int8",
+      "note": "Bản FastSD CPU dạng IR phẳng. Chế độ --ai lcm đọc trực tiếp các cặp XML/BIN và tokenizer cục bộ.",
+      "status": "manual"
+    },
+    {
+      "id": "lightning4",
+      "backend": "gpu",
+      "repo": "ByteDance/SDXL-Lightning",
+      "revision": "main",
+      "published_size": "5.14 GB",
+      "filename": "sdxl_lightning_4step_unet.safetensors",
+      "sha256": "39a90a8a2a25c1372633c1e8eb1a96f85eab937bcb58cfc6ec9baf66242ec23c",
+      "url": "https://huggingface.co/ByteDance/SDXL-Lightning/resolve/main/sdxl_lightning_4step_unet.safetensors",
+      "destination": "models/gpu/SDXL-Lightning",
+      "note": "UNet tùy chọn. make_plates cần pipeline SDXL Diffusers đã ghép đúng trọng số.",
+      "status": "optional"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "title": "Ngọn đèn bên vịnh",
+  "cast": {
+    "mai": {
+      "species": "fox",
+      "coat": "#ba5c39",
+      "scarf": "#137e80"
+    },
+    "lam": {
+      "species": "rabbit",
+      "coat": "#ccc3aa",
+      "scarf": "#bc423e"
+    },
+    "binh": {
+      "species": "bear",
+      "coat": "#755245",
+      "scarf": "#e7ae49"
+    }
+  },
+  "shots": [
+    {
+      "caption": "Mai tìm thấy hải đồ",
+      "setting": "dawn",
+      "actors": [
+        "mai",
+        "lam"
+      ],
+      "prop": "map"
+    },
+    {
+      "caption": "Bình dẫn đường xuống vịnh",
+      "setting": "coast",
+      "actors": [
+        "binh",
+        "mai",
+        "lam"
+      ],
+      "prop": "map"
+    },
+    {
+      "caption": "Cả nhóm vượt đồi khi trời tối",
+      "setting": "night",
+      "actors": [
+        "lam",
+        "binh",
+        "mai"
+      ],
+      "prop": "lantern"
+    },
+    {
+      "caption": "Mai tìm được tháp đèn",
+      "setting": "night",
+      "actors": [
+        "mai",
+        "lam"
+      ],
+      "prop": "tower"
+    },
+    {
+      "caption": "Ánh đèn trở lại với vịnh",
+      "setting": "dawn",
+      "actors": [
+        "binh",
+        "lam",
+        "mai"
+      ],
+      "prop": "tower"
+    }
+  ]
+}

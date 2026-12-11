@@ -1,0 +1,11 @@
+# StoryImageStudio
+
+- Trao đổi, báo cáo và cập nhật tài liệu bằng tiếng Việt có dấu. Dùng UTF-8 và đặt tên biến, hàm, lớp bằng tiếng Anh.
+- Đọc ARCHITECTURE.md và TASKS.md trước khi sửa. Khảo sát code hiện hành và bảo toàn hành vi đã kiểm thử.
+- Ưu tiên chạy offline trên Dell 7450 AIO. Giữ phụ thuộc CPU tối thiểu. Tách môi trường AI theo backend.
+- Chỉ tải model lớn sau khi xác định phiên bản, dung lượng và phép đo cần thực hiện. Chỉ dùng dịch vụ phát sinh phí khi người dùng đã cho phép.
+- Giữ danh tính nhân vật trong hồ sơ chung. Cả hai renderer phải nhận cùng danh sách cảnh theo thứ tự.
+- Kiểm tra nguồn và giấy phép từng gói tài nguyên. Giữ khóa, token, trọng số và ảnh render ngoài Git.
+- Xin xác nhận trước thao tác phá hủy dữ liệu. Xuất mỗi lần chạy vào thư mục mới.
+- Build, chạy lô thật, kiểm tra ảnh và ghi điều kiện đo vào TASKS.md. Ghi rõ phần nào còn thiếu runtime hoặc chưa được thử trên máy đích.
+- Chỉ mở giai đoạn UI PySide6 sau khi đã đánh giá core. MVP không dùng ComfyUI.

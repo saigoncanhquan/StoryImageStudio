@@ -1,0 +1,103 @@
+{
+  "story": "examples/production.json",
+  "host": "Dell 7450 AIO / i5-7500T / Intel HD 630 / Windows 10 build 19045",
+  "runs": [
+    {
+      "directory": "sprite-20261211-231648-e9a75e18",
+      "engine": "sprite",
+      "frames": 50,
+      "size": [
+        1920,
+        1080
+      ],
+      "render_seconds": 5.395,
+      "seconds_per_frame": 0.1079,
+      "unique_images": 50,
+      "cached": true,
+      "plates": null,
+      "wall_seconds": 7.623247299998184,
+      "failure_rate": 0,
+      "sampled_peak_rss_bytes": 279121920,
+      "peak_vram_bytes": null,
+      "composition_seconds": 2.9032290000031935,
+      "png_seconds": 2.1126853999958257,
+      "sprite_cache_hits": 30,
+      "sprite_cache_requests": 150
+    },
+    {
+      "directory": "godot-20261211-231657-36c46a17",
+      "engine": "godot",
+      "frames": 50,
+      "size": [
+        1920,
+        1080
+      ],
+      "render_seconds": 27.634,
+      "seconds_per_frame": 0.5527,
+      "unique_images": 50,
+      "cached": false,
+      "plates": null,
+      "wall_seconds": 30.730125399997632,
+      "failure_rate": 0,
+      "sampled_peak_rss_bytes": 349741056,
+      "peak_vram_bytes": null,
+      "godot_version": "4.8.stable.official.6b1d9928d",
+      "runtime_bytes": 159915520,
+      "renderer": "gl_compatibility",
+      "worker_draw_seconds": 11.244024,
+      "worker_png_seconds": 10.803629
+    },
+    {
+      "directory": "hybrid-20261211-231730-897837d5",
+      "engine": "hybrid",
+      "frames": 50,
+      "size": [
+        1920,
+        1080
+      ],
+      "render_seconds": 22.101,
+      "seconds_per_frame": 0.442,
+      "unique_images": 50,
+      "cached": false,
+      "plates": null,
+      "wall_seconds": 24.318975999998656,
+      "failure_rate": 0,
+      "sampled_peak_rss_bytes": 285044736,
+      "peak_vram_bytes": null,
+      "godot_version": "4.8.stable.official.6b1d9928d",
+      "runtime_bytes": 159915520,
+      "renderer": "gl_compatibility",
+      "worker_draw_seconds": 5.313835,
+      "worker_png_seconds": 5.548035,
+      "composition_seconds": 3.2702222999905644,
+      "png_seconds": 2.2539554000140924,
+      "sprite_cache_hits": 24,
+      "sprite_cache_requests": 100
+    },
+    {
+      "directory": "sprite-20261211-231608-402b1087",
+      "engine": "sprite",
+      "frames": 50,
+      "size": [
+        1080,
+        1920
+      ],
+      "render_seconds": 4.37,
+      "seconds_per_frame": 0.0874,
+      "unique_images": 50,
+      "cached": true,
+      "plates": null,
+      "wall_seconds": 6.398475999998482,
+      "failure_rate": 0,
+      "composition_seconds": 2.267472399998951,
+      "png_seconds": 2.102783400026965,
+      "sprite_cache_hits": 32,
+      "sprite_cache_requests": 150
+    }
+  ],
+  "unmeasured": {
+    "sprite_ai": "missing SDXS and SD15-LCM snapshots and OpenVINO stack",
+    "hybrid_ai": "missing model/runtime",
+    "cuda": "no NVIDIA adapter found"
+  }
+}
