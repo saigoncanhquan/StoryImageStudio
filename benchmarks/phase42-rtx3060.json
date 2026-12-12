@@ -1,0 +1,427 @@
+{
+  "phase": "4.2",
+  "status": "RTX 3060 chưa nghiệm thu: máy hiện tại là Dell OptiPlex 7450 AIO",
+  "date": "2026-12-13",
+  "source_commit": "7bdb2dc",
+  "source_worktree": "Có thay đổi Phase 4.2; xem git status tại thời điểm chạy",
+  "storyboards": {
+    "lantern": "examples/stories/lantern.json",
+    "tower": "examples/stories/tower.json",
+    "scenes_each": 30,
+    "orientations": [
+      "wide",
+      "portrait"
+    ]
+  },
+  "assets": {
+    "manifest": "runtime-data/library41/manifest.json",
+    "registered_entries": 10,
+    "sha256_verified": true
+  },
+  "core_validation": {
+    "unit_tests": "45/45 passed",
+    "compileall": "passed",
+    "git_diff_check": "passed",
+    "regression": {
+      "artifact": "runtime-data/regression42-9045f47c/summary.json",
+      "phase1_sprite_frames_byte_identical": 50,
+      "sprite_wide_frames_byte_identical": 50,
+      "sprite_portrait_frames_byte_identical": 50,
+      "godot_frames_byte_identical": 50,
+      "hybrid_frames_byte_identical": 50
+    }
+  },
+  "host": {
+    "machine": "OptiPlex 7450 AIO",
+    "cpu": "Intel(R) Core(TM) i5-7500T CPU @ 2.70GHz",
+    "graphics": [
+      "Intel(R) HD Graphics 630"
+    ]
+  },
+  "nvidia_devices": [],
+  "rtx3060_present": false,
+  "dell_crosscheck": {
+    "sprite": {
+      "lantern-wide": {
+        "adapter": null,
+        "renderer": null,
+        "worker_wall_seconds": null,
+        "wall_seconds": 8.14509750000434,
+        "model_loading_seconds": null,
+        "runtime_import_seconds": null,
+        "model_compilation_seconds": null,
+        "ai_inference_seconds": null,
+        "first_inference_seconds": null,
+        "composition_seconds": 4.5600598999953945,
+        "background_cache_hits": null,
+        "background_cache_requests": null,
+        "sampled_peak_rss_bytes": 106471424,
+        "peak_vram_bytes": null,
+        "model_fingerprint_seconds": null,
+        "total_seconds": 12.073826899999403,
+        "cache_seconds": 0.07098319999931846,
+        "cache_hits": 30,
+        "frames": 30,
+        "sheet": "outputs/637299dcf48a47f3a6f09741571794a1/contact.jpg",
+        "warnings": []
+      },
+      "lantern-portrait": {
+        "adapter": null,
+        "renderer": null,
+        "worker_wall_seconds": null,
+        "wall_seconds": 8.173116099998879,
+        "model_loading_seconds": null,
+        "runtime_import_seconds": null,
+        "model_compilation_seconds": null,
+        "ai_inference_seconds": null,
+        "first_inference_seconds": null,
+        "composition_seconds": 4.871646800012968,
+        "background_cache_hits": null,
+        "background_cache_requests": null,
+        "sampled_peak_rss_bytes": 105639936,
+        "peak_vram_bytes": null,
+        "model_fingerprint_seconds": null,
+        "total_seconds": 11.684692100003303,
+        "cache_seconds": 0.08071799999743234,
+        "cache_hits": 30,
+        "frames": 30,
+        "sheet": "outputs/9a22adb185e24fb49498088476275fb8/contact.jpg",
+        "warnings": []
+      },
+      "tower-wide": {
+        "adapter": null,
+        "renderer": null,
+        "worker_wall_seconds": null,
+        "wall_seconds": 10.786341699997138,
+        "model_loading_seconds": null,
+        "runtime_import_seconds": null,
+        "model_compilation_seconds": null,
+        "ai_inference_seconds": null,
+        "first_inference_seconds": null,
+        "composition_seconds": 7.146565500013821,
+        "background_cache_hits": null,
+        "background_cache_requests": null,
+        "sampled_peak_rss_bytes": 107053056,
+        "peak_vram_bytes": null,
+        "model_fingerprint_seconds": null,
+        "total_seconds": 14.632871699999669,
+        "cache_seconds": 0.07118340000306489,
+        "cache_hits": 30,
+        "frames": 30,
+        "sheet": "outputs/b5f1a3e9a91c4b0d8875105bd48a21b9/contact.jpg",
+        "warnings": []
+      },
+      "tower-portrait": {
+        "adapter": null,
+        "renderer": null,
+        "worker_wall_seconds": null,
+        "wall_seconds": 11.490949800005183,
+        "model_loading_seconds": null,
+        "runtime_import_seconds": null,
+        "model_compilation_seconds": null,
+        "ai_inference_seconds": null,
+        "first_inference_seconds": null,
+        "composition_seconds": 7.575582999983453,
+        "background_cache_hits": null,
+        "background_cache_requests": null,
+        "sampled_peak_rss_bytes": 106545152,
+        "peak_vram_bytes": null,
+        "model_fingerprint_seconds": null,
+        "total_seconds": 15.719082699994033,
+        "cache_seconds": 0.08352120000199648,
+        "cache_hits": 30,
+        "frames": 30,
+        "sheet": "outputs/1da569127f204aab8682a7f6c63b27c3/contact.jpg",
+        "warnings": []
+      }
+    },
+    "hybrid": {
+      "lantern-wide": {
+        "adapter": "ANGLE (Intel, Intel(R) HD Graphics 630 (0x00005912) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.2114)",
+        "renderer": "gl_compatibility",
+        "worker_wall_seconds": 25.859414200000174,
+        "wall_seconds": 34.758573799997976,
+        "model_loading_seconds": null,
+        "runtime_import_seconds": null,
+        "model_compilation_seconds": null,
+        "ai_inference_seconds": null,
+        "first_inference_seconds": null,
+        "composition_seconds": 5.110404099978041,
+        "background_cache_hits": null,
+        "background_cache_requests": null,
+        "sampled_peak_rss_bytes": 384843776,
+        "peak_vram_bytes": null,
+        "model_fingerprint_seconds": null,
+        "total_seconds": 39.1784828000018,
+        "cache_seconds": 0.29193970000051195,
+        "cache_hits": 30,
+        "frames": 30,
+        "sheet": "outputs/50de69f7459044d8811b5e7308f25379/contact.jpg",
+        "warnings": [
+          {
+            "scene": "s02",
+            "message": "mi thiếu dáng point, dùng look."
+          },
+          {
+            "scene": "s03",
+            "message": "bac thiếu dáng talk, dùng look."
+          },
+          {
+            "scene": "s06",
+            "message": "bac thiếu dáng take, dùng look."
+          },
+          {
+            "scene": "s07",
+            "message": "bac thiếu dáng reach, dùng look."
+          },
+          {
+            "scene": "s07",
+            "message": "mi thiếu dáng reach, dùng look."
+          },
+          {
+            "scene": "s08",
+            "message": "mi thiếu dáng carry, dùng look."
+          },
+          {
+            "scene": "s10",
+            "message": "nau thiếu dáng sit, dùng look."
+          },
+          {
+            "scene": "s14",
+            "message": "bac thiếu dáng take, dùng look."
+          },
+          {
+            "scene": "s17",
+            "message": "nau thiếu dáng point, dùng look."
+          },
+          {
+            "scene": "s20",
+            "message": "nau dùng cử chỉ áp đầu thay ôm vì rig bốn chân thiếu hug."
+          },
+          {
+            "scene": "s20",
+            "message": "mi dùng cử chỉ áp đầu thay ôm vì rig bốn chân thiếu hug."
+          },
+          {
+            "scene": "s22",
+            "message": "bac thiếu dáng point, dùng look."
+          },
+          {
+            "scene": "s25",
+            "message": "mi thiếu dáng take, dùng look."
+          },
+          {
+            "scene": "s26",
+            "message": "bac thiếu dáng take, dùng look."
+          },
+          {
+            "scene": "s27",
+            "message": "nau thiếu dáng talk, dùng look."
+          },
+          {
+            "scene": "s28",
+            "message": "nau dùng cử chỉ áp đầu thay ôm vì rig bốn chân thiếu hug."
+          },
+          {
+            "scene": "s28",
+            "message": "bac dùng cử chỉ áp đầu thay ôm vì rig bốn chân thiếu hug."
+          },
+          {
+            "scene": "s29",
+            "message": "mi thiếu dáng sit, dùng look."
+          }
+        ]
+      },
+      "lantern-portrait": {
+        "adapter": "ANGLE (Intel, Intel(R) HD Graphics 630 (0x00005912) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.2114)",
+        "renderer": "gl_compatibility",
+        "worker_wall_seconds": 52.327232199997525,
+        "wall_seconds": 64.57192850000138,
+        "model_loading_seconds": null,
+        "runtime_import_seconds": null,
+        "model_compilation_seconds": null,
+        "ai_inference_seconds": null,
+        "first_inference_seconds": null,
+        "composition_seconds": 6.877555799983384,
+        "background_cache_hits": null,
+        "background_cache_requests": null,
+        "sampled_peak_rss_bytes": 379432960,
+        "peak_vram_bytes": null,
+        "model_fingerprint_seconds": null,
+        "total_seconds": 68.68454540000675,
+        "cache_seconds": 0.08997899999667425,
+        "cache_hits": 30,
+        "frames": 30,
+        "sheet": "outputs/7397a353e3cb45a7ac8b9c24730b8366/contact.jpg",
+        "warnings": [
+          {
+            "scene": "s02",
+            "message": "mi thiếu dáng point, dùng look."
+          },
+          {
+            "scene": "s03",
+            "message": "bac thiếu dáng talk, dùng look."
+          },
+          {
+            "scene": "s06",
+            "message": "bac thiếu dáng take, dùng look."
+          },
+          {
+            "scene": "s07",
+            "message": "bac thiếu dáng reach, dùng look."
+          },
+          {
+            "scene": "s07",
+            "message": "mi thiếu dáng reach, dùng look."
+          },
+          {
+            "scene": "s08",
+            "message": "mi thiếu dáng carry, dùng look."
+          },
+          {
+            "scene": "s10",
+            "message": "nau thiếu dáng sit, dùng look."
+          },
+          {
+            "scene": "s14",
+            "message": "bac thiếu dáng take, dùng look."
+          },
+          {
+            "scene": "s17",
+            "message": "nau thiếu dáng point, dùng look."
+          },
+          {
+            "scene": "s20",
+            "message": "nau dùng cử chỉ áp đầu thay ôm vì rig bốn chân thiếu hug."
+          },
+          {
+            "scene": "s20",
+            "message": "mi dùng cử chỉ áp đầu thay ôm vì rig bốn chân thiếu hug."
+          },
+          {
+            "scene": "s22",
+            "message": "bac thiếu dáng point, dùng look."
+          },
+          {
+            "scene": "s25",
+            "message": "mi thiếu dáng take, dùng look."
+          },
+          {
+            "scene": "s26",
+            "message": "bac thiếu dáng take, dùng look."
+          },
+          {
+            "scene": "s27",
+            "message": "nau thiếu dáng talk, dùng look."
+          },
+          {
+            "scene": "s28",
+            "message": "nau dùng cử chỉ áp đầu thay ôm vì rig bốn chân thiếu hug."
+          },
+          {
+            "scene": "s28",
+            "message": "bac dùng cử chỉ áp đầu thay ôm vì rig bốn chân thiếu hug."
+          },
+          {
+            "scene": "s29",
+            "message": "mi thiếu dáng sit, dùng look."
+          }
+        ]
+      },
+      "tower-wide": {
+        "adapter": "ANGLE (Intel, Intel(R) HD Graphics 630 (0x00005912) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.2114)",
+        "renderer": "gl_compatibility",
+        "worker_wall_seconds": 25.33081790000142,
+        "wall_seconds": 39.029612300000736,
+        "model_loading_seconds": null,
+        "runtime_import_seconds": null,
+        "model_compilation_seconds": null,
+        "ai_inference_seconds": null,
+        "first_inference_seconds": null,
+        "composition_seconds": 9.172991300030844,
+        "background_cache_hits": null,
+        "background_cache_requests": null,
+        "sampled_peak_rss_bytes": 438636544,
+        "peak_vram_bytes": null,
+        "model_fingerprint_seconds": null,
+        "total_seconds": 43.43798339999921,
+        "cache_seconds": 0.13556640000024345,
+        "cache_hits": 30,
+        "frames": 30,
+        "sheet": "outputs/cbd68e38153d430888b5420e8b745ee6/contact.jpg",
+        "warnings": []
+      },
+      "tower-portrait": {
+        "adapter": "ANGLE (Intel, Intel(R) HD Graphics 630 (0x00005912) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.2114)",
+        "renderer": "gl_compatibility",
+        "worker_wall_seconds": 20.871815099999367,
+        "wall_seconds": 32.82021579999855,
+        "model_loading_seconds": null,
+        "runtime_import_seconds": null,
+        "model_compilation_seconds": null,
+        "ai_inference_seconds": null,
+        "first_inference_seconds": null,
+        "composition_seconds": 8.026544799991825,
+        "background_cache_hits": null,
+        "background_cache_requests": null,
+        "sampled_peak_rss_bytes": 443523072,
+        "peak_vram_bytes": null,
+        "model_fingerprint_seconds": null,
+        "total_seconds": 36.39040029999887,
+        "cache_seconds": 0.1259012000009534,
+        "cache_hits": 30,
+        "frames": 30,
+        "sheet": "outputs/d671fbbfce6b4560b98b57885edada30/contact.jpg",
+        "warnings": []
+      }
+    },
+    "forward": {
+      "status": "not_run",
+      "reason": "Máy đo thiếu RTX 3060."
+    },
+    "sdxs": {
+      "status": "not_run",
+      "reason": "Máy đo thiếu RTX 3060."
+    },
+    "lightning": {
+      "status": "not_run",
+      "reason": "Máy đo thiếu RTX 3060."
+    },
+    "hybrid-sdxs": {
+      "status": "not_run",
+      "reason": "Máy đo thiếu RTX 3060."
+    },
+    "hybrid-lightning": {
+      "status": "not_run",
+      "reason": "Máy đo thiếu RTX 3060."
+    }
+  },
+  "rtx3060_runs": {
+    "hybrid_forward_plus": {
+      "status": "not_run",
+      "reason": "Không có RTX 3060 trên máy nghiệm thu hiện tại."
+    },
+    "sdxs_cuda": {
+      "status": "not_run",
+      "reason": "Không có RTX 3060 trên máy nghiệm thu hiện tại."
+    },
+    "sdxl_lightning": {
+      "status": "not_run",
+      "reason": "Không có RTX 3060 trên máy nghiệm thu hiện tại."
+    },
+    "hybrid_sdxs_cuda": {
+      "status": "not_run",
+      "reason": "Không có RTX 3060 trên máy nghiệm thu hiện tại."
+    },
+    "hybrid_lightning": {
+      "status": "not_run",
+      "reason": "Không có RTX 3060 trên máy nghiệm thu hiện tại."
+    }
+  },
+  "visual_evidence": "runtime-data/accept42/{sprite,hybrid}/*-{wide,portrait}-{all,review}.jpg",
+  "notes": [
+    "Các số Dell là phép đo thực từ runtime-data/accept42/results.json.",
+    "Các trường CUDA/VRAM và tải model trên RTX để null/chưa chạy, không thay bằng ước tính.",
+    "Kết quả 4.1 không được tái sử dụng làm kết quả 4.2."
+  ]
+}

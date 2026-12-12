@@ -16,6 +16,19 @@ func project_anchor(socket: String, point: Vector3) -> void:
 func triplet(values: Array) -> Vector3:
 	return Vector3(values[0], values[1], values[2])
 
+func kneel_kaykit(rig: Skeleton3D) -> void:
+	# Một gối chạm đất, chân bên kia đặt về trước. Góc tương đối với rest pose.
+	var angles := {"upperleg.r": -9.0, "lowerleg.r": 78.0, "foot.r": 12.0,
+		"upperleg.l": -84.0, "lowerleg.l": 74.0, "foot.l": 10.0,
+		"hips": 0.0, "spine": 17.0, "chest": 4.0, "head": -10.0}
+	for bone in angles:
+		var index := rig.find_bone(bone)
+		if index >= 0:
+			var rest := rig.get_bone_rest(index)
+			var bend := Quaternion(Vector3.RIGHT, deg_to_rad(angles[bone]))
+			rig.set_bone_pose_rotation(index, rest.basis.get_rotation_quaternion() * bend)
+
+
 func apply_rig(model: Node3D, data: Dictionary, pose: Dictionary) -> bool:
 	var adapter: Dictionary = data.get("adapter", {})
 	var actions: Dictionary = adapter.get("poses", {})
@@ -54,6 +67,8 @@ func apply_rig(model: Node3D, data: Dictionary, pose: Dictionary) -> bool:
 	var bones: Dictionary = adapter.get("bones", {})
 	for candidate in model.find_children("*", "Skeleton3D", true, false):
 		var rig := candidate as Skeleton3D
+		if pose.get("kneeling", false) and data.get("rig") == "kaykit-v1":
+			kneel_kaykit(rig)
 		for key in bones:
 			var index := rig.find_bone(bones[key])
 			if index >= 0:

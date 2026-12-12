@@ -235,3 +235,37 @@ def compile_board(board,portrait=False):
                            direction=dict(style=board["style"],height=height,horizon=horizon)))
     return dict(story_version=1,cast=deepcopy(cast),environments=environments,shots=scenes,
                 props={"":dict(kind="none"),**deepcopy(props)})
+
+
+def direct_rigs(shot, cast):
+    """Chọn cử chỉ cho lớp GLB sau khi đã giải quyết continuity."""
+    for name in shot["actors"]:
+        profile = cast[name]
+        asset = profile.get("asset",{})
+        capabilities = asset.get("capabilities",[])
+        state = shot["placement"][name]
+        if not profile.get("model") or not capabilities or "animation" in state:
+            continue
+        pose = state["pose"]
+        poses = profile.get("adapter",{}).get("poses",{})
+        natural = "quadruped" in capabilities or profile.get("rig")=="quaternius-v1"
+        state["anatomy"] = "quadruped" if natural else "humanoid"
+        explicit = shot.get("state",{}).get(name,{})
+        side = -1 if state["gaze"]=="left" else 1
+        if natural and pose=="hug" and "hug" not in capabilities and "head" in profile["adapter"]["bones"]:
+            state.update(pose="look",nuzzle=True)
+            if "yaw" not in explicit:
+                state["yaw"] = side*42
+            shot.setdefault("rig_warnings",[]).append(f"{name} dùng cử chỉ áp đầu thay ôm vì rig bốn chân thiếu hug.")
+        elif pose not in capabilities and pose not in poses:
+            state["pose"] = "look"
+            shot.setdefault("rig_warnings",[]).append(f"{name} thiếu dáng {pose}, dùng look.")
+        if natural and shot["camera"]=="close_up" and pose in ("fear","surprise") and "yaw" not in explicit:
+            state.update(yaw=side*20,pose="listen" if "listen" in capabilities else "look")
+        if profile.get("rig")=="kaykit-v1" and pose in capabilities:
+            if pose=="kneel" and "reach" in poses:
+                state.update(pose="reach",kneeling=True)
+                if "yaw" not in explicit:
+                    state["yaw"] = side*69
+            elif pose=="hug":
+                state["animation_frame"] = 5

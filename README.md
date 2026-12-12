@@ -1,5 +1,26 @@
 # StoryImageStudio
 
+## Phase 4.2 và chuẩn bị GUI
+
+Core Phase 4.2 đã qua bộ test trên Dell và có API đồng bộ để gọi từ worker thread. Phase 5 PySide6 có thể bắt đầu; UI không được chạy render/model nặng trên main thread. Giới hạn là tối đa 3 nhân vật trong một cảnh. Ba hướng sản xuất: Storybook 2D (sprite), Cartoon 3D (KayKit/humanoid), Nature Low-poly (Quaternius bốn chân).
+
+```powershell
+python -B -X utf8 studio.py doctor --quick --json
+python -B -X utf8 studio.py doctor --full --probe-timeout 30 --register-library runtime-data/library41/manifest.json --json
+python -B -X utf8 -m unittest discover -s tests -v
+```
+
+Doctor quick kiểm kê hồ sơ, asset và model mà không probe runtime AI. Doctor full probe có giới hạn thời gian cho từng backend. `files_present`, `runtime_available` và `last_inference` là ba tín hiệu riêng, không suy luận runtime sẵn sàng chỉ từ việc có trọng số.
+
+Phase 4.2 trên Dell lưu trong `runtime-data/accept42/`; các PNG và contact sheet không nằm trong Git. Benchmark RTX 3060 Phase 4.2 là [benchmarks/phase42-rtx3060.json](benchmarks/phase42-rtx3060.json). Máy kiểm thử hiện tại không có RTX 3060 nên CUDA, Lightning và Forward+ được ghi là chưa chạy. Để đo trên máy phù hợp, dùng cùng `examples/stories/lantern.json`, `examples/stories/tower.json` và manifest library41:
+
+```powershell
+$run = "runtime-data/phase42-acceptance-" + [guid]::NewGuid().ToString("N")
+python -B -X utf8 benchmark42.py $run --manifest runtime-data/library41/manifest.json --before-sprite runtime-data/dell-lite41 --before-hybrid runtime-data/final-hybrid41
+```
+
+Mỗi lần chạy cần thư mục mới. Script ghi kết quả từng lô và contact sheet tổng/7 cảnh trọng điểm; chỉ ghi phép đo thực tế trên host. RTX acceptance cần snapshot CUDA/Lightning và driver phù hợp đã có sẵn cục bộ. Chi tiết source, phép đo và hạn chế hiện tại nằm trong [TASKS.md](TASKS.md), [ARCHITECTURE.md](ARCHITECTURE.md) và [HANDOVER.md](HANDOVER.md).
+
 ## Phase 4.1 · Dựng và duyệt trên Dell hoặc RTX
 
 Cần Python, Pillow và Godot 4.8 cho Hybrid. [Nguồn CC0 và cách chuẩn bị 10 GLB](PACK41.md). Mỗi lệnh nghiệm thu dùng thư mục mới. LITE chỉ cần Sprite và không dùng AI.

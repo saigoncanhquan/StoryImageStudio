@@ -4,6 +4,7 @@ import os
 import time
 
 from PIL import Image
+from story_engine.jobs import worker_stage
 from dependencies import is_flat_lcm
 
 
@@ -47,6 +48,7 @@ class CpuImageEngine:
                       for name in ("text_encoder","unet","vae_decoder")}
             self.load_seconds = time.perf_counter()-start
             start = time.perf_counter()
+            worker_stage("compiling_model")
             self.models = {name:core.compile_model(graph,"CPU",options) for name,graph in graphs.items()}
             self.compile_seconds = time.perf_counter()-start
             compiled = self.models
@@ -61,6 +63,7 @@ class CpuImageEngine:
             )
             self.load_seconds = time.perf_counter()-start
             start = time.perf_counter()
+            worker_stage("compiling_model")
             self.pipe.compile()
             self.compile_seconds = time.perf_counter()-start
             compiled = {"text_encoder":self.pipe.text_encoder.request,

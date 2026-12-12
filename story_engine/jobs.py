@@ -2,6 +2,9 @@
 from contextlib import contextmanager
 from functools import wraps
 import math
+from pathlib import Path
+from threading import Event
+from concurrent.futures import ThreadPoolExecutor
 import os
 import signal
 import subprocess
@@ -11,6 +14,35 @@ from uuid import uuid4
 from PIL import Image
 
 from .director import read
+
+
+STAGES = frozenset("""
+    preparing validating loading_runtime loading_model compiling_model generating_background
+    rendering_character composing verifying saving done cancelled failed
+""".split())
+
+
+def worker_stage(stage, completed=0):
+    file = os.environ.get("STORYIMAGESTUDIO_PROGRESS")
+    if file and stage in STAGES:
+        with Path(file).open("a", encoding="utf-8") as stream:
+            stream.write(f"{stage} {completed}\n")
+
+
+class RenderService:
+    """Một worker cho mỗi dịch vụ. GUI đọc sự kiện qua hàng đợi."""
+    def __init__(self):
+        from queue import SimpleQueue
+        self.events = SimpleQueue()
+        self.pool = ThreadPoolExecutor(max_workers=1,thread_name_prefix="story-render")
+
+    def submit(self,project,**options):
+        cancel = Event()
+        future = self.pool.submit(project.render,progress=self.events.put,cancel=cancel,**options)
+        return future,cancel
+
+    def close(self):
+        self.pool.shutdown(wait=False,cancel_futures=True)
 
 
 class RenderError(ValueError):
@@ -77,6 +109,8 @@ class RenderJob:
         self.total = 0
 
     def emit(self, stage, completed=0, **extra):
+        if stage not in STAGES:
+            raise ValueError(stage)
         if self.progress:
             self.progress(dict(job_id=self.id, orientation=self.orientation, stage=stage,
                                completed=completed, total=self.total, **extra))
@@ -89,23 +123,35 @@ class RenderJob:
 
     def run(self, command, directory):
         self.check()
+        events = directory/"progress.txt"
+        offset = 0
+        def drain():
+            nonlocal offset
+            if not events.exists():
+                return
+            with events.open("rb") as stream:
+                stream.seek(offset)
+                for line in stream:
+                    if not line.endswith(b"\n"):
+                        break
+                    stage, count = line.decode().split()
+                    self.emit(stage,int(count))
+                    offset += len(line)
+
         with (directory/"worker.log").open("wb") as log:
             worker = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT,
                 start_new_session=os.name != "nt",
                 creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if os.name == "nt" else 0,
-                env=dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONDONTWRITEBYTECODE="1"))
+                env=dict(os.environ, STORYIMAGESTUDIO_PROGRESS=str(events), PYTHONIOENCODING="utf-8", PYTHONDONTWRITEBYTECODE="1"))
             try:
-                last = -1
                 while worker.poll() is None:
+                    drain()
                     self.check()
-                    count = sum(1 for _ in directory.glob("*/[0-9][0-9][0-9].png"))
-                    if count != last:
-                        self.emit("running", count)
-                        last = count
                     try:
                         worker.wait(timeout=0.2)
                     except subprocess.TimeoutExpired:
                         pass
+                drain()
                 self.check()
             finally:
                 stop_worker(worker)

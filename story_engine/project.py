@@ -16,6 +16,7 @@ from paths import PathManager, SOURCE_ROOT
 from python_runtime import select_runtime
 from .director import read
 from .jobs import RenderError, RenderJob, exclusive, validate_png, verify_batch
+from .model_cache import cpu_files, model_fingerprint
 from .scenes import compile_board, fingerprint
 
 DEFAULTS = dict(profile="LITE",engine="auto",ai="auto",renderer="gl_compatibility")
@@ -75,23 +76,22 @@ def digest(path,check=None):
     return h.hexdigest()
 
 
-ENGINE_VERSION = "4.1"
-COMPOSER_VERSION = "4.1.1"
+ENGINE_VERSION = "4.2"
+COMPOSER_VERSION = "4.2"
 
 
-def render_settings(job, settings, check=None):
+def render_settings(job, settings, check=None, full=False):
     config = choose(settings)
     backend = config["ai"]
     model_hash = "offline"
     if backend != "offline" and any("image" not in e for e in job["environments"].values()):
         if backend == "sdxs":
             root = model_path(backend, check_runtime=False)
-            files = sorted(p for p in root.rglob("*") if p.is_file() and ".cache" not in p.parts)
+            files = cpu_files(root)
         else:
             model = gpu_model(backend)
             root, files = model.path, model.files
-        model_hash = fingerprint([(p.relative_to(root).as_posix() if p.is_relative_to(root) else p.name,
-                                   digest(p,check)) for p in files])
+        model_hash = model_fingerprint(root,files,check,full=full)
     return dict(config,engine_version=ENGINE_VERSION,composer_version=COMPOSER_VERSION,
                 model_fingerprint=model_hash)
 
@@ -370,7 +370,7 @@ class Project:
     def render(self,portrait=False,selected=None,regenerate=False,*,progress=None,cancel=None,
                timeout=None,**override):
         task = RenderJob("portrait" if portrait else "wide",progress,cancel,timeout)
-        task.emit("starting")
+        task.emit("preparing")
         try:
             result = self._render(task,portrait,selected,regenerate,override)
         except (Exception,KeyboardInterrupt) as exc:
@@ -395,7 +395,10 @@ class Project:
         started = time.perf_counter()
         job = compile_board(self.data["storyboard"],portrait)
         task.check()
-        settings = render_settings(job,self.data["settings"]|override,task.check)
+        task.emit("validating")
+        full = override.pop("full_verify",False)
+        task.emit("loading_runtime")
+        settings = render_settings(job,self.data["settings"]|override,task.check,full)
         assets = prepare_assets(self.root,job)
         orientation = "portrait" if portrait else "wide"
         group = self.data["outputs"].setdefault(orientation,{})
@@ -424,9 +427,10 @@ class Project:
             elif row and row.get("status")=="done" and not valid:
                 row["status"]="stale"
         task.total = len(todo)
-        task.emit("planned")
+        task.emit("validating")
         if not todo:
             task.check()
+            task.emit("saving")
             self.data["last_job"] = dict(status="done",job_id=task.id,orientation=orientation)
             self._save()
             return dict(job_id=task.id,rendered=[],ready=list(ready),settings=settings)
@@ -460,6 +464,7 @@ class Project:
             raise RenderError("manifest",str(exc)) from exc
         hashes = {sid:digest(path) for sid,path in files.items()}
         task.check()
+        task.emit("saving",len(todo))
         for sid,path in files.items():
             group[sid].update(status="done",file=path.relative_to(self.root).as_posix(),sha256=hashes[sid])
             ready[sid] = path

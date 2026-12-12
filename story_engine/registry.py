@@ -1,10 +1,15 @@
 """Đọc manifest cục bộ, chụp hồ sơ và tài nguyên đã chọn vào project mới."""
 from copy import deepcopy
 from pathlib import Path
-from shutil import copyfileobj
+from shutil import rmtree
+from uuid import uuid4
+import struct
+
+from PIL import Image
+from .jobs import RenderError
 
 from .director import read
-from .project import Project, asset_fields, digest, local
+from .project import DEFAULTS, Project, prepare_assets, asset_fields, digest, local
 from .scenes import compile_board, fingerprint
 from .schema import ASSET, CHARACTER, LOCATION, PROPS, SCHEMA, check
 
@@ -91,14 +96,47 @@ class Registry:
         compile_board(board)
         return board,copies
 
-    def create(self,folder,board,bindings=None,**settings):
+    def create(self,folder,board,bindings=None,*,cancel=None,**settings):
+        def check_cancel():
+            if cancel is not None and cancel.is_set():
+                raise RenderError("cancelled","Đã hủy nhập thư viện.")
+
+        check_cancel()
+        target = Path(folder).absolute()
+        if target.exists() or target.is_symlink():
+            raise FileExistsError(target)
         board,copies = self.resolve(board,bindings)
-        project = Project.create(folder,board,**settings)
-        for target,(source,sha) in copies.items():
-            dest = local(project.root,target)
-            dest.parent.mkdir(parents=True,exist_ok=True)
-            with source.open("rb") as src, dest.open("xb") as dst:
-                copyfileobj(src,dst)
-            if digest(dest)!=sha:
-                raise ValueError(f"Tài nguyên đã thay đổi khi sao chép {source.name}")
-        return project
+        stage = target.with_name(f".{target.name}-{uuid4().hex}.partial")
+        stage.mkdir(parents=True)
+        try:
+            for relative,(source,sha) in copies.items():
+                check_cancel()
+                dest = local(stage.resolve(),relative)
+                dest.parent.mkdir(parents=True,exist_ok=True)
+                with source.open("rb") as src, dest.open("xb") as dst:
+                    for block in iter(lambda:src.read(1024**2),b""):
+                        check_cancel()
+                        dst.write(block)
+                if digest(dest,check_cancel)!=sha or digest(source,check_cancel)!=sha:
+                    raise ValueError(f"Tài nguyên đã thay đổi khi sao chép {source.name}")
+                if dest.suffix.lower()==".png":
+                    with Image.open(dest) as image:
+                        image.verify()
+                if dest.suffix.lower()==".glb":
+                    with dest.open("rb") as model:
+                        expected = struct.pack("<4sII",b"glTF",2,dest.stat().st_size)
+                        if model.read(12)!=expected:
+                            raise ValueError(f"GLB không hợp lệ {source.name}")
+            project = Project(stage,dict(version=1,storyboard=board,settings=DEFAULTS|settings,
+                                         outputs={},locked=[]))
+            prepare_assets(project.root,compile_board(board))
+            project.save()
+            check_cancel()
+            if target.exists() or target.is_symlink():
+                raise FileExistsError(target)
+            stage.rename(target)
+            project.root = target.resolve()
+            return project
+        finally:
+            if stage.exists():
+                rmtree(stage)

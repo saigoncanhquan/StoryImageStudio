@@ -10,7 +10,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from dependencies import DOWNLOADS, GPU_MODELS, ModelFormatError, godot_binary, gpu_model, is_flat_lcm, model_path, nvidia_devices
-from python_runtime import check_python, select_runtime
+from python_runtime import select_runtime
 
 
 def windows_hardware():
@@ -76,7 +76,62 @@ def intel_godot_probe(executable, paths):
     return None
 
 
-def report(paths, story=None, godot=None, profile=None, model=None, weights=None):
+def document_type(data):
+    if isinstance(data,list):
+        if data and all(isinstance(r,dict) and "url" in r and "file" in r for r in data):
+            return "download_manifest"
+    elif isinstance(data,dict):
+        if "models" in data or "gpu_snapshots" in data:
+            return "download_manifest"
+        if "assets" in data:
+            if any("profile" in r for r in data["assets"]):
+                return "registry"
+            return "asset_manifest"
+        if "scenes" in data or "shots" in data:
+            return "storyboard"
+    raise ValueError("Chưa nhận diện được loại tài liệu.")
+
+
+def inspect_document(file,paths,full):
+    from story_engine.director import read
+    from story_engine.scenes import compile_board
+    from story_engine.registry import Registry
+    from studio import load_story
+    data = read(file)
+    kind = document_type(data)
+    row = dict(type=kind,status="đã nhận diện")
+    if kind=="storyboard":
+        job = compile_board(data) if "scenes" in data else load_story(file,paths)
+        row.update(status="hợp lệ",scenes=len(job["shots"]))
+    elif kind=="registry":
+        row["entries"] = len(data["assets"])
+        if full:
+            Registry(file)
+            row["status"] = "đã đọc hồ sơ và tệp"
+    return row
+
+
+def probe_runtime(profile, timeout):
+    from story_engine.jobs import stop_worker
+    with subprocess.Popen([sys.executable,"-B",__file__,profile],stdout=subprocess.PIPE,
+                          stderr=subprocess.PIPE,start_new_session=os.name!="nt",
+                          env=dict(os.environ,PYTHONIOENCODING="utf-8")) as process:
+        try:
+            output,errors = process.communicate(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            stop_worker(process)
+            return dict(available=None,status="timeout")
+    if process.returncode:
+        return dict(available=False,status=errors.decode("utf-8","replace")[-600:])
+    return json.loads(output)
+
+
+def report(paths, story=None, godot=None, profile=None, model=None, weights=None,
+           *, full=False, timeout=90, register=None, compact=False):
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    if register is not None:
+        register = Path(register)
     try:
         paths.initialize()
     except ValueError as error:
@@ -92,27 +147,16 @@ def report(paths, story=None, godot=None, profile=None, model=None, weights=None
     except ImportError:
         hardware["ram_bytes"] = None
     nvidia = nvidia_devices()
-    cuda = None
-    cuda_runtime = {"status":"chưa qua smoke test"}
-    for profile_name in ("cuda", "cuda-hardware"):
-        try:
-            interpreter, info = select_runtime(paths, profile_name)
-        except ValueError:
-            continue
-        cuda = dict(info["packages"]["torch"]["details"], python=str(interpreter))
-        if profile_name == "cuda":
-            cuda_runtime = dict(status="đã qua smoke test", python=str(interpreter),
-                                packages={name:info["packages"][name]["version"]
-                                          for name in ("torch","diffusers","transformers","accelerate","safetensors")})
-        break
-    intel = []
-    if not cuda:
-        from python_runtime import python_candidates
-        for executable in python_candidates(paths):
-            info = check_python(executable, ("openvino",), pip_check=False)
-            intel = (info.get("packages", {}).get("openvino", {}).get("details") or {}).get("intel_gpu", [])
-            if intel:
-                break
+    probes = {}
+    if full:
+        for runtime in ("openvino","lcm-ir","cuda"):
+            if runtime!="cuda" or nvidia:
+                probes[runtime] = probe_runtime(runtime,timeout)
+    cuda_runtime = probes.get("cuda",dict(available=None,status="chưa dò"))
+    cuda = cuda_runtime.get("cuda")
+    intel = probes.get("openvino",{}).get("intel",[])
+    if not intel:
+        intel = [v for v in hardware.get("graphics",[]) if "intel" in v.lower()]
     packages = {}
     for name in ("Pillow","numpy","scipy","psutil","torch","torchvision","transformers",
                  "diffusers","openvino","optimum-intel","huggingface-hub"):
@@ -123,7 +167,7 @@ def report(paths, story=None, godot=None, profile=None, model=None, weights=None
     try:
         exe, version = godot_binary(godot,paths)
         engine = {"status":"có","path":str(exe),"version":version}
-        if not cuda and not intel:
+        if full and not cuda and not intel:
             try:
                 adapter = intel_godot_probe(exe, paths)
                 if adapter:
@@ -157,22 +201,47 @@ def report(paths, story=None, godot=None, profile=None, model=None, weights=None
         locations = [root/"assets"/category for root in (paths.data,paths.source)]
         paths_with_files = [str(p) for p in locations if p.is_dir() and any(f.is_file() for f in p.rglob("*"))]
         assets[category] = {"status":"có tệp" if paths_with_files else "chưa có asset nhập", "locations":paths_with_files}
-    from studio import load_story
-    stories = {}
-    for file in [story] if story else sorted((paths.source/"examples").glob("*.json")):
-        if file.name.endswith("manifest.json"):
-            continue
+    from story_engine.director import read
+    from story_engine.project import write_json
+    from story_engine.registry import Registry
+    index = paths.data/"assets"/"registries.json"
+    registered = read(index) if index.is_file() else []
+    if register:
+        Registry(register)
+        registered = sorted(set(registered+[str(register.resolve())]))
+        write_json(index,registered)
+    files = [story] if story else [*sorted((paths.source/"examples").rglob("*.json")),paths.source/"DOWNLOADS.json"]
+    documents,stories = {},{}
+    for file in files+[Path(p) for p in registered]:
         try:
-            data = load_story(file,paths)
-            stories[str(file)] = {"status":"hợp lệ","scenes":len(data["shots"])}
+            row = inspect_document(file,paths,full)
+            if row["type"]=="storyboard":
+                stories[str(file)] = row
+            if row["type"]=="registry":
+                for asset in read(file)["assets"]:
+                    category = {"prop":"props","environment":"environments"}.get(asset["type"],"characters")
+                    group = assets[category]
+                    if str(file.parent) not in group["locations"]:
+                        group["locations"].append(str(file.parent))
+                    group["status"] = "đã đăng ký"
         except (OSError,ValueError,KeyError,TypeError,ImportError) as error:
-            stories[str(file)] = {"status":"lỗi","detail":str(error)}
+            row = dict(status="lỗi",detail=str(error))
+        documents[str(file)] = row
+    for name,item in models.items():
+        runtime = "cuda" if name in GPU_MODELS else "lcm-ir" if name=="lcm" and "IR phẳng" in item["status"] else "openvino"
+        receipt = paths.data/"cache"/"inference"/(name+".json")
+        proof = read(receipt) if receipt.is_file() else None
+        item.update(files_present="path" in item or "pipeline" in item,
+                    runtime=runtime,runtime_available=probes.get(runtime,{}).get("available"),
+                    last_inference=proof)
     disk = paths.data if paths.data.is_dir() else paths.data.parent
     try:
         free_disk = shutil.disk_usage(disk).free
     except OSError:
         free_disk = None
     print(json.dumps({
+        "mode":"full" if full else "quick","max_actors":3,"documents":documents,
+        "runtime_probes":probes,"registered_libraries":registered,
         "source":str(paths.source), "runtime":str(paths.data), "config_from":paths.origin,
         "runtime_error":directory_error, "directories":{name:(paths.data/name).is_dir() for name in paths.RUNTIME_DIRS},
         "disk_path":str(disk), "free_disk_bytes":free_disk,
@@ -182,4 +251,19 @@ def report(paths, story=None, godot=None, profile=None, model=None, weights=None
         "python_inventory_command":"python studio.py runtime",
         "models":models, "imported_assets":assets, "storyboards":stories,
         "renderer_auto_candidates":["forward_plus", "gl_compatibility"] if nvidia else ["gl_compatibility"],
-    },ensure_ascii=False,indent=2))
+    },ensure_ascii=False,indent=None if compact else 2))
+
+if __name__=="__main__":
+    from paths import PathManager
+    name = sys.argv[1]
+    try:
+        python,info = select_runtime(PathManager(),name)
+        packages = info["packages"]
+        result = dict(available=True,python=str(python),status="đã qua smoke test")
+        if name=="cuda":
+            result["cuda"] = packages["torch"]["details"]
+        else:
+            result["intel"] = (packages["openvino"].get("details") or {}).get("intel_gpu",[])
+    except ValueError as error:
+        result = dict(available=False,status=str(error))
+    print(json.dumps(result))

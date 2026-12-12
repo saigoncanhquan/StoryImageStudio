@@ -1,3 +1,21 @@
+# Phase 4.2 · 13/12/2026
+
+Đã bảo toàn commit `7bdb2dc` và các thay đổi Phase 4.2 đang có trong workspace. Đọc 10 mục của `runtime-data/library41/manifest.json`, xác minh SHA-256, không tải lại GLB. Doctor quick nhận đúng loại tài liệu; doctor full có timeout từng probe và JSON UTF-8. Registry transaction, model fingerprint cache, progress service, cancellation Windows và các sửa bố cục có test.
+
+Trên Dell đã dựng Sprite và Hybrid Compatibility cho lantern/tower, 30 cảnh mỗi truyện, ngang/dọc; 240 PNG đạt kiểm tra kỹ thuật. Hồi quy các engine không đổi đạt 250/250 byte-identical. Đã xem contact sheet wide cho 7 cảnh trọng điểm và các sheet tổng ở `runtime-data/accept42/`.
+
+RTX 3060 không có trên máy đang dùng. Các lượt Forward+, CUDA, Lightning và Hybrid AI ở `benchmarks/phase42-rtx3060.json` được đánh dấu `not_run`; không dùng số Phase 4.1 thay cho kết quả 4.2. Đây là kiểm chứng chéo còn lại, không chặn mở Phase 5 PySide6. Toàn bộ test hiện tại: 45/45; compileall và diff check sạch.
+
+## Trạng thái hiện tại
+
+- Bộ kiểm thử: `python -B -m unittest discover -s tests -v` — 45/45 đạt.
+- Build syntax: `python -B -X utf8 -m compileall -q story_engine tests story.py studio.py benchmark_visual.py benchmark42.py pack41.py` — đạt.
+- `git diff --check` — đạt. Phase 4.2 được lưu thành Git checkpoint ở bước kết thúc phiên; hash lấy từ `git log -1 --oneline`.
+- Việc còn lại: chạy `benchmark42.py` trên RTX 3060 khi có máy và runtime/model cục bộ. Không tải model, asset hoặc ghi số ước tính.
+- Lệnh tiếp quản: đọc trạng thái đầu `TASKS.md`, chạy `python -B -X utf8 studio.py doctor --quick --json` và bộ unittest. Không cần dựng lại các lô trong `runtime-data/accept42/`.
+
+## Lịch sử
+
 # Phase 4.1 · 12/12/2026 · Codex
 
 - Kiểm kê tại 48304f3. Doctor xác nhận Dell 7450, i5-7500T, Intel HD 630, Python 3.13.6, Godot 4.8. Không có NVIDIA. LITE lantern đối chứng 60 PNG trong runtime-data/before41, ngang 9,81 s và dọc 11,35 s.
@@ -20,8 +38,8 @@
 
 ## Lịch sử Phase 4 trước 4.1
 
-## Current Phase
-Phase 4 — Hoàn tất nghiệm thu trên RTX 3060 (Sẵn sàng kiểm chứng chéo trên Dell 7450 / chuẩn bị Phase 5 GUI)
+## Trạng thái Phase 4.1 (lưu trữ)
+Phase 4.2 — Core đã qua kiểm thử trên Dell; sẵn sàng bắt đầu Phase 5 PySide6. RTX 3060 còn cần kiểm chứng chéo.
 
 ## Last Updated
 2026-12-12 16:45 (UTC+7)
@@ -91,7 +109,7 @@ Antigravity (Tiếp quản từ phiên OpenAI Codex dừng ở commit `df6eed8`)
 - **Python chính / CUDA venv**: `Python 3.11.7` / `D:\StoryImageStudioData\python\cuda\.venv\Scripts\python.exe` (`torch 2.8.0+cu128`, `diffusers 0.43.0`, `transformers 5.23.0`, `accelerate 1.15.0`, `safetensors 0.8.0`)
 - **Godot portable**: `D:\StoryImageStudioData\tools\godot\Godot_v4.8-stable_win64_console.exe` (`4.8.stable.official.6b1d9928d`)
 
-## Next Actions
+## Next Actions (lưu trữ từ Phase 4.1)
 1. Trên máy Dell 7450 AIO sau khi kéo commit mới nhất: chạy `python -B studio.py doctor`, `python -B -m unittest discover -s tests -v`, và chạy thử 1 truyện `examples/stories/lantern.json` bằng `--profile LITE` và `--profile LITE --engine hybrid --ai sdxs`.
 2. Rà soát lại `benchmarks/phase4-rtx3060.json` và các `contact.jpg` trong `runtime-data/phase4-acceptance/` trước khi quyết định mở Phase 5 (UI PySide6).
 

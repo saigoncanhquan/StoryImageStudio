@@ -6,6 +6,18 @@ Registry v1 nhận `{"version":1,"assets":[...]}`. Mỗi mục có id, type (hum
 
 Xem [cấu hình adapter](PACK41.md). Trường turn của từng pose ghi góc quay tuyệt đối theo hướng nhìn. state.yaw ghi đè khi cần xoay mẫu. Góc qua vai ưu tiên xoay lưng. Phụ kiện 3D theo xương và đạo cụ 2D theo socket chiếu có đường xử lý riêng. Điểm mõm thú bốn chân ước lượng theo xương đầu. LITE nhận species human và fantasy, các loài khác có thể cung cấp PNG theo pose. Nền offline mẫu trong landmarks.py. Trường backgrounds ánh xạ tên biến thể sang PNG, chọn bằng background_variant. ground_anchors và forbidden_zones kiểm tra điểm chân chuẩn hóa. obstacles cảnh báo hộp bao. Không có ước lượng độ sâu tự động.
 
+## Phase 4.2 — Doctor, transaction và cache
+
+`doctor.py` phân loại storyboard, registry (có profile), asset manifest (có assets nhưng không profile) và download manifest. `--quick` chỉ kiểm kê; `--full` probe backend trong tiến trình riêng với `--probe-timeout`. JSON UTF-8 có trường riêng cho sự hiện diện file model, runtime probe và bằng chứng inference gần nhất. Các manifest thư viện ngoài runtime được lưu trong `assets/registries.json` và hiện theo danh mục asset đã đăng ký.
+
+`Registry.create` sao chép vào staging cạnh thư mục project, đối chiếu hash nguồn và bản sao, kiểm tra định dạng file, tạo project rồi mới rename staging thành project đích. Khi có lỗi hoặc cancellation, staging bị dọn. `model_cache.py` ghi SHA-256 và metadata (đường dẫn, kích thước, mtime/ctime, inode) để render thường không đọc lại toàn bộ model; metadata đổi làm băm lại. `full_verify=True` đọc lại toàn bộ trọng số để phát hiện hỏng giữ nguyên metadata.
+
+## API nền cho GUI
+
+`RenderService` đưa `Project.render` vào một worker thread duy nhất và gửi event qua queue. Các stage chuẩn: preparing, validating, loading_runtime, loading_model, compiling_model, generating_background, rendering_character, composing, verifying, saving, done, cancelled, failed. Hủy và timeout được chuyển thành `RenderError.details`; project ghi trạng thái để resume. Tiến trình Godot/Python được kết thúc theo process tree trên Windows. Giới hạn hiện tại là ba diễn viên trong một cảnh, theo schema và renderer.
+
+Capability của asset quyết định hành động có thể dựng. Rig bốn chân thiếu hug dùng áp đầu/cọ má và có cảnh báo. Không sinh giả blend shape. Ba hướng sản xuất là Storybook 2D với sprite biểu cảm, Cartoon 3D với KayKit/humanoid và Nature Low-poly với động vật bốn chân Quaternius.
+
 Project.render chạy đồng bộ trong worker của ứng dụng gọi, nhận hàm gọi lại progress, cancel (threading.Event), timeout (giây). Lỗi RenderError.details có mã. Khóa hệ điều hành và revision bảo vệ các lần ghi. Khóa cache bao gồm phiên bản engine, composer và fingerprint tệp model khi cần AI. Kiểm tra manifest, thứ tự, ảnh, kích thước và layout trước khi nhận cả lô. Resume dựng lại lô mới nếu thiếu bằng chứng. Chỉ project cũ thiếu job_id mới dùng phục hồi từng PNG. Project.technical kiểm tra kỹ thuật. Project.mark và approve quản lý duyệt tay theo ID chung hai hướng. Không suy luận chất lượng mỹ thuật từ hash hay RGB MAE.
 
 ## Phase 4 · Dịch vụ sản xuất

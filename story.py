@@ -52,6 +52,7 @@ def main():
         if name=="mark":
             cmd.add_argument("--issue",required=True)
         if name in ("render","resume","regenerate"):
+            cmd.add_argument("--full-verify",action="store_true")
             cmd.add_argument("--timeout",type=float,help="Giới hạn thời gian, tính bằng giây.")
             cmd.add_argument("--progress",action="store_true",help="Ghi sự kiện JSON vào stderr.")
         if name in ("render","resume","regenerate","check"):
@@ -145,6 +146,7 @@ def main():
                     if detail["warnings"]:
                         print(detail["scene"],", ".join(detail["warnings"]))
 
+            options["full_verify"] = args.full_verify
             options["timeout"] = args.timeout
             if args.progress:
                 options["progress"] = lambda event: print(json.dumps(event,ensure_ascii=False),

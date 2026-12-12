@@ -149,6 +149,6 @@ def sprite_actor(profile,c):
     flip = c["yaw"]<0
     if flip:
         im = ImageOps.mirror(im)
-    points = dict(head=(head,119+y),hand=(260,437) if pose=="carry" else hand,belt=(260,465+y))
+    points = dict(eyes=(eyes,217+y),head=(head,119+y),hand=(260,437) if pose=="carry" else hand,belt=(260,465+y))
     im.info["anchors"] = {k:((520-x if flip else x)*im.width/520,v) for k,(x,v) in points.items()}
     return im

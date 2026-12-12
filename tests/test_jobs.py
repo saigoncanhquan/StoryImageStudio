@@ -33,7 +33,7 @@ class JobTest(unittest.TestCase):
         cancel = Event()
         def progress(event):
             events.append(event)
-            if event["stage"]=="running":
+            if event["stage"]=="rendering_character":
                 cancel.set()
         with self.assertRaises(RenderError) as raised:
             self.project.render(progress=progress,cancel=cancel)

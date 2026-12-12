@@ -50,3 +50,15 @@ Tài liệu này ghi nhận các quyết định kiến trúc cốt lõi của *
 ## 10. Quy tắc Multi-Agent thống nhất qua `AGENTS.md`
 - **Quyết định**: `AGENTS.md` ở gốc repo là nguồn quy tắc chung duy nhất cho mọi coding agent; các tài liệu bàn giao (`HANDOVER.md`, `DECISIONS.md`, `TASKS.md`) bổ trợ ngữ cảnh thực thi và trạng thái kiểm thử, không tạo bộ quy tắc mâu thuẫn.
 - **Lý do**: Cho phép bất kỳ agent nào tiếp quản ngay lập tức sau gián đoạn mà không lệch hướng kiến trúc hay làm hỏng runtime hiện có.
+
+## 11. Giao dịch tạo project registry qua staging
+- **Quyết định**: Registry xác minh nguồn, bản sao, định dạng asset và project trong thư mục staging; chỉ rename thành đích sau khi hoàn tất. Lỗi, thiếu file, thay đổi trong lúc chép và hủy đều dọn staging.
+- **Lý do**: Không để project được coi là hợp lệ trong khi tài nguyên bị thiếu hoặc hỏng.
+
+## 12. Fingerprint model qua metadata có xác minh đầy đủ tùy chọn
+- **Quyết định**: Render thường tái dùng SHA đã lưu nếu metadata file không đổi; metadata thay đổi sẽ băm lại. Người dùng có thể yêu cầu `full_verify` để đọc và xác minh lại mọi byte.
+- **Lý do**: Tránh đọc nhiều GB mỗi lượt mà vẫn cho phép kiểm tra toàn vẹn đầy đủ và phát hiện model đổi tại cùng đường dẫn.
+
+## 13. Chuẩn dịch vụ GUI và capability theo asset
+- **Quyết định**: Project render được gọi qua worker thread và phát stage có cấu trúc, hỗ trợ cancel, timeout, resume. Asset mô tả capability; rig thiếu hành động dùng fallback tương thích kèm cảnh báo. Giới hạn 3 nhân vật mỗi cảnh được hiển thị.
+- **Lý do**: Giữ UI phản hồi, không làm rơi vai âm thầm và tránh buộc sprite, humanoid 3D, động vật bốn chân thực hiện chung một bộ pose.

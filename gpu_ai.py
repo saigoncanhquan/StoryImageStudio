@@ -1,6 +1,8 @@
 """Suy luận nền CUDA từ snapshot cục bộ."""
 import gc
 import hashlib
+from story_engine.model_cache import model_fingerprint
+from story_engine.jobs import worker_stage
 import importlib.metadata
 import json
 import os
@@ -153,12 +155,7 @@ def generate(profile, model, environments, keys, target, cache, batch, sample_me
     started = time.perf_counter()
     dimensions = dimensions or native_size(profile, target)
     cache.mkdir(parents=True, exist_ok=True)
-    digest = hashlib.sha256()
-    for path in model.files:
-        digest.update(str(path.relative_to(model.path) if path.is_relative_to(model.path) else path.name).encode())
-        with path.open("rb") as source:
-            for block in iter(lambda: source.read(1024**2), b""):
-                digest.update(block)
+    model_hash = model_fingerprint(model.path,model.files)
     fingerprint_seconds = time.perf_counter()-started
     versions = {name: importlib.metadata.version(name) for name in ("torch", "diffusers", "transformers")}
     images, checkpoints = {}, {}
@@ -173,7 +170,7 @@ def generate(profile, model, environments, keys, target, cache, batch, sample_me
             for key in keys[start:end]:
                 env = environments[key]
                 request = (env["prompt"], env["seed"])
-                fingerprint = [2, profile, digest.hexdigest(), versions, dimensions, batch, request]
+                fingerprint = [2, profile, model_hash, versions, dimensions, batch, request]
                 path = cache/(hashlib.sha256(json.dumps(fingerprint).encode()).hexdigest()+".png")
                 try:
                     with Image.open(path) as image:
@@ -186,9 +183,11 @@ def generate(profile, model, environments, keys, target, cache, batch, sample_me
                 pending.append((key, path, request))
             if pending:
                 if engine is None:
+                    worker_stage("loading_model")
                     engine = CudaImageEngine(model, profile, batch)
                     sample_memory()
                 position = 0
+                worker_stage("generating_background")
                 for pictures, seconds in engine.batches([row[2] for row in pending], dimensions):
                     tick = time.perf_counter()
                     for (key, path, _), image in zip(pending[position:position+len(pictures)], pictures):
@@ -213,7 +212,7 @@ def generate(profile, model, environments, keys, target, cache, batch, sample_me
     if target:
         images = {key: ImageOps.fit(image, target, Image.Resampling.LANCZOS) for key, image in images.items()}
     return images, dict(metrics, ai_profile=profile, native_size=dimensions, ai_stages=stages,
-                        model_fingerprint_seconds=fingerprint_seconds, ai_upscale_seconds=time.perf_counter()-tick,
+                        model_fingerprint=model_hash, model_fingerprint_seconds=fingerprint_seconds, ai_upscale_seconds=time.perf_counter()-tick,
                         background_cache_hits=hits, background_cache_requests=len(keys),
                         ai_inference_seconds=sum(row["inference_seconds"] for row in stages),
                         first_inference_seconds=stages[0]["inference_seconds"] if stages else None,

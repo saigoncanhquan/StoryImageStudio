@@ -42,6 +42,8 @@ def profile_for(key, file):
     actions = ANIMAL if beast else HUMAN
     bones = {"head":"Head"} if beast else {"head":"head","hand":"handslot.r","left":"handslot.l"}
     poses = {k:dict(clip=prefix+clip, frame=f) for k,(clip,f) in actions.items()}
+    if key=="deer":
+        poses["hide"]["clip"] = prefix+"Idle_Headlow"
     poses["hide" if beast else "hug"]["turn"] = 38 if beast else 65
     return dict(name=name, species=key if beast else kind, appearance=name, coat=coat, scarf="#e6b347",
                 outfit="Nguyên bản", scale=1, build=1, rig="quaternius-v1" if beast else "kaykit-v1",
@@ -64,6 +66,8 @@ def build(source, dest):
         shutil.copyfile(source/file, dest/file)
         profile = profile_for(key, file)
         caps = ["image"] if kind=="prop" else ["model","animation",*profile["adapter"]["poses"]]
+        if kind!="prop":
+            caps.append("quadruped" if kind=="animal" else "humanoid")
         entries.append(dict(id=key,type=kind,version="1.1",license=item["license"],source=item["url"],
                             capabilities=caps,metadata={"sha256":hashlib.sha256(data).hexdigest()},profile=profile))
         cast[key] = dict(profile, model=str(dest/file), model_scale=scale, model_yaw=yaw)

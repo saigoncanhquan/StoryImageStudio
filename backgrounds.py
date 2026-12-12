@@ -1,5 +1,7 @@
 """Sinh nền theo thư viện bối cảnh và lưu cache theo nội dung đầu vào."""
 import hashlib
+from story_engine.model_cache import model_fingerprint
+from story_engine.jobs import worker_stage
 import importlib.metadata
 import json
 import time
@@ -13,14 +15,11 @@ def generate(profile, model, environments, keys, size, cache, compile_cache, thr
     cache, *legacy = cache
     cache.mkdir(parents=True, exist_ok=True)
     # hash các tệp để checkpoint bị thay thế tại cùng đường dẫn sinh khóa mới.
-    digest = hashlib.sha256()
-    model_bytes = 0
+    from story_engine.model_cache import cpu_files
     start = time.perf_counter()
-    for path in sorted(p for p in model.rglob("*") if p.is_file() and ".cache" not in p.parts):
-        digest.update(str(path.relative_to(model)).encode())
-        model_bytes += path.stat().st_size
-        with path.open("rb") as source:
-            digest.update(hashlib.file_digest(source, "sha256").digest())
+    files = cpu_files(model)
+    model_bytes = sum(path.stat().st_size for path in files)
+    model_hash = model_fingerprint(model,files)
     fingerprint_seconds = time.perf_counter()-start
     packages = ("openvino","diffusers","torch","transformers","tokenizers")
     if profile != "lcm" or not is_flat_lcm(model):
@@ -35,7 +34,7 @@ def generate(profile, model, environments, keys, size, cache, compile_cache, thr
         environment = environments[setting]
         prompt, seed = environment["prompt"], environment["seed"]
         key = hashlib.sha256(json.dumps(
-            [2,digest.hexdigest(),versions,profile,threads,prompt,seed]).encode()).hexdigest()
+            [2,model_hash,versions,profile,threads,prompt,seed]).encode()).hexdigest()
         target = cache/f"{key}.png"
         try:
             for directory in [cache, *legacy]:
@@ -53,8 +52,10 @@ def generate(profile, model, environments, keys, size, cache, compile_cache, thr
         except OSError:
             if pipe is None:
                 from cpu_ai import CpuImageEngine
+                worker_stage("loading_model")
                 pipe = CpuImageEngine(model,profile,threads,compile_cache)
                 sample_memory()
+            worker_stage("generating_background")
             image, timings[setting] = pipe.render(prompt,seed)
             sample_memory()
             temporary = cache/f"{uuid4().hex}.tmp"
@@ -71,6 +72,6 @@ def generate(profile, model, environments, keys, size, cache, compile_cache, thr
                         compiled_cache_hits=pipe.compiled_cache_hits if pipe else {},
                         ai_inference_seconds=sum(row["inference"] for row in timings.values()),
                         ai_stages=timings,ai_upscale_seconds=upscale_seconds,ai_threads=threads,
-                        model_fingerprint_seconds=fingerprint_seconds,
+                        model_fingerprint=model_hash, model_fingerprint_seconds=fingerprint_seconds,
                         embedding_cache_hits=pipe.encode.cache_info().hits if pipe else 0,
                         background_cache_hits=hits, background_cache_requests=len(keys), model_bytes=model_bytes)

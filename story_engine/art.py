@@ -150,6 +150,9 @@ def key_light(actor,side,lighting):
         return rgb.point([min(255,round(v*k*scale)) for k in gains for v in range(256)])
     ramp = Image.linear_gradient("L").rotate(90 if side==1 else -90).resize(actor.size)
     lit = Image.composite(grade(.87),grade(1.07),ramp)
+    if lighting=="night":
+        # Bù sáng vùng tối, giữ chi tiết vùng sáng và kênh alpha.
+        lit = lit.point([round(255*(v/255)**.74) for v in range(256)]*3)
     lit.putalpha(actor.getchannel("A"))
     return lit
 
@@ -185,6 +188,7 @@ def compose(job,shot,plates,layers):
         image = Image.blend(image,Image.new("RGB",size,env["palette"]),.09)
     reference = image.copy()
     warnings,boxes,feet,sockets,items = [],{},{},{},{}
+    warnings.extend(shot.get("rig_warnings",[]))
     actors = shot["actors"]
     placement = shot["placement"]
     light = 1 if env.get("light","left")=="left" else -1
@@ -201,7 +205,11 @@ def compose(job,shot,plates,layers):
     occupied = [c["x"] for c in placement.values()]
     anchors = {}
     putting = shot["prop"] if shot["action"]=="put" and shot["prop"] not in env.get("anchors",{}) else ""
+    kneel_item = shot["prop"] if placement[actors[0]].get("kneeling") else ""
     for i,item in enumerate(shot["ground_props"]):
+        if item==kneel_item and item not in env.get("anchors",{}):
+            putting = item
+            continue
         if item==putting:
             continue
         free = max((.82,.18,.5,.32,.68),key=lambda a:min(abs(a-b) for b in occupied))
@@ -229,7 +237,7 @@ def compose(job,shot,plates,layers):
         x,y = round(w*c["x"]),round(h*c.get("ground_y",.886-.135*c["depth"]))
         ratio = (y/h-horizon)/(.886-horizon)
         target = min(y-.035*h,h*shot["direction"]["height"]*c["scale"]*ratio)
-        if c["pose"] in ("sit","kneel","hide","take"):
+        if c.get("kneeling") or c["pose"] in ("sit","kneel","hide","take"):
             target *= .85
         if shot["camera"]=="over_shoulder" and name==actors[0]:
             target = min(y-.035*h,target*1.22)
@@ -240,8 +248,16 @@ def compose(job,shot,plates,layers):
             limit = min(limit,w*(.42 if shot["action"]=="hug" else .37))
         close = (shot["camera"]=="close_up" and len(actors)==1 and "ground_y" not in c
                  and not shot["ground_props"] and c["pose"] not in ("take","sit","kneel"))
+        anchor = points.get("eyes",points.get("head"))
         if close:
             target = h*(1.12 if c["held"] else 1.37)
+            if anchor and c.get("anatomy")=="quadruped":
+                target = h*1.64
+        nuzzle = c.get("nuzzle") and anchor and len(actors)==2
+        if nuzzle:
+            # Tỷ lệ từ chân đến đầu chung cho hai con vật, kể cả khung dọc.
+            target = min(h*.53,w*.32)/max(.45,1-(anchor[1]-bounds[1])/actor.height)
+            limit = w*.49
         actor = ImageOps.contain(actor,(max(1,round(limit)),max(1,round(target))),Image.Resampling.LANCZOS)
         rw,rh = actor.size
         actor = production.match_plate_light(actor,reference,(x,y))
@@ -253,8 +269,19 @@ def compose(job,shot,plates,layers):
         auto = "ground_y" not in c and "x" not in shot.get("state",{}).get(name,{})
         if (auto and not env.get("forbidden_zones") and len(actors)==2
                 and shot["action"] in ("give","hug") and shot["camera"]!="over_shoulder"):
-            reach = .38 if shot["action"]=="give" else .205
+            reach = .38 if shot["action"]=="give" else (.30 if name in layers else .225)
             x = round(w*.5+(-1 if name==actors[0] else 1)*aw*reach)
+        if anchor and auto and (close or nuzzle) and not env.get("forbidden_zones"):
+            dx = (anchor[0]-bounds[0])*rw/(bounds[2]-bounds[0])-rw/2
+            dy = (anchor[1]-bounds[1])*rh/(bounds[3]-bounds[1])+(ah-rh)/2
+            if nuzzle:
+                gap = min(w,h)*.045
+                x = round(w*.5+(-gap if name==actors[0] else gap)-dx)
+            else:
+                x = round(w*.5-dx)
+                if ah>h*.95:
+                    y = round(ah+max(.035*h,.345*h-dy))
+            x = max(aw//2,min(w-(aw+1)//2,x))
         px,py = x-aw//2,y-ah
         box = (px,py,px+aw,min(y,h))
         sockets[name] = {key:(round(px+(aw-rw)/2+(u-bounds[0])*rw/(bounds[2]-bounds[0])),
@@ -290,12 +317,16 @@ def compose(job,shot,plates,layers):
                 if "hand" not in sockets[name] and "head" in sockets[name] and profile.get("asset",{}).get("type")=="animal":
                     # Thú bốn chân mang đồ bằng mõm. Điểm gốc xương đầu nằm sát cổ.
                     hx,hy = sockets[name]["head"]
-                    prop_x = hx+direction*aw*.135
-                    prop_y = hy+length*.45
+                    length = min(length,ah*.19)
+                    prop_x = hx+(0 if c["gaze"]=="front" else direction*aw*.105)
+                    prop_y = hy+length*.94
                 if shot["action"]=="give" and name==actors[1] and actors[0] in sockets:
                     other = sockets[actors[0]].get("hand")
                     if other:
                         prop_x,prop_y = (prop_x+other[0])/2,(prop_y+other[1])/2
+                focus = sockets[name].get("eyes",sockets[name].get("head"))
+                if focus and abs(prop_x-focus[0])<length*.85 and abs(prop_y-focus[1])<length*.85:
+                    prop_y = focus[1]+length*.9
                 prop_x = min(w-length/2,max(length/2,prop_x))
                 prop_y = min(h-length/2,max(length/2,prop_y))
             water = shot.get("water_target") if name==actors[0] else None
@@ -321,7 +352,11 @@ def compose(job,shot,plates,layers):
             u,v = sockets[name].get("hand",(x+aw*.32,y-ah*.15))
             length = min(aw*.48,ah*.26)
             u = max(length/2,min(w-length/2,u))
-            v = min(y-length/2,max(v,y-length*.66))
+            if c.get("kneeling"):
+                u = min(w-length/2,x+aw*.58)
+                v = y-length*.32
+            else:
+                v = min(y-length/2,max(v,y-length*.66))
             production.apply_contact_shadow(image,u,y,length,length)
             draw_item(putting,u,v,length)
         if not back_view and c["held"]:

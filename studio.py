@@ -105,9 +105,16 @@ def load_story(path, paths=None):
 
 
 def main():
+    from story_engine.jobs import worker_stage
     started = time.perf_counter()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("engine", choices=["sprite","godot","hybrid","auto","doctor","runtime"])
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--quick",action="store_true",help="Chỉ kiểm kê, bỏ qua import runtime AI.")
+    mode.add_argument("--full",action="store_true",help="Dò runtime và đọc thư viện.")
+    parser.add_argument("--probe-timeout",type=int,default=90)
+    parser.add_argument("--json",action="store_true",help="JSON UTF-8 gọn trên một dòng.")
+    parser.add_argument("--register-library",type=Path)
     parser.add_argument("--story", type=Path)
     parser.add_argument("--count", type=int, help="Số ảnh. Mặc định mỗi cảnh một ảnh.")
     parser.add_argument("--portrait", action="store_true")
@@ -135,7 +142,10 @@ def main():
         parser.error(str(error))
     if args.engine == "doctor":
         from doctor import report
-        report(paths,args.story,args.godot,args.ai,args.model,args.lightning_unet)
+        if args.probe_timeout<=0:
+            parser.error("Giới hạn probe phải dương.")
+        report(paths,args.story,args.godot,args.ai,args.model,args.lightning_unet,
+               full=args.full,timeout=args.probe_timeout,register=args.register_library,compact=args.json)
         return
     from python_runtime import ensure_runtime, inventory, prepare, select_runtime
     if args.engine=="runtime":
@@ -225,6 +235,10 @@ def main():
     out = (output_base/f"{args.engine}-{datetime.now():%Y%m%d-%H%M%S}-{uuid4().hex[:8]}").resolve()
     out.mkdir(parents=True)
     directed = story.get("story_version")==1
+    if directed and args.engine in ("godot","hybrid"):
+        from story_engine.scenes import direct_rigs
+        for frame in frames:
+            direct_rigs(frame,story["cast"])
     enhanced = directed or args.match_light or (args.engine == "hybrid" and args.ai == "lightning4")
     job = dict(size_px=size,output=str(out),cast=story["cast"],frames=frames,match_light=enhanced)
     if extended:
@@ -234,6 +248,7 @@ def main():
     start = time.perf_counter()
     extra = {}
     if args.engine in {"godot","hybrid"}:
+        worker_stage("rendering_character")
         worker_frames = frames
         layer_ids = {}
         if directed and args.engine=="hybrid":
@@ -338,12 +353,15 @@ def main():
                 with Image.open(args.plates/f"{setting}.png") as plate:
                     backgrounds[setting] = ImageOps.fit(plate.convert("RGB"),size)
         compose_seconds = png_seconds = 0.0
+        if args.engine=="sprite":
+            worker_stage("rendering_character")
         for i,shot in enumerate(frames):
             if args.no_cache:
                 sprite.character.cache_clear()
                 sprite.backdrop.cache_clear()
                 production.scenery.cache_clear()
                 production.pose_sprite.cache_clear()
+            worker_stage("composing",i)
             tick = time.perf_counter()
             if directed:
                 from story_engine.art import compose
@@ -396,6 +414,11 @@ def main():
         dict(scene=shot.get("id",i+1),image=f"{i+1:03}.png",caption=shot["caption"],engine=args.engine)
         for i,shot in enumerate(frames)],ensure_ascii=False,indent=2),encoding="utf-8")
     (out/"benchmark.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
+    if args.ai and report.get("ai_inference_seconds",0)>0:
+        from story_engine.project import write_json
+        write_json(paths.ensure("cache/inference")/(args.ai+".json"),
+                   dict(backend=args.ai,model_fingerprint=report["model_fingerprint"],
+                        time=datetime.now().astimezone().isoformat(),report=str(out/"benchmark.json")))
     print(out)
     print(json.dumps(report))
 

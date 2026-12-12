@@ -1,3 +1,23 @@
+# Phase 4.2 · 13/12/2026
+
+## Trạng thái hiện tại
+
+- [x] Giữ nguyên checkpoint 7bdb2dc và các thay đổi cục bộ Phase 4.2; không reset/revert. Library41 được nạp từ `runtime-data/library41/manifest.json`, 10 mục được kiểm tra qua Registry, gồm SHA-256 của từng tài nguyên. Không tải lại GLB.
+- [x] Doctor quick/full phân biệt storyboard, registry, asset manifest và download manifest; nhận thư viện đăng ký ngoài thư mục mặc định; báo tệp model, runtime và dấu vết inference tách biệt; có JSON UTF-8 và timeout theo probe. Kiểm tra Dell: quick thành công; full với timeout 20 giây trả `timeout` cho OpenVINO và LCM-IR, không báo runtime là sẵn sàng.
+- [x] Tạo project registry trong thư mục staging, xác minh file nguồn/đích, định dạng PNG/GLB và hủy stage khi lỗi. Test thiếu asset, thay đổi khi sao chép, lỗi ghi, hủy và project đích có sẵn.
+- [x] Cache fingerprint model theo metadata file, xác minh lại khi metadata đổi và có `full_verify`; test cache hit, model đổi, cache hỏng, file hỏng giữ nguyên metadata và hủy khi băm.
+- [x] Dịch vụ render có progress event chuẩn, queue cho GUI, cancellation, timeout, lỗi có cấu trúc và resume. Test hủy process tree thật trên Windows. Giới hạn 3 diễn viên trong một cảnh được công bố; không cắt bớt vai.
+- [x] Bổ sung cử chỉ/quy tắc theo capability metadata: cận mặt theo anchor, ngăn đạo cụ vào vùng mắt/mặt, pose quỳ theo rig, động vật bốn chân áp đầu khi thiếu hug với cảnh báo. Đã xem sheet Phase 4.2; night fill có trong renderer.
+- [x] Duy trì ba hướng sản xuất: Storybook 2D (sprite), Cartoon 3D (KayKit/humanoid) và Nature Low-poly (động vật bốn chân Quaternius), không ép chung bộ pose.
+- [x] Trên Dell, chạy Sprite và Hybrid Compatibility cho `lantern` và `tower`, mỗi truyện 30 cảnh ngang/dọc; 240 ảnh đạt kiểm tra kỹ thuật, có sheet trước/sau và sheet 7 cảnh trọng điểm trong `runtime-data/accept42/`. Regression Phase 1/Sprite/Godot/Hybrid đạt 250/250 ảnh trùng byte tại `runtime-data/regression42-9045f47c/summary.json`.
+- [ ] RTX 3060 chưa có trên máy hiện tại. `benchmarks/phase42-rtx3060.json` ghi kết quả Dell đã đo và đánh dấu rõ Hybrid Forward+, SDXS CUDA, SDXL-Lightning cùng hai Hybrid AI là chưa chạy. Không mượn benchmark Phase 4.1 để thay thế. Phép đo RTX 3060 cần chạy trên máy có card và runtime/model tương thích.
+- [x] Đã chạy `python -B -m unittest discover -s tests -v`: 45/45 đạt; `compileall` và `git diff --check` đạt.
+- [ ] Chưa tạo Git checkpoint Phase 4.2; cần hoàn tất cập nhật tài liệu và commit source.
+
+Điều kiện thực địa: Dell OptiPlex 7450 AIO, i5-7500T, Intel HD 630, Windows 10, Python 3.13.6, Godot 4.8; OpenVINO/LCM-IR probe bị giới hạn 20 giây trong lần full doctor này. Các kết quả RTX 3060 Phase 4.2, VRAM và AI CUDA chưa đo. Core đã sẵn sàng mở Phase 5 PySide6; nghiệm thu RTX là kiểm chứng chéo, không chặn khởi động UI.
+
+## Lịch sử
+
 # Phase 4.1 · 12/12/2026 · Codex
 
 - Kiểm kê tại 48304f3. Doctor xác nhận Dell 7450, i5-7500T, Intel HD 630, Python 3.13.6, Godot 4.8. Không có NVIDIA. LITE lantern đối chứng 60 PNG trong runtime-data/before41, ngang 9,81 s và dọc 11,35 s.
