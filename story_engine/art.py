@@ -228,6 +228,8 @@ def compose(job,shot,plates,layers):
         image = Image.blend(image,Image.new("RGB",size,"#FFEAC7"),.09)
     elif style=="paper-cut":
         image = image.quantize(48,dither=Image.Dither.NONE).convert("RGB")
+    elif style=="low-poly":
+        image = ImageOps.posterize(ImageEnhance.Color(image).enhance(1.08),4)
     ground(image,env,horizon)
     if shot["world"]["time"]=="night":
         image = Image.blend(ImageEnhance.Color(image).enhance(.48),Image.new("RGB",size,"#162557"),.48)
@@ -303,13 +305,13 @@ def compose(job,shot,plates,layers):
         boxes[name],feet[name] = box,(x,y)
         production.apply_contact_shadow(image,x+light*aw*.23,y,aw*1.34,ah*1.32)
         production.apply_contact_shadow(image,x,y,aw,ah)
-        image.paste(actor,(px,py),actor)
-        if c["held"]:
+        back_view = c["yaw"]>100
+        def render_held_prop():
             direction = 1 if c["gaze"]=="right" else -1
-            prop_x = x+direction*aw*.24
-            if shot["action"]=="give" and name==actors[1]:
+            prop_x = x+direction*aw*(.36 if back_view else .24)
+            if not back_view and shot["action"]=="give" and name==actors[1]:
                 prop_x = w*(c["x"]+placement[actors[0]]["x"])/2
-            prop_y = y-ah*(.49 if c["pose"] in ("reach","cheer") else .34)
+            prop_y = y-ah*(.40 if back_view else (.49 if c["pose"] in ("reach","cheer") else .34))
             length = min(aw*.65,ah*.27)
             water = shot.get("water_target") if name==actors[0] else None
             draw_item(c["held"],prop_x,prop_y,length,-38 if water else 0)
@@ -322,8 +324,19 @@ def compose(job,shot,plates,layers):
                     dx = spout+(tx-spout)*t
                     dy = prop_y+(ty-prop_y)*t*t
                     draw.ellipse((dx-6,dy-7,dx+6,dy+7),"#85E9FF","#367FBA",2)
+
+        if back_view:
+            if c["held"]:
+                render_held_prop()
+            for item,slot in profile.get("attachments",{}).items():
+                if slot=="belt":
+                    draw_item(item,x,y-ah*.27,ah*.14)
+        image.paste(actor,(px,py),actor)
+        if not back_view and c["held"]:
+            render_held_prop()
         for item,slot in profile.get("attachments",{}).items():
-            draw_item(item,x,y-ah*(.81 if slot=="head" else .27),ah*.14)
+            if not back_view or slot!="belt":
+                draw_item(item,x,y-ah*(.81 if slot=="head" else .27),ah*.14)
         if shot["action"]=="hide" and name==actors[0]:
             d = ImageDraw.Draw(image)
             for j in range(20):

@@ -7,9 +7,9 @@ from .schema import check
 
 ART = {"storybook":"watercolor children's picture book, warm gouache textures",
        "cartoon":"cel animation, ink outlines, flat saturated colors",
-       "paper-cut":"layered cut paper diorama, torn edges and soft shadows",
+       "paper-cut":"layered cut paper illustration, full-bleed scenery, crisp paper edges and soft shadows",
        "3d-cartoon":"rounded stylized 3D animation, soft global illumination",
-       "low-poly":"faceted low poly diorama, angular geometric trees"}
+       "low-poly":"faceted low poly illustration, full-bleed geometric trees and planar hills"}
 # Chiều cao, độ phóng nền, cao độ đường chân trời biểu kiến
 CAMERA = {"establishing":(.30,1,.47),"wide":(.42,1.04,.47),"medium":(.60,1.23,.49),
           "close_up":(.82,1.62,.52),"over_shoulder":(.63,1.37,.50),"low_angle":(.68,1.19,.59),

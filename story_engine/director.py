@@ -120,9 +120,10 @@ def draft(text,title="Truyện",srt=False,library=None):
         def mentions(word):
             return re.search(r"\b"+re.escape(word.casefold())+r"\b",line)
         names = sorted((mentions(c["name"]).start(),key) for key,c in library.items() if mentions(c["name"]))
-        actors = [key for _,key in names] or previous
-        for key in actors:
+        mentioned = [key for _,key in names]
+        for key in mentioned:
             board["characters"][key] = deepcopy(library[key])
+        actors = (mentioned or previous)[:3]
         previous = actors
         for word,(ground,description) in PLACES.items():
             if mentions(word):

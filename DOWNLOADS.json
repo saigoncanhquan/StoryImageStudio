@@ -44,7 +44,7 @@
       "sha256": "39a90a8a2a25c1372633c1e8eb1a96f85eab937bcb58cfc6ec9baf66242ec23c",
       "url": "https://huggingface.co/ByteDance/SDXL-Lightning/resolve/main/sdxl_lightning_4step_unet.safetensors",
       "destination": "models/gpu/SDXL-Lightning",
-      "note": "Gh?p UNet Lightning 4 b??c v?i c?c th?nh ph?n FP16 c?a SDXL Base. Xem gpu_snapshots.",
+      "note": "Ghép UNet Lightning 4 bước với các thành phần FP16 của SDXL Base. Xem gpu_snapshots.",
       "status": "optional"
     }
   ],

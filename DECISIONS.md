@@ -1,0 +1,52 @@
+# Quyết định Kiến trúc & Kỹ thuật (DECISIONS.md)
+
+Tài liệu này ghi nhận các quyết định kiến trúc cốt lõi của **StoryImageStudio** và lý do lựa chọn, nhằm đảm bảo mọi agent tiếp quản và người phát triển hiểu rõ ranh giới kỹ thuật trước khi chỉnh sửa mã nguồn.
+
+---
+
+## 1. Tách mã nguồn và dữ liệu runtime (`PathManager`)
+- **Quyết định**: Tách rạch ròi mã nguồn theo dõi bởi Git (`D:\StoryImageStudio`) khỏi dữ liệu runtime nặng (`D:\StoryImageStudioData` hoặc `STORYIMAGESTUDIO_DATA_DIR` / `config.local.json`).
+- **Lý do**: Trọng số AI (~9,6 GB GPU + ~7,2 GB CPU), Godot portable, cache OpenVINO/PNG, tài nguyên nhập và ảnh render không được phép lọt vào Git index hay GitHub. Việc tập trung phân giải đường dẫn tại `paths.py` giúp đồng bộ code nhẹ nhàng giữa máy Dell và máy trạm RTX 3060.
+
+## 2. Một mã nguồn dùng chung cho Dell 7450 AIO và máy trạm RTX 3060
+- **Quyết định**: Dùng chung một codebase cho cả hai cấu hình phần cứng; điều phối tự động theo phần cứng qua `doctor.py` và `story_engine/project.py:choose()`.
+- **Lý do**: Giữ tương thích offline trên Dell i5-7500T / Intel HD 630 (profile `LITE`: Sprite/Hybrid offline hoặc OpenVINO `sdxs`), đồng thời khai thác RTX 3060 12 GB (`FAST` dùng `sdxs-cuda`, `QUALITY` dùng `lightning4` FP16).
+
+## 3. Cô lập môi trường Python/AI theo backend
+- **Quyết định**: Không sửa Python global hay venv của ứng dụng khác; tạo venv CUDA riêng tại `<runtime>/python/cuda/.venv` kế thừa package sẵn có và cài wheel offline với `--no-deps`. `story_engine` không import `torch`.
+- **Lý do**: Ngăn xung đột giữa PyTorch CPU, PyTorch CUDA (`2.8.0+cu128`), OpenVINO, Diffusers và Transformers giữa các dự án khác nhau trên cùng máy Windows.
+
+## 4. Biên tập storyboard offline, không tích hợp trực tiếp API LLM trả phí
+- **Quyết định**: `story_engine/director.py` cung cấp `draft` theo quy tắc tiếng Việt (TXT/SRT), `prompt` xuất chỉ dẫn kèm JSON Schema Draft 2020-12 để người dùng gửi thủ công cho LLM bất kỳ, và `parse_json(..., repair=True)` chỉ gỡ fence Markdown và dấu phẩy thừa ngoài chuỗi, từ chối khóa trùng.
+- **Lý do**: Đảm bảo vận hành hoàn toàn offline, không phát sinh chi phí API ẩn, không lộ API key/token và kiểm soát chặt chất lượng dữ liệu đầu vào trước khi biên dịch cảnh.
+
+## 5. Biên dịch toàn bộ timeline trước khi lọc cảnh (`compile_board`)
+- **Quyết định**: `story_engine/scenes.py:compile_board(board, portrait)` luôn duyệt tuần tự toàn bộ `scenes` từ đầu đến cuối để giải quyết trạng thái (`held`, `ground_items`, `replaces`, `water_target`, `variant`, `expression`, `world`, `locks`) rồi mới cho phép `Project.render` lọc tập cảnh cần dựng (`selected`).
+- **Lý do**: Render chọn lọc từng cảnh hoặc khôi phục project dở dang không được làm sai lệch tính liên tục về đạo cụ đang cầm, đồ trên sàn, thời điểm trong ngày hay biến thể trang phục.
+
+## 6. Điều phối Hybrid 2.5D tuần tự: Godot tách lớp RGBA trước, AI CUDA sau
+- **Quyết định**: Ở chế độ Hybrid Phase 4 (`story_version == 1`), `studio.py` gọi một tiến trình Godot worker dựng riêng từng cặp `(cảnh, diễn viên)` thành lớp RGBA nền trong suốt, **đợi Godot thoát hẳn giải phóng VRAM**, rồi mới nạp pipeline Diffusers CUDA (`gpu_ai.py`) và ghép cuối bằng Pillow (`story_engine/art.py:compose`).
+- **Lý do**: Tránh xung đột VRAM giữa Godot (OpenGL/Vulkan) và SDXL-Lightning (~10,25–12,0 GB đỉnh VRAM trên card 12 GB), đồng thời cho phép `art.py` kiểm soát chính xác thứ tự chiều sâu, bóng tiếp xúc, match light, đạo cụ cầm tay, tia nước và kiểm tra va chạm/biên lớp (`boxes`, `feet`, `warnings`).
+
+## 7. Lưu trữ Project nguyên tử, khóa băm theo nội dung và phục hồi gián đoạn
+- **Quyết định**:
+  - `Project.save()` ghi ra tệp `.tmp` rồi `replace()` nguyên tử vào `project.json`.
+  - Mỗi cảnh có `key` (gồm cả hash cài đặt engine/AI + SHA-256 asset) và `content` (hash nội dung thuần không phụ thuộc backend).
+  - Cảnh đã `locked` bị chặn ghi đè khi `regenerate` hoặc khi `update` làm thay đổi `content`.
+  - `recover_frame` xác minh PNG hợp lệ của đúng `attempt` và đúng khung hình trước khi đánh dấu `done` (`recovered=True`).
+- **Lý do**: Chống mất dữ liệu khi worker bị ngắt giữa chừng (cúp điện, OOM, hết quota), cho phép `resume` tiếp tục chính xác phần còn thiếu mà không dựng lại các cảnh hợp lệ.
+
+## 8. Sàng lọc bảng ảnh không chữ và khóa chất lượng hình ảnh Phase 4
+- **Quyết định**:
+  - `Project.render()` xuất `contact.jpg` không chữ và ghi danh sách cặp gần giống (`rgb_mae < 3` trên thumbnail 48×48) vào `summary.json`.
+  - Bỏ từ khóa `"diorama"` khỏi `ART["paper-cut"]` và `ART["low-poly"]` để tránh SDXL-Lightning sinh khung hộp bìa bao quanh cảnh; áp dụng posterize nền nhẹ cho `low-poly`.
+  - Ở góc `over_shoulder` (`yaw > 100`), vẽ đạo cụ cầm tay (`held`) và phụ kiện `belt` **trước** thân nhân vật để tránh dán đạo cụ đè lên sống lưng.
+- **Lý do**: Khắc phục các lỗi trực quan thực tế phát hiện trong quá trình kiểm tra contact sheet 30 cảnh của Phase 4 mà không cần thêm dependency hay model nặng.
+
+## 9. Trì hoãn Phase 5 GUI (PySide6) và loại trừ ComfyUI trong MVP
+- **Quyết định**: Chỉ triển khai giao diện desktop PySide6 sau khi core Phase 4 đạt đầy đủ tiêu chí nghiệm thu. MVP không dùng ComfyUI.
+- **Lý do**: Giữ lõi ổn định, dễ kiểm thử tự động trên CLI/JSON và tránh kéo theo hệ sinh thái node nặng ngoài phạm vi kiểm soát offline.
+
+## 10. Quy tắc Multi-Agent thống nhất qua `AGENTS.md`
+- **Quyết định**: `AGENTS.md` ở gốc repo là nguồn quy tắc chung duy nhất cho mọi coding agent; các tài liệu bàn giao (`HANDOVER.md`, `DECISIONS.md`, `TASKS.md`) bổ trợ ngữ cảnh thực thi và trạng thái kiểm thử, không tạo bộ quy tắc mâu thuẫn.
+- **Lý do**: Cho phép bất kỳ agent nào tiếp quản ngay lập tức sau gián đoạn mà không lệch hướng kiến trúc hay làm hỏng runtime hiện có.

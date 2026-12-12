@@ -87,13 +87,19 @@ def main():
         elif name=="status":
             print(json.dumps({k:v for k,v in project.data.items() if k!="storyboard"},indent=2,ensure_ascii=False))
         else:
-            result = project.render(args.portrait,args.ids,name=="regenerate",**options)
-            print(json.dumps({k:v for k,v in result.items() if k!="report"},ensure_ascii=False))
-            if result.get("sheet"):
-                print(project.root/result["sheet"])
-            for detail in result.get("report",{}).get("layout",[]):
-                if detail["warnings"]:
-                    print(detail["scene"],", ".join(detail["warnings"]))
+            def report_render(result):
+                print(json.dumps({k:v for k,v in result.items() if k!="report"},ensure_ascii=False))
+                if result.get("sheet"):
+                    print(project.root/result["sheet"])
+                for detail in result.get("report",{}).get("layout",[]):
+                    if detail["warnings"]:
+                        print(detail["scene"],", ".join(detail["warnings"]))
+
+            report_render(project.render(args.portrait,args.ids,name=="regenerate",**options))
+            if name=="resume" and not args.portrait:
+                portrait_rows = project.data["outputs"].get("portrait",{})
+                if any(row.get("status") in ("pending","failed") for row in portrait_rows.values()):
+                    report_render(project.render(True,args.ids,False,**options))
     except (ValueError,OSError,KeyError,TypeError) as exc:
         parser.error(str(exc))
 

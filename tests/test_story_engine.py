@@ -164,3 +164,52 @@ class ProjectTest(unittest.TestCase):
                 local(root,"../secret.png")
             with self.assertRaises(ValueError):
                 local(root,"D:/private.png")
+
+    def test_over_shoulder_occludes_held_prop(self):
+        board = draft("Mi nhặt đèn ở bến cá. Mi quay lại nhìn Bấc.")
+        board["scenes"][1].update(actors=["mi","bac"],action="face",camera="over_shoulder")
+        job = compile_board(board)
+        job["size_px"] = (640,360)
+        image,audit = compose(job,job["shots"][1],{},{})
+        x,y = audit["feet"]["mi"]
+        box = audit["boxes"]["mi"]
+        aw,ah = box[2]-box[0],box[3]-box[1]
+        center_rgb = image.getpixel((x,round(y-ah*.40)))
+        coat_rgb = (255,237,212)
+        self.assertLess(sum(abs(a-b) for a,b in zip(center_rgb,coat_rgb)),90)
+        self.assertEqual(audit["warnings"],[])
+
+    def test_draft_caps_three_actors_per_scene(self):
+        board = draft("Mi, Bấc, Nâu và Bông đi đến bến cá.")
+        self.assertEqual(set(board["characters"]),{"mi","bac","nau","bong"})
+        self.assertEqual(len(board["scenes"][0]["actors"]),3)
+        compiled = compile_board(board)
+        self.assertEqual(len(compiled["shots"][0]["actors"]),3)
+
+    def test_interrupted_batch_recovery_and_resume(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)/"interrupted"
+            board = draft(TEXT)
+            p = Project.create(root,board)
+            p.render()
+            attempt = root/"outputs/interrupted/sprite-partial"
+            attempt.mkdir(parents=True)
+            first_png = Path(local(root,p.data["outputs"]["wide"]["s001"]["file"]))
+            (attempt/"001.png").write_bytes(first_png.read_bytes())
+            (attempt/"002.png").write_bytes(b"corrupt")
+            shot1 = compile_board(board)["shots"][0]
+            key1 = p.data["outputs"]["wide"]["s001"]["key"]
+            p.data["outputs"]["wide"] = {
+                "s001": dict(status="pending",key=key1,frame=1,content=p.data["outputs"]["wide"]["s001"]["content"],
+                             settings=p.data["outputs"]["wide"]["s001"]["settings"],
+                             attempt="outputs/interrupted"),
+                "s002": dict(status="failed",key="stale-or-interrupted",frame=2,content="x",
+                             settings=p.data["outputs"]["wide"]["s002"]["settings"],
+                             attempt="outputs/interrupted"),
+            }
+            p.save()
+            p = Project.load(root)
+            resumed = p.render()
+            self.assertEqual(resumed["rendered"],["s002","s003"])
+            self.assertTrue(p.data["outputs"]["wide"]["s001"]["recovered"])
+            self.assertEqual(resumed["ready"],["s001","s002","s003"])

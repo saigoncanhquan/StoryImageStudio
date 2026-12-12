@@ -1,4 +1,18 @@
-# Trạng thái ngày 11/12/2026
+# Trạng thái ngày 12/12/2026
+
+## Phase 4 — Dịch vụ sản xuất truyện (Đang nghiệm thu trên RTX 3060)
+
+- [x] Khởi tạo cơ chế Multi-Agent (`DECISIONS.md`, `HANDOVER.md`) và giữ `AGENTS.md` làm quy tắc chung duy nhất. Sửa lỗi mã hóa tiếng Việt ở dòng 47 trong `DOWNLOADS.json`.
+- [x] Sửa lỗi chất lượng hình ảnh và gia cố Phase 4:
+  - Sửa `story_engine/art.py:compose()` khi nhân vật quay lưng ở góc `over_shoulder` (`yaw > 100`): đạo cụ cầm tay (`held`) và phụ kiện `belt` được vẽ trước thân nhân vật thay vì dán đè lên sống lưng.
+  - Bỏ từ khóa `"diorama"` khỏi `ART["paper-cut"]` và `ART["low-poly"]` trong `story_engine/scenes.py` để tránh khung hộp bìa quanh ảnh; bổ sung posterize nền cho `low-poly` trong `story_engine/art.py`.
+  - Giới hạn `actors[:3]` cho từng cảnh trong `story_engine/director.py:draft()` (vẫn lưu đủ toàn bộ nhân vật nhắc tới vào `characters`).
+  - Nâng cấp `story.py resume` tự tiếp tục nhánh `portrait` nếu còn cảnh ở trạng thái `pending`/`failed`.
+- [x] Bổ sung 3 unit test mới trong `tests/test_story_engine.py`; chạy `python -B -m unittest discover -s tests -v` đạt 20/20 test (`4,354 s`).
+- [ ] Kiểm thử vòng đời CLI `story.py` (`draft`, `prompt`, `library`, `compile`, `validate --repair`, `create`, `render`, `resume`, `lock`, `unlock`, `update`, `regenerate`, `status`) trên project thật.
+- [ ] Nghiệm thu 3 truyện 30 cảnh (`lantern`, `garden`, `letter`) ngang/dọc với profile `QUALITY` (180 PNG Full HD) và kiểm tra contact sheet sau bản sửa.
+- [ ] Nghiệm thu `FAST` (`cartoon` 30 cảnh), `LITE` Hybrid (`low-poly` 30 cảnh), `LITE` Sprite (50 cảnh) và phép đo `sdxs-50` độc lập.
+- [ ] Regression test Phase 1, Phase 2, Phase 3 và Phase 3.1 và tổng hợp `benchmarks/phase4-rtx3060.json`.
 
 ## Phase 3.1 — Kiểm chứng sản xuất AI trên RTX 3060
 
