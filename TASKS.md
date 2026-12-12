@@ -1,7 +1,22 @@
 # Phase 4.1 · 12/12/2026 · Codex
 
 - Kiểm kê tại 48304f3. Doctor xác nhận Dell 7450, i5-7500T, Intel HD 630, Python 3.13.6, Godot 4.8. Không có NVIDIA. LITE lantern đối chứng 60 PNG trong runtime-data/before41, ngang 9,81 s và dọc 11,35 s.
-- Đã thêm registry v1, schema mở rộng, cảnh báo nháp và truyện Tiếng chuông dẫn thuyền. Đang kiểm thử tích hợp, chưa mở GUI.
+- Đã thêm registry v1, schema mở rộng, cảnh báo nháp và truyện Tiếng chuông dẫn thuyền. Chưa mở GUI.
+
+## Kết quả cuối trên Dell
+
+- Checkpoint tích hợp `36674ce`, sau đó hiệu chỉnh registry, pose, kiểm tra PNG, hủy khi băm model và cập nhật tài liệu. Lấy checkpoint cuối bằng `git log -1 --oneline`. Chưa triển khai GUI. Chạy `python -B -m compileall -q story_engine tests story.py studio.py benchmark_visual.py pack41.py` và `python -B -m unittest discover -s tests -v`, đạt 33/33. Xem lệnh dựng lại trên hai máy ở đầu README.md.
+- Dữ liệu nằm trong runtime-data ngoài Git. Gói gốc pack41, manifest cuối library41/manifest.json v1.1, preview.jpg, turn41/turnaround.jpg (8 góc × 6 nhân vật trên gói v1, ánh xạ look không đổi), sockets41b/preview.jpg, dell-sheets41/{characters,poses,expressions,interactions,lighting}.jpg. Manifest hoạt động với cả draft và create. Dùng tệp examples/pack41.json để tải lại nếu đổi máy.
+- [Số đo chi tiết](benchmarks/phase41-dell.json). Dell i5-7500T, Intel HD 630 ANGLE, Windows 10, Python 3.13.6, Godot 4.8 Compatibility MSAA 2×. Dựng offline 30 cảnh mỗi lượt ở 1920×1080 và 1080×1920. Có các tiến trình cùng chạy, không kết luận chênh lệch hiệu năng giữa hai phiên bản. Project.render tính cả worker, kiểm tra và bảng duyệt.
+
+| Truyện | Sprite ngang / dọc (s) | Hybrid GLB ngang / dọc (s) |
+|---|---|---|
+| lantern | 12,76 / 11,34 | 41,14 / 34,10 |
+| tower | 13,17 / 13,67 | 42,31 / 40,83 |
+
+- 240/240 PNG, 8/8 lô đạt Project.technical, không có cảnh báo layout, chạy lại không dựng thêm. Đối chứng cùng lantern Sprite bản gốc 48304f3 ở before41 với dell-lite41/compare-wide.jpg và compare-portrait.jpg, mỗi cặp trái cũ, phải mới. Truyện tower dùng vai người và fantasy mới, bản cũ không hỗ trợ. Hybrid là thử nghiệm phân vai riêng, Mi dùng hươu và Bấc dùng chó tuyết. Xem đường dẫn sheet trong dell-lite41/results.json và final-hybrid41/results.json.
+- Đã xem các bảng ảnh. Cận mặt Sprite dễ đọc hơn, phân biệt được bến thuyền, rừng thông và tháp. Sau lần thử đầu đã đổi dáng núp của cáo để thấy mặt, viền vàng cho chìa khóa, chỉnh góc xoay khi ôm và gắn vật gần mõm theo xương đầu. Chưa duyệt xuất bản. Đã đánh dấu trong final-hybrid41 các cảnh lantern s04/s15 (cận mặt và che khuất), s20/s28 (ôm), tower s05/s21 (quỳ) và s28 (ôm). KayKit dùng khung giơ tay thay clip ôm riêng. Quaternius thiếu nhiều động tác nhân hóa, clip không có dùng look. Hình đêm tối, chuyển động tay chưa luôn rõ. Chưa kiểm thử blend shape bằng model thật, chưa duyệt mù với người xem độc lập.
+- SDXS CPU 4 luồng OpenVINO từ snapshot có sẵn, Sprite tower s01/s02 tại ai41, 2 PNG ngang chung 1 nền mới. Project.render 226,53 s, worker báo 123,91 s, inference 14,43 s, RSS lấy mẫu tối đa khoảng 10,13 GiB. Xem ảnh thấy nhất quán bối cảnh núi và bến. Không tải thêm model AI. Chưa có máy RTX 3060 để chạy lại CUDA, Lightning và Forward+. Không lấy kết quả RTX đời trước thay cho 4.1.
 
 ### Core, duyệt cảnh và CLI 4.1
 
@@ -23,7 +38,7 @@
 
 - `PACK41.md` và `examples/pack41.json` ghi nguồn, dung lượng và cách lấy 10 GLB CC0 khóa theo commit (12.859.256 byte). Đã tải và xác minh hash. Kenney chỉ khảo sát.
 - Chạy `python -B pack41.py runtime-data/pack41 runtime-data/production41` với Godot 4.8 Compatibility ANGLE Intel HD 630, MSAA 4×. 10/10 ảnh RGBA 512² đạt, worker vẽ 19,622 s và ghi 0,225 s. Xem `runtime-data/production41/preview.jpg`. Đã dùng hai adapter KayKit, Quaternius cho 6 nhân vật và 4 đạo cụ, kiểm tra nạp registry. Godot báo lỗi đọc kho chứng chỉ hệ thống nhưng vẫn dựng offline và trả mã 0.
-- Lô `runtime-data/poseprobe41/preview.jpg` gồm 25 ảnh Rogue và Fox 384², 21,50 s toàn lệnh. Phát hiện vương miện chìm tóc rồi chạm biên. Sau chỉnh offset và framing, `runtime-data/sockets41b/preview.jpg` đạt 6/6 ảnh 288×512 không chạm biên, thấy sách theo tay, vương miện theo đầu và đuôi cáo ở góc ngang. Một số tư thế GLB chỉ gần đúng (khom thay quỳ, thiếu ôm dùng look). Chưa thử blend shape mặt vì 6 model không có morph target.
+- Lô `runtime-data/poseprobe41/preview.jpg` gồm 25 ảnh Rogue và Fox 384², 21,50 s toàn lệnh. Phát hiện vương miện chìm tóc rồi chạm biên. Sau chỉnh offset và framing, `runtime-data/sockets41b/preview.jpg` đạt 6/6 ảnh 288×512 không chạm biên, thấy sách theo tay, vương miện theo đầu và đuôi cáo ở góc ngang. Một số tư thế GLB chỉ gần đúng (khom thay quỳ, gói v1 thiếu ôm dùng look). Chưa thử blend shape mặt vì 6 model không có morph target.
 
 ### Kiểm thử tích hợp
 

@@ -16,7 +16,7 @@ $source = New-Item -ItemType Directory runtime-data/pack41
 foreach ($item in (Get-Content -Raw examples/pack41.json | ConvertFrom-Json)) {
     Invoke-WebRequest -Uri $item.url -OutFile (Join-Path $source.FullName $item.file)
 }
-python -B pack41.py runtime-data/pack41 runtime-data/production41
+python -B pack41.py runtime-data/pack41 runtime-data/library41
 ~~~
 
 Lệnh Python hoạt động offline, kiểm tra số byte và Git blob SHA-1, lưu SHA-256, chạy Godot và chỉ tạo manifest sau khi đủ 10 ảnh có alpha không chạm biên. Mở `preview.jpg` để duyệt. Chọn `manifest.json` cùng thư mục, dùng ID knight, rogue, mage, fox, deer, husky, key1, book1_closed, crown, chest_closed. Bốn đạo cụ giữ ảnh alpha lấy từ mesh. Khi gắn thật vào xương, trỏ tới file GLB.
@@ -35,3 +35,5 @@ Trong profile, `adapter.bones` ánh xạ tên logic tới xương thực, `adapt
 ~~~
 
 Với GLB có cơ mặt dạng blend shape, `adapter.expressions` nhận ánh xạ tên cảm xúc tới tên blend shape và trọng số. Worker báo lỗi nếu tham chiếu tên không có. Chưa kiểm chứng chức năng này trên model có morph target. Tư thế chỉ là mẫu frame, cần duyệt lại từng góc. Ví dụ PickUp khom người, chưa tạo đủ dáng quỳ một gối. Chưa có clip ôm chuyên dụng.
+
+Bản 1.1 dùng turn trong ánh xạ pose. Cáo núp dùng Idle_2_HeadLow ở góc 38 độ. KayKit ôm dùng khung 8 của Cheer, xoay 65 độ về phía bạn diễn. Đây là tư thế gần đúng. Chìa khóa có viền vàng trong ảnh đạo cụ ghép 2D.

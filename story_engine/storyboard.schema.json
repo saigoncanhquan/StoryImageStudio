@@ -71,6 +71,11 @@
                       "type": "string",
                       "pattern": "\\S"
                     },
+                    "turn": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 180
+                    },
                     "frame": {
                       "type": "integer",
                       "minimum": 0

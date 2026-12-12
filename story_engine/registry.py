@@ -34,9 +34,11 @@ class Registry:
         for path in paths:
             root = Path(path).resolve().parent
             manifest = read(path)
-            if type(manifest.get("version")) is not int or manifest["version"]!=1 or not isinstance(manifest.get("assets"),list):
+            if not isinstance(manifest,dict) or type(manifest.get("version")) is not int or manifest["version"]!=1 or not isinstance(manifest.get("assets"),list):
                 raise ValueError(f"Manifest v1 không hợp lệ ở {path}")
             for raw in manifest["assets"]:
+                if not isinstance(raw,dict):
+                    raise ValueError(f"Mục tài nguyên trong {path} cần là object.")
                 entry = deepcopy(raw)
                 profile = entry.pop("profile",None)
                 expected = entry.pop("fingerprint",None)
@@ -59,7 +61,7 @@ class Registry:
                 profile["asset"] = dict(entry,fingerprint=actual)
                 self.entries[key] = group,profile,root,files
 
-    def create(self,folder,board,bindings=None,**settings):
+    def resolve(self,board,bindings=None):
         """Giữ ID vai, thay hồ sơ theo bindings hoặc chuỗi ID trong storyboard."""
         board = deepcopy(board)
         bindings = bindings or {}
@@ -87,6 +89,10 @@ class Registry:
         if set(bindings)-assigned:
             raise ValueError(f"Ô tài nguyên không tồn tại {sorted(set(bindings)-assigned)}")
         compile_board(board)
+        return board,copies
+
+    def create(self,folder,board,bindings=None,**settings):
+        board,copies = self.resolve(board,bindings)
         project = Project.create(folder,board,**settings)
         for target,(source,sha) in copies.items():
             dest = local(project.root,target)

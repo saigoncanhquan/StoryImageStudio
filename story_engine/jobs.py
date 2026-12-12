@@ -140,6 +140,9 @@ def verify_batch(run, shots, engine, portrait, check=None, validate_images=True)
             or report.get("frames") != len(shots) or report.get("engine") != engine
             or not isinstance(rows, list) or len(rows) != len(shots)):
         raise ValueError("Báo cáo hoặc danh sách ảnh không khớp yêu cầu.")
+    expected_names = {f"{i:03}.png" for i in range(1,len(shots)+1)}
+    if {p.name for p in folder.glob("*.png") if p.stem.isdecimal()} != expected_names:
+        raise ValueError("Danh sách tệp PNG đánh số không khớp manifest.")
     layout = report.get("layout", [])
     if engine != "godot" and (not isinstance(layout, list) or len(layout) != len(shots)):
         raise ValueError("Thiếu báo cáo bố cục.")

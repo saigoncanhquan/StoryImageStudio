@@ -37,7 +37,7 @@ VARIANT = record(dict(scarf=COLOR,coat=COLOR,outfit=TEXT,model=TEXT,sprites={"ty
 VECTOR = dict(sequence(number(-10000,10000),3,3),uniqueItems=False)
 ADAPTER = record(dict(
     bones=catalog(TEXT),
-    poses=catalog(record(dict(clip=TEXT,frame={"type":"integer","minimum":0}),"clip")),
+    poses=catalog(record(dict(clip=TEXT,turn=number(0,180),frame={"type":"integer","minimum":0}),"clip")),
     expressions=catalog({"type":"object","additionalProperties":number(-1,1)}),
     attachments=sequence(record(dict(socket=ID,model=TEXT,offset=VECTOR,rotation=VECTOR,
                                      scale=number(.0001,1000)),"socket model"))))

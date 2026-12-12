@@ -1,0 +1,213 @@
+{
+  "date": "2026-12-12",
+  "hardware": "Dell OptiPlex 7450 AIO, i5-7500T, HD 630 ANGLE, Python 3.13.6, Godot 4.8",
+  "concurrent_load": true,
+  "baseline": {
+    "commit": "48304f3",
+    "story": "lantern",
+    "engine": "sprite",
+    "seconds": [
+      9.806,
+      11.355
+    ]
+  },
+  "runs": {
+    "dell-lite41-lantern-wide": {
+      "seconds": 12.763253699995403,
+      "settings": {
+        "engine": "sprite",
+        "ai": "offline",
+        "renderer": "gl_compatibility",
+        "engine_version": "4.1",
+        "composer_version": "4.1.1",
+        "model_fingerprint": "offline"
+      },
+      "sheet": "outputs/0a8941fe41724b08b034d80db74dd4af/contact.jpg",
+      "frames": 30,
+      "near": [],
+      "warnings": {},
+      "technical": {
+        "orientation": "wide",
+        "passed": true,
+        "errors": [],
+        "warnings": []
+      },
+      "cache_hit": true
+    },
+    "dell-lite41-lantern-portrait": {
+      "seconds": 11.344692200000281,
+      "settings": {
+        "engine": "sprite",
+        "ai": "offline",
+        "renderer": "gl_compatibility",
+        "engine_version": "4.1",
+        "composer_version": "4.1.1",
+        "model_fingerprint": "offline"
+      },
+      "sheet": "outputs/5969c5b01dbd4def86a9aeb8c2465713/contact.jpg",
+      "frames": 30,
+      "near": [],
+      "warnings": {},
+      "technical": {
+        "orientation": "portrait",
+        "passed": true,
+        "errors": [],
+        "warnings": []
+      },
+      "cache_hit": true
+    },
+    "dell-lite41-tower-wide": {
+      "seconds": 13.166647599995486,
+      "settings": {
+        "engine": "sprite",
+        "ai": "offline",
+        "renderer": "gl_compatibility",
+        "engine_version": "4.1",
+        "composer_version": "4.1.1",
+        "model_fingerprint": "offline"
+      },
+      "sheet": "outputs/1ce7bb2fa4254e01bed63d027c0c4cb0/contact.jpg",
+      "frames": 30,
+      "near": [],
+      "warnings": {},
+      "technical": {
+        "orientation": "wide",
+        "passed": true,
+        "errors": [],
+        "warnings": []
+      },
+      "cache_hit": true
+    },
+    "dell-lite41-tower-portrait": {
+      "seconds": 13.670262899999216,
+      "settings": {
+        "engine": "sprite",
+        "ai": "offline",
+        "renderer": "gl_compatibility",
+        "engine_version": "4.1",
+        "composer_version": "4.1.1",
+        "model_fingerprint": "offline"
+      },
+      "sheet": "outputs/69acd0c3d01f44f18812b6170a758b4d/contact.jpg",
+      "frames": 30,
+      "near": [],
+      "warnings": {},
+      "technical": {
+        "orientation": "portrait",
+        "passed": true,
+        "errors": [],
+        "warnings": []
+      },
+      "cache_hit": true
+    },
+    "final-hybrid41-lantern-wide": {
+      "seconds": 41.13982920000126,
+      "settings": {
+        "engine": "hybrid",
+        "ai": "offline",
+        "renderer": "gl_compatibility",
+        "engine_version": "4.1",
+        "composer_version": "4.1.1",
+        "model_fingerprint": "offline"
+      },
+      "sheet": "outputs/1bb4f715b50e411097910fa318f5935d/contact.jpg",
+      "frames": 30,
+      "near": [],
+      "warnings": {},
+      "technical": {
+        "orientation": "wide",
+        "passed": true,
+        "errors": [],
+        "warnings": []
+      },
+      "cache_hit": true
+    },
+    "final-hybrid41-lantern-portrait": {
+      "seconds": 34.10411159999785,
+      "settings": {
+        "engine": "hybrid",
+        "ai": "offline",
+        "renderer": "gl_compatibility",
+        "engine_version": "4.1",
+        "composer_version": "4.1.1",
+        "model_fingerprint": "offline"
+      },
+      "sheet": "outputs/a0efb95154f44ae19e70c9dffff79611/contact.jpg",
+      "frames": 30,
+      "near": [],
+      "warnings": {},
+      "technical": {
+        "orientation": "portrait",
+        "passed": true,
+        "errors": [],
+        "warnings": []
+      },
+      "cache_hit": true
+    },
+    "final-hybrid41-tower-wide": {
+      "seconds": 42.31049770000391,
+      "settings": {
+        "engine": "hybrid",
+        "ai": "offline",
+        "renderer": "gl_compatibility",
+        "engine_version": "4.1",
+        "composer_version": "4.1.1",
+        "model_fingerprint": "offline"
+      },
+      "sheet": "outputs/c79ffb1159fc4b76a5390f7779ea39dd/contact.jpg",
+      "frames": 30,
+      "near": [],
+      "warnings": {},
+      "technical": {
+        "orientation": "wide",
+        "passed": true,
+        "errors": [],
+        "warnings": []
+      },
+      "cache_hit": true
+    },
+    "final-hybrid41-tower-portrait": {
+      "seconds": 40.83126430000266,
+      "settings": {
+        "engine": "hybrid",
+        "ai": "offline",
+        "renderer": "gl_compatibility",
+        "engine_version": "4.1",
+        "composer_version": "4.1.1",
+        "model_fingerprint": "offline"
+      },
+      "sheet": "outputs/d36b9dbee0a542c0a20f7cc413dd5d6f/contact.jpg",
+      "frames": 30,
+      "near": [],
+      "warnings": {},
+      "technical": {
+        "orientation": "portrait",
+        "passed": true,
+        "errors": [],
+        "warnings": []
+      },
+      "cache_hit": true
+    }
+  },
+  "sdxs_cpu": {
+    "frames": [
+      "s01",
+      "s02"
+    ],
+    "seconds": 226.52907200000482,
+    "settings": {
+      "engine": "sprite",
+      "ai": "sdxs",
+      "renderer": "gl_compatibility",
+      "engine_version": "4.1",
+      "composer_version": "4.1.1",
+      "model_fingerprint": "2bdcf7b793776d1f4ff0bcae3f762944d02e7fab10c5716277f60126f5b8df07"
+    },
+    "wall_seconds": 123.90517270000419,
+    "ai_inference_seconds": 14.425041700000293,
+    "sampled_peak_rss_bytes": 10874773504,
+    "background_cache_requests": 1,
+    "background_cache_hits": 0,
+    "ai_threads": 4
+  }
+}

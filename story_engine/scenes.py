@@ -205,6 +205,9 @@ def compile_board(board,portrait=False):
             if c["motion"]!="still" and "gaze" not in changes:
                 c["gaze"] = c["motion"]
             c.update(yaw=changes.get("yaw",{"left":-29,"right":29,"front":0}[c["gaze"]]),scale=identity["scale"])
+            pose_map = identity.get("adapter",{}).get("poses",{}).get(c["pose"],{})
+            if "turn" in pose_map and "yaw" not in changes and "animation" not in changes:
+                c["yaw"] = pose_map["turn"]*(-1 if c["gaze"]=="left" else 1)
             if scene["camera"]=="over_shoulder" and not j:
                 c["yaw"] = 142
         held = [v["held"] for v in states.values() if v["held"]]

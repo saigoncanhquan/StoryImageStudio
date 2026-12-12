@@ -1,5 +1,13 @@
 # Kiến trúc StoryImageStudio
 
+## Bổ sung Phase 4.1
+
+Registry v1 nhận `{"version":1,"assets":[...]}`. Mỗi mục có id, type (human, animal, fantasy, character, prop, environment), version dạng chuỗi, source, license, metadata dạng object, capabilities dạng danh sách và profile theo [schema](story_engine/storyboard.schema.json). Các tệp tính từ thư mục manifest. Registry tính fingerprint SHA-256 gồm metadata, hồ sơ và nội dung tệp, đối chiếu nếu đã khai báo. Nhiều manifest không được trùng ID. Có thể dùng ID chuỗi thay cho hồ sơ trong bản nháp hoặc ánh xạ bằng tệp --bindings như `{"characters.an":"knight","props.key":"key1"}`. Bước create sao chép tệp vào assets trong project và giữ ID vai của storyboard. Legacy vẫn nhận hồ sơ trực tiếp. Prop tùy chỉnh cần ảnh PNG, kể cả khi ảnh được kết xuất từ GLB.
+
+Xem [cấu hình adapter](PACK41.md). Trường turn của từng pose ghi góc quay tuyệt đối theo hướng nhìn. state.yaw ghi đè khi cần xoay mẫu. Góc qua vai ưu tiên xoay lưng. Phụ kiện 3D theo xương và đạo cụ 2D theo socket chiếu có đường xử lý riêng. Điểm mõm thú bốn chân ước lượng theo xương đầu. LITE nhận species human và fantasy, các loài khác có thể cung cấp PNG theo pose. Nền offline mẫu trong landmarks.py. Trường backgrounds ánh xạ tên biến thể sang PNG, chọn bằng background_variant. ground_anchors và forbidden_zones kiểm tra điểm chân chuẩn hóa. obstacles cảnh báo hộp bao. Không có ước lượng độ sâu tự động.
+
+Project.render chạy đồng bộ trong worker của ứng dụng gọi, nhận hàm gọi lại progress, cancel (threading.Event), timeout (giây). Lỗi RenderError.details có mã. Khóa hệ điều hành và revision bảo vệ các lần ghi. Khóa cache bao gồm phiên bản engine, composer và fingerprint tệp model khi cần AI. Kiểm tra manifest, thứ tự, ảnh, kích thước và layout trước khi nhận cả lô. Resume dựng lại lô mới nếu thiếu bằng chứng. Chỉ project cũ thiếu job_id mới dùng phục hồi từng PNG. Project.technical kiểm tra kỹ thuật. Project.mark và approve quản lý duyệt tay theo ID chung hai hướng. Không suy luận chất lượng mỹ thuật từ hash hay RGB MAE.
+
 ## Phase 4 · Dịch vụ sản xuất
 
 Luồng biên tập đi từ văn bản đến storyboard phiên bản 1, sau đó đến job tương thích với `studio.py`. Chỉ job có `story_version=1` dùng bố cục mới. Các lệnh Phase 1–3.1 vẫn dùng đường xử lý trước đây. Không nhập torch trong editor. Máy Dell và RTX nhận cùng danh sách cảnh theo thứ tự.

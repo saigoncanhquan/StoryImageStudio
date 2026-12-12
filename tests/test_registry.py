@@ -63,3 +63,14 @@ class RegistryTest(unittest.TestCase):
         self.board["props"]["lantern"]["kind"]="shell"
         with self.assertRaisesRegex(ValueError,"image"):
             compile_board(self.board)
+
+    def test_manifest_draft_and_turn(self):
+        actor = self.pack["assets"][-1]["profile"]
+        actor.update(name="Rái",adapter={"poses":{"take":{"clip":"PickUp","turn":47}}})
+        write_json(self.path,self.pack)
+        reg = Registry(self.path)
+        board = draft("Rái nhặt vỏ sò ở bến cá.",registry=reg)
+        self.assertEqual(board["props"],{"shell":"shell"})
+        self.assertEqual(board["locations"],{"pier":"pier"})
+        resolved,_ = reg.resolve(board)
+        self.assertEqual(compile_board(resolved)["shots"][0]["placement"]["guest"]["yaw"],47)

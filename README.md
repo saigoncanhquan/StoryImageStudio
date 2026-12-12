@@ -1,5 +1,43 @@
 # StoryImageStudio
 
+## Phase 4.1 · Dựng và duyệt trên Dell hoặc RTX
+
+Cần Python, Pillow và Godot 4.8 cho Hybrid. [Nguồn CC0 và cách chuẩn bị 10 GLB](PACK41.md). Mỗi lệnh nghiệm thu dùng thư mục mới. LITE chỉ cần Sprite và không dùng AI.
+
+```powershell
+$run = "runtime-data/run-" + [guid]::NewGuid().ToString("N")
+$pack = "runtime-data/library41/manifest.json"
+python -B studio.py doctor
+python -B -m unittest discover -s tests -v
+python -B benchmark_visual.py "$run/lite"
+python -B benchmark_visual.py "$run/studio" --sheets
+python -B benchmark_visual.py "$run/turn" --sheets --manifest $pack
+python -B benchmark_visual.py "$run/hybrid" --manifest $pack
+python -B story.py check "$run/hybrid/tower" --portrait
+```
+
+Dùng đường dẫn manifest thực tế sau khi chạy pack41.py. Hai truyện lantern và tower gồm 30 cảnh mỗi truyện. Lệnh Hybrid dùng Mi = hươu, Bấc = chó tuyết, Nâu = cáo, An = hiệp sĩ, Linh = lữ khách, Mây = pháp sư. Đây là lựa chọn vai cho phép thử GLB. Đối chứng Phase 4 dùng **Sprite** với lantern nguyên bản ở cả hai phiên bản. Truyền thêm `--before <project-lantern-Phase4>` cho lệnh lite. Project trước cần đủ ảnh hai hướng và cùng storyboard. Đọc cặp ảnh từ trái sang phải. Không đối chiếu tốc độ khi còn tiến trình khác.
+
+Trên RTX 3060 đã có đủ model cục bộ, chạy thêm từng lệnh khi muốn đo lại CUDA. Trên Dell chọn `--ai sdxs` khi đã có OpenVINO và snapshot CPU.
+
+```powershell
+python -B benchmark_visual.py "$run/cuda" --manifest $pack --ai sdxs-cuda
+python -B benchmark_visual.py "$run/quality" --manifest $pack --ai lightning4
+```
+
+### Làm việc với manifest
+
+```powershell
+python -B story.py registry $pack
+python -B story.py draft --manifest $pack --text "Hiệp sĩ nhặt chìa khóa ở bến cá. Hiệp sĩ trao chìa khóa cho Pháp sư." --out "$run/tale.json"
+python -B story.py create "$run/tale" "$run/tale.json" --manifest $pack --engine hybrid --ai offline
+python -B story.py render "$run/tale" --progress --timeout 300
+python -B story.py mark "$run/tale" --ids s002 --issue "Kiểm tra bàn tay nhận chìa khóa"
+python -B story.py check "$run/tale"
+```
+
+Sau khi sửa và xem lại, dùng `resolve` rồi `lock` cùng project và danh sách ID. Hủy bằng Ctrl+C rồi dùng `resume`. Dựng chọn lọc bằng `--ids`. Project giữ ảnh cũ và lưu từng lượt trong outputs. Dùng `project.json` trường storyboard làm nguồn đã phân giải khi cập nhật storyboard liên kết manifest. Draft có thể thiếu dữ kiện và được ghi trước khi kiểm tra để người viết sửa. Cảnh quá ba vai bị từ chối, bản nháp giữ nguyên danh sách.
+
 ## Phase 4 · Dựng một truyện
 
 `story.py` quản lý storyboard và project. Lệnh `studio.py` cũ vẫn nhận các mẫu Phase 1–3.1. Ví dụ PowerShell sau tạo một project riêng và chỉ dựng lại những cảnh cần thiết.

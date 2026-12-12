@@ -30,6 +30,7 @@ def main():
         cmd.add_argument("--out",type=Path,required=True)
         if name=="draft":
             cmd.add_argument("--library",type=Path)
+            cmd.add_argument("--manifest",type=Path,action="append")
     for name in ("validate","create","update","render","resume","regenerate","lock","unlock","status",
                  "check","mark","resolve"):
         cmd = commands.add_parser(name)
@@ -84,11 +85,19 @@ def main():
                 args.out.write_text(prompt(text),encoding="utf-8")
             else:
                 library = read(args.library) if args.library else None
-                data = import_board(args.input,library=library) if args.input else draft(text,library=library)
+                registry = Registry(*args.manifest) if args.manifest else None
+                if registry:
+                    data = draft(text,args.input.stem if args.input else "Truyện",
+                                 bool(args.input and args.input.suffix.lower()==".srt"),library,registry)
+                else:
+                    data = import_board(args.input,library=library) if args.input else draft(text,library=library)
                 write_json(args.out,data)
                 for warning in data.get("warnings",[]):
                     print(warning,file=sys.stderr)
-                compile_board(data)
+                if registry:
+                    registry.resolve(data)
+                else:
+                    compile_board(data)
             print(args.out)
             return
         if name in ("validate","create","update"):

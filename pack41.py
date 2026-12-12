@@ -6,18 +6,18 @@ from pathlib import Path
 import subprocess
 import shutil
 
-from PIL import Image
+from PIL import Image, ImageFilter, ImageOps
 from dependencies import godot_binary
 from paths import PathManager, SOURCE_ROOT
 
 HUMAN = dict(look=("Idle", 0), step=("Walking_A", 4), run=("Running_A", 5),
              sit=("Sit_Floor_Idle", 0), kneel=("PickUp", 11), point=("Interact", 9),
-             talk=("Interact", 5), listen=("Idle", 14), take=("PickUp", 15),
+             hug=("Cheer", 8), talk=("Interact", 5), listen=("Idle", 14), take=("PickUp", 15),
              reach=("Interact", 12), carry=("Use_Item", 8), cheer=("Cheer", 13),
              fear=("Dodge_Backward", 5), surprise=("Hit_A", 4), hide=("Sit_Floor_Down", 15))
 ANIMAL = dict(look=("Idle", 0), step=("Walk", 4), run=("Gallop", 6), listen=("Idle_2", 14),
               surprise=("Idle_HitReact_Right", 4), fear=("Idle_HitReact_Left", 5),
-              hide=("Eating", 8), cheer=("Gallop_Jump", 9))
+              hide=("Idle_2_HeadLow", 6), cheer=("Gallop_Jump", 9))
 # Loại, tên, màu nhận diện LITE, tỷ lệ mô hình, góc xoay.
 CATALOG = {
     "knight": ("human", "Hiệp sĩ", "#687794", 1.05, 0),
@@ -42,6 +42,7 @@ def profile_for(key, file):
     actions = ANIMAL if beast else HUMAN
     bones = {"head":"Head"} if beast else {"head":"head","hand":"handslot.r","left":"handslot.l"}
     poses = {k:dict(clip=prefix+clip, frame=f) for k,(clip,f) in actions.items()}
+    poses["hide" if beast else "hug"]["turn"] = 38 if beast else 65
     return dict(name=name, species=key if beast else kind, appearance=name, coat=coat, scarf="#e6b347",
                 outfit="Nguyên bản", scale=1, build=1, rig="quaternius-v1" if beast else "kaykit-v1",
                 model=file, model_scale=scale, model_yaw=yaw, adapter=dict(poses=poses, bones=bones),
@@ -63,7 +64,7 @@ def build(source, dest):
         shutil.copyfile(source/file, dest/file)
         profile = profile_for(key, file)
         caps = ["image"] if kind=="prop" else ["model","animation",*profile["adapter"]["poses"]]
-        entries.append(dict(id=key,type=kind,version="1",license=item["license"],source=item["url"],
+        entries.append(dict(id=key,type=kind,version="1.1",license=item["license"],source=item["url"],
                             capabilities=caps,metadata={"sha256":hashlib.sha256(data).hexdigest()},profile=profile))
         cast[key] = dict(profile, model=str(dest/file), model_scale=scale, model_yaw=yaw)
         frames.append(dict(setting="day",actors=[key],placement={key:dict(pose="look",variant="base",yaw=24 if kind!="prop" else 0)},
@@ -85,7 +86,14 @@ def build(source, dest):
             if not box or min(box[:2])<=0 or max(box[2:])>=512:
                 raise ValueError(f"Lớp trống hoặc chạm mép {entry['id']}")
             if entry["type"] == "prop":
-                frame.crop(box).save(dest/entry["profile"]["image"])
+                prop = frame.crop(box)
+                if entry["id"]=="key1":
+                    # Viền sáng để chìa khóa đồng không chìm trên nền gỗ hoặc đá tối.
+                    prop = ImageOps.expand(prop,5)
+                    rim = Image.new("RGBA",prop.size,"#FFD373")
+                    rim.putalpha(prop.getchannel("A").filter(ImageFilter.MaxFilter(11)))
+                    prop = Image.alpha_composite(rim,prop)
+                prop.save(dest/entry["profile"]["image"])
             thumb = frame.resize((240,240),Image.Resampling.LANCZOS)
             sheet.paste(thumb,(i%5*240,i//5*240),thumb)
     sheet.save(dest/"preview.jpg", quality=94)

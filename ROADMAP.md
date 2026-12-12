@@ -8,6 +8,10 @@ Một source dùng trên Dell và RTX. Phase 4 cung cấp dịch vụ và CLI đ
 4. **Sản xuất truyện** — nhập TXT, SRT hoặc JSON, nhập kết quả LLM, tách hồ sơ và trạng thái, điều phối ba profile, lưu project và dựng chọn lọc. Bộ nghiệm thu gồm ba truyện, mỗi truyện 30 cảnh ngang và dọc. Tách phép đo 50 prompt SDXS khỏi phép đo dựng truyện dùng lại nền. Duyệt bố cục không chữ và ghi lại cặp gần giống. *(Đã hoàn tất nghiệm thu trên RTX 3060 — xem `benchmarks/phase4-rtx3060.json`; còn kiểm chứng chéo trên Dell và duyệt mù độc lập trước khi mở Phase 5).*
 5. **UI PySide6** — dự kiến dùng dịch vụ Project cho trình biên tập timeline, bảng lỗi continuity, khóa ảnh và duyệt contact sheet. Chạy các thao tác dựng ngoài luồng UI. Không tải model trong quá trình mở project.
 
+## Phase 4.1 trên Dell
+
+Đã chạy hai truyện 30 cảnh, cả hai hướng, Sprite và Hybrid GLB. Xem [kết quả](benchmarks/phase41-dell.json) và [hạn chế mỹ thuật](TASKS.md). Còn duyệt độc lập, tư thế ôm và quỳ, kiểm chứng morph mặt, đo lại RTX 3060 trước khi cân nhắc GUI.
+
 ## Việc cần kiểm chứng tiếp
 
 - Chạy lại project Phase 4 trên Dell với Sprite, Hybrid Compatibility và SDXS OpenVINO. Dùng đúng các storyboard trong `examples/stories`.

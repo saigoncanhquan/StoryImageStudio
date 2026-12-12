@@ -65,10 +65,12 @@ def write_json(path,data):
     temp.replace(path)
 
 
-def digest(path):
+def digest(path,check=None):
     h = hashlib.sha256()
     with path.open("rb") as f:
         for block in iter(lambda:f.read(1024**2),b""):
+            if check:
+                check()
             h.update(block)
     return h.hexdigest()
 
@@ -77,7 +79,7 @@ ENGINE_VERSION = "4.1"
 COMPOSER_VERSION = "4.1.1"
 
 
-def render_settings(job, settings):
+def render_settings(job, settings, check=None):
     config = choose(settings)
     backend = config["ai"]
     model_hash = "offline"
@@ -89,7 +91,7 @@ def render_settings(job, settings):
             model = gpu_model(backend)
             root, files = model.path, model.files
         model_hash = fingerprint([(p.relative_to(root).as_posix() if p.is_relative_to(root) else p.name,
-                                   digest(p)) for p in files])
+                                   digest(p,check)) for p in files])
     return dict(config,engine_version=ENGINE_VERSION,composer_version=COMPOSER_VERSION,
                 model_fingerprint=model_hash)
 
@@ -392,7 +394,8 @@ class Project:
     def _render(self,task,portrait,selected,regenerate,override):
         started = time.perf_counter()
         job = compile_board(self.data["storyboard"],portrait)
-        settings = render_settings(job,self.data["settings"]|override)
+        task.check()
+        settings = render_settings(job,self.data["settings"]|override,task.check)
         assets = prepare_assets(self.root,job)
         orientation = "portrait" if portrait else "wide"
         group = self.data["outputs"].setdefault(orientation,{})
@@ -402,6 +405,7 @@ class Project:
             raise ValueError("Danh sách cảnh trống hoặc chứa ID lạ.")
         todo,keys,ready,batches = [],{},{},{}
         for shot in job["shots"]:
+            task.check()
             sid = shot["id"]
             key = keys[sid] = scene_key(job,shot,settings,assets)
             row = group.get(sid,{})
