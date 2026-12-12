@@ -1,0 +1,175 @@
+"""Điều phối worker nền độc lập với CLI và GUI."""
+from contextlib import contextmanager
+from functools import wraps
+import math
+import os
+import signal
+import subprocess
+import time
+from uuid import uuid4
+
+from PIL import Image
+
+from .director import read
+
+
+class RenderError(ValueError):
+    def __init__(self, code, message, **details):
+        super().__init__(message)
+        self.details = dict(code=code, message=message, **details)
+
+
+@contextmanager
+def writer_lock(root):
+    """Khóa liên tiến trình do hệ điều hành thu hồi khi writer thoát."""
+    with (root/".writer.lock").open("a+b") as handle:
+        handle.seek(0)
+        try:
+            if os.name == "nt":
+                import msvcrt
+                msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as error:
+            raise RenderError("busy", "Project đang có tiến trình ghi.") from error
+        yield  # Đóng tệp cũng nhả khóa.
+
+
+def exclusive(method):
+    @wraps(method)
+    def locked(self, *args, **kwargs):
+        with writer_lock(self.root):
+            path = self.root/"project.json"
+            if path.exists() and read(path).get("revision", 0) != self._revision:
+                raise RenderError("conflict", "Project đã thay đổi. Cần nạp lại trước khi ghi.")
+            return method(self, *args, **kwargs)
+    return locked
+
+
+def stop_worker(process):
+    if process.poll() is not None:
+        return
+    try:
+        if os.name == "nt":
+            subprocess.run(["taskkill", "/PID", str(process.pid), "/T", "/F"],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=15)
+        else:
+            os.killpg(process.pid, signal.SIGKILL)
+    except ProcessLookupError:
+        pass
+    finally:
+        if process.poll() is None:
+            process.kill()
+        process.wait(timeout=10)
+
+
+class RenderJob:
+    def __init__(self, orientation, progress, cancel, timeout):
+        if timeout is not None and (not math.isfinite(timeout) or timeout <= 0):
+            raise RenderError("timeout_config","Timeout phải là số giây dương.")
+        self.id = uuid4().hex
+        self.orientation = orientation
+        self.progress = progress
+        self.cancel = cancel
+        self.timeout = timeout
+        self.started = time.monotonic()
+        self.total = 0
+
+    def emit(self, stage, completed=0, **extra):
+        if self.progress:
+            self.progress(dict(job_id=self.id, orientation=self.orientation, stage=stage,
+                               completed=completed, total=self.total, **extra))
+
+    def check(self):
+        if self.cancel is not None and self.cancel.is_set():
+            raise RenderError("cancelled", "Đã hủy lô dựng.")
+        if self.timeout and time.monotonic()-self.started >= self.timeout:
+            raise RenderError("timeout", f"Lô dựng quá hạn {self.timeout} giây.")
+
+    def run(self, command, directory):
+        self.check()
+        with (directory/"worker.log").open("wb") as log:
+            worker = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT,
+                start_new_session=os.name != "nt",
+                creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if os.name == "nt" else 0,
+                env=dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONDONTWRITEBYTECODE="1"))
+            try:
+                last = -1
+                while worker.poll() is None:
+                    self.check()
+                    count = sum(1 for _ in directory.glob("*/[0-9][0-9][0-9].png"))
+                    if count != last:
+                        self.emit("running", count)
+                        last = count
+                    try:
+                        worker.wait(timeout=0.2)
+                    except subprocess.TimeoutExpired:
+                        pass
+                self.check()
+            finally:
+                stop_worker(worker)
+            if worker.returncode:
+                raise RenderError("worker", f"Lỗi dựng. Xem {directory/'worker.log'}",
+                                  returncode=worker.returncode)
+
+
+def validate_png(path, portrait):
+    with Image.open(path) as image:
+        if image.format != "PNG" or image.size != ((1080,1920) if portrait else (1920,1080)):
+            raise ValueError(f"{path.name} sai kích thước hoặc định dạng.")
+        image.verify()
+    with Image.open(path) as image:
+        lo, hi = image.convert("L").getextrema()
+        if lo == hi:
+            raise ValueError(f"{path.name} trống.")
+
+
+def verify_batch(run, shots, engine, portrait, check=None, validate_images=True):
+    """Xác minh toàn bộ lô trước khi ghi trạng thái một cảnh bất kỳ."""
+    reports = list(run.glob("*/benchmark.json"))
+    if len(reports) != 1:
+        raise ValueError("Thiếu hoặc trùng báo cáo worker.")
+    folder = reports[0].parent.resolve()
+    if folder.parent != run or reports[0].is_symlink() or (folder/"output-manifest.json").is_symlink():
+        raise ValueError("Báo cáo nằm ngoài thư mục dựng.")
+    report = read(reports[0])
+    rows = read(folder/"output-manifest.json")
+    size = [1080,1920] if portrait else [1920,1080]
+    if (not isinstance(report, dict) or report.get("size") != size or report.get("failure_rate") != 0
+            or report.get("frames") != len(shots) or report.get("engine") != engine
+            or not isinstance(rows, list) or len(rows) != len(shots)):
+        raise ValueError("Báo cáo hoặc danh sách ảnh không khớp yêu cầu.")
+    layout = report.get("layout", [])
+    if engine != "godot" and (not isinstance(layout, list) or len(layout) != len(shots)):
+        raise ValueError("Thiếu báo cáo bố cục.")
+    files = {}
+    for index, (row, shot) in enumerate(zip(rows, shots), 1):
+        if check:
+            check()
+        name = f"{index:03}.png"
+        sid = shot["id"]
+        expected = dict(scene=sid, image=name, engine=engine, caption=shot["caption"])
+        if not isinstance(row, dict) or any(row.get(k) != v for k, v in expected.items()):
+            raise ValueError(f"Sai manifest tại cảnh {sid}.")
+        if engine != "godot":
+            audit = layout[index-1]
+            if (not isinstance(audit, dict) or audit.get("scene") != sid
+                    or not isinstance(audit.get("warnings"), list)
+                    or not all(isinstance(w, str) for w in audit["warnings"])
+                    or any(not isinstance(audit.get(k),dict) or set(audit[k]) != set(shot["actors"])
+                           for k in ("boxes","feet"))):
+                raise ValueError(f"Thiếu nhân vật hoặc bố cục tại cảnh {sid}.")
+            for actor in shot["actors"]:
+                box, foot = audit["boxes"][actor], audit["feet"][actor]
+                if (not isinstance(box,list) or len(box)!=4 or not isinstance(foot,list) or len(foot)!=2
+                        or not all(type(v) in (int,float) and math.isfinite(v) for v in box+foot)
+                        or box[0]>=box[2] or box[1]>=box[3]):
+                    raise ValueError(f"Bố cục sai tại {sid} — {actor}.")
+        path = folder/name
+        if path.is_symlink():
+            raise ValueError(f"Ảnh liên kết ngoài tại cảnh {sid}.")
+        if validate_images:
+            validate_png(path, portrait)
+        files[sid] = path
+    return report, files

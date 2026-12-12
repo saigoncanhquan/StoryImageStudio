@@ -179,12 +179,12 @@ class ProjectTest(unittest.TestCase):
         self.assertLess(sum(abs(a-b) for a,b in zip(center_rgb,coat_rgb)),90)
         self.assertEqual(audit["warnings"],[])
 
-    def test_draft_caps_three_actors_per_scene(self):
+    def test_draft_preserves_cast_and_reports_limit(self):
         board = draft("Mi, Bấc, Nâu và Bông đi đến bến cá.")
         self.assertEqual(set(board["characters"]),{"mi","bac","nau","bong"})
-        self.assertEqual(len(board["scenes"][0]["actors"]),3)
-        compiled = compile_board(board)
-        self.assertEqual(len(compiled["shots"][0]["actors"]),3)
+        self.assertEqual(board["scenes"][0]["actors"],["mi","bac","nau","bong"])
+        with self.assertRaisesRegex(ValueError,"Tối đa 3"):
+            compile_board(board)
 
     def test_interrupted_batch_recovery_and_resume(self):
         with tempfile.TemporaryDirectory() as folder:

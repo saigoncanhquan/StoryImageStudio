@@ -1,4 +1,13 @@
+# Phase 4.1 · 12/12/2026 · Codex
+
+- Kiểm kê tại 48304f3. Doctor xác nhận Dell 7450, i5-7500T, Intel HD 630, Python 3.13.6, Godot 4.8. Không có NVIDIA. LITE lantern đối chứng 60 PNG trong runtime-data/before41, ngang 9,81 s và dọc 11,35 s.
+- Đã thêm registry v1, schema mở rộng, cảnh báo nháp và truyện Tiếng chuông dẫn thuyền. Đang kiểm thử tích hợp, chưa mở GUI.
+
 # Bàn giao Tiến độ Dự án (HANDOVER.md)
+
+- Mốc tích hợp 32/32 unittest, 250 ảnh hồi quy, 10 GLB nạp và dựng được, 48 ảnh xoay. Đọc TASKS.md mục Phase 4.1, PACK41.md và benchmark_visual.py. Đang dựng lại cả hai hướng trên Dell sau chỉnh nền và ID. Chưa có RTX trên máy này.
+
+## Lịch sử Phase 4 trước 4.1
 
 ## Current Phase
 Phase 4 — Hoàn tất nghiệm thu trên RTX 3060 (Sẵn sàng kiểm chứng chéo trên Dell 7450 / chuẩn bị Phase 5 GUI)

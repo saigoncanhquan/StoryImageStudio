@@ -3,7 +3,6 @@ from copy import deepcopy
 from pathlib import Path, PureWindowsPath
 import hashlib
 import json
-import os
 import subprocess
 import sys
 import time
@@ -11,11 +10,12 @@ from uuid import uuid4
 
 from PIL import Image, ImageChops, ImageStat
 
-from dependencies import godot_binary, gpu_model
+from dependencies import godot_binary, gpu_model, model_path
 from doctor import godot_probe, hardware_profile
 from paths import PathManager, SOURCE_ROOT
 from python_runtime import select_runtime
 from .director import read
+from .jobs import RenderError, RenderJob, exclusive, validate_png, verify_batch
 from .scenes import compile_board, fingerprint
 
 DEFAULTS = dict(profile="LITE",engine="auto",ai="auto",renderer="gl_compatibility")
@@ -73,6 +73,27 @@ def digest(path):
     return h.hexdigest()
 
 
+ENGINE_VERSION = "4.1"
+COMPOSER_VERSION = "4.1.1"
+
+
+def render_settings(job, settings):
+    config = choose(settings)
+    backend = config["ai"]
+    model_hash = "offline"
+    if backend != "offline" and any("image" not in e for e in job["environments"].values()):
+        if backend == "sdxs":
+            root = model_path(backend, check_runtime=False)
+            files = sorted(p for p in root.rglob("*") if p.is_file() and ".cache" not in p.parts)
+        else:
+            model = gpu_model(backend)
+            root, files = model.path, model.files
+        model_hash = fingerprint([(p.relative_to(root).as_posix() if p.is_relative_to(root) else p.name,
+                                   digest(p)) for p in files])
+    return dict(config,engine_version=ENGINE_VERSION,composer_version=COMPOSER_VERSION,
+                model_fingerprint=model_hash)
+
+
 def local(root,name):
     if PureWindowsPath(name).anchor or ":" in str(name):
         raise ValueError(f"Cần đường dẫn tương đối bên trong project cho {name}.")
@@ -86,7 +107,9 @@ def asset_fields(obj):
     for key in ("model","image","foreground"):
         if key in obj:
             yield obj,key
-    for key in ("sprites","references"):
+    for item in obj.get("adapter",{}).get("attachments",[]):
+        yield item,"model"
+    for key in ("sprites","references","backgrounds"):
         for item in obj.get(key,{}):
             yield obj[key],item
     for item in obj.get("variants",{}).values():
@@ -153,33 +176,46 @@ def review(paths,destination,portrait):
     return near
 
 
-def recover_frame(root,row,portrait):
+def recover_frame(root,row,portrait,sid,batches):
     """Chỉ nhận PNG hoàn chỉnh của đúng lượt đang dở, bỏ qua mọi layer tạm."""
     if row.get("status") not in ("pending","failed") or "attempt" not in row:
         return
     run = local(root,row["attempt"])
-    candidates = list(run.glob(f"*/{row['frame']:03}.png"))
-    if len(candidates)!=1:
-        return
-    path = local(root,candidates[0].relative_to(root))
     try:
-        with Image.open(path) as im:
-            if im.format!="PNG" or im.size!=((1080,1920) if portrait else (1920,1080)):
+        if "job_id" in row:
+            if run.name != row["job_id"] or row.get("status")=="failed":
                 return
-            im.verify()
-        with Image.open(path) as im:
-            lo,hi = im.convert("L").getextrema()
-            if lo==hi:
+            if run not in batches:
+                batches[run] = None
+                checksum = digest(run/"input.json")
+                shots = read(run/"input.json")["shots"]
+                _,files = verify_batch(run,shots,row["settings"]["engine"],portrait)
+                batches[run] = checksum,shots,files
+            if batches[run] is None:
                 return
-    except (OSError,SyntaxError,ValueError):
+            checksum,shots,files = batches[run]
+            if checksum!=row["input_sha256"] or shots[row["frame"]-1]["id"] != sid:
+                return
+            path = files[sid]
+        else:
+            # Project Phase 4 chưa có job_id và có thể thiếu manifest khi mất điện.
+            candidates = list(run.glob(f"*/{row['frame']:03}.png"))
+            if len(candidates)!=1:
+                return
+            path = local(root,candidates[0].relative_to(root))
+            validate_png(path,portrait)
+    except (OSError,SyntaxError,ValueError,KeyError,TypeError,IndexError):
         return
-    row.update(status="done",file=path.relative_to(root).as_posix(),sha256=digest(path),recovered=True)
+    sha = digest(path)
+    if row.get("sha256",sha)==sha:
+        row.update(status="done",file=path.relative_to(root).as_posix(),sha256=sha,recovered=True)
 
 
 class Project:
     def __init__(self,root,data):
         self.root = Path(root).resolve()
         self.data = data
+        self._revision = data.get("revision",0)
         if data.get("version")!=1:
             raise ValueError("Phiên bản project chưa hỗ trợ.")
 
@@ -195,13 +231,20 @@ class Project:
     def load(cls,root):
         return cls(root,read(Path(root)/"project.json"))
 
+    @exclusive
     def save(self):
+        self._save()
+
+    def _save(self):
         for group in ("characters","locations","props"):
             for item in self.data["storyboard"][group].values():
                 for parent,key in asset_fields(item):
                     local(self.root,parent[key])
-        write_json(self.root/"project.json",self.data)
+        revision = self._revision+1
+        write_json(self.root/"project.json",dict(self.data,revision=revision))
+        self.data["revision"] = self._revision = revision
 
+    @exclusive
     def update(self,board):
         old = self.data["storyboard"]
         outputs = deepcopy(self.data["outputs"])
@@ -218,9 +261,12 @@ class Project:
                     del group[sid]
                 elif before.get(sid)!=after[sid]:
                     group[sid]["status"]="stale"
+        if "review" in self.data:
+            self.data["review"] = {k:v for k,v in self.data["review"].items() if k in after}
         self.data.update(storyboard=deepcopy(board),outputs=outputs)
-        self.save()
+        self._save()
 
+    @exclusive
     def approve(self,ids,locked=True):
         approved = set(self.data["locked"])
         valid = {s["id"] for s in self.data["storyboard"]["scenes"]}
@@ -228,6 +274,8 @@ class Project:
             if sid not in valid:
                 raise ValueError(f"Không có cảnh {sid}.")
             if locked:
+                if sid in self.data.get("review",{}):
+                    raise ValueError(f"{sid} còn lỗi mỹ thuật chưa xử lý.")
                 eligible = False
                 for orientation,group in self.data["outputs"].items():
                     row = group.get(sid,{})
@@ -248,12 +296,103 @@ class Project:
             else:
                 approved.discard(sid)
         self.data["locked"] = sorted(approved)
-        self.save()
+        self._save()
 
-    def render(self,portrait=False,selected=None,regenerate=False,**override):
+    @exclusive
+    def mark(self,ids,issue):
+        """Ghi lỗi mỹ thuật hoặc xóa đánh dấu sau khi duyệt lại."""
+        valid = {s["id"] for s in self.data["storyboard"]["scenes"]}
+        if not ids or set(ids)-valid:
+            raise ValueError("Cần chỉ định cảnh hợp lệ.")
+        if issue and set(ids).intersection(self.data["locked"]):
+            raise ValueError("Hãy mở khóa cảnh trước khi yêu cầu sửa.")
+        notes = self.data.setdefault("review",{})
+        for sid in ids:
+            if issue:
+                notes[sid] = dict(status="needs_revision",issue=issue)
+            else:
+                notes.pop(sid,None)
+        self._save()
+
+    def technical(self,portrait=False):
+        """Đối chiếu timeline, nội dung, cache và bằng chứng worker, không chấm mỹ thuật."""
+        orientation = "portrait" if portrait else "wide"
+        rows = self.data["outputs"].get(orientation,{})
+        errors,warnings = [],[]
+        try:
+            job = compile_board(self.data["storyboard"],portrait)
+            assets = prepare_assets(self.root,job)
+            configs = {}
+            reports = {}
+            for shot in job["shots"]:
+                sid = shot["id"]
+                row = rows.get(sid,{})
+                if row.get("status") != "done":
+                    errors.append(dict(scene=sid,code=row.get("status","missing")))
+                    continue
+                try:
+                    path = local(self.root,row["file"])
+                    validate_png(path,portrait)
+                    if digest(path)!=row["sha256"] or scene_key(job,shot,{},assets)!=row["content"]:
+                        raise ValueError("Ảnh hoặc tài nguyên đã thay đổi.")
+                    stored = row["settings"]
+                    name = fingerprint(stored)
+                    if name not in configs:
+                        configs[name] = render_settings(job,DEFAULTS|stored)
+                    if scene_key(job,shot,configs[name],assets)!=row["key"]:
+                        raise ValueError("Khóa cache đã cũ.")
+                    if "job_id" in row:
+                        run = local(self.root,row["attempt"])
+                        if run not in reports:
+                            if digest(run/"input.json") != row["input_sha256"]:
+                                raise ValueError("Đầu vào worker đã thay đổi.")
+                            shots = read(run/"input.json")["shots"]
+                            reports[run] = verify_batch(run,shots,stored["engine"],portrait,validate_images=False)
+                        report,files = reports[run]
+                        if files[sid]!=path or run.name!=row["job_id"]:
+                            raise ValueError("Ảnh không khớp lượt dựng.")
+                        if "layout" in report:
+                            for warning in report["layout"][row["frame"]-1]["warnings"]:
+                                warnings.append(dict(scene=sid,message=warning))
+                        else:
+                            warnings.append(dict(scene=sid,message="Godot thuần chưa đo bố cục."))
+                    else:
+                        warnings.append(dict(scene=sid,message="Lượt cũ chưa có job ID."))
+                except (ValueError,OSError,SyntaxError,TypeError,KeyError,IndexError) as error:
+                    errors.append(dict(scene=sid,code="invalid",message=str(error)))
+        except (ValueError,OSError,KeyError,TypeError) as error:
+            errors.append(dict(code="timeline_or_assets",message=str(error)))
+        return dict(orientation=orientation,passed=not errors,errors=errors,warnings=warnings)
+
+    @exclusive
+    def render(self,portrait=False,selected=None,regenerate=False,*,progress=None,cancel=None,
+               timeout=None,**override):
+        task = RenderJob("portrait" if portrait else "wide",progress,cancel,timeout)
+        task.emit("starting")
+        try:
+            result = self._render(task,portrait,selected,regenerate,override)
+        except (Exception,KeyboardInterrupt) as exc:
+            if isinstance(exc,KeyboardInterrupt):
+                exc = RenderError("cancelled","Đã hủy bằng bàn phím.")
+            error = exc if isinstance(exc,RenderError) else RenderError("invalid",str(exc))
+            error.details.update(job_id=task.id,orientation=task.orientation)
+            state = "cancelled" if error.details["code"]=="cancelled" else "failed"
+            for row in self.data["outputs"].get(task.orientation,{}).values():
+                if row.get("job_id")==task.id and row["status"]=="pending":
+                    row.update(status=state,error=error.details)
+            self.data["last_job"] = dict(status=state,**error.details)
+            self._save()
+            task.emit(state,error=error.details)
+            if error is exc:
+                raise
+            raise error from exc
+        task.emit("done",task.total)
+        return result
+
+    def _render(self,task,portrait,selected,regenerate,override):
         started = time.perf_counter()
         job = compile_board(self.data["storyboard"],portrait)
-        settings = choose(self.data["settings"]|override)
+        settings = render_settings(job,self.data["settings"]|override)
         assets = prepare_assets(self.root,job)
         orientation = "portrait" if portrait else "wide"
         group = self.data["outputs"].setdefault(orientation,{})
@@ -261,13 +400,13 @@ class Project:
         requested = set(all_ids if selected is None else selected)
         if not requested or requested-set(all_ids):
             raise ValueError("Danh sách cảnh trống hoặc chứa ID lạ.")
-        todo,keys,ready = [],{},{}
+        todo,keys,ready,batches = [],{},{},{}
         for shot in job["shots"]:
             sid = shot["id"]
             key = keys[sid] = scene_key(job,shot,settings,assets)
             row = group.get(sid,{})
             if row.get("key")==key:
-                recover_frame(self.root,row,portrait)
+                recover_frame(self.root,row,portrait,sid,batches)
             path = local(self.root,row.get("file",""))
             valid = row.get("status")=="done" and path.is_file() and digest(path)==row.get("sha256")
             if sid in self.data["locked"] and row.get("status")=="done":
@@ -278,12 +417,16 @@ class Project:
                 ready[sid] = path
             elif sid in requested:
                 todo.append(shot)
-            elif row and not valid:
+            elif row and row.get("status")=="done" and not valid:
                 row["status"]="stale"
+        task.total = len(todo)
+        task.emit("planned")
         if not todo:
-            self.save()
-            return dict(rendered=[],ready=list(ready),settings=settings)
-        run = self.root/"outputs"/uuid4().hex[:12]
+            task.check()
+            self.data["last_job"] = dict(status="done",job_id=task.id,orientation=orientation)
+            self._save()
+            return dict(job_id=task.id,rendered=[],ready=list(ready),settings=settings)
+        run = self.root/"outputs"/task.id
         run.mkdir(parents=True)
         job["shots"] = todo
         write_json(run/"input.json",job)
@@ -294,36 +437,33 @@ class Project:
             cmd.append("--portrait")
         if settings["ai"]!="offline" and any("image" not in job["environments"][s["setting"]] for s in todo):
             cmd += ["--ai",settings["ai"],"--ai-cache",str(self.root/"cache")]
+        input_hash = digest(run/"input.json")
+        self.data["last_job"] = dict(status="pending",job_id=task.id,orientation=orientation)
         for index,s in enumerate(todo,1):
-            group[s["id"]] = dict(status="pending",key=keys[s["id"]],frame=index,
+            group[s["id"]] = dict(status="pending",job_id=task.id,input_sha256=input_hash,key=keys[s["id"]],frame=index,
                                   content=scene_key(job,s,{},assets),settings=settings,
                                   attempt=run.relative_to(self.root).as_posix())
-        self.save()
-        with (run/"worker.log").open("wb") as log:
-            result = subprocess.run(cmd,stdout=log,stderr=subprocess.STDOUT,
-                                    env=dict(os.environ,PYTHONIOENCODING="utf-8",PYTHONDONTWRITEBYTECODE="1"))
-        results = list(run.glob("*/benchmark.json"))
-        if result.returncode or len(results)!=1:
-            for s in todo:
-                row = group[s["id"]]
-                row["status"]="failed"
-                recover_frame(self.root,row,portrait)
-            self.save()
-            raise ValueError(f"Lô dựng lỗi. Xem {run/'worker.log'}")
-        report = read(results[0])
-        manifest = read(results[0].with_name("output-manifest.json"))
-        if [r["scene"] for r in manifest]!=[s["id"] for s in todo]:
-            raise ValueError("Sai thứ tự ảnh trả về.")
-        for row,shot in zip(manifest,todo):
-            sid = row["scene"]
-            path = local(results[0].parent,row["image"])
-            group[sid].update(status="done",file=path.relative_to(self.root).as_posix(),
-                              sha256=digest(path),content=scene_key(job,shot,{},assets))
+        self._save()
+        task.run(cmd,run)
+        task.emit("verifying",len(todo))
+        if digest(run/"input.json")!=input_hash:
+            raise RenderError("input","Đầu vào worker đã thay đổi.")
+        try:
+            report,files = verify_batch(run,todo,settings["engine"],portrait,check=task.check)
+        except RenderError:
+            raise
+        except (ValueError,OSError,SyntaxError,KeyError,TypeError,IndexError) as exc:
+            raise RenderError("manifest",str(exc)) from exc
+        hashes = {sid:digest(path) for sid,path in files.items()}
+        task.check()
+        for sid,path in files.items():
+            group[sid].update(status="done",file=path.relative_to(self.root).as_posix(),sha256=hashes[sid])
             ready[sid] = path
-        self.save()
+        self.data["last_job"]["status"] = "done"
+        self._save()
         ordered = {sid:ready[sid] for sid in all_ids if sid in ready}
         near = review(ordered,run/"contact.jpg",portrait)
-        summary = dict(orientation=orientation,settings=settings,rendered=[s["id"] for s in todo],
+        summary = dict(job_id=task.id,orientation=orientation,settings=settings,rendered=[s["id"] for s in todo],
                        ready=list(ordered),near=near,report=report,seconds=time.perf_counter()-started,
                        sheet=(run/"contact.jpg").relative_to(self.root).as_posix())
         write_json(run/"summary.json",summary)

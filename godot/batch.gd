@@ -7,6 +7,81 @@ var camera := Camera3D.new()
 var materials := {}
 var models := {}
 var faceted := false
+var anchors := {}
+
+func project_anchor(socket: String, point: Vector3) -> void:
+	var pixel := camera.unproject_position(point)
+	anchors[socket] = [pixel.x, pixel.y]
+
+func triplet(values: Array) -> Vector3:
+	return Vector3(values[0], values[1], values[2])
+
+func apply_rig(model: Node3D, data: Dictionary, pose: Dictionary) -> bool:
+	var adapter: Dictionary = data.get("adapter", {})
+	var actions: Dictionary = adapter.get("poses", {})
+	var action: Dictionary = actions.get(pose.get("pose", ""), actions.get("look", {}))
+	var clip: String = pose.get("animation", action.get("clip", ""))
+	var frame: int = pose.get("animation_frame", 0 if pose.has("animation") else action.get("frame", 0))
+	if clip != "":
+		var applied := false
+		for candidate in model.find_children("*", "AnimationPlayer", true, false):
+			var player := candidate as AnimationPlayer
+			if player.has_animation(clip):
+				player.play(clip)
+				player.pause()
+				player.seek(frame / 30.0, true)
+				applied = true
+				break
+		if not applied:
+			push_error("Thiếu clip %s: %s" % [clip, data.model])
+			return false
+	var weights: Dictionary = adapter.get("expressions", {}).get(pose.get("expression", ""), {})
+	var missing := weights.keys()
+	for candidate in model.find_children("*", "MeshInstance3D", true, false):
+		var mesh := candidate as MeshInstance3D
+		# KayKit ships optional accessories all visible on the same rig.
+		if data.get("rig") == "kaykit-v1" and not mesh.name.begins_with(model_prefix(data)):
+			mesh.visible = false
+		for key in weights:
+			var index := mesh.find_blend_shape_by_name(key)
+			if index >= 0:
+				mesh.set_blend_shape_value(index, weights[key])
+				missing.erase(key)
+	if not missing.is_empty():
+		push_error("Thiếu blend shape: " + str(missing))
+		return false
+	var sockets := {}
+	var bones: Dictionary = adapter.get("bones", {})
+	for candidate in model.find_children("*", "Skeleton3D", true, false):
+		var rig := candidate as Skeleton3D
+		for key in bones:
+			var index := rig.find_bone(bones[key])
+			if index >= 0:
+				var transform_world := rig.global_transform * rig.get_bone_global_pose(index)
+				sockets[key] = transform_world
+				project_anchor(key, transform_world.origin)
+	for key in bones:
+		if not sockets.has(key):
+			push_error("Thiếu xương: " + str(bones[key]))
+			return false
+	for config in adapter.get("attachments", []):
+		if not sockets.has(config.socket):
+			push_error("Thiếu điểm gắn: " + str(config.socket))
+			return false
+		var item := imported(config.model)
+		if item == null:
+			return false
+		var mount := Node3D.new()
+		stage.add_child(mount)
+		mount.global_transform = sockets[config.socket].orthonormalized()
+		mount.add_child(item)
+		item.position += triplet(config.get("offset", [0,0,0]))
+		item.rotation_degrees += triplet(config.get("rotation", [0,0,0]))
+		item.scale *= float(config.get("scale", 1))
+	return true
+
+func model_prefix(data: Dictionary) -> String:
+	return str(data.model).get_file().get_basename() + "_"
 
 func imported(path: String) -> Node3D:
 	if not models.has(path):
@@ -26,6 +101,8 @@ func place_actor(data: Dictionary, position: Vector3, turn: float, pose: Diction
 		var node := stage.get_child(-1) as Node3D
 		node.scale *= float(pose.get("scale", 1.0))
 		node.rotation.z = deg_to_rad(float(pose.get("lean", 0.0)))
+		for marker in node.find_children("*", "Marker3D", true, false):
+			project_anchor(marker.name, marker.global_position)
 		return true
 	var model := imported(data.model)
 	if model == null:
@@ -34,17 +111,10 @@ func place_actor(data: Dictionary, position: Vector3, turn: float, pose: Diction
 	model.position = position
 	model.rotation.y = turn + deg_to_rad(float(data.get("model_yaw", 0)))
 	model.scale *= float(pose.get("scale", 1.0)) * float(data.get("model_scale", 1.0))
-	if pose.has("animation"):
-		var players := model.find_children("*", "AnimationPlayer", true, false)
-		for candidate in players:
-			var player := candidate as AnimationPlayer
-			if player.has_animation(pose.animation):
-				player.play(pose.animation)
-				player.pause()
-				player.seek(float(pose.get("animation_frame", 0)) / 30.0, true)
-				return true
-		return false
-	return true
+	if pose.has("preview_offset"):
+		model.position += triplet(pose.preview_offset)
+		model.rotate_x(deg_to_rad(float(pose.get("preview_tilt", 0))))
+	return apply_rig(model, data, pose)
 
 func shape(parent: Node3D, mesh: PrimitiveMesh, pos: Vector3, dimensions: Vector3, tint: Color) -> MeshInstance3D:
 	var part := MeshInstance3D.new()
@@ -74,7 +144,7 @@ func actor(data: Dictionary, pos: Vector3, turn: float, config: Dictionary) -> v
 	var scarf := Color(str(data.scarf))
 	var pose: String = config.get("pose", "look")
 	var expression: String = config.get("expression", "neutral")
-	var crouch := 0.23 if pose == "kneel" else 0.0
+	var crouch := 0.23 if pose in ["kneel","take"] else 0.0
 	var directed: bool = config.has("gaze")
 	if directed:
 		root.scale.x = float(data.get("build", 1))
@@ -88,15 +158,24 @@ func actor(data: Dictionary, pos: Vector3, turn: float, config: Dictionary) -> v
 			scarf = Color(variant.get("scarf",data.scarf))
 	for side in [-1.0, 1.0]:
 		var foot := ball(root, Vector3(side*0.20,0.19,0), Vector3(0.31,0.38,0.45), Color("#36363c"))
-		if directed and pose in ["step","run","sit","kneel"]:
-			foot.position.z = 0.33 if pose in ["sit","kneel"] else side*0.27
+		if directed and pose in ["step","run","sit","kneel","take"]:
+			foot.position.z = 0.33 if pose == "sit" else side*0.27
 			foot.position.x *= 1.42
+			if pose in ["kneel","take"] and side < 0:
+				foot.rotation.x = 1.3
+				foot.position.x *= 1.38
 			if pose == "sit":
 				foot.position.y = 0.04
 				foot.position.x *= 1.14
-			if side < 0 and pose == "run":
-				foot.position.y += 0.21
-				foot.rotation.x = 0.8
+			if pose in ["step","run"]:
+				var stride := 0.46 if pose == "run" else 0.31
+				foot.position = Vector3(side*stride,0.19,side*(0.25 if turn>=0 else -0.25))
+				if (side<0)==(turn>=0) and pose == "run":
+					foot.position.y += 0.24
+					foot.rotation.x = 0.8
+				var hip := Vector3(side*0.17,0.47,0)
+				var shin := ball(root,hip.lerp(foot.position,0.5),Vector3(0.22,0.22,hip.distance_to(foot.position)+0.08),coat)
+				shin.basis = Basis.looking_at(foot.position-hip)*Basis.from_scale(shin.scale)
 		var reaches: bool = side > 0 and pose in ["point", "reach"]
 		var arm := ball(root, Vector3(side*0.39,(1.02 if reaches else 0.78)-crouch,0.17 if reaches else 0.0),
 			Vector3(0.22,0.52,0.27), coat)
@@ -106,7 +185,7 @@ func actor(data: Dictionary, pos: Vector3, turn: float, config: Dictionary) -> v
 			var toward: bool = (side > 0) == (turn >= 0)
 			arm.rotation = Vector3.ZERO
 			arm.position = Vector3(side*0.39,0.77-crouch,0.10)
-			if pose in ["cheer","hide","hug","carry"] or (toward and pose in ["point","reach","listen"]):
+			if pose in ["cheer","hide","hug","carry","surprise","fear"] or (toward and pose in ["point","reach","listen","talk","take"]):
 				arm.position = Vector3(side*0.45,1.06-crouch,0.32)
 				arm.rotation.z = side*1.35
 				if pose == "point":
@@ -120,9 +199,35 @@ func actor(data: Dictionary, pos: Vector3, turn: float, config: Dictionary) -> v
 					arm.rotation.z = 0.0
 				elif pose == "carry":
 					arm.position = Vector3(side*0.25,0.89,0.36)
+				elif pose == "fear":
+					arm.position = Vector3(side*0.27,1.21,0.48)
+					arm.rotation.z = side*0.53
+				elif pose == "surprise":
+					arm.position = Vector3(side*0.48,1.10,0.23)
+					arm.rotation.z = -side*0.89
+				elif pose == "talk":
+					arm.rotation.z = -side*1.12
+				elif pose == "take":
+					arm.position = Vector3(side*0.41,0.52,0.34)
+					arm.rotation.z = side*0.52
+				elif pose == "hug":
+					arm.position = Vector3(side*(0.53 if toward else 0.22),0.98,0.39)
+					arm.rotation.z = side*1.67
 			elif pose in ["step","run"]:
-				arm.rotation.x = side*1.2
-				arm.position.z = side*0.24
+				arm.rotation.x = -side*0.6
+				arm.position.z = side*0.11
+				if pose == "run":
+					arm.rotation.z = side*1.34
+					arm.position = Vector3(side*0.48,0.87 if toward else 1.06,side*0.17)
+			if toward:
+				var grip := Marker3D.new()
+				grip.name = "hand"
+				root.add_child(grip)
+				var upper := pose in ["cheer","listen","talk","hide","fear","surprise"]
+				grip.position = arm.position + arm.basis.y * (0.41 if upper else -0.41)
+				if pose == "carry":
+					grip.position = Vector3(0,0.87,0.54)
+				ball(root,grip.position,Vector3(0.22,0.21,0.21),coat)
 		var ear_pos := Vector3(side*0.31,1.88-crouch,0)
 		if data.species == "fox":
 			var ear := CylinderMesh.new()
@@ -134,7 +239,17 @@ func actor(data: Dictionary, pos: Vector3, turn: float, config: Dictionary) -> v
 	ball(root,Vector3(0,0.74-crouch,0),Vector3(0.8,1.12,0.61),coat)
 	ball(root,Vector3(0,1.54-crouch,0),Vector3(1,0.85,0.81),coat)
 	ball(root,Vector3(0,1.42-crouch,0.35),Vector3(0.54,0.31,0.26),Color("#ffddb5"))
-	var eye := 0.125 if expression == "surprised" else 0.095
+	var eye := 0.125 if expression == "surprised" or (directed and expression == "afraid") else 0.095
+	if directed:
+		var crown := Marker3D.new()
+		crown.name = "head"
+		root.add_child(crown)
+		crown.position = Vector3(0,1.91-crouch,0.14)
+		ball(root,Vector3(0,0.73-crouch,0.19),Vector3(0.48,0.69,0.30),Color("#f7d6a0"))
+		var knot := ball(root,Vector3(0.24,1.11-crouch,0.33),Vector3(0.24,0.18,0.15),scarf)
+		knot.rotation.z = 0.5
+		var end := ball(root,Vector3(0.29,0.94-crouch,0.31),Vector3(0.17,0.43,0.10),scarf)
+		end.rotation.z = 0.45
 	for side in [-1.0,1.0]:
 		ball(root,Vector3(side*0.22,1.60-crouch,0.34),Vector3(0.075,eye,0.08),Color("#302f38"))
 		if expression in ["worried","afraid","sad","determined"]:
@@ -142,15 +257,23 @@ func actor(data: Dictionary, pos: Vector3, turn: float, config: Dictionary) -> v
 			brow.rotation_degrees.z = side*(21 if expression=="determined" else -21)
 		if directed:
 			ball(root,Vector3(side*0.22-0.012,1.63-crouch,0.38),Vector3(0.025,0.025,0.025),Color.WHITE)
-			if expression == "happy":
+			if expression == "happy" and pose != "talk":
 				ball(root,Vector3(side*0.28,1.48-crouch,0.345),Vector3(0.12,0.06,0.04),Color("#ef8f7f"))
 				var smile := ball(root,Vector3(side*0.05,1.365-crouch,0.475),Vector3(0.12,0.032,0.03),Color("#442331"))
 				smile.rotation.z = side*0.42
+			if expression in ["sad","worried"] and pose != "talk":
+				var lip := ball(root,Vector3(side*0.045,1.38-crouch,0.476),Vector3(0.11,0.027,0.03),Color("#442331"))
+				lip.rotation.z = -side*0.42
 			if data.species=="rabbit":
 				ball(root,Vector3(side*0.31,1.94-crouch,0.09),Vector3(0.17,0.57,0.08),Color("#f0a994"))
+			elif data.species=="bear":
+				ball(root,Vector3(side*0.32,1.89-crouch,0.09),Vector3(0.19,0.21,0.09),Color("#ca836d"))
 	ball(root,Vector3(0,1.47-crouch,0.49),Vector3(0.12,0.09,0.08),Color("#302f38"))
 	ball(root,Vector3(0,1.17-crouch,0),Vector3(0.76,0.22,0.67),scarf)
-	if expression in ["surprised","afraid"]:
+	if directed and pose == "talk":
+		ball(root,Vector3(0,1.37-crouch,0.48),Vector3(0.18,0.095,0.04),Color("#512533"))
+		ball(root,Vector3(0,1.35-crouch,0.492),Vector3(0.09,0.045,0.03),Color("#ee8184"))
+	elif expression in ["surprised","afraid"]:
 		ball(root,Vector3(0,1.38-crouch,0.474),Vector3(0.08,0.09,0.03),Color("#302f38"))
 
 func _ready() -> void:
@@ -188,6 +311,7 @@ func _ready() -> void:
 	var png_usec := 0
 	var expressive: bool = job.get("match_light", false)
 	for i in range(job.frames.size()):
+		anchors.clear()
 		var tick := Time.get_ticks_usec()
 		var shot: Dictionary = job.frames[i]
 		stage = Node3D.new()
@@ -206,6 +330,11 @@ func _ready() -> void:
 			camera.position = Vector3(0,elevation,7)
 			camera.look_at(Vector3(0,1.12,0))
 			camera.size = maxf(3.3,2.7/aspect) if viewport.transparent_bg else maxf(2.9/float(shot.direction.height)*0.76,shot.actors.size()*1.65/aspect)
+			if viewport.transparent_bg:
+				var lead: Dictionary = job.cast[shot.actors[0]]
+				# Giữ đuôi dài và phụ kiện đầu trong lớp RGBA trước khi cắt alpha.
+				if lead.get("rig") == "quaternius-v1" or lead.get("adapter", {}).has("attachments"):
+					camera.size = maxf(3.9, 4.2 / aspect)
 			light.rotation_degrees.y = 32 if job.environments[shot.setting].get("light","left")=="right" else -32
 		light.light_energy = 0.42 if night else 1.0
 		if expressive:
@@ -245,6 +374,13 @@ func _ready() -> void:
 			shape(stage,CylinderMesh.new(),Vector3(1.8,1.1,-2),Vector3(0.52,1.1,0.52),Color("#edd3b5"))
 			ball(stage,Vector3(1.8,2.32,-2),Vector3(0.47,0.42,0.47),Color("#ffe196"))
 		viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+		if viewport.transparent_bg and not anchors.is_empty():
+			var anchor_file := FileAccess.open(str(job.output).path_join("%03d.anchors.json" % (i+1)), FileAccess.WRITE)
+			if anchor_file == null:
+				get_tree().quit(3)
+				return
+			anchor_file.store_string(JSON.stringify(anchors))
+			anchor_file.close()
 		await RenderingServer.frame_post_draw
 		var frame := viewport.get_texture().get_image()
 		draw_usec += Time.get_ticks_usec()-tick

@@ -71,12 +71,14 @@ def load_story(path, paths=None):
     if not cast or (not directed and len(cast)>3) or not data["shots"]:
         raise ValueError("Cần 1–3 nhân vật và ít nhất một cảnh.")
     for actor in cast.values():
-        if not {"species", "coat", "scarf"} <= actor.keys() or actor["species"] not in {"fox","bear","rabbit"}:
+        if not {"species", "coat", "scarf"} <= actor.keys() or not re.fullmatch(r"[a-zA-Z0-9_-]{1,64}",actor["species"]):
             raise ValueError("Hồ sơ nhân vật không hợp lệ.")
         if not all(re.fullmatch(r"#[0-9a-fA-F]{6}", actor[key]) for key in ("coat","scarf")):
             raise ValueError("Màu nhân vật phải có dạng #RRGGBB.")
     for shot in data["shots"]:
         actors = shot["actors"]
+        if len(actors)>3:
+            raise ValueError(f"Cảnh {shot.get('id','')} vượt giới hạn 3 vai.")
         if not actors or len(set(actors)) != len(actors) or not set(actors) <= cast.keys():
             raise ValueError("Danh sách nhân vật trong cảnh không hợp lệ.")
         if shot["setting"] not in data.get("environments", sprite.PALETTES) or shot["prop"] not in data.get("props", {"map","tower","lantern"}):
@@ -350,6 +352,9 @@ def main():
                     for name in shot["actors"]:
                         with Image.open(worker_dir/f"{layer_ids[i,name]:03}.png") as layer:
                             layers[name] = layer.convert("RGBA")
+                        anchors = worker_dir/f"{layer_ids[i,name]:03}.anchors.json"
+                        if anchors.is_file():
+                            layers[name].info["anchors"] = json.loads(anchors.read_text(encoding="utf-8"))
                 frame, audit = compose(job,shot,backgrounds,layers)
                 extra.setdefault("layout",[]).append(audit)
             elif args.engine == "hybrid":

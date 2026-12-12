@@ -1,3 +1,34 @@
+# Phase 4.1 · 12/12/2026 · Codex
+
+- Kiểm kê tại 48304f3. Doctor xác nhận Dell 7450, i5-7500T, Intel HD 630, Python 3.13.6, Godot 4.8. Không có NVIDIA. LITE lantern đối chứng 60 PNG trong runtime-data/before41, ngang 9,81 s và dọc 11,35 s.
+- Đã thêm registry v1, schema mở rộng, cảnh báo nháp và truyện Tiếng chuông dẫn thuyền. Đang kiểm thử tích hợp, chưa mở GUI.
+
+### Core, duyệt cảnh và CLI 4.1
+
+- Project khóa liên tiến trình qua .writer.lock và revision chống ghi đè từ phiên cũ. Khóa từng ảnh chứa phiên bản engine, composer và SHA-256 nội dung model khi sử dụng AI. Mỗi lô có job_id, sự kiện tiến độ, hủy bằng threading.Event hoặc Ctrl+C, timeout, lỗi RenderError.details, trạng thái lưu bền và resume. Job mới chỉ nhận đủ báo cáo và manifest khớp số lượng, thứ tự, ID, caption, engine, tên tệp, kích thước, PNG giải mã được, bố cục Sprite/Hybrid. Job dở dang thiếu manifest phải dựng lại. Duy trì khả năng khôi phục PNG đơn lẻ của project cũ chưa có job_id.
+- CLI gồm python -B story.py registry <manifest.json>, create <project> <story> --manifest <manifest.json> --bindings <bindings.json> (ví dụ {"characters.an":"knight"}), render <project> --progress --timeout 900, resume <project>, check <project> [--portrait], mark <project> --ids s01 --issue "Lệch tay", resolve <project> --ids s01, lock <project> --ids s01. Check đối chiếu timeline, tài nguyên, trạng thái, hash, manifest, cache và cảnh báo layout. Bố cục Godot thuần chưa đo. Nghệ thuật do người dùng xem contact sheet, ghi lỗi và duyệt. RGB MAE chỉ giúp tìm cặp gần giống.
+- Chạy ngoài sandbox vì Windows chặn TemporaryDirectory. 3/3 test_jobs.py đạt gồm hủy worker Sprite thật, timeout, resume, writer, revision, sửa manifest, hỏng ảnh, đánh dấu rồi duyệt. Đã chạy CLI registry, create, render --progress --timeout 90, mark, resolve, lock trên tower s01 tại runtime-data/core41-94a92f52, xem trực quan hai nhân vật trên bến.
+- Hồi quy Dell thật, Python 3.13.6, Intel HD 630 ANGLE, Godot 4.8 Compatibility, không AI, 1920×1080 và 1080×1920. Xác minh 250/250 PNG trùng byte tại runtime-data/regression41-71859046/verified.json. Sprite beacon ngang 50 (6,10 s), production Sprite ngang/dọc mỗi lô 50 (9,48 / 8,36 s), Godot thuần 50 (50,62 s), Hybrid 50 (32,05 s). Có tải khác đồng thời, không dùng số này để so tốc độ tuyệt đối. Báo cáo summary.json ban đầu chọn nhầm bản beacon cho production ngang và dùng Hybrid cũ hơn. Đã đối chiếu đúng bản production Sprite Phase 2 và dựng lại Hybrid bằng source base41 của 48304f3 trên cùng máy. Chưa chạy lại Forward+, CUDA, SDXS và Lightning trong lô này.
+
+### Phase 4.1 · Tạo dáng, bố cục, nền và ánh sáng
+
+- Chuyển Sprite thủ tục sang `story_engine/lite.py`, thêm hình người và fantasy, khuỷu tay và đầu gối, ánh mắt, biểu cảm, điểm gắn. Giữ cách chọn ảnh PNG cho pose cũ. Godot thủ tục có Marker3D bàn tay và đầu, chân sải, khẩu hình và biểu cảm cho các cảnh có direction.
+- `story_engine/scenes.py` và `art.py` xử lý bố cục riêng cho ngang/dọc, cận mặt, trao nhận, đặt vật, độ sâu theo chân, bóng sát chân, sắc độ và hướng chiếu sáng, chuyển tọa độ điểm gắn từ lớp RGBA qua crop, resize và viền. Audit có thêm sockets/items. Không ước lượng depth từ nền.
+- Location nhận `ground_anchors` theo ID nhân vật, ví dụ `{"mi":[0.32,0.82]}`. Tọa độ x 0.08–0.92, y 0.72–0.97 tính trên khung đầu ra. Không đặt x hoặc depth cùng lúc. `forbidden_zones` chứa các hình chữ nhật [trái,trên,phải,dưới] chuẩn hóa, kiểm tra **điểm chân** khi compile. Trường obstacles cũ tiếp tục cảnh báo theo hộp bao. `palette` là màu #RRGGBB. `backgrounds` ánh xạ tên biến thể sang ảnh PNG dùng chung cho hai hướng khi chọn `scene.background_variant`. Không chọn biến thể sẽ dùng references[view] hoặc image như cũ. Foreground dùng cùng phép crop với nền.
+- 12/12/2026, 6/6 test mới `python -B -m unittest discover -s tests -p test_composition.py -v`. Thử 180 khung Sprite 640×360 và 360×640 qua compose trên lantern/garden/letter (đổi species tạm trong RAM cho letter), 0 cảnh báo, xem lantern ngang và letter dọc ở `runtime-data/art41-3a2d4a2d`. Đã chỉnh độ dốc lông mày, tóc và tay ôm sau lần xem này.
+- Dell HD 630, Hybrid LITE offline Compatibility, lantern ngang 1920×1080 30/30, 31,952 s theo Project.render, không có cặp gần giống hay cảnh báo layout (`runtime-data/art41-a3dcdf7b`). Xem bảng ảnh rồi sửa chân chạy, vật đặt xuống và bụi cây khi núp. Dựng lại s09/s11/s18/s25/s26 5/5 trong 18,346 s (`runtime-data/art41-5e95e706`), đã xem contact.jpg. Hai phép đo có thể trùng tải công việc khác, không dùng đối chiếu tốc độ.
+- Còn hạn chế khi ôm trong Hybrid do xếp lớp theo từng người, tay có thể giống chạm nhau. Ánh sáng là phép hiệu chỉnh RGB và gradient, không mô phỏng ánh sáng phản xạ vật lý. Hình người/fantasy thủ tục dành cho Sprite. Dùng GLB phù hợp cho Hybrid.
+
+### Phase 4.1 • Gói nhân vật và đạo cụ thật
+
+- `PACK41.md` và `examples/pack41.json` ghi nguồn, dung lượng và cách lấy 10 GLB CC0 khóa theo commit (12.859.256 byte). Đã tải và xác minh hash. Kenney chỉ khảo sát.
+- Chạy `python -B pack41.py runtime-data/pack41 runtime-data/production41` với Godot 4.8 Compatibility ANGLE Intel HD 630, MSAA 4×. 10/10 ảnh RGBA 512² đạt, worker vẽ 19,622 s và ghi 0,225 s. Xem `runtime-data/production41/preview.jpg`. Đã dùng hai adapter KayKit, Quaternius cho 6 nhân vật và 4 đạo cụ, kiểm tra nạp registry. Godot báo lỗi đọc kho chứng chỉ hệ thống nhưng vẫn dựng offline và trả mã 0.
+- Lô `runtime-data/poseprobe41/preview.jpg` gồm 25 ảnh Rogue và Fox 384², 21,50 s toàn lệnh. Phát hiện vương miện chìm tóc rồi chạm biên. Sau chỉnh offset và framing, `runtime-data/sockets41b/preview.jpg` đạt 6/6 ảnh 288×512 không chạm biên, thấy sách theo tay, vương miện theo đầu và đuôi cáo ở góc ngang. Một số tư thế GLB chỉ gần đúng (khom thay quỳ, thiếu ôm dùng look). Chưa thử blend shape mặt vì 6 model không có morph target.
+
+### Kiểm thử tích hợp
+
+- 32/32 unittest đạt, gồm 3 test registry, cảnh báo và snapshot file trong project mới. ID cô tiên ở tower đã đổi thành tien_may để tránh trùng thư viện. Đã xem 48 góc xoay GLB tại runtime-data/turn41/turnaround.jpg. Đã thêm cảnh trí offline và hiệu chỉnh điểm mang đồ bốn chân.
+
 # Trạng thái ngày 12/12/2026
 
 ## Phase 4 — Dịch vụ sản xuất truyện và nghiệm thu trên RTX 3060 ngày 12/12/2026

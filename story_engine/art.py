@@ -4,75 +4,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageOps, ImageEnhance, ImageStat
 
 import production
 
-INK = "#382839"
-
-
-def sprite_actor(profile,c):
-    from production import raster
-    pose,mood = c["pose"],c["expression"]
-    files = profile.get("sprites",{})
-    path = files.get(f"{pose}:{mood}",files.get(pose))
-    if path:
-        im = raster(path,(660,800))
-    else:
-        im = Image.new("RGBA",(480,600))
-        d = ImageDraw.Draw(im)
-        coat,scarf = profile["coat"],profile["scarf"]
-        y = 66 if pose in ("hide","sit","kneel") else 0
-        def oval(x,h,w,r,color):
-            d.ellipse((x-w,h+y-r,x+w,h+y+r),color)
-        for s in (-1,1):
-            x = 240+s*(87 if pose in ("run","sit","step") else 51)
-            bottom = 562-(63 if pose=="run" and s<0 else 0)
-            d.line((240+s*46,454+y,x,bottom),INK,45)
-            d.ellipse((x-38,bottom-28,x+43,bottom+24),INK)
-        oval(240,375,108,130,coat)
-        oval(240,398,69,90,"#FFDEB5")
-        for s in (-1,1):
-            x = 240+s*88
-            if profile["species"]=="fox":
-                d.polygon([(x-47,170+y),(x+s*40,40+y),(x+47,170+y)],coat)
-            else:
-                r = 104 if profile["species"]=="rabbit" else 47
-                oval(x,110,44,r,coat)
-                oval(x,110,25,r*.78,"#DC9895")
-        oval(240,212,143,116,coat)
-        oval(265,257,84,53,"#FFE2BB")
-        for s in (-1,1):
-            x = 260+s*55
-            oval(x,204,13,24 if mood in ("surprised","afraid") else 17,INK)
-            oval(x-4,197,5,5,"white")
-            if mood in ("afraid","worried","sad","determined"):
-                rise = s*(14 if mood=="determined" else -14)
-                d.line((x-21,168+y+rise,x+19,169+y-rise),INK,7)
-            if mood=="happy":
-                oval(x,242,20,10,"#F29383")
-        oval(270,239,20,12,INK)
-        if mood in ("afraid","surprised"):
-            oval(270,276,14,17,INK)
-        else:
-            start = 180 if mood in ("sad","worried") else 0
-            d.arc((234,252+y,306,290+y),start,start+180,INK,7)
-        d.polygon([(267,332+y),(365,368+y),(341,416+y),(247,343+y)],scarf)
-        d.rounded_rectangle((139,303+y,341,352+y),23,scarf)
-        for s in (-1,1):
-            target = (240+s*104,442)
-            if pose=="hug" or (pose in ("point","reach") and s>0):
-                target = (240+s*210,302 if pose=="point" else 350)
-            elif pose=="cheer":
-                target = (240+s*187,215)
-            elif pose=="hide" or (pose=="listen" and s>0):
-                target = (240+s*106,251)
-            elif pose in ("run","step"):
-                target = (240+s*170,383+s*48)
-            elif pose=="carry":
-                target = (240+s*50,417)
-            d.line((240+s*84,365+y,target[0],target[1]+y),coat,57)
-            oval(*target,33,33,coat)
-        if c["yaw"]>100:
-            oval(240,212,143,116,coat)
-        im = im.resize((round(im.width*profile["build"]),im.height))
-    return ImageOps.mirror(im) if c["yaw"]<0 else im
+from .landmarks import scenery
+from .lite import INK, sprite_actor
 
 
 def token(prop,size):
@@ -208,6 +141,19 @@ def art_finish(actor,style):
     return layer
 
 
+def key_light(actor,side,lighting):
+    """Ánh sáng chính chuyển dần sang màu bóng đổ ở phía khuất."""
+    temperature = {"warm":(1.07,1,.89),"night":(.76,.83,1.03),"cool":(.91,.98,1.06)}
+    gains = temperature.get(lighting,(1,1,1))
+    rgb = actor.convert("RGB")
+    def grade(scale):
+        return rgb.point([min(255,round(v*k*scale)) for k in gains for v in range(256)])
+    ramp = Image.linear_gradient("L").rotate(90 if side==1 else -90).resize(actor.size)
+    lit = Image.composite(grade(.87),grade(1.07),ramp)
+    lit.putalpha(actor.getchannel("A"))
+    return lit
+
+
 def compose(job,shot,plates,layers):
     w,h = size = tuple(job["size_px"])
     env = job["environments"][shot["setting"]]
@@ -215,7 +161,7 @@ def compose(job,shot,plates,layers):
     plate = plates.get(shot["setting"])
     if plate is None:
         plate = (production.environment_image(env["image"],size) if "image" in env else
-                 production.scenery(env["location"],env["tone"],size,env["seed"]))
+                 scenery(env["location"],env["tone"],size,env["seed"]))
     horizon = env.get("horizon",.47)+shot["direction"]["horizon"]-.47
     zoom = shot["zoom"]
     left = (w-w/zoom)*(1+shot["pan"])/2
@@ -235,13 +181,16 @@ def compose(job,shot,plates,layers):
         image = Image.blend(ImageEnhance.Color(image).enhance(.48),Image.new("RGB",size,"#162557"),.48)
     elif env.get("pin_view") and shot["lighting"]=="warm":
         image = Image.blend(image,Image.new("RGB",size,"#FFBD76"),.13)
+    if "palette" in env:
+        image = Image.blend(image,Image.new("RGB",size,env["palette"]),.09)
     reference = image.copy()
-    warnings,boxes,feet = [],{},{}
+    warnings,boxes,feet,sockets,items = [],{},{},{},{}
     actors = shot["actors"]
     placement = shot["placement"]
     light = 1 if env.get("light","left")=="left" else -1
     def draw_item(item,x,y,length,tilt=0):
-        display = token(job["props"][item],round(length))
+        display = token(job["props"][item],max(1,round(length)))
+        items[item] = (round(x),round(y))
         if tilt:
             display = display.rotate(tilt,Image.Resampling.BICUBIC,expand=True)
         px,py = round(x-display.width/2),round(y-display.height/2)
@@ -251,7 +200,10 @@ def compose(job,shot,plates,layers):
 
     occupied = [c["x"] for c in placement.values()]
     anchors = {}
+    putting = shot["prop"] if shot["action"]=="put" and shot["prop"] not in env.get("anchors",{}) else ""
     for i,item in enumerate(shot["ground_props"]):
+        if item==putting:
+            continue
         free = max((.82,.18,.5,.32,.68),key=lambda a:min(abs(a-b) for b in occupied))
         free = env.get("anchors",{}).get(item,free)
         occupied.append(free)
@@ -272,47 +224,80 @@ def compose(job,shot,plates,layers):
             raise ValueError(f"{shot['id']} — lớp {name} trống.")
         if name in layers and (0 in bounds[:2] or bounds[2]==actor.width or bounds[3]==actor.height):
             warnings.append(f"{name} chạm biên lớp 3D")
+        points = actor.info.get("anchors",{})
         actor = actor.crop(bounds)
-        x,y = round(w*c["x"]),round(h*(.886-.135*c["depth"]))
+        x,y = round(w*c["x"]),round(h*c.get("ground_y",.886-.135*c["depth"]))
         ratio = (y/h-horizon)/(.886-horizon)
         target = min(y-.035*h,h*shot["direction"]["height"]*c["scale"]*ratio)
-        if c["pose"] in ("sit","kneel","hide"):
+        if c["pose"] in ("sit","kneel","hide","take"):
             target *= .85
         if shot["camera"]=="over_shoulder" and name==actors[0]:
             target = min(y-.035*h,target*1.22)
         limit = min(x,w-x)*1.85
         if len(actors)==3:
             limit = min(limit,w*.29)
-        elif len(actors)==2 and shot["action"]!="hug":
-            limit = min(limit,w*(.37 if shot["action"]=="give" else .41))
-        actor = ImageOps.contain(actor,(round(limit),round(target)),Image.Resampling.LANCZOS)
+        elif len(actors)==2:
+            limit = min(limit,w*(.42 if shot["action"]=="hug" else .37))
+        close = (shot["camera"]=="close_up" and len(actors)==1 and "ground_y" not in c
+                 and not shot["ground_props"] and c["pose"] not in ("take","sit","kneel"))
+        if close:
+            target = h*(1.12 if c["held"] else 1.37)
+        actor = ImageOps.contain(actor,(max(1,round(limit)),max(1,round(target))),Image.Resampling.LANCZOS)
+        rw,rh = actor.size
         actor = production.match_plate_light(actor,reference,(x,y))
+        actor = key_light(actor,light,shot["lighting"])
         actor = art_finish(actor,style)
         aw,ah = actor.size
+        if close and ah>.95*h:
+            y = ah+round(h*.045)
+        auto = "ground_y" not in c and "x" not in shot.get("state",{}).get(name,{})
+        if (auto and not env.get("forbidden_zones") and len(actors)==2
+                and shot["action"] in ("give","hug") and shot["camera"]!="over_shoulder"):
+            reach = .38 if shot["action"]=="give" else .205
+            x = round(w*.5+(-1 if name==actors[0] else 1)*aw*reach)
         px,py = x-aw//2,y-ah
-        box = (px,py,px+aw,y)
-        if px<0 or py<0 or px+aw>w or y>h or y<h*.665:
+        box = (px,py,px+aw,min(y,h))
+        sockets[name] = {key:(round(px+(aw-rw)/2+(u-bounds[0])*rw/(bounds[2]-bounds[0])),
+                              round(py+(ah-rh)/2+(v-bounds[1])*rh/(bounds[3]-bounds[1])))
+                         for key,(u,v) in points.items()}
+        if px<0 or py<0 or px+aw>w or (y>h and not close) or y<h*.665:
             warnings.append(f"{name} vượt khung hoặc lệch sàn")
         def overlap(b):
             return max(0,min(box[2],b[2])-max(px,b[0]))*max(0,min(y,b[3])-max(py,b[1]))
         for other,b in boxes.items():
-            if overlap(b)>.18*min(aw*ah,(b[2]-b[0])*(b[3]-b[1])) and shot["action"]!="hug":
+            if overlap(b)>.18*min(aw*ah,(b[2]-b[0])*(b[3]-b[1])) and shot["action"] not in ("hug","give"):
                 warnings.append(f"{name} chồng {other}")
         for obstacle in env.get("obstacles",[]):
             ox,oy,ex,ey = obstacle
             if overlap(((ox*w-left)*zoom,(oy*h-top)*zoom,(ex*w-left)*zoom,(ey*h-top)*zoom)):
                 warnings.append(f"{name} chạm vật cản")
         boxes[name],feet[name] = box,(x,y)
-        production.apply_contact_shadow(image,x+light*aw*.23,y,aw*1.34,ah*1.32)
-        production.apply_contact_shadow(image,x,y,aw,ah)
-        back_view = c["yaw"]>100
+        if y<=h:
+            production.apply_contact_shadow(image,x+light*aw*.23,y,aw*1.34,ah*1.32)
+            production.apply_contact_shadow(image,x,y,aw,ah)
+            outsole = actor.getchannel("A").crop((0,max(0,ah-max(5,ah//18)),aw,ah)).getbbox()
+            if outsole:
+                production.apply_contact_shadow(image,px+(outsole[0]+outsole[2])//2,y,
+                                                (outsole[2]-outsole[0])*1.12,ah*.44)
+        back_view = abs(c["yaw"])>100
         def render_held_prop():
             direction = 1 if c["gaze"]=="right" else -1
             prop_x = x+direction*aw*(.36 if back_view else .24)
-            if not back_view and shot["action"]=="give" and name==actors[1]:
-                prop_x = w*(c["x"]+placement[actors[0]]["x"])/2
             prop_y = y-ah*(.40 if back_view else (.49 if c["pose"] in ("reach","cheer") else .34))
-            length = min(aw*.65,ah*.27)
+            length = min(aw*.52,ah*.245)
+            if not back_view:
+                prop_x,prop_y = sockets[name].get("hand",(prop_x,prop_y))
+                if "hand" not in sockets[name] and "head" in sockets[name] and profile.get("asset",{}).get("type")=="animal":
+                    # Thú bốn chân mang đồ bằng mõm. Điểm gốc xương đầu nằm sát cổ.
+                    hx,hy = sockets[name]["head"]
+                    prop_x = hx+direction*aw*.135
+                    prop_y = hy+length*.45
+                if shot["action"]=="give" and name==actors[1] and actors[0] in sockets:
+                    other = sockets[actors[0]].get("hand")
+                    if other:
+                        prop_x,prop_y = (prop_x+other[0])/2,(prop_y+other[1])/2
+                prop_x = min(w-length/2,max(length/2,prop_x))
+                prop_y = min(h-length/2,max(length/2,prop_y))
             water = shot.get("water_target") if name==actors[0] else None
             draw_item(c["held"],prop_x,prop_y,length,-38 if water else 0)
             if water:
@@ -332,17 +317,32 @@ def compose(job,shot,plates,layers):
                 if slot=="belt":
                     draw_item(item,x,y-ah*.27,ah*.14)
         image.paste(actor,(px,py),actor)
+        if name==actors[0] and putting:
+            u,v = sockets[name].get("hand",(x+aw*.32,y-ah*.15))
+            length = min(aw*.48,ah*.26)
+            u = max(length/2,min(w-length/2,u))
+            v = min(y-length/2,max(v,y-length*.66))
+            production.apply_contact_shadow(image,u,y,length,length)
+            draw_item(putting,u,v,length)
         if not back_view and c["held"]:
             render_held_prop()
         for item,slot in profile.get("attachments",{}).items():
             if not back_view or slot!="belt":
-                draw_item(item,x,y-ah*(.81 if slot=="head" else .27),ah*.14)
+                point = sockets[name].get(slot)
+                if point is None:
+                    if slot not in ("head","belt","hand"):
+                        raise ValueError(f"{name} thiếu xương {slot} cho {item}.")
+                    point = (x+aw*.26,y-ah*.37) if slot=="hand" else (x,y-ah*(.81 if slot=="head" else .27))
+                draw_item(item,*point,ah*.14)
         if shot["action"]=="hide" and name==actors[0]:
             d = ImageDraw.Draw(image)
+            baseline = min(h,y)
             for j in range(20):
                 bx = px+j*aw/20
-                d.polygon([(bx-12,y),(bx-20,y-ah*(.18+.15*math.sin(j)**2)),(bx+19,y)],"#497446")
+                blade = aw/15
+                d.polygon([(bx-blade,baseline),(bx-blade,baseline-ah*(.12+.11*math.sin(j)**2)),
+                           (bx+blade,baseline)],("#324939","#53744A","#3D633F")[j%3])
     if "foreground" in env:
         front = production.foreground_image(env["foreground"],size).resize(size,Image.Resampling.BICUBIC,box=crop)
         image.paste(front,(0,0),front)
-    return image,dict(scene=shot["id"],boxes=boxes,feet=feet,warnings=warnings)
+    return image,dict(scene=shot["id"],boxes=boxes,feet=feet,sockets=sockets,items=items,warnings=warnings)

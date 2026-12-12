@@ -46,3 +46,5 @@ cache/
 *.jpeg
 *.webp
 *.mp4
+
+/kernel.errors.txt

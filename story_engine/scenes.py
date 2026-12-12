@@ -3,7 +3,7 @@ from copy import deepcopy
 import hashlib
 import json
 
-from .schema import check
+from .schema import PROPS, check
 
 ART = {"storybook":"watercolor children's picture book, warm gouache textures",
        "cartoon":"cel animation, ink outlines, flat saturated colors",
@@ -15,8 +15,7 @@ CAMERA = {"establishing":(.30,1,.47),"wide":(.42,1.04,.47),"medium":(.60,1.23,.4
           "close_up":(.82,1.62,.52),"over_shoulder":(.63,1.37,.50),"low_angle":(.68,1.19,.59),
           "high_angle":(.47,1.11,.33),"two_shot":(.57,1.16,.48),"group":(.46,1.07,.45),
           "action":(.51,1.13,.43)}
-POSE = {"walk":"step","chase":"run","give":"reach","talk":"reach","celebrate":"cheer",
-        "take":"kneel","put":"kneel","fear":"hide","surprise":"listen"}
+POSE = {"walk":"step","chase":"run","give":"reach","celebrate":"cheer","put":"take","face":"look"}
 MOOD = {"fear":"afraid","surprise":"surprised","celebrate":"happy","hug":"happy","chase":"determined"}
 PAIR = {"chase","give","hug","face"}
 TIMES = ("dawn","day","dusk","night")
@@ -26,7 +25,7 @@ def fingerprint(value):
     return hashlib.sha256(json.dumps(value,ensure_ascii=False,sort_keys=True).encode()).hexdigest()
 
 
-def background(board,place,world):
+def background(board,place,world,variant=None):
     loc = board["locations"][place]
     view = world["view"]
     if view!="main" and view not in loc.get("views",{}):
@@ -38,6 +37,11 @@ def background(board,place,world):
     env = dict(deepcopy(loc),prompt=prompt,tone={"day":"coast","night":"night"}.get(world["time"],"dawn"),
                location=place,**world)
     ref = loc.get("references",{}).get(view,loc.get("image"))
+    alternatives = env.pop("backgrounds",{})
+    if variant:
+        if variant not in alternatives:
+            raise ValueError(f"{place} thiếu nền {variant}.")
+        ref = alternatives[variant]
     if ref:
         env["image"] = ref
     return env
@@ -47,29 +51,37 @@ def layout(scene,portrait):
     ids,action,cam = scene["actors"],scene["action"],scene["camera"]
     n = len(ids)
     height,zoom,horizon = CAMERA[cam]
+    moving = action in ("walk","run","chase")
+    # Giữ khoảng nhìn phía trước hành động, quay cận hơn trên khung ngang.
+    height = min(.84,height*(1.05 if portrait else 1.28))
+    if action in ("talk","give","fear","surprise","hug"):
+        height = min(.84,height*1.09)
+    direction = scene.get("state",{}).get(ids[0],{}).get("motion","right")
     if n==1:
-        xs = [.37 if action in ("point","run","walk") else .50]
+        offset = .14 if moving or action=="point" else (.09 if scene.get("prop") else .045)
+        xs = [.5+offset*(1 if direction=="left" else -1)*(.5 if portrait else 1)]
     elif n==2:
-        spread = {"hug":.128,"give":.175,"talk":.21,"chase":.31}.get(action,.24)
+        spread = {"hug":.123,"give":.19,"talk":.221,"chase":.29}.get(action,.24)
         if not portrait:
-            spread *= .72
+            spread = {"give":.14,"hug":.084,"chase":.23}.get(action,.17)
         xs = [.50-spread,.50+spread]
         if cam=="over_shoulder":
             xs = [.23,.69]
     else:
-        xs = [.5,.20,.80]
+        xs = [.5,.17,.83] if portrait else [.50,.231,.769]
     result = {}
     for j,name in enumerate(ids):
-        moving = action in ("walk","run","chase")
-        gaze = "right" if moving or n==1 or xs[j]<.5 else "left"
+        gaze = "right" if n==1 or xs[j]<.5 else "left"
+        if n==1 and cam=="close_up" and not moving:
+            gaze = "front"
         if cam=="over_shoulder" and j==0:
             gaze = "right"
         depth = (-.3 if j==0 else .43) if cam=="over_shoulder" else (.22 if j and n==3 else .0)
         if action=="chase" and j:
             depth = .28
-        active = j==0 or action in ("chase","walk","hug","give","face","celebrate")
-        pose = POSE.get(action,action if action in ("point","hug","sit","run","hide","carry","kneel") else "look")
-        result[name] = dict(x=xs[j],depth=depth,gaze=gaze,motion="right" if moving and active else "still",
+        active = j==0 or action in ("chase","walk","run","celebrate") or (j==1 and action in ("give","hug","face"))
+        pose = POSE.get(action,action)
+        result[name] = dict(x=xs[j],depth=depth,gaze=gaze,motion=direction if moving and active else "still",
                             pose=pose if active else "listen")
     return result,height,zoom,horizon
 
@@ -77,6 +89,16 @@ def layout(scene,portrait):
 def compile_board(board,portrait=False):
     check(board)
     cast,props = board["characters"],board["props"]
+    for key,item in props.items():
+        if item["kind"] not in PROPS["enum"] and not item.get("image"):
+            raise ValueError(f"Đạo cụ tùy chỉnh {key} thiếu image.")
+    for key,loc in board["locations"].items():
+        for name,(x,y) in loc.get("ground_anchors",{}).items():
+            if name not in cast or not .08<=x<=.92 or not .72<=y<=.97:
+                raise ValueError(f"{key} có điểm neo chân không hợp lệ cho {name}.")
+        for x,y,right,bottom in loc.get("forbidden_zones",[]):
+            if x>=right or y>=bottom:
+                raise ValueError(f"{key} có vùng cấm không hợp lệ.")
     scenes,environments,seen,locked = [],{},{},{}
     for name,identity in cast.items():
         if "base" in identity.get("variants",{}):
@@ -112,8 +134,11 @@ def compile_board(board,portrait=False):
             if key in scene:
                 world[key] = scene[key]
         world["view"] = views[place] = scene.get("view",views.get(place,"main"))
-        env = background(board,place,world)
+        variant = scene.get("background_variant")
+        env = background(board,place,world,variant)
         plate_state = world["view"] if env.get("pin_view") else world
+        if variant:
+            plate_state = (plate_state,variant)
         setting = place+"_"+fingerprint(plate_state)[:12]
         environments.setdefault(setting,env)
         require(set(env.get("anchors",{}))<=props.keys(),"Điểm neo cho đạo cụ chưa khai báo.")
@@ -163,6 +188,13 @@ def compile_board(board,portrait=False):
                                                if not j or action in ("hug","celebrate") else state["expression"])
             c.update(state)
             c.update(changes)
+            if name in env.get("ground_anchors",{}):
+                x,y = env["ground_anchors"][name]
+                require("x" not in changes and "depth" not in changes,"Điểm neo chân xung đột với x hoặc depth.")
+                c.update(x=x,ground_y=y,depth=(.886-y)/.135)
+            y = c.get("ground_y",.886-.135*c["depth"])
+            for left,top,right,bottom in env.get("forbidden_zones",[]):
+                require(not (left<=c["x"]<=right and top<=y<=bottom),f"Chân {name} nằm trong vùng cấm.")
             if "animation" in c:
                 require(c["animation"] in identity.get("animations",{}),"Clip chưa khai báo.")
                 c["animation"] = identity["animations"][c["animation"]]
@@ -172,7 +204,7 @@ def compile_board(board,portrait=False):
                 require("animation" in c,"Cần chọn clip để đặt khung animation.")
             if c["motion"]!="still" and "gaze" not in changes:
                 c["gaze"] = c["motion"]
-            c.update(yaw={"left":-29,"right":29,"front":0}[c["gaze"]],scale=identity["scale"])
+            c.update(yaw=changes.get("yaw",{"left":-29,"right":29,"front":0}[c["gaze"]]),scale=identity["scale"])
             if scene["camera"]=="over_shoulder" and not j:
                 c["yaw"] = 142
         held = [v["held"] for v in states.values() if v["held"]]
@@ -192,9 +224,11 @@ def compile_board(board,portrait=False):
                 require(key in world or key=="location",f"Khóa không hợp lệ {key}.")
                 value = place if key=="location" else world[key]
             require(locked.setdefault(key,value)==value,f"Vi phạm khóa {key}.")
+        # Dịch nhẹ điểm nhìn giữa các lần trở lại cùng nền mà không sinh lại ảnh AI.
+        drift = (int(fingerprint(sid)[:4],16)/65535-.5)*.48
         scenes.append(dict(scene,setting=setting,placement=conf,lighting=world["lighting"],world=world.copy(),
                            ground_props=[k for k,v in ground_items.items() if v==place],
-                           prop=prop or "",zoom=zoom,pan=(conf[lead]["x"]-.5)*.8,
+                           prop=prop or "",zoom=zoom,pan=(conf[lead]["x"]-.5)*.8+drift,
                            direction=dict(style=board["style"],height=height,horizon=horizon)))
     return dict(story_version=1,cast=deepcopy(cast),environments=environments,shots=scenes,
                 props={"":dict(kind="none"),**deepcopy(props)})

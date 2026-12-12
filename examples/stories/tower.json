@@ -1,0 +1,473 @@
+{
+  "version": 1,
+  "title": "Tiếng chuông dẫn thuyền",
+  "source": "An và Linh ra bến đón thuyền.\nLinh chỉ về ngọn tháp im lìm.\nAn bảo phải tìm chìa khóa tháp trước khi sương xuống.\nLinh nghe tiếng leng keng dưới cầu.\nDưới tấm ván có một chiếc chìa khóa.\nLinh nhặt chìa khóa lên.\nLinh trao chìa khóa cho An.\nAn giữ chặt chìa khóa đồng.\nHai bạn chạy về phía rừng thông.\nTiếng cành gãy làm Linh giật mình.\nAn nép sau bụi rậm.\nMột cô tiên đang ngồi cạnh ngôi sao rơi.\nLinh tròn mắt kinh ngạc.\nMây nhờ Linh đưa sao về tháp.\nLinh chăm chú nghe.\nLinh nhấc ngôi sao lên.\nÁnh sao soi lối cho Linh.\nMây chỉ lối tắt qua rừng.\nCả ba cùng vượt con dốc.\nAn chạy lên trước mở đường.\nAn quỳ bên ổ khóa thấp.\nAn đặt chìa khóa vào hốc đá.\nLinh trao ngôi sao cho Mây.\nMây nâng ngôi sao trước ngực.\nMây đặt sao bên chân tháp.\nLinh chỉ xuống bến thuyền.\nAn nghe tiếng chuông vọng xa.\nLinh ôm An khi thấy thuyền về bến.\nCả ba reo vui dưới ánh sao.\nBa người bạn ngồi nghe tiếng chuông đêm.",
+  "style": "storybook",
+  "characters": {
+    "an": {
+      "name": "An",
+      "species": "human",
+      "appearance": "Áo choàng #136784",
+      "coat": "#136784",
+      "scarf": "#FFA836",
+      "scale": 1.04,
+      "build": 1,
+      "outfit": "Áo choàng",
+      "rig": "lite-v1"
+    },
+    "linh": {
+      "name": "Linh",
+      "species": "human",
+      "appearance": "Áo choàng #C64444",
+      "coat": "#C64444",
+      "scarf": "#6F336B",
+      "scale": 0.94,
+      "build": 1,
+      "outfit": "Áo choàng",
+      "rig": "lite-v1"
+    },
+    "tien_may": {
+      "name": "Mây",
+      "species": "fantasy",
+      "appearance": "Áo choàng #654B99",
+      "coat": "#654B99",
+      "scarf": "#F8C644",
+      "scale": 0.86,
+      "build": 1,
+      "outfit": "Áo choàng",
+      "rig": "lite-v1"
+    }
+  },
+  "locations": {
+    "pier": {
+      "name": "Bến làng",
+      "prompt": "quiet wooden village pier, distant mountains",
+      "seed": 77,
+      "ground": "deck",
+      "light": "left"
+    },
+    "wood": {
+      "name": "Rừng thông",
+      "prompt": "pine glade beneath the moon",
+      "seed": 154,
+      "ground": "grass",
+      "light": "right"
+    },
+    "gate": {
+      "name": "Cổng tháp",
+      "prompt": "stone courtyard under a tall bell tower",
+      "seed": 231,
+      "ground": "stone",
+      "light": "left"
+    }
+  },
+  "props": {
+    "key": {
+      "name": "Chìa khóa",
+      "kind": "key"
+    },
+    "star": {
+      "name": "Ngôi sao",
+      "kind": "star"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "actors": [
+        "an",
+        "linh"
+      ],
+      "location": "pier",
+      "duration": 3,
+      "action": "walk",
+      "camera": "establishing",
+      "caption": "An và Linh ra bến đón thuyền.",
+      "time": "dusk",
+      "lighting": "warm"
+    },
+    {
+      "id": "s02",
+      "actors": [
+        "linh"
+      ],
+      "location": "pier",
+      "duration": 3,
+      "action": "point",
+      "camera": "medium",
+      "caption": "Linh chỉ về ngọn tháp im lìm."
+    },
+    {
+      "id": "s03",
+      "actors": [
+        "an",
+        "linh"
+      ],
+      "location": "pier",
+      "duration": 3,
+      "action": "talk",
+      "camera": "two_shot",
+      "caption": "An bảo phải tìm chìa khóa tháp trước khi sương xuống."
+    },
+    {
+      "id": "s04",
+      "actors": [
+        "linh"
+      ],
+      "location": "pier",
+      "duration": 3,
+      "action": "listen",
+      "camera": "close_up",
+      "caption": "Linh nghe tiếng leng keng dưới cầu."
+    },
+    {
+      "id": "s05",
+      "actors": [
+        "linh"
+      ],
+      "location": "pier",
+      "duration": 3,
+      "action": "kneel",
+      "camera": "high_angle",
+      "caption": "Dưới tấm ván có một chiếc chìa khóa.",
+      "prop": "key"
+    },
+    {
+      "id": "s06",
+      "actors": [
+        "linh"
+      ],
+      "location": "pier",
+      "duration": 3,
+      "action": "take",
+      "camera": "medium",
+      "caption": "Linh nhặt chìa khóa lên.",
+      "prop": "key"
+    },
+    {
+      "id": "s07",
+      "actors": [
+        "linh",
+        "an"
+      ],
+      "location": "pier",
+      "duration": 3,
+      "action": "give",
+      "camera": "two_shot",
+      "caption": "Linh trao chìa khóa cho An.",
+      "prop": "key"
+    },
+    {
+      "id": "s08",
+      "actors": [
+        "an"
+      ],
+      "location": "pier",
+      "duration": 3,
+      "action": "carry",
+      "camera": "low_angle",
+      "caption": "An giữ chặt chìa khóa đồng.",
+      "prop": "key"
+    },
+    {
+      "id": "s09",
+      "actors": [
+        "an",
+        "linh"
+      ],
+      "location": "pier",
+      "duration": 3,
+      "action": "run",
+      "camera": "action",
+      "caption": "Hai bạn chạy về phía rừng thông."
+    },
+    {
+      "id": "s10",
+      "actors": [
+        "linh",
+        "an"
+      ],
+      "location": "wood",
+      "duration": 3,
+      "action": "fear",
+      "camera": "wide",
+      "caption": "Tiếng cành gãy làm Linh giật mình.",
+      "time": "dusk",
+      "lighting": "cool"
+    },
+    {
+      "id": "s11",
+      "actors": [
+        "an",
+        "linh"
+      ],
+      "location": "wood",
+      "duration": 3,
+      "action": "hide",
+      "camera": "medium",
+      "caption": "An nép sau bụi rậm."
+    },
+    {
+      "id": "s12",
+      "actors": [
+        "tien_may"
+      ],
+      "location": "wood",
+      "duration": 3,
+      "action": "sit",
+      "camera": "establishing",
+      "caption": "Một cô tiên đang ngồi cạnh ngôi sao rơi.",
+      "prop": "star"
+    },
+    {
+      "id": "s13",
+      "actors": [
+        "linh"
+      ],
+      "location": "wood",
+      "duration": 3,
+      "action": "surprise",
+      "camera": "close_up",
+      "caption": "Linh tròn mắt kinh ngạc."
+    },
+    {
+      "id": "s14",
+      "actors": [
+        "tien_may",
+        "linh"
+      ],
+      "location": "wood",
+      "duration": 3,
+      "action": "talk",
+      "camera": "over_shoulder",
+      "caption": "Mây nhờ Linh đưa sao về tháp.",
+      "state": {
+        "tien_may": {
+          "expression": "determined"
+        }
+      }
+    },
+    {
+      "id": "s15",
+      "actors": [
+        "linh",
+        "tien_may"
+      ],
+      "location": "wood",
+      "duration": 3,
+      "action": "listen",
+      "camera": "two_shot",
+      "caption": "Linh chăm chú nghe."
+    },
+    {
+      "id": "s16",
+      "actors": [
+        "linh"
+      ],
+      "location": "wood",
+      "duration": 3,
+      "action": "take",
+      "camera": "medium",
+      "caption": "Linh nhấc ngôi sao lên.",
+      "prop": "star",
+      "state": {
+        "linh": {
+          "expression": "determined"
+        }
+      }
+    },
+    {
+      "id": "s17",
+      "actors": [
+        "linh"
+      ],
+      "location": "wood",
+      "duration": 3,
+      "action": "carry",
+      "camera": "low_angle",
+      "caption": "Ánh sao soi lối cho Linh.",
+      "prop": "star"
+    },
+    {
+      "id": "s18",
+      "actors": [
+        "tien_may"
+      ],
+      "location": "wood",
+      "duration": 3,
+      "action": "point",
+      "camera": "wide",
+      "caption": "Mây chỉ lối tắt qua rừng."
+    },
+    {
+      "id": "s19",
+      "actors": [
+        "an",
+        "linh",
+        "tien_may"
+      ],
+      "location": "wood",
+      "duration": 3,
+      "action": "walk",
+      "camera": "group",
+      "caption": "Cả ba cùng vượt con dốc."
+    },
+    {
+      "id": "s20",
+      "actors": [
+        "an"
+      ],
+      "location": "wood",
+      "duration": 3,
+      "action": "run",
+      "camera": "action",
+      "caption": "An chạy lên trước mở đường.",
+      "state": {
+        "an": {
+          "expression": "determined"
+        }
+      }
+    },
+    {
+      "id": "s21",
+      "actors": [
+        "an"
+      ],
+      "location": "gate",
+      "duration": 3,
+      "action": "kneel",
+      "camera": "high_angle",
+      "caption": "An quỳ bên ổ khóa thấp.",
+      "prop": "key",
+      "time": "night",
+      "lighting": "night",
+      "state": {
+        "an": {
+          "expression": "determined"
+        }
+      }
+    },
+    {
+      "id": "s22",
+      "actors": [
+        "an"
+      ],
+      "location": "gate",
+      "duration": 3,
+      "action": "put",
+      "camera": "medium",
+      "caption": "An đặt chìa khóa vào hốc đá.",
+      "prop": "key"
+    },
+    {
+      "id": "s23",
+      "actors": [
+        "linh",
+        "tien_may"
+      ],
+      "location": "gate",
+      "duration": 3,
+      "action": "give",
+      "camera": "two_shot",
+      "caption": "Linh trao ngôi sao cho Mây.",
+      "prop": "star"
+    },
+    {
+      "id": "s24",
+      "actors": [
+        "tien_may"
+      ],
+      "location": "gate",
+      "duration": 3,
+      "action": "carry",
+      "camera": "close_up",
+      "caption": "Mây nâng ngôi sao trước ngực.",
+      "prop": "star"
+    },
+    {
+      "id": "s25",
+      "actors": [
+        "tien_may"
+      ],
+      "location": "gate",
+      "duration": 3,
+      "action": "put",
+      "camera": "medium",
+      "caption": "Mây đặt sao bên chân tháp.",
+      "prop": "star",
+      "time": "night",
+      "lighting": "warm"
+    },
+    {
+      "id": "s26",
+      "actors": [
+        "linh",
+        "an"
+      ],
+      "location": "gate",
+      "duration": 3,
+      "action": "point",
+      "camera": "over_shoulder",
+      "caption": "Linh chỉ xuống bến thuyền."
+    },
+    {
+      "id": "s27",
+      "actors": [
+        "an"
+      ],
+      "location": "gate",
+      "duration": 3,
+      "action": "listen",
+      "camera": "close_up",
+      "caption": "An nghe tiếng chuông vọng xa.",
+      "state": {
+        "an": {
+          "expression": "happy"
+        }
+      }
+    },
+    {
+      "id": "s28",
+      "actors": [
+        "linh",
+        "an"
+      ],
+      "location": "gate",
+      "duration": 3,
+      "action": "hug",
+      "camera": "two_shot",
+      "caption": "Linh ôm An khi thấy thuyền về bến."
+    },
+    {
+      "id": "s29",
+      "actors": [
+        "tien_may",
+        "linh",
+        "an"
+      ],
+      "location": "gate",
+      "duration": 3,
+      "action": "celebrate",
+      "camera": "group",
+      "caption": "Cả ba reo vui dưới ánh sao."
+    },
+    {
+      "id": "s30",
+      "actors": [
+        "an",
+        "linh",
+        "tien_may"
+      ],
+      "location": "gate",
+      "duration": 3,
+      "action": "sit",
+      "camera": "wide",
+      "caption": "Ba người bạn ngồi nghe tiếng chuông đêm.",
+      "state": {
+        "an": {
+          "expression": "happy"
+        }
+      }
+    }
+  ]
+}

@@ -91,7 +91,7 @@ def slug(text):
 ACTIONS = {"đuổi":"chase","trao":"give","đưa cho":"give","ôm":"hug","chỉ tay":"point","chạy":"run",
            "ngồi":"sit","núp":"hide","trốn":"hide","ngạc nhiên":"surprise","sợ":"fear",
            "reo":"celebrate","vui mừng":"celebrate","nhìn nhau":"face","đi":"walk","nói":"talk",
-           "hỏi":"talk","nhặt":"take","cầm":"carry","đặt":"put","quỳ":"kneel"}
+           "hỏi":"talk","nhặt":"take","cầm":"carry","đặt":"put","quỳ":"kneel","nghe":"listen"}
 PLACES = {"bến cá":("deck","wooden fishing pier"),"đầm lau":("bank","reeds beside a marsh"),
           "sân trường":("stone","schoolyard"),"khu rừng":("grass","forest clearing"),
           "khu vườn":("grass","cottage garden"),"ngôi nhà":("wood","cottage"),
@@ -115,6 +115,7 @@ def draft(text,title="Truyện",srt=False,library=None):
             library[key] = dict(deepcopy(prototypes[kind]),name=name)
     board = dict(version=1,title=title,source=text,style="storybook",characters={},locations={},props={},scenes=[])
     previous,place = [],None
+    warnings = []
     for i,cue in enumerate(cues(text,srt),1):
         line = cue["caption"].casefold()
         def mentions(word):
@@ -123,14 +124,28 @@ def draft(text,title="Truyện",srt=False,library=None):
         mentioned = [key for _,key in names]
         for key in mentioned:
             board["characters"][key] = deepcopy(library[key])
-        actors = (mentioned or previous)[:3]
+        actors = mentioned or previous
+        def warn(message):
+            warnings.append(f"s{i:03} — {message}")
+        if not mentioned:
+            warn("Không nhận diện được nhân vật" + (", dùng vai cảnh trước." if previous else "."))
+        if len(actors)>3:
+            warn("Vượt giới hạn 3 nhân vật. Cần chia cảnh.")
         previous = actors
         for word,(ground,description) in PLACES.items():
             if mentions(word):
                 place = slug(word)
                 board["locations"].setdefault(place,dict(name=word,prompt=description,ground=ground,seed=i*401))
                 break
-        action = next((a for word,a in ACTIONS.items() if mentions(word)),"look")
+        else:
+            warn("Không nhận diện được địa điểm" + (", dùng địa điểm trước." if place else "."))
+        actions = list(dict.fromkeys(a for word,a in ACTIONS.items() if mentions(word)))
+        if len(actions)>1:
+            warn("Có thể xung đột hành động " + ", ".join(actions))
+        unsupported = [word for word in ("bơi","bay","leo","nhảy","múa","hát","chèo","lặn","ngủ") if mentions(word)]
+        if unsupported or not actions:
+            warn("Hành động chưa hỗ trợ hoặc chưa nhận diện " + ", ".join(unsupported or [line]))
+        action = actions[0] if actions else "look"
         camera = ("establishing" if i==1 else "action" if action in ("chase","run")
                   else "group" if len(actors)>2 else "two_shot" if len(actors)==2
                   else "close_up" if action in ("fear","surprise") else "medium")
@@ -140,6 +155,11 @@ def draft(text,title="Truyện",srt=False,library=None):
                 board["props"][kind] = dict(name=word,kind=kind)
                 scene["prop"] = kind
                 break
+        for item in dict.fromkeys(re.findall(r"\b(?:chiếc|cái|nhặt|cầm|trao|mang)\s+(?!(?:chiếc|cái)\b)(\w+)",line)):
+            if not any(k.split()[0]==item for k in ITEMS):
+                warn(f"Chưa có asset cho đạo cụ nghi vấn ‘{item}’.")
+        if action in ("take","put","give","carry") and "prop" not in scene:
+            warn("Thiếu đạo cụ cho hành động.")
         for word,time,light in [("sáng","dawn","warm"),("trưa","day","soft"),("chiều","dusk","warm"),("đêm","night","night")]:
             if mentions(word):
                 scene.update(time=time,lighting=light)
@@ -147,6 +167,8 @@ def draft(text,title="Truyện",srt=False,library=None):
         board["scenes"].append(scene)
     if not board["scenes"]:
         raise ValueError("Truyện trống.")
+    if warnings:
+        board["warnings"] = warnings
     return board
 
 

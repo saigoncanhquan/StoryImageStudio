@@ -1,0 +1,82 @@
+[
+  {
+    "file": "Knight.glb",
+    "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/672074b73ba276876a19e8816ecdc5241817ab47/addons/kaykit_character_pack_adventures/Characters/gltf/Knight.glb",
+    "size": 3659532,
+    "git_blob": "717b56ca2b5ff5392679774725201ba03a3eefab",
+    "license": "CC0-1.0",
+    "animated": true
+  },
+  {
+    "file": "Mage.glb",
+    "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/672074b73ba276876a19e8816ecdc5241817ab47/addons/kaykit_character_pack_adventures/Characters/gltf/Mage.glb",
+    "size": 3589240,
+    "git_blob": "c89f19f6e707f6e07e4632a08876bd6d0172b082",
+    "license": "CC0-1.0",
+    "animated": true
+  },
+  {
+    "file": "Rogue.glb",
+    "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/672074b73ba276876a19e8816ecdc5241817ab47/addons/kaykit_character_pack_adventures/Characters/gltf/Rogue.glb",
+    "size": 3616284,
+    "git_blob": "c8827661105eef7b2bfbef3bc676d41a47625733",
+    "license": "CC0-1.0",
+    "animated": true
+  },
+  {
+    "file": "Fox.glb",
+    "url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/animals_pack/Fox.glb",
+    "size": 590112,
+    "git_blob": "4b9e53701955206f394e3ebfd12831d74e0e3d31",
+    "license": "CC0-1.0",
+    "animated": true
+  },
+  {
+    "file": "Deer.glb",
+    "url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/animals_pack/Deer.glb",
+    "size": 662108,
+    "git_blob": "0c1a5a5d55ec13ca7899dd3a57256724cd9fca4e",
+    "license": "CC0-1.0",
+    "animated": true
+  },
+  {
+    "file": "Husky.glb",
+    "url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/animals_pack/Husky.glb",
+    "size": 577176,
+    "git_blob": "1e93d4432adbc6ba85bca43f0af4771f9c20e821",
+    "license": "CC0-1.0",
+    "animated": true
+  },
+  {
+    "file": "Key1.glb",
+    "url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/rpg_items_pack/Key1.glb",
+    "size": 16980,
+    "git_blob": "1905a2f6321f20d185eb71e532d4f19be8e366c6",
+    "license": "CC0-1.0",
+    "animated": false
+  },
+  {
+    "file": "Book1_Closed.glb",
+    "url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/rpg_items_pack/Book1_Closed.glb",
+    "size": 17416,
+    "git_blob": "175d30d5d5a99e37586de42c4b6f649d8f549a99",
+    "license": "CC0-1.0",
+    "animated": false
+  },
+  {
+    "file": "Crown.glb",
+    "url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/rpg_items_pack/Crown.glb",
+    "size": 33660,
+    "git_blob": "37ef28282d7cf20bb3c065c4c782a736544a0353",
+    "license": "CC0-1.0",
+    "animated": false
+  },
+  {
+    "file": "Chest_Closed.glb",
+    "url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/rpg_items_pack/Chest_Closed.glb",
+    "size": 96748,
+    "git_blob": "544e63ca39289d37837dc4c88f7d716e8386511b",
+    "license": "CC0-1.0",
+    "animated": false
+  }
+]
