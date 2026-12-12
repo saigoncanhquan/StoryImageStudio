@@ -5,7 +5,7 @@ Một source dùng trên Dell và RTX. Phase 4 cung cấp dịch vụ và CLI đ
 1. **POC CPU offline** — kiểm tra CLI, sprite, mã nhân vật ổn định và xuất PNG ngang/dọc trên Dell.
 2. **Đối chứng 3D** — chạy cùng manifest và độ phân giải trên Godot standard, so sánh tổng thời gian, độ nhất quán, bố cục và chi phí thay đạo cụ.
 3. **Nền sinh cục bộ** — đối chiếu SDXS/OpenVINO với decoder gốc và TAESD trên CPU. Trên máy RTX 3060, đối chiếu SDXS với SDXL-Lightning bốn bước. Đo nạp lạnh, nền mới, nền tái dùng và giới hạn bộ nhớ.
-4. **Sản xuất truyện** — nhập TXT, SRT hoặc JSON, nhập kết quả LLM, tách hồ sơ và trạng thái, điều phối ba profile, lưu project và dựng chọn lọc. Bộ nghiệm thu gồm ba truyện, mỗi truyện 30 cảnh ngang và dọc. Tách phép đo 50 prompt SDXS khỏi phép đo dựng truyện dùng lại nền. Duyệt bố cục không chữ và ghi lại cặp gần giống.
+4. **Sản xuất truyện** — nhập TXT, SRT hoặc JSON, nhập kết quả LLM, tách hồ sơ và trạng thái, điều phối ba profile, lưu project và dựng chọn lọc. Bộ nghiệm thu gồm ba truyện, mỗi truyện 30 cảnh ngang và dọc. Tách phép đo 50 prompt SDXS khỏi phép đo dựng truyện dùng lại nền. Duyệt bố cục không chữ và ghi lại cặp gần giống. *(Đã hoàn tất nghiệm thu trên RTX 3060 — xem `benchmarks/phase4-rtx3060.json`; còn kiểm chứng chéo trên Dell và duyệt mù độc lập trước khi mở Phase 5).*
 5. **UI PySide6** — dự kiến dùng dịch vụ Project cho trình biên tập timeline, bảng lỗi continuity, khóa ảnh và duyệt contact sheet. Chạy các thao tác dựng ngoài luồng UI. Không tải model trong quá trình mở project.
 
 ## Việc cần kiểm chứng tiếp

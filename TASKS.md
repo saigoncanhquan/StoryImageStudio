@@ -1,6 +1,6 @@
 # Trạng thái ngày 12/12/2026
 
-## Phase 4 — Dịch vụ sản xuất truyện (Đang nghiệm thu trên RTX 3060)
+## Phase 4 — Dịch vụ sản xuất truyện và nghiệm thu trên RTX 3060 ngày 12/12/2026
 
 - [x] Khởi tạo cơ chế Multi-Agent (`DECISIONS.md`, `HANDOVER.md`) và giữ `AGENTS.md` làm quy tắc chung duy nhất. Sửa lỗi mã hóa tiếng Việt ở dòng 47 trong `DOWNLOADS.json`.
 - [x] Sửa lỗi chất lượng hình ảnh và gia cố Phase 4:
@@ -9,10 +9,28 @@
   - Giới hạn `actors[:3]` cho từng cảnh trong `story_engine/director.py:draft()` (vẫn lưu đủ toàn bộ nhân vật nhắc tới vào `characters`).
   - Nâng cấp `story.py resume` tự tiếp tục nhánh `portrait` nếu còn cảnh ở trạng thái `pending`/`failed`.
 - [x] Bổ sung 3 unit test mới trong `tests/test_story_engine.py`; chạy `python -B -m unittest discover -s tests -v` đạt 20/20 test (`4,354 s`).
-- [ ] Kiểm thử vòng đời CLI `story.py` (`draft`, `prompt`, `library`, `compile`, `validate --repair`, `create`, `render`, `resume`, `lock`, `unlock`, `update`, `regenerate`, `status`) trên project thật.
-- [ ] Nghiệm thu 3 truyện 30 cảnh (`lantern`, `garden`, `letter`) ngang/dọc với profile `QUALITY` (180 PNG Full HD) và kiểm tra contact sheet sau bản sửa.
-- [ ] Nghiệm thu `FAST` (`cartoon` 30 cảnh), `LITE` Hybrid (`low-poly` 30 cảnh), `LITE` Sprite (50 cảnh) và phép đo `sdxs-50` độc lập.
-- [ ] Regression test Phase 1, Phase 2, Phase 3 và Phase 3.1 và tổng hợp `benchmarks/phase4-rtx3060.json`.
+- [x] Kiểm thử vòng đời CLI `story.py` (`draft` TXT/SRT, `prompt`, `library`, `compile`, `validate --repair`, `create`, `render --ids s01 s06 s07`, `resume` tự động cả nhánh ngang và dọc sau gián đoạn, `lock`/`unlock`, chặn `update`/`regenerate` cảnh khóa, `update` chọn lọc chỉ dựng lại `s01`, `regenerate --ids s06`, `status`) tại `runtime-data/phase4-acceptance/lifecycle`: đạt toàn bộ (`near = []`, `s02` portrait `recovered = true`).
+- [x] Nghiệm thu 3 truyện 30 cảnh (`lantern`, `garden`, `letter`) ngang/dọc với profile `QUALITY` (`Hybrid` + `lightning4` + `gl_compatibility`, 180 PNG Full HD) tại `runtime-data/phase4-acceptance/quality`: đạt 6/6 lô (`30/30` unique ở cả 6 lô, 0 lỗi PNG, `warnings = {}`). Kiểm tra 6 contact sheet xác nhận đạo cụ `over_shoulder` (`lantern s19`, `letter s10`, `s17`) đã bị lưng che tự nhiên, tia nước `garden s18` và thay thế hạt thành hoa `s21` hiển thị đúng, `paper-cut` hết viền hộp bìa `diorama`, và `letter` hết trùng `s07`/`s20`. Ghi nhận 1 cặp gần giống `lantern wide` (`s13`/`s16`, `rgb_mae = 2.9599`).
+- [x] Nghiệm thu đa phong cách và câu chuyện dài 30–50 cảnh trên cả 3 profile tại `runtime-data/phase4-acceptance/`: `FAST` `cartoon` 30 cảnh (60 PNG, 30/30 unique), `LITE` Hybrid `low-poly` 30 cảnh (60 PNG, 30/30 unique), `LITE` Sprite 50 cảnh (100 PNG, 50/50 unique) và phép đo độc lập `sdxs-50` trên cache trống (50/50 PNG 512×512 khác nhau, mốc 1 / 5 / 10 / 20 / 50 lần lượt `10,224 / 10,552 / 10,949 / 11,732 / 13,901 s`, đỉnh VRAM PyTorch `1.460,4 MiB`).
+- [x] Regression test Phase 1–3.1: `350/350` PNG khớp từng byte (`phase1_sprite_50`, `phase2_sprite_wide_50`, `phase2_sprite_portrait_50`, `hybrid_offline_gl_50`, `hybrid_offline_forward_50`, `hybrid_sdxs_cuda_50`, `hybrid_lightning4_50`) và `20/20` PNG Godot thuần (`gl_compatibility`, `forward_plus` mỗi loại 10 ảnh) hợp lệ. Toàn bộ số liệu lưu trong [benchmark Phase 4](benchmarks/phase4-rtx3060.json).
+- [ ] Chạy lại bộ Phase 4 trên máy đích Dell OptiPlex 7450 AIO (`LITE` Sprite, Hybrid Compatibility và OpenVINO `sdxs` CPU) và duyệt mù người xem độc lập trước khi mở giai đoạn Phase 5 PySide6.
+
+| Lô nghiệm thu | Profile / Engine | Số cảnh | Tổng (s) | Render (s) | Unique | Cặp gần giống |
+|---|---|---:|---:|---:|---:|---|
+| `lantern` ngang | `QUALITY` (`hybrid` + `lightning4`) | 30 | 68,73 | 43,00 | 30/30 | `s13`/`s16` (`2,9599`) |
+| `lantern` dọc | `QUALITY` (`hybrid` + `lightning4`) | 30 | 65,43 | 40,55 | 30/30 | — |
+| `garden` ngang | `QUALITY` (`hybrid` + `lightning4`) | 30 | 64,81 | 39,28 | 30/30 | — |
+| `garden` dọc | `QUALITY` (`hybrid` + `lightning4`) | 30 | 70,96 | 44,30 | 30/30 | — |
+| `letter` ngang | `QUALITY` (`hybrid` + `lightning4`) | 30 | 75,88 | 50,57 | 30/30 | — |
+| `letter` dọc | `QUALITY` (`hybrid` + `lightning4`) | 30 | 86,59 | 61,97 | 30/30 | — |
+| `cartoon` ngang | `FAST` (`hybrid` + `sdxs-cuda`) | 30 | 46,69 | 21,09 | 30/30 | — |
+| `cartoon` dọc | `FAST` (`hybrid` + `sdxs-cuda`) | 30 | 37,81 | 13,54 | 30/30 | — |
+| `low-poly` ngang | `LITE` (`hybrid` + `offline`) | 30 | 10,60 | 8,35 | 30/30 | — |
+| `low-poly` dọc | `LITE` (`hybrid` + `offline`) | 30 | 11,19 | 9,09 | 30/30 | — |
+| Truyện 50 cảnh ngang | `LITE` (`sprite` + `offline`) | 50 | 8,17 | 4,64 | 50/50 | — |
+| Truyện 50 cảnh dọc | `LITE` (`sprite` + `offline`) | 50 | 9,89 | 6,53 | 50/50 | — |
+
+Điều kiện đo: chạy trên RTX 3060 12 GB, PyTorch `2.8.0+cu128`, Godot `4.8.stable`, mọi lô dùng thư mục mới dưới `runtime-data/phase4-acceptance/` với `0` lỗi PNG và `0` cảnh báo layout (`warnings = {}`). Lưu ý hình ảnh: nhân vật nội bộ vẫn dùng khối hình học cơ bản (chờ rig glTF sản xuất ở giai đoạn nhập tài nguyên), nền sinh theo hướng dọc/ngang có thể khác nhẹ sắc thái hoặc chi tiết phụ khi không khóa cùng tệp `image` tham chiếu.
 
 ## Phase 3.1 — Kiểm chứng sản xuất AI trên RTX 3060
 

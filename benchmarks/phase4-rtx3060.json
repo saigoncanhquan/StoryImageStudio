@@ -1,0 +1,362 @@
+{
+  "phase": 4,
+  "date": "2026-12-12",
+  "machine": {
+    "board": "B760M GAMING PLUS WIFI DDR4",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12400",
+    "ram_bytes": 34186280960,
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "vram_mib": 12288,
+    "driver": "610.88",
+    "cuda_build": "12.8",
+    "pytorch": "2.8.0+cu128",
+    "godot": "4.8.stable.official.6b1d9928d",
+    "os": "Windows-10-10.0.26200-SP0"
+  },
+  "unit_tests": {
+    "total": 20,
+    "passed": 20
+  },
+  "sdxs_50_distinct_prompts": {
+    "prompts": 50,
+    "generated": 50,
+    "unique_cache_png": 50,
+    "background_cache_hits": 0,
+    "initial_cache_count": 0,
+    "to_checkpoint_seconds": {
+      "1": 10.224,
+      "5": 10.552,
+      "10": 10.949,
+      "20": 11.732,
+      "50": 13.901
+    },
+    "ai_inference_seconds": 3.085,
+    "verified_seconds": 14.426,
+    "peak_vram_bytes": 1531313152,
+    "peak_vram_reserved_bytes": 1690304512,
+    "precision": "torch.float16",
+    "final_batch": 2
+  },
+  "quality_stories_30_scenes": [
+    {
+      "story": "lantern",
+      "orientation": "wide",
+      "settings": {
+        "engine": "hybrid",
+        "ai": "lightning4",
+        "renderer": "gl_compatibility"
+      },
+      "frames": 30,
+      "unique_images": 30,
+      "seconds": 68.725,
+      "render_seconds": 42.997,
+      "worker_wall_seconds": 5.167,
+      "ai_inference_seconds": 14.915,
+      "background_cache_hits": 0,
+      "background_cache_requests": 3,
+      "peak_vram_bytes": 10253400576,
+      "sampled_peak_rss_bytes": 3403788288,
+      "near": [
+        {
+          "scenes": [
+            "s13",
+            "s16"
+          ],
+          "rgb_mae": 2.9599
+        }
+      ],
+      "warnings": {},
+      "failure_rate": 0
+    },
+    {
+      "story": "lantern",
+      "orientation": "portrait",
+      "settings": {
+        "engine": "hybrid",
+        "ai": "lightning4",
+        "renderer": "gl_compatibility"
+      },
+      "frames": 30,
+      "unique_images": 30,
+      "seconds": 65.425,
+      "render_seconds": 40.554,
+      "worker_wall_seconds": 4.51,
+      "ai_inference_seconds": 14.163,
+      "background_cache_hits": 0,
+      "background_cache_requests": 3,
+      "peak_vram_bytes": 10252352000,
+      "sampled_peak_rss_bytes": 3416064000,
+      "near": [],
+      "warnings": {},
+      "failure_rate": 0
+    },
+    {
+      "story": "garden",
+      "orientation": "wide",
+      "settings": {
+        "engine": "hybrid",
+        "ai": "lightning4",
+        "renderer": "gl_compatibility"
+      },
+      "frames": 30,
+      "unique_images": 30,
+      "seconds": 64.81,
+      "render_seconds": 39.275,
+      "worker_wall_seconds": 3.978,
+      "ai_inference_seconds": 13.546,
+      "background_cache_hits": 0,
+      "background_cache_requests": 3,
+      "peak_vram_bytes": 10253400576,
+      "sampled_peak_rss_bytes": 3232391168,
+      "near": [],
+      "warnings": {},
+      "failure_rate": 0
+    },
+    {
+      "story": "garden",
+      "orientation": "portrait",
+      "settings": {
+        "engine": "hybrid",
+        "ai": "lightning4",
+        "renderer": "gl_compatibility"
+      },
+      "frames": 30,
+      "unique_images": 30,
+      "seconds": 70.956,
+      "render_seconds": 44.3,
+      "worker_wall_seconds": 4.285,
+      "ai_inference_seconds": 14.281,
+      "background_cache_hits": 0,
+      "background_cache_requests": 3,
+      "peak_vram_bytes": 10252352000,
+      "sampled_peak_rss_bytes": 3337056256,
+      "near": [],
+      "warnings": {},
+      "failure_rate": 0
+    },
+    {
+      "story": "letter",
+      "orientation": "wide",
+      "settings": {
+        "engine": "hybrid",
+        "ai": "lightning4",
+        "renderer": "gl_compatibility"
+      },
+      "frames": 30,
+      "unique_images": 30,
+      "seconds": 75.884,
+      "render_seconds": 50.565,
+      "worker_wall_seconds": 5.011,
+      "ai_inference_seconds": 14.41,
+      "background_cache_hits": 0,
+      "background_cache_requests": 3,
+      "peak_vram_bytes": 10253400576,
+      "sampled_peak_rss_bytes": 3344867328,
+      "near": [],
+      "warnings": {},
+      "failure_rate": 0
+    },
+    {
+      "story": "letter",
+      "orientation": "portrait",
+      "settings": {
+        "engine": "hybrid",
+        "ai": "lightning4",
+        "renderer": "gl_compatibility"
+      },
+      "frames": 30,
+      "unique_images": 30,
+      "seconds": 86.588,
+      "render_seconds": 61.966,
+      "worker_wall_seconds": 4.499,
+      "ai_inference_seconds": 13.535,
+      "background_cache_hits": 0,
+      "background_cache_requests": 3,
+      "peak_vram_bytes": 10252352000,
+      "sampled_peak_rss_bytes": 3203604480,
+      "near": [],
+      "warnings": {},
+      "failure_rate": 0
+    }
+  ],
+  "style_and_profile_stories": {
+    "fast_cartoon": [
+      {
+        "orientation": "wide",
+        "settings": {
+          "engine": "hybrid",
+          "ai": "sdxs-cuda",
+          "renderer": "gl_compatibility"
+        },
+        "frames": 30,
+        "unique_images": 30,
+        "seconds": 46.693,
+        "render_seconds": 21.093,
+        "near": [],
+        "warnings": {},
+        "sheet": "outputs/4252448d6aea/contact.jpg",
+        "ai_cache_hits": 0,
+        "ai_cache_requests": 3
+      },
+      {
+        "orientation": "portrait",
+        "settings": {
+          "engine": "hybrid",
+          "ai": "sdxs-cuda",
+          "renderer": "gl_compatibility"
+        },
+        "frames": 30,
+        "unique_images": 30,
+        "seconds": 37.805,
+        "render_seconds": 13.535,
+        "near": [],
+        "warnings": {},
+        "sheet": "outputs/4b1b7885d1cf/contact.jpg",
+        "ai_cache_hits": 3,
+        "ai_cache_requests": 3
+      }
+    ],
+    "lite_lowpoly": [
+      {
+        "orientation": "wide",
+        "settings": {
+          "engine": "hybrid",
+          "ai": "offline",
+          "renderer": "gl_compatibility"
+        },
+        "frames": 30,
+        "unique_images": 30,
+        "seconds": 10.598,
+        "render_seconds": 8.348,
+        "near": [],
+        "warnings": {},
+        "sheet": "outputs/31fed4a953ae/contact.jpg",
+        "ai_cache_hits": null,
+        "ai_cache_requests": null
+      },
+      {
+        "orientation": "portrait",
+        "settings": {
+          "engine": "hybrid",
+          "ai": "offline",
+          "renderer": "gl_compatibility"
+        },
+        "frames": 30,
+        "unique_images": 30,
+        "seconds": 11.189,
+        "render_seconds": 9.091,
+        "near": [],
+        "warnings": {},
+        "sheet": "outputs/45f49912a236/contact.jpg",
+        "ai_cache_hits": null,
+        "ai_cache_requests": null
+      }
+    ],
+    "lite_50scenes": [
+      {
+        "orientation": "wide",
+        "settings": {
+          "engine": "sprite",
+          "ai": "offline",
+          "renderer": "gl_compatibility"
+        },
+        "frames": 50,
+        "unique_images": 50,
+        "seconds": 8.17,
+        "render_seconds": 4.641,
+        "near": [],
+        "warnings": {},
+        "sheet": "outputs/208b54acbe24/contact.jpg",
+        "ai_cache_hits": null,
+        "ai_cache_requests": null
+      },
+      {
+        "orientation": "portrait",
+        "settings": {
+          "engine": "sprite",
+          "ai": "offline",
+          "renderer": "gl_compatibility"
+        },
+        "frames": 50,
+        "unique_images": 50,
+        "seconds": 9.886,
+        "render_seconds": 6.526,
+        "near": [],
+        "warnings": {},
+        "sheet": "outputs/be6ee0bc14ef/contact.jpg",
+        "ai_cache_hits": null,
+        "ai_cache_requests": null
+      }
+    ]
+  },
+  "cli_lifecycle_and_recovery": {
+    "validate_repair": "3 cảnh, 2 nhân vật, 1 nền.",
+    "selected_render_seconds": 39.127,
+    "resume_wide_seconds": 45.007,
+    "portrait_partial_seconds": 26.257,
+    "resume_portrait_auto_seconds": 38.578,
+    "s02_portrait_recovered": true,
+    "regen_locked_s07_rendered": [],
+    "update_unlocked_s01_rendered": [
+      "s01"
+    ],
+    "regenerate_s06_rendered": [
+      "s06"
+    ],
+    "final_locked": []
+  },
+  "regression": {
+    "phase1_sprite_50": {
+      "matches": 50,
+      "total": 50,
+      "baseline": "runtime-data/phase4/regression/phase1"
+    },
+    "phase2_sprite_wide_50": {
+      "matches": 50,
+      "total": 50,
+      "baseline": "runtime-data/phase3-core/sprite-wide"
+    },
+    "phase2_sprite_portrait_50": {
+      "matches": 50,
+      "total": 50,
+      "baseline": "runtime-data/phase3-core/sprite-portrait"
+    },
+    "godot_gl_compatibility_10": {
+      "frames": 10,
+      "renderer": "gl_compatibility",
+      "unique_images": 10
+    },
+    "godot_forward_plus_10": {
+      "frames": 10,
+      "renderer": "forward_plus",
+      "unique_images": 10
+    },
+    "hybrid_offline_gl_50": {
+      "matches": 50,
+      "total": 50,
+      "baseline": "runtime-data/phase3-core/hybrid-gl_compatibility-wide",
+      "cache_hits": null
+    },
+    "hybrid_offline_forward_50": {
+      "matches": 50,
+      "total": 50,
+      "baseline": "runtime-data/phase3-core/hybrid-forward_plus-wide",
+      "cache_hits": null
+    },
+    "hybrid_sdxs_cuda_50": {
+      "matches": 50,
+      "total": 50,
+      "baseline": "runtime-data/phase31-ai/hybrid-sdxs-cuda-wide-cold",
+      "cache_hits": 10
+    },
+    "hybrid_lightning4_50": {
+      "matches": 50,
+      "total": 50,
+      "baseline": "runtime-data/phase31-ai/hybrid-lightning4-wide-cold",
+      "cache_hits": 10
+    }
+  },
+  "untested_on_target": [
+    "Dell OptiPlex 7450 AIO (Intel HD 630 + OpenVINO sdxs CPU) cho các storyboard Phase 4."
+  ]
+}

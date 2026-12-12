@@ -18,7 +18,7 @@ python story.py unlock $project --ids s07
 python story.py update $project examples/stories/lantern.json
 ```
 
-Mỗi project dùng thư mục mới. `project.json` giữ cả văn bản, storyboard, lựa chọn khi tạo và danh mục ảnh theo chiều. Mỗi lượt thực sự dựng tạo một thư mục `outputs/<id>`. Mở `contact.jpg` ở đó để xem các cảnh hợp lệ theo thứ tự, không caption. `summary.json` ghi cảnh vừa dựng, cảnh sẵn sàng, cặp gần giống và số đo. CLI in đường dẫn bảng ảnh. Ảnh còn thiếu sẽ không có mặt trong bảng.
+Mỗi project dùng thư mục mới. `project.json` giữ cả văn bản, storyboard, lựa chọn khi tạo và danh mục ảnh theo chiều. Mỗi lượt thực sự dựng tạo một thư mục `outputs/<id>`. Mở `contact.jpg` ở đó để xem các cảnh hợp lệ theo thứ tự, không caption. `summary.json` ghi cảnh vừa dựng, cảnh sẵn sàng, cặp gần giống và số đo. CLI in đường dẫn bảng ảnh. Ảnh còn thiếu sẽ không có mặt trong bảng. Lệnh `resume` tự tiếp tục cả nhánh dọc nếu phát hiện lượt dựng `portrait` đang dở (`pending`/`failed`).
 
 | Profile | Chọn tự động | Dùng khi |
 |---|---|---|
@@ -53,7 +53,7 @@ python benchmark_story.py runtime-data/kiem-tra-50
 python benchmark_story.py runtime-data/kiem-tra-truyen --stories QUALITY
 ```
 
-Chọn thư mục mới cho từng phép đo. Lệnh đầu về SDXS chạy 50 prompt phân biệt, giữ nguyên seed và kiểm tra từng PNG cache. Kết quả và các giới hạn khi duyệt hình được ghi trong [TASKS.md](TASKS.md).
+Chọn thư mục mới cho từng phép đo. Lệnh đầu về SDXS chạy 50 prompt phân biệt, giữ nguyên seed và kiểm tra từng PNG cache. Số liệu nghiệm thu Phase 4 trên RTX 3060 nằm trong [benchmark Phase 4](benchmarks/phase4-rtx3060.json). Quy tắc bàn giao và quyết định kiến trúc xem trong [HANDOVER.md](HANDOVER.md) và [DECISIONS.md](DECISIONS.md); kết quả duyệt hình và giới hạn còn lại ghi trong [TASKS.md](TASKS.md).
 
 ## Source và dữ liệu runtime
 
