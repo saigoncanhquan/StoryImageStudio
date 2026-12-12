@@ -16,7 +16,8 @@ PROFILES = {
     "openvino": ("Pillow","numpy","torch","torchvision","transformers","diffusers","openvino","optimum-intel"),
     "lcm-ir": ("Pillow","numpy","torch","transformers","diffusers","openvino"),
     "diffusers": ("Pillow","numpy","torch","transformers","diffusers"),
-    "cuda": ("Pillow","numpy","torch","transformers","diffusers"),
+    "cuda": ("Pillow","numpy","torch","transformers","diffusers","accelerate","safetensors"),
+    "cuda-hardware": ("torch",),
 }
 
 
@@ -26,7 +27,8 @@ def python_executable(env):
 
 def python_candidates(paths):
     candidates = [Path(sys.executable),python_executable(paths.source/".venv"),
-                  python_executable(paths.data/"python/.venv")]
+                  python_executable(paths.data/"python/.venv"),
+                  python_executable(paths.data/"python/cuda/.venv")]
     if sys.prefix != sys.base_prefix:
         candidates.append(Path(getattr(sys,"_base_executable",sys.executable)))
     for variable in ("VIRTUAL_ENV","CONDA_PREFIX"):
@@ -51,11 +53,15 @@ def python_candidates(paths):
     if os.name=="nt":
         uv_root=Path(os.environ.get("UV_PYTHON_INSTALL_DIR",Path.home()/"AppData/Roaming/uv/python"))
         candidates.extend(uv_root.glob("*/python.exe"))
+        candidates.extend((Path.home()/"AppData/Local/Programs/Python").glob("Python*/python.exe"))
         for folder in paths.source.parent.glob("*"):
             for name in ("venv",".venv"):
                 env=folder/name
                 if (env/"pyvenv.cfg").is_file():
                     candidates.append(python_executable(env))
+        for folder in (paths.source.parent/"TempsVenv").glob("*"):
+            if (folder/"pyvenv.cfg").is_file():
+                candidates.append(python_executable(folder))
     override=os.getenv("STORYIMAGESTUDIO_PYTHON")
     if override:
         candidates.insert(0,Path(shutil.which(override) or override).expanduser())
@@ -63,7 +69,7 @@ def python_candidates(paths):
 
 
 def check_python(python, smoke_names, pip_check=True):
-    cmd=[str(python),"-I",str(SOURCE_ROOT/"runtime_probe.py"),*smoke_names]
+    cmd=[str(python),"-I","-B",str(SOURCE_ROOT/"runtime_probe.py"),*smoke_names]
     try:
         result=subprocess.run(cmd,capture_output=True,text=True,encoding="utf-8",errors="replace",timeout=90)
         if result.returncode:
@@ -99,50 +105,51 @@ def runtime_issues(info, profile):
     packages=info["packages"]
     issues=[f"{name}: {packages[name].get('error','thiếu hoặc chưa qua smoke test')}"
             for name in required if packages[name]["status"]!="ok"]
-    if profile=="cuda" and not (packages["torch"].get("details") or {}).get("available"):
+    if profile in {"cuda", "cuda-hardware"} and not (packages["torch"].get("details") or {}).get("available"):
         issues.append("CUDA PyTorch chưa chạy được.")
-    if profile!="core" and not issues:
+    if profile in {"openvino", "lcm-ir", "diffusers"} and not issues:
         check=info.get("pip_check",{})
         if check.get("exit_code")!=0:
             issues.append(check.get("output") or "Chưa xác minh được dependency bằng pip check.")
     return issues
 
 
-def ensure_runtime(paths, profile, entrypoint, args):
-    marker="STORYIMAGESTUDIO_RUNTIME_SELECTED"
+def select_runtime(paths, profile):
     candidates=python_candidates(paths)
     override=os.getenv("STORYIMAGESTUDIO_PYTHON")
     if override:
         candidates=[Path(shutil.which(override) or override).expanduser().absolute()]
-    current=Path(sys.executable).absolute()
+    if os.environ.get("STORYIMAGESTUDIO_RUNTIME_SELECTED"):
+        candidates=[Path(sys.executable).absolute()]
     reports=[]
     for candidate in candidates:
         # Kiểm tra nhanh metadata trước khi import torch và các package native.
         info=check_python(candidate,(),pip_check=False)
         if "error" not in info and all(info["packages"][name]["status"]!="missing" for name in PROFILES[profile]):
-            info=check_python(candidate,PROFILES[profile],pip_check=profile!="core")
+            info=check_python(candidate,PROFILES[profile],pip_check=profile in {"openvino", "lcm-ir", "diffusers"})
         issues=runtime_issues(info,profile)
         if issues:
             reports.append(f"{candidate}: {'; '.join(issues)}")
             continue
-        if candidate==current:
-            return
-        if os.environ.get(marker):
-            raise ValueError("Interpreter đã đổi nhưng runtime vẫn không phù hợp.")
-        env=os.environ.copy()
-        env[marker]="1"
-        print(f"Dùng Python {candidate} cho profile {profile}.",file=sys.stderr,flush=True)
-        raise SystemExit(subprocess.call([str(candidate),str(entrypoint),*args],env=env))
+        return candidate, info
     raise ValueError("Không tìm thấy Python phù hợp cho "+profile+".\n"+"\n".join(reports))
 
 
-def prepare(paths, base=None):
+def ensure_runtime(paths, profile, entrypoint, args):
+    candidate, _ = select_runtime(paths, profile)
+    if candidate != Path(sys.executable).absolute():
+        env = dict(os.environ, STORYIMAGESTUDIO_RUNTIME_SELECTED="1")
+        print(f"Dùng Python {candidate} cho profile {profile}.",file=sys.stderr,flush=True)
+        raise SystemExit(subprocess.call([str(candidate),str(entrypoint),*args],env=env))
+
+
+def prepare(paths, base=None, cuda=False):
     """Tạo môi trường kế thừa package từ đúng Python gốc."""
     selected=Path(base or getattr(sys,"_base_executable",sys.executable)).resolve()
     info=check_python(selected,("Pillow","torch"),pip_check=False)
     if "error" in info or info["is_venv"]:
         raise ValueError("Cần executable của Python gốc, không trỏ vào một venv.")
-    target=paths.ensure("python")/".venv"
+    target=paths.ensure("python/cuda" if cuda else "python")/".venv"
     exe=python_executable(target)
     if target.exists():
         current=check_python(exe,(),pip_check=False)

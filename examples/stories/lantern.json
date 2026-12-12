@@ -1,0 +1,644 @@
+{
+  "version": 1,
+  "title": "Đốm sáng bên đầm lau",
+  "source": "Mi và Bấc chờ Nâu ở bến cá khi chiều xuống.\nMi chỉ về đầm lau vắng.\nBấc bảo Nâu chưa về.\nMi lo trời sắp tối.\nBấc thấy chiếc đèn bão trên cầu.\nBấc nhấc đèn lên.\nBấc đưa đèn cho Mi.\nMi giơ đèn soi đường.\nHai bạn rời bến.\nTrong đầm, Nâu ngồi bên bờ lau.\nNâu núp khi nghe tiếng lá.\nMi và Bấc men theo bờ đất.\nBấc phát hiện chiếc chuông đồng.\nBấc nhặt chuông lên.\nBấc lắc chuông tìm bạn.\nNâu nghe tiếng chuông quen.\nNâu thấy ánh đèn phía xa.\nNâu chạy về phía đốm sáng.\nMi nhận ra Nâu.\nNâu ôm chầm lấy Mi.\nCả ba vui mừng gặp lại nhau.\nBấc chỉ về trạm gác.\nBa bạn theo ánh đèn đi tiếp.\nTrạm gác hiện ra bên bờ.\nMi đặt đèn xuống bậc đá.\nBấc đặt chuông bên cạnh.\nNâu cảm ơn Mi.\nNâu quay sang ôm Bấc.\nMi ngồi nghỉ bên đèn.\nCả ba đã về nhà an toàn.",
+  "style": "3d-cartoon",
+  "characters": {
+    "mi": {
+      "name": "Mi",
+      "species": "rabbit",
+      "appearance": "Thỏ tai dài",
+      "coat": "#FFEDD4",
+      "scarf": "#DC4544",
+      "scale": 0.93,
+      "build": 0.92,
+      "outfit": "Khăn choàng",
+      "rig": "woodland-v1",
+      "variants": {
+        "festival": {
+          "scarf": "#92278F",
+          "outfit": "Khăn hội tím"
+        }
+      }
+    },
+    "bac": {
+      "name": "Bấc",
+      "species": "bear",
+      "appearance": "Gấu tai tròn",
+      "coat": "#B77349",
+      "scarf": "#2B839F",
+      "scale": 1.08,
+      "build": 1.1,
+      "outfit": "Khăn choàng",
+      "rig": "woodland-v1",
+      "variants": {
+        "festival": {
+          "scarf": "#92278F",
+          "outfit": "Khăn hội tím"
+        }
+      }
+    },
+    "nau": {
+      "name": "Nâu",
+      "species": "fox",
+      "appearance": "Cáo tai nhọn",
+      "coat": "#DA6228",
+      "scarf": "#F8BC32",
+      "scale": 1,
+      "build": 1,
+      "outfit": "Khăn choàng",
+      "rig": "woodland-v1",
+      "variants": {
+        "festival": {
+          "scarf": "#92278F",
+          "outfit": "Khăn hội tím"
+        }
+      }
+    }
+  },
+  "locations": {
+    "wharf": {
+      "name": "Bến cá",
+      "prompt": "red boathouse and moored little boats beyond a timber pier",
+      "ground": "deck",
+      "seed": 321,
+      "light": "left"
+    },
+    "marsh": {
+      "name": "Đầm lau",
+      "prompt": "golden reeds behind a sandy footpath next to a tranquil lagoon",
+      "ground": "bank",
+      "seed": 632,
+      "light": "right"
+    },
+    "tower": {
+      "name": "Trạm gác",
+      "prompt": "small white watchtower with a teal door on the shore",
+      "ground": "stone",
+      "seed": 513,
+      "light": "left"
+    }
+  },
+  "props": {
+    "lantern": {
+      "name": "Đèn bão",
+      "kind": "lantern"
+    },
+    "bell": {
+      "name": "Chuông đồng",
+      "kind": "bell"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "caption": "Mi và Bấc chờ Nâu ở bến cá khi chiều xuống.",
+      "actors": [
+        "mi",
+        "bac"
+      ],
+      "location": "wharf",
+      "action": "look",
+      "camera": "establishing",
+      "duration": 3.67,
+      "state": {
+        "mi": {
+          "expression": "neutral"
+        },
+        "bac": {
+          "expression": "neutral"
+        }
+      },
+      "time": "dusk",
+      "lighting": "warm"
+    },
+    {
+      "id": "s02",
+      "caption": "Mi chỉ về đầm lau vắng.",
+      "actors": [
+        "mi"
+      ],
+      "location": "wharf",
+      "action": "point",
+      "camera": "medium",
+      "duration": 2,
+      "state": {
+        "mi": {
+          "expression": "worried"
+        }
+      }
+    },
+    {
+      "id": "s03",
+      "caption": "Bấc bảo Nâu chưa về.",
+      "actors": [
+        "bac",
+        "mi"
+      ],
+      "location": "wharf",
+      "action": "talk",
+      "camera": "two_shot",
+      "duration": 2,
+      "state": {
+        "bac": {
+          "expression": "worried"
+        },
+        "mi": {
+          "expression": "neutral"
+        }
+      }
+    },
+    {
+      "id": "s04",
+      "caption": "Mi lo trời sắp tối.",
+      "actors": [
+        "mi"
+      ],
+      "location": "wharf",
+      "action": "fear",
+      "camera": "close_up",
+      "duration": 2,
+      "state": {
+        "mi": {
+          "expression": "afraid"
+        }
+      }
+    },
+    {
+      "id": "s05",
+      "caption": "Bấc thấy chiếc đèn bão trên cầu.",
+      "actors": [
+        "bac"
+      ],
+      "location": "wharf",
+      "action": "look",
+      "camera": "high_angle",
+      "duration": 2.33,
+      "state": {
+        "bac": {
+          "expression": "determined"
+        }
+      },
+      "prop": "lantern"
+    },
+    {
+      "id": "s06",
+      "caption": "Bấc nhấc đèn lên.",
+      "actors": [
+        "bac"
+      ],
+      "location": "wharf",
+      "action": "take",
+      "camera": "medium",
+      "duration": 2,
+      "state": {
+        "bac": {
+          "expression": "happy"
+        }
+      },
+      "prop": "lantern"
+    },
+    {
+      "id": "s07",
+      "caption": "Bấc đưa đèn cho Mi.",
+      "actors": [
+        "bac",
+        "mi"
+      ],
+      "location": "wharf",
+      "action": "give",
+      "camera": "two_shot",
+      "duration": 2,
+      "state": {
+        "bac": {
+          "expression": "determined"
+        },
+        "mi": {
+          "expression": "neutral"
+        }
+      },
+      "prop": "lantern"
+    },
+    {
+      "id": "s08",
+      "caption": "Mi giơ đèn soi đường.",
+      "actors": [
+        "mi"
+      ],
+      "location": "wharf",
+      "action": "carry",
+      "camera": "low_angle",
+      "duration": 2,
+      "state": {
+        "mi": {
+          "expression": "determined"
+        }
+      }
+    },
+    {
+      "id": "s09",
+      "caption": "Hai bạn rời bến.",
+      "actors": [
+        "mi",
+        "bac"
+      ],
+      "location": "wharf",
+      "action": "walk",
+      "camera": "wide",
+      "duration": 2,
+      "state": {
+        "mi": {
+          "expression": "determined"
+        },
+        "bac": {
+          "expression": "neutral"
+        }
+      }
+    },
+    {
+      "id": "s10",
+      "caption": "Trong đầm, Nâu ngồi bên bờ lau.",
+      "actors": [
+        "nau"
+      ],
+      "location": "marsh",
+      "action": "sit",
+      "camera": "establishing",
+      "duration": 2.33,
+      "state": {
+        "nau": {
+          "expression": "sad"
+        }
+      },
+      "time": "night",
+      "lighting": "night"
+    },
+    {
+      "id": "s11",
+      "caption": "Nâu núp khi nghe tiếng lá.",
+      "actors": [
+        "nau"
+      ],
+      "location": "marsh",
+      "action": "hide",
+      "camera": "close_up",
+      "duration": 2,
+      "state": {
+        "nau": {
+          "expression": "afraid"
+        }
+      }
+    },
+    {
+      "id": "s12",
+      "caption": "Mi và Bấc men theo bờ đất.",
+      "actors": [
+        "mi",
+        "bac"
+      ],
+      "location": "marsh",
+      "action": "walk",
+      "camera": "wide",
+      "duration": 2.33,
+      "state": {
+        "mi": {
+          "expression": "worried"
+        },
+        "bac": {
+          "expression": "neutral"
+        }
+      }
+    },
+    {
+      "id": "s13",
+      "caption": "Bấc phát hiện chiếc chuông đồng.",
+      "actors": [
+        "bac"
+      ],
+      "location": "marsh",
+      "action": "surprise",
+      "camera": "medium",
+      "duration": 2,
+      "state": {
+        "bac": {
+          "expression": "surprised"
+        }
+      },
+      "prop": "bell"
+    },
+    {
+      "id": "s14",
+      "caption": "Bấc nhặt chuông lên.",
+      "actors": [
+        "bac"
+      ],
+      "location": "marsh",
+      "action": "take",
+      "camera": "high_angle",
+      "duration": 2,
+      "state": {
+        "bac": {
+          "expression": "determined"
+        }
+      },
+      "prop": "bell"
+    },
+    {
+      "id": "s15",
+      "caption": "Bấc lắc chuông tìm bạn.",
+      "actors": [
+        "bac"
+      ],
+      "location": "marsh",
+      "action": "carry",
+      "camera": "close_up",
+      "duration": 2,
+      "state": {
+        "bac": {
+          "expression": "determined",
+          "pose": "cheer"
+        }
+      }
+    },
+    {
+      "id": "s16",
+      "caption": "Nâu nghe tiếng chuông quen.",
+      "actors": [
+        "nau"
+      ],
+      "location": "marsh",
+      "action": "surprise",
+      "camera": "medium",
+      "duration": 2,
+      "state": {
+        "nau": {
+          "expression": "surprised"
+        }
+      }
+    },
+    {
+      "id": "s17",
+      "caption": "Nâu thấy ánh đèn phía xa.",
+      "actors": [
+        "nau"
+      ],
+      "location": "marsh",
+      "action": "point",
+      "camera": "low_angle",
+      "duration": 2,
+      "state": {
+        "nau": {
+          "expression": "happy"
+        }
+      }
+    },
+    {
+      "id": "s18",
+      "caption": "Nâu chạy về phía đốm sáng.",
+      "actors": [
+        "nau"
+      ],
+      "location": "marsh",
+      "action": "run",
+      "camera": "action",
+      "duration": 2,
+      "state": {
+        "nau": {
+          "expression": "happy",
+          "motion": "left",
+          "gaze": "left"
+        }
+      }
+    },
+    {
+      "id": "s19",
+      "caption": "Mi nhận ra Nâu.",
+      "actors": [
+        "mi",
+        "nau"
+      ],
+      "location": "marsh",
+      "action": "face",
+      "camera": "over_shoulder",
+      "duration": 2,
+      "state": {
+        "mi": {
+          "expression": "surprised"
+        },
+        "nau": {
+          "expression": "neutral"
+        }
+      }
+    },
+    {
+      "id": "s20",
+      "caption": "Nâu ôm chầm lấy Mi.",
+      "actors": [
+        "nau",
+        "mi"
+      ],
+      "location": "marsh",
+      "action": "hug",
+      "camera": "two_shot",
+      "duration": 2,
+      "state": {
+        "nau": {
+          "expression": "happy"
+        },
+        "mi": {
+          "expression": "happy"
+        }
+      }
+    },
+    {
+      "id": "s21",
+      "caption": "Cả ba vui mừng gặp lại nhau.",
+      "actors": [
+        "mi",
+        "bac",
+        "nau"
+      ],
+      "location": "marsh",
+      "action": "celebrate",
+      "camera": "group",
+      "duration": 2.33,
+      "state": {
+        "mi": {
+          "expression": "happy"
+        },
+        "bac": {
+          "expression": "happy"
+        }
+      }
+    },
+    {
+      "id": "s22",
+      "caption": "Bấc chỉ về trạm gác.",
+      "actors": [
+        "bac"
+      ],
+      "location": "marsh",
+      "action": "point",
+      "camera": "medium",
+      "duration": 2,
+      "state": {
+        "bac": {
+          "expression": "determined"
+        }
+      }
+    },
+    {
+      "id": "s23",
+      "caption": "Ba bạn theo ánh đèn đi tiếp.",
+      "actors": [
+        "mi",
+        "bac",
+        "nau"
+      ],
+      "location": "marsh",
+      "action": "walk",
+      "camera": "wide",
+      "duration": 2.33,
+      "state": {
+        "mi": {
+          "expression": "happy"
+        },
+        "bac": {
+          "expression": "neutral"
+        }
+      }
+    },
+    {
+      "id": "s24",
+      "caption": "Trạm gác hiện ra bên bờ.",
+      "actors": [
+        "mi",
+        "bac",
+        "nau"
+      ],
+      "location": "tower",
+      "action": "look",
+      "camera": "establishing",
+      "duration": 2,
+      "state": {
+        "mi": {
+          "expression": "neutral"
+        },
+        "bac": {
+          "expression": "neutral"
+        }
+      }
+    },
+    {
+      "id": "s25",
+      "caption": "Mi đặt đèn xuống bậc đá.",
+      "actors": [
+        "mi"
+      ],
+      "location": "tower",
+      "action": "put",
+      "camera": "high_angle",
+      "duration": 2,
+      "state": {
+        "mi": {
+          "expression": "happy"
+        }
+      },
+      "prop": "lantern"
+    },
+    {
+      "id": "s26",
+      "caption": "Bấc đặt chuông bên cạnh.",
+      "actors": [
+        "bac"
+      ],
+      "location": "tower",
+      "action": "put",
+      "camera": "medium",
+      "duration": 2,
+      "state": {
+        "bac": {
+          "expression": "happy"
+        }
+      },
+      "prop": "bell"
+    },
+    {
+      "id": "s27",
+      "caption": "Nâu cảm ơn Mi.",
+      "actors": [
+        "nau",
+        "mi"
+      ],
+      "location": "tower",
+      "action": "talk",
+      "camera": "over_shoulder",
+      "duration": 2,
+      "state": {
+        "nau": {
+          "expression": "happy"
+        },
+        "mi": {
+          "expression": "neutral"
+        }
+      }
+    },
+    {
+      "id": "s28",
+      "caption": "Nâu quay sang ôm Bấc.",
+      "actors": [
+        "nau",
+        "bac"
+      ],
+      "location": "tower",
+      "action": "hug",
+      "camera": "two_shot",
+      "duration": 2,
+      "state": {
+        "nau": {
+          "expression": "happy"
+        },
+        "bac": {
+          "expression": "happy"
+        }
+      }
+    },
+    {
+      "id": "s29",
+      "caption": "Mi ngồi nghỉ bên đèn.",
+      "actors": [
+        "mi"
+      ],
+      "location": "tower",
+      "action": "sit",
+      "camera": "close_up",
+      "duration": 2,
+      "state": {
+        "mi": {
+          "expression": "happy"
+        }
+      }
+    },
+    {
+      "id": "s30",
+      "caption": "Cả ba đã về nhà an toàn.",
+      "actors": [
+        "nau",
+        "mi",
+        "bac"
+      ],
+      "location": "tower",
+      "action": "celebrate",
+      "camera": "group",
+      "duration": 2.33,
+      "state": {
+        "nau": {
+          "expression": "happy"
+        },
+        "mi": {
+          "expression": "happy"
+        }
+      }
+    }
+  ]
+}

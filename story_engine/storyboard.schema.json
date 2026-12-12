@@ -1,0 +1,585 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "integer",
+      "enum": [
+        1
+      ]
+    },
+    "title": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "source": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "style": {
+      "type": "string",
+      "enum": [
+        "storybook",
+        "cartoon",
+        "paper-cut",
+        "3d-cartoon",
+        "low-poly"
+      ]
+    },
+    "characters": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "species": {
+            "type": "string",
+            "enum": [
+              "fox",
+              "bear",
+              "rabbit"
+            ]
+          },
+          "appearance": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "coat": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "scarf": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "outfit": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "scale": {
+            "type": "number",
+            "minimum": 0.75,
+            "maximum": 1.2
+          },
+          "build": {
+            "type": "number",
+            "minimum": 0.8,
+            "maximum": 1.2
+          },
+          "rig": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "model": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "model_scale": {
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 100
+          },
+          "model_yaw": {
+            "type": "number",
+            "minimum": -360,
+            "maximum": 360
+          },
+          "sprites": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "animations": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+            },
+            "additionalProperties": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minProperties": 0
+          },
+          "attachments": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+            },
+            "additionalProperties": {
+              "type": "string",
+              "enum": [
+                "head",
+                "belt"
+              ]
+            },
+            "minProperties": 0
+          },
+          "variants": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "scarf": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "coat": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "outfit": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "model": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "sprites": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            },
+            "minProperties": 0
+          }
+        },
+        "required": [
+          "name",
+          "species",
+          "appearance",
+          "coat",
+          "scarf",
+          "outfit",
+          "scale",
+          "build",
+          "rig"
+        ],
+        "additionalProperties": false
+      },
+      "minProperties": 1
+    },
+    "locations": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "prompt": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "seed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "ground": {
+            "type": "string",
+            "enum": [
+              "deck",
+              "bank",
+              "grass",
+              "stone",
+              "wood",
+              "natural"
+            ]
+          },
+          "horizon": {
+            "type": "number",
+            "minimum": 0.3,
+            "maximum": 0.62
+          },
+          "light": {
+            "type": "string",
+            "enum": [
+              "left",
+              "right"
+            ]
+          },
+          "image": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "foreground": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "views": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+            },
+            "additionalProperties": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minProperties": 0
+          },
+          "references": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+            },
+            "additionalProperties": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minProperties": 0
+          },
+          "pin_view": {
+            "type": "boolean"
+          },
+          "anchors": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+            },
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0.08,
+              "maximum": 0.92
+            },
+            "minProperties": 0
+          },
+          "obstacles": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "minItems": 4,
+              "maxItems": 4,
+              "uniqueItems": false
+            },
+            "minItems": 0,
+            "maxItems": 999,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "name",
+          "prompt",
+          "seed",
+          "ground"
+        ],
+        "additionalProperties": false
+      },
+      "minProperties": 1
+    },
+    "props": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "kite",
+              "lantern",
+              "basket",
+              "seed",
+              "flower",
+              "key",
+              "map",
+              "apple",
+              "letter",
+              "watering_can",
+              "bell",
+              "star"
+            ]
+          },
+          "image": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "name",
+          "kind"
+        ],
+        "additionalProperties": false
+      },
+      "minProperties": 0
+    },
+    "locks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "maxItems": 999,
+      "uniqueItems": true
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "caption": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "location": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "actors": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+            },
+            "minItems": 1,
+            "maxItems": 3,
+            "uniqueItems": true
+          },
+          "duration": {
+            "type": "number",
+            "minimum": 0.001,
+            "maximum": 86400
+          },
+          "start": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000000.0
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "look",
+              "talk",
+              "face",
+              "chase",
+              "give",
+              "point",
+              "hug",
+              "walk",
+              "sit",
+              "run",
+              "hide",
+              "surprise",
+              "fear",
+              "celebrate",
+              "take",
+              "carry",
+              "put",
+              "kneel"
+            ]
+          },
+          "camera": {
+            "type": "string",
+            "enum": [
+              "establishing",
+              "wide",
+              "medium",
+              "close_up",
+              "over_shoulder",
+              "low_angle",
+              "high_angle",
+              "two_shot",
+              "group",
+              "action"
+            ]
+          },
+          "time": {
+            "type": "string",
+            "enum": [
+              "dawn",
+              "day",
+              "dusk",
+              "night"
+            ]
+          },
+          "lighting": {
+            "type": "string",
+            "enum": [
+              "warm",
+              "soft",
+              "cool",
+              "night"
+            ]
+          },
+          "weather": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "view": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "state": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "pose": {
+                  "type": "string",
+                  "enum": [
+                    "look",
+                    "step",
+                    "run",
+                    "carry",
+                    "reach",
+                    "point",
+                    "hug",
+                    "sit",
+                    "hide",
+                    "cheer",
+                    "listen",
+                    "kneel"
+                  ]
+                },
+                "expression": {
+                  "type": "string",
+                  "enum": [
+                    "neutral",
+                    "happy",
+                    "worried",
+                    "afraid",
+                    "surprised",
+                    "sad",
+                    "determined"
+                  ]
+                },
+                "variant": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                },
+                "held": {
+                  "type": "string"
+                },
+                "x": {
+                  "type": "number",
+                  "minimum": 0.08,
+                  "maximum": 0.92
+                },
+                "depth": {
+                  "type": "number",
+                  "minimum": -0.4,
+                  "maximum": 0.7
+                },
+                "gaze": {
+                  "type": "string",
+                  "enum": [
+                    "left",
+                    "right",
+                    "front"
+                  ]
+                },
+                "motion": {
+                  "type": "string",
+                  "enum": [
+                    "left",
+                    "right",
+                    "still"
+                  ]
+                },
+                "animation": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                },
+                "animation_frame": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            },
+            "minProperties": 0
+          },
+          "prop": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "replaces": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "water_target": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "transition": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "caption",
+          "location",
+          "actors",
+          "duration",
+          "action",
+          "camera"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 999,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "version",
+    "title",
+    "source",
+    "style",
+    "characters",
+    "locations",
+    "props",
+    "scenes"
+  ],
+  "additionalProperties": false
+}

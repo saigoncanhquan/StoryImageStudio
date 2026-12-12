@@ -1,0 +1,2098 @@
+{
+  "conditions": {
+    "device": "RTX 3060 12 GiB, driver 610.88 trên Windows WDDM",
+    "runtime": "Python 3.11.7, torch 2.8.0+cu128, diffusers 0.43.0, transformers 5.23.0",
+    "source": "examples/production.json, 50 cảnh theo thứ tự gốc",
+    "background_dataset": "10 prompt gốc theo thứ tự xuất hiện, 5 seed theo prompt; seed = seed gốc + 10007 * lượt",
+    "background_milestones": "Từ đầu xử lý nền, gồm hash snapshot, import, nạp model, suy luận và ghi cache PNG. Lượt ấm dùng tiến trình mới.",
+    "background_resolution": "SDXS 512x512 một bước, Lightning 1024x1024 bốn bước, CFG 0 cho cả hai",
+    "hybrid": "Compatibility, match-light, 10 nền dùng lại theo bối cảnh, cache riêng cho mỗi tỷ lệ và backend",
+    "peak_vram": "NVIDIA SMI lấy mẫu toàn card mỗi 200 ms. Bộ nhớ PyTorch reserved có thể gồm vùng được Windows đưa sang RAM chia sẻ.",
+    "vae_tiles": "Ngưỡng mặc định của VAE SDXL là 1024 pixel, nên lô vuông chuẩn không cắt tile khi đúng 1024; cạnh dài 1344 có thể kích hoạt tile."
+  },
+  "verified_models": {
+    "sdxs": {
+      "files": 13,
+      "bytes": 2685733471
+    },
+    "sdxl": {
+      "files": 17,
+      "bytes": 1806037776
+    },
+    "lightning": {
+      "files": 1,
+      "bytes": 5135149736
+    }
+  },
+  "prompt_set": [
+    {
+      "prompt": "storybook paper-cut landscape of a fishing wharf with moored boats, soft coastal daylight, layered scenery, empty of people, no text",
+      "seed": 410,
+      "caption": "Bến cá · seed 410"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a seaside market with canvas stalls, soft coastal daylight, layered scenery, empty of people, no text",
+      "seed": 411,
+      "caption": "Chợ vịnh · seed 411"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a reedy tidal marsh, soft coastal daylight, layered scenery, empty of people, no text",
+      "seed": 412,
+      "caption": "Đầm lau · seed 412"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of an old stone bridge, soft coastal daylight, layered scenery, empty of people, no text",
+      "seed": 413,
+      "caption": "Cầu đá · seed 413"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a plum orchard, soft coastal daylight, layered scenery, empty of people, no text",
+      "seed": 414,
+      "caption": "Vườn mận · seed 414"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a coastal rock tunnel, moonlight, layered scenery, empty of people, no text",
+      "seed": 415,
+      "caption": "Hầm vách đá · seed 415"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a windy cliff overlooking a bay, soft coastal daylight, layered scenery, empty of people, no text",
+      "seed": 416,
+      "caption": "Vách gió · seed 416"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of the foot of a lighthouse, moonlight, layered scenery, empty of people, no text",
+      "seed": 417,
+      "caption": "Chân hải đăng · seed 417"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a lighthouse lantern room, moonlight, layered scenery, empty of people, no text",
+      "seed": 418,
+      "caption": "Phòng đèn · seed 418"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a beach at low tide, soft coastal daylight, layered scenery, empty of people, no text",
+      "seed": 419,
+      "caption": "Bãi triều · seed 419"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a fishing wharf with moored boats, soft coastal daylight, layered scenery, empty of people, no text",
+      "seed": 10417,
+      "caption": "Bến cá · seed 10417"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a seaside market with canvas stalls, soft coastal daylight, layered scenery, empty of people, no text",
+      "seed": 10418,
+      "caption": "Chợ vịnh · seed 10418"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a reedy tidal marsh, soft coastal daylight, layered scenery, empty of people, no text",
+      "seed": 10419,
+      "caption": "Đầm lau · seed 10419"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of an old stone bridge, soft coastal daylight, layered scenery, empty of people, no text",
+      "seed": 10420,
+      "caption": "Cầu đá · seed 10420"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a plum orchard, soft coastal daylight, layered scenery, empty of people, no text",
+      "seed": 10421,
+      "caption": "Vườn mận · seed 10421"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a coastal rock tunnel, moonlight, layered scenery, empty of people, no text",
+      "seed": 10422,
+      "caption": "Hầm vách đá · seed 10422"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a windy cliff overlooking a bay, soft coastal daylight, layered scenery, empty of people, no text",
+      "seed": 10423,
+      "caption": "Vách gió · seed 10423"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of the foot of a lighthouse, moonlight, layered scenery, empty of people, no text",
+      "seed": 10424,
+      "caption": "Chân hải đăng · seed 10424"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a lighthouse lantern room, moonlight, layered scenery, empty of people, no text",
+      "seed": 10425,
+      "caption": "Phòng đèn · seed 10425"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a beach at low tide, soft coastal daylight, layered scenery, empty of people, no text",
+      "seed": 10426,
+      "caption": "Bãi triều · seed 10426"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a fishing wharf with moored boats, soft coastal daylight, layered scenery, empty of people, no text",
+      "seed": 20424,
+      "caption": "Bến cá · seed 20424"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a seaside market with canvas stalls, soft coastal daylight, layered scenery, empty of people, no text",
+      "seed": 20425,
+      "caption": "Chợ vịnh · seed 20425"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a reedy tidal marsh, soft coastal daylight, layered scenery, empty of people, no text",
+      "seed": 20426,
+      "caption": "Đầm lau · seed 20426"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of an old stone bridge, soft coastal daylight, layered scenery, empty of people, no text",
+      "seed": 20427,
+      "caption": "Cầu đá · seed 20427"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a plum orchard, soft coastal daylight, layered scenery, empty of people, no text",
+      "seed": 20428,
+      "caption": "Vườn mận · seed 20428"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a coastal rock tunnel, moonlight, layered scenery, empty of people, no text",
+      "seed": 20429,
+      "caption": "Hầm vách đá · seed 20429"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a windy cliff overlooking a bay, soft coastal daylight, layered scenery, empty of people, no text",
+      "seed": 20430,
+      "caption": "Vách gió · seed 20430"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of the foot of a lighthouse, moonlight, layered scenery, empty of people, no text",
+      "seed": 20431,
+      "caption": "Chân hải đăng · seed 20431"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a lighthouse lantern room, moonlight, layered scenery, empty of people, no text",
+      "seed": 20432,
+      "caption": "Phòng đèn · seed 20432"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a beach at low tide, soft coastal daylight, layered scenery, empty of people, no text",
+      "seed": 20433,
+      "caption": "Bãi triều · seed 20433"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a fishing wharf with moored boats, soft coastal daylight, layered scenery, empty of people, no text",
+      "seed": 30431,
+      "caption": "Bến cá · seed 30431"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a seaside market with canvas stalls, soft coastal daylight, layered scenery, empty of people, no text",
+      "seed": 30432,
+      "caption": "Chợ vịnh · seed 30432"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a reedy tidal marsh, soft coastal daylight, layered scenery, empty of people, no text",
+      "seed": 30433,
+      "caption": "Đầm lau · seed 30433"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of an old stone bridge, soft coastal daylight, layered scenery, empty of people, no text",
+      "seed": 30434,
+      "caption": "Cầu đá · seed 30434"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a plum orchard, soft coastal daylight, layered scenery, empty of people, no text",
+      "seed": 30435,
+      "caption": "Vườn mận · seed 30435"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a coastal rock tunnel, moonlight, layered scenery, empty of people, no text",
+      "seed": 30436,
+      "caption": "Hầm vách đá · seed 30436"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a windy cliff overlooking a bay, soft coastal daylight, layered scenery, empty of people, no text",
+      "seed": 30437,
+      "caption": "Vách gió · seed 30437"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of the foot of a lighthouse, moonlight, layered scenery, empty of people, no text",
+      "seed": 30438,
+      "caption": "Chân hải đăng · seed 30438"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a lighthouse lantern room, moonlight, layered scenery, empty of people, no text",
+      "seed": 30439,
+      "caption": "Phòng đèn · seed 30439"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a beach at low tide, soft coastal daylight, layered scenery, empty of people, no text",
+      "seed": 30440,
+      "caption": "Bãi triều · seed 30440"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a fishing wharf with moored boats, soft coastal daylight, layered scenery, empty of people, no text",
+      "seed": 40438,
+      "caption": "Bến cá · seed 40438"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a seaside market with canvas stalls, soft coastal daylight, layered scenery, empty of people, no text",
+      "seed": 40439,
+      "caption": "Chợ vịnh · seed 40439"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a reedy tidal marsh, soft coastal daylight, layered scenery, empty of people, no text",
+      "seed": 40440,
+      "caption": "Đầm lau · seed 40440"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of an old stone bridge, soft coastal daylight, layered scenery, empty of people, no text",
+      "seed": 40441,
+      "caption": "Cầu đá · seed 40441"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a plum orchard, soft coastal daylight, layered scenery, empty of people, no text",
+      "seed": 40442,
+      "caption": "Vườn mận · seed 40442"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a coastal rock tunnel, moonlight, layered scenery, empty of people, no text",
+      "seed": 40443,
+      "caption": "Hầm vách đá · seed 40443"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a windy cliff overlooking a bay, soft coastal daylight, layered scenery, empty of people, no text",
+      "seed": 40444,
+      "caption": "Vách gió · seed 40444"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of the foot of a lighthouse, moonlight, layered scenery, empty of people, no text",
+      "seed": 40445,
+      "caption": "Chân hải đăng · seed 40445"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a lighthouse lantern room, moonlight, layered scenery, empty of people, no text",
+      "seed": 40446,
+      "caption": "Phòng đèn · seed 40446"
+    },
+    {
+      "prompt": "storybook paper-cut landscape of a beach at low tide, soft coastal daylight, layered scenery, empty of people, no text",
+      "seed": 40447,
+      "caption": "Bãi triều · seed 40447"
+    }
+  ],
+  "art_direction_prompts": {
+    "wharf": "Full-bleed paper-cut storybook background, simple silhouettes, muted coastal colors. A broad empty wooden pier deck stretches across the entire foreground, level dry planks in the bottom half. Quiet fishing boats and harbor houses beyond the deck, soft coastal daylight.",
+    "market": "Full-bleed paper-cut storybook background, simple silhouettes, muted coastal colors. An empty broad cobbled lane opens across the foreground, dry large pale stones. Closed canvas market stalls line the edges of the lane and recede into the distance, warm morning daylight.",
+    "marsh": "Full-bleed paper-cut storybook background, simple silhouettes, muted coastal colors. A broad dry grassy embankment stretches across the entire foreground. Tawny reeds, a narrow distant tidal channel and layered hills beyond the bank, soft coastal daylight.",
+    "bridge": "Full-bleed paper-cut storybook background, simple silhouettes, muted coastal colors. The wide flat stone-paved deck of an old bridge fills the lower half and leads away. Low stone parapets at both sides enclose the path, a coastal valley beyond in soft daylight.",
+    "orchard": "Full-bleed paper-cut storybook background, simple silhouettes, muted coastal colors. A broad open lane of dry ochre earth extends across the foreground between rows of plum trees in bloom. Distant layered hills, warm morning light.",
+    "tunnel": "Full-bleed paper-cut storybook background, simple silhouettes, muted coastal colors. Inside a dry coastal rock tunnel, an empty flat stone floor stretches across the entire foreground. A clear walking route leads to a small moonlit exit; cool shadows and dry rock walls.",
+    "cliff": "Full-bleed paper-cut storybook background, simple silhouettes, muted coastal colors. A broad flat dry grassy headland stretches across the foreground. The cliff edge and distant sea sit beyond the grass in the background; cool windy daylight.",
+    "tower": "Full-bleed paper-cut storybook background, simple silhouettes, muted coastal colors. A broad empty cobblestone courtyard extends across the entire foreground at the foot of a lighthouse; the tower behind the court, cool moonlight and indigo shadows.",
+    "lantern_room": "Full-bleed paper-cut storybook background. View from inside a round stone lantern room, with an open level flagstone floor spanning the foreground, a large brass Fresnel lens on a low pedestal at the rear, cool night windows.",
+    "return": "Full-bleed paper-cut storybook background, simple silhouettes, muted coastal colors. A broad flat dry sandbank forms the entire foreground. Gentle low tide and thin surf beyond the bank, warm dawn and distant coastal hills."
+  },
+  "benchmark": {
+    "story": "examples/production.json",
+    "runs": [
+      {
+        "label": "sdxs-cuda-square-cold",
+        "exit_code": 0,
+        "process_wall_seconds": 33.513337199998205,
+        "process_peak_rss_bytes": 3069083648,
+        "adapter_vram_mib_200ms": {
+          "0": {
+            "first_mib": 538,
+            "peak_mib": 2265,
+            "samples": 163
+          }
+        },
+        "model_loading_seconds": 3.2020527999993647,
+        "runtime_import_seconds": 6.049615100000665,
+        "peak_vram_bytes": 1531313152,
+        "device": {
+          "index": 0,
+          "name": "NVIDIA GeForce RTX 3060",
+          "vram_bytes": 12884377600,
+          "capability": [
+            8,
+            6
+          ],
+          "fp16": true
+        },
+        "precision": "torch.float16",
+        "cpu_offload": false,
+        "oom_retries": 0,
+        "initial_batch": 2,
+        "final_batch": 2,
+        "initial_free_vram_bytes": 11739856896,
+        "vae_tiling": false,
+        "steps": 1,
+        "scheduler": "PNDMScheduler",
+        "peak_vram_reserved_bytes": 1690304512,
+        "ai_profile": "sdxs-cuda",
+        "native_size": [
+          512,
+          512
+        ],
+        "ai_stages": [
+          {
+            "images": 1,
+            "inference_seconds": 0.49023939999824506,
+            "png_seconds": 0.04605499999888707
+          },
+          {
+            "images": 2,
+            "inference_seconds": 0.19927820000157226,
+            "png_seconds": 0.03859390000070562
+          },
+          {
+            "images": 2,
+            "inference_seconds": 0.12697990000015125,
+            "png_seconds": 0.050549399998999434
+          },
+          {
+            "images": 2,
+            "inference_seconds": 0.1257132000027923,
+            "png_seconds": 0.038125199997011805
+          },
+          {
+            "images": 2,
+            "inference_seconds": 0.12692199999946752,
+            "png_seconds": 0.04176290000032168
+          },
+          {
+            "images": 1,
+            "inference_seconds": 0.07225650000327732,
+            "png_seconds": 0.023180699998192722
+          },
+          {
+            "images": 2,
+            "inference_seconds": 0.12281400000210851,
+            "png_seconds": 0.04141650000019581
+          },
+          {
+            "images": 2,
+            "inference_seconds": 0.1326087000015832,
+            "png_seconds": 0.04695809999975609
+          },
+          {
+            "images": 2,
+            "inference_seconds": 0.1426145000004908,
+            "png_seconds": 0.04021369999827584
+          },
+          {
+            "images": 2,
+            "inference_seconds": 0.13035129999843775,
+            "png_seconds": 0.03182370000286028
+          },
+          {
+            "images": 2,
+            "inference_seconds": 0.11722309999822755,
+            "png_seconds": 0.03883750000022701
+          },
+          {
+            "images": 2,
+            "inference_seconds": 0.1184190000021772,
+            "png_seconds": 0.0372693999997864
+          },
+          {
+            "images": 2,
+            "inference_seconds": 0.12127529999997932,
+            "png_seconds": 0.03400849999889033
+          },
+          {
+            "images": 2,
+            "inference_seconds": 0.11938359999840031,
+            "png_seconds": 0.0413624000029813
+          },
+          {
+            "images": 2,
+            "inference_seconds": 0.12178549999953248,
+            "png_seconds": 0.03544809999948484
+          },
+          {
+            "images": 2,
+            "inference_seconds": 0.13333280000006198,
+            "png_seconds": 0.03560270000161836
+          },
+          {
+            "images": 2,
+            "inference_seconds": 0.12318919999961508,
+            "png_seconds": 0.04463209999812534
+          },
+          {
+            "images": 2,
+            "inference_seconds": 0.1179221000020334,
+            "png_seconds": 0.03542929999821354
+          },
+          {
+            "images": 2,
+            "inference_seconds": 0.11897630000021309,
+            "png_seconds": 0.04191739999805577
+          },
+          {
+            "images": 2,
+            "inference_seconds": 0.11796679999679327,
+            "png_seconds": 0.033726399997249246
+          },
+          {
+            "images": 2,
+            "inference_seconds": 0.11987679999947431,
+            "png_seconds": 0.03241179999895394
+          },
+          {
+            "images": 2,
+            "inference_seconds": 0.11213900000075228,
+            "png_seconds": 0.04837330000009388
+          },
+          {
+            "images": 2,
+            "inference_seconds": 0.11463350000121864,
+            "png_seconds": 0.033890599999722326
+          },
+          {
+            "images": 2,
+            "inference_seconds": 0.12240680000104476,
+            "png_seconds": 0.033510600002045976
+          },
+          {
+            "images": 2,
+            "inference_seconds": 0.11208819999956177,
+            "png_seconds": 0.03373749999809661
+          },
+          {
+            "images": 2,
+            "inference_seconds": 0.12547389999963343,
+            "png_seconds": 0.03012020000096527
+          }
+        ],
+        "model_fingerprint_seconds": 2.395329299997684,
+        "ai_upscale_seconds": 2.3000029614195228e-06,
+        "background_cache_hits": 0,
+        "background_cache_requests": 50,
+        "ai_inference_seconds": 3.585869600006845,
+        "first_inference_seconds": 0.49023939999824506,
+        "warm_inference_seconds": 3.0956302000086,
+        "to_checkpoint_seconds": {
+          "1": 12.189289799996914,
+          "5": 12.604931300000317,
+          "10": 13.033512099998916,
+          "20": 13.87874229999943,
+          "50": 16.230121399999916
+        },
+        "png_output_seconds": 0.8969668000136153,
+        "wall_seconds": 17.622716000001674,
+        "failure_rate": 0,
+        "unique_images": 50,
+        "sampled_peak_rss_bytes": 2851647488,
+        "directory": "sdxs-cuda-square-cold"
+      },
+      {
+        "label": "sdxs-cuda-square-warm",
+        "exit_code": 0,
+        "process_wall_seconds": 19.257952999996633,
+        "process_peak_rss_bytes": 1221672960,
+        "adapter_vram_mib_200ms": {
+          "0": {
+            "first_mib": 525,
+            "peak_mib": 689,
+            "samples": 94
+          }
+        },
+        "model_loading_seconds": 0,
+        "runtime_import_seconds": 0,
+        "peak_vram_bytes": null,
+        "ai_profile": "sdxs-cuda",
+        "native_size": [
+          512,
+          512
+        ],
+        "ai_stages": [],
+        "model_fingerprint_seconds": 2.444843299999775,
+        "ai_upscale_seconds": 2.999986463692039e-07,
+        "background_cache_hits": 50,
+        "background_cache_requests": 50,
+        "ai_inference_seconds": 0,
+        "first_inference_seconds": null,
+        "warm_inference_seconds": 0,
+        "to_checkpoint_seconds": {
+          "1": 2.4653137999994215,
+          "5": 2.492525999998179,
+          "10": 2.5222232999985863,
+          "20": 2.592037499998696,
+          "50": 2.789742599998135
+        },
+        "png_output_seconds": 0.9231232999954955,
+        "wall_seconds": 4.080221899999742,
+        "failure_rate": 0,
+        "unique_images": 50,
+        "sampled_peak_rss_bytes": 85606400,
+        "directory": "sdxs-cuda-square-warm"
+      },
+      {
+        "label": "hybrid-sdxs-cuda-wide-cold",
+        "exit_code": 0,
+        "process_wall_seconds": 46.27838049999991,
+        "process_peak_rss_bytes": 3129737216,
+        "adapter_vram_mib_200ms": {
+          "0": {
+            "first_mib": 537,
+            "peak_mib": 2282,
+            "samples": 224
+          }
+        },
+        "engine": "hybrid",
+        "frames": 50,
+        "size": [
+          1920,
+          1080
+        ],
+        "render_seconds": 25.542,
+        "seconds_per_frame": 0.5108,
+        "unique_images": 50,
+        "cached": false,
+        "plates": null,
+        "wall_seconds": 35.537558299998636,
+        "failure_rate": 0,
+        "sampled_peak_rss_bytes": 2788331520,
+        "peak_vram_bytes": 1531313152,
+        "godot_version": "4.8.stable.official.6b1d9928d",
+        "runtime_bytes": 159915520,
+        "renderer": "gl_compatibility",
+        "renderer_attempts": [
+          {
+            "renderer": "gl_compatibility",
+            "success": true
+          }
+        ],
+        "adapter": "NVIDIA GeForce RTX 3060",
+        "worker_msaa": 0,
+        "worker_wall_seconds": 6.7778483999973105,
+        "worker_draw_seconds": 1.20998,
+        "worker_png_seconds": 3.084827,
+        "model_loading_seconds": 2.5277189999978873,
+        "runtime_import_seconds": 5.845922599997721,
+        "device": {
+          "index": 0,
+          "name": "NVIDIA GeForce RTX 3060",
+          "vram_bytes": 12884377600,
+          "capability": [
+            8,
+            6
+          ],
+          "fp16": true
+        },
+        "precision": "torch.float16",
+        "cpu_offload": false,
+        "oom_retries": 0,
+        "initial_batch": 2,
+        "final_batch": 2,
+        "initial_free_vram_bytes": 11739856896,
+        "vae_tiling": false,
+        "steps": 1,
+        "scheduler": "PNDMScheduler",
+        "peak_vram_reserved_bytes": 1654652928,
+        "ai_profile": "sdxs-cuda",
+        "native_size": [
+          512,
+          512
+        ],
+        "ai_stages": [
+          {
+            "images": 2,
+            "inference_seconds": 0.4347477000010258,
+            "png_seconds": 0.049663399997371016
+          },
+          {
+            "images": 2,
+            "inference_seconds": 0.12338330000056885,
+            "png_seconds": 0.03935590000037337
+          },
+          {
+            "images": 2,
+            "inference_seconds": 0.1140808999989531,
+            "png_seconds": 0.044105799999670126
+          },
+          {
+            "images": 2,
+            "inference_seconds": 0.1266262999997707,
+            "png_seconds": 0.03977880000093137
+          },
+          {
+            "images": 2,
+            "inference_seconds": 0.1239385000008042,
+            "png_seconds": 0.03848610000204644
+          }
+        ],
+        "model_fingerprint_seconds": 2.303863500001171,
+        "ai_upscale_seconds": 0.22034800000255927,
+        "background_cache_hits": 0,
+        "background_cache_requests": 10,
+        "ai_inference_seconds": 0.9227767000011227,
+        "first_inference_seconds": 0.4347477000010258,
+        "warm_inference_seconds": 0.48802900000009686,
+        "to_checkpoint_seconds": {
+          "10": 11.824893199998769
+        },
+        "composition_seconds": 2.362689899997349,
+        "png_seconds": 3.9637834999921324,
+        "sprite_cache_hits": 24,
+        "sprite_cache_requests": 100,
+        "directory": "hybrid-sdxs-cuda-wide-cold\\hybrid-20261212-151035-aa772af6"
+      },
+      {
+        "label": "hybrid-sdxs-cuda-wide-warm",
+        "exit_code": 0,
+        "process_wall_seconds": 35.22372449999966,
+        "process_peak_rss_bytes": 1222746112,
+        "adapter_vram_mib_200ms": {
+          "0": {
+            "first_mib": 595,
+            "peak_mib": 742,
+            "samples": 172
+          }
+        },
+        "engine": "hybrid",
+        "frames": 50,
+        "size": [
+          1920,
+          1080
+        ],
+        "render_seconds": 15.966,
+        "seconds_per_frame": 0.3193,
+        "unique_images": 50,
+        "cached": false,
+        "plates": null,
+        "wall_seconds": 25.639656499999546,
+        "failure_rate": 0,
+        "sampled_peak_rss_bytes": 316973056,
+        "peak_vram_bytes": null,
+        "godot_version": "4.8.stable.official.6b1d9928d",
+        "runtime_bytes": 159915520,
+        "renderer": "gl_compatibility",
+        "renderer_attempts": [
+          {
+            "renderer": "gl_compatibility",
+            "success": true
+          }
+        ],
+        "adapter": "NVIDIA GeForce RTX 3060",
+        "worker_msaa": 0,
+        "worker_wall_seconds": 6.876185299999634,
+        "worker_draw_seconds": 1.207938,
+        "worker_png_seconds": 3.168243,
+        "model_loading_seconds": 0,
+        "runtime_import_seconds": 0,
+        "ai_profile": "sdxs-cuda",
+        "native_size": [
+          512,
+          512
+        ],
+        "ai_stages": [],
+        "model_fingerprint_seconds": 2.2882018000018434,
+        "ai_upscale_seconds": 0.19149299999844516,
+        "background_cache_hits": 10,
+        "background_cache_requests": 10,
+        "ai_inference_seconds": 0,
+        "first_inference_seconds": null,
+        "warm_inference_seconds": 0,
+        "to_checkpoint_seconds": {
+          "10": 2.355414900001051
+        },
+        "composition_seconds": 1.92483199999333,
+        "png_seconds": 4.3327143999958935,
+        "sprite_cache_hits": 24,
+        "sprite_cache_requests": 100,
+        "directory": "hybrid-sdxs-cuda-wide-warm\\hybrid-20261212-151121-fedaa3b5"
+      },
+      {
+        "label": "hybrid-sdxs-cuda-portrait-cold",
+        "exit_code": 0,
+        "process_wall_seconds": 43.89601529999709,
+        "process_peak_rss_bytes": 2982318080,
+        "adapter_vram_mib_200ms": {
+          "0": {
+            "first_mib": 571,
+            "peak_mib": 2272,
+            "samples": 213
+          }
+        },
+        "engine": "hybrid",
+        "frames": 50,
+        "size": [
+          1080,
+          1920
+        ],
+        "render_seconds": 23.427,
+        "seconds_per_frame": 0.4685,
+        "unique_images": 50,
+        "cached": false,
+        "plates": null,
+        "wall_seconds": 33.14755239999795,
+        "failure_rate": 0,
+        "sampled_peak_rss_bytes": 2829312000,
+        "peak_vram_bytes": 1531313152,
+        "godot_version": "4.8.stable.official.6b1d9928d",
+        "runtime_bytes": 159915520,
+        "renderer": "gl_compatibility",
+        "renderer_attempts": [
+          {
+            "renderer": "gl_compatibility",
+            "success": true
+          }
+        ],
+        "adapter": "NVIDIA GeForce RTX 3060",
+        "worker_msaa": 0,
+        "worker_wall_seconds": 6.313475200000539,
+        "worker_draw_seconds": 1.219129,
+        "worker_png_seconds": 2.638369,
+        "model_loading_seconds": 2.399048200000834,
+        "runtime_import_seconds": 5.593904099998326,
+        "device": {
+          "index": 0,
+          "name": "NVIDIA GeForce RTX 3060",
+          "vram_bytes": 12884377600,
+          "capability": [
+            8,
+            6
+          ],
+          "fp16": true
+        },
+        "precision": "torch.float16",
+        "cpu_offload": false,
+        "oom_retries": 0,
+        "initial_batch": 2,
+        "final_batch": 2,
+        "initial_free_vram_bytes": 11739856896,
+        "vae_tiling": false,
+        "steps": 1,
+        "scheduler": "PNDMScheduler",
+        "peak_vram_reserved_bytes": 1654652928,
+        "ai_profile": "sdxs-cuda",
+        "native_size": [
+          512,
+          512
+        ],
+        "ai_stages": [
+          {
+            "images": 2,
+            "inference_seconds": 0.3831927999999607,
+            "png_seconds": 0.054403499998443294
+          },
+          {
+            "images": 2,
+            "inference_seconds": 0.11717549999957555,
+            "png_seconds": 0.03800290000071982
+          },
+          {
+            "images": 2,
+            "inference_seconds": 0.10775210000065272,
+            "png_seconds": 0.03987499999857391
+          },
+          {
+            "images": 2,
+            "inference_seconds": 0.1093299999993178,
+            "png_seconds": 0.09147170000142069
+          },
+          {
+            "images": 2,
+            "inference_seconds": 0.10985079999954905,
+            "png_seconds": 0.03713739999875543
+          }
+        ],
+        "model_fingerprint_seconds": 2.2398708000000624,
+        "ai_upscale_seconds": 0.205466699997487,
+        "background_cache_hits": 0,
+        "background_cache_requests": 10,
+        "ai_inference_seconds": 0.8273011999990558,
+        "first_inference_seconds": 0.3831927999999607,
+        "warm_inference_seconds": 0.4441083999990951,
+        "to_checkpoint_seconds": {
+          "10": 11.333744399998977
+        },
+        "composition_seconds": 1.3283161999897857,
+        "png_seconds": 3.865474500002165,
+        "sprite_cache_hits": 24,
+        "sprite_cache_requests": 100,
+        "directory": "hybrid-sdxs-cuda-portrait-cold\\hybrid-20261212-151156-2a7369e3"
+      },
+      {
+        "label": "hybrid-sdxs-cuda-portrait-warm",
+        "exit_code": 0,
+        "process_wall_seconds": 34.138450999998895,
+        "process_peak_rss_bytes": 1223290880,
+        "adapter_vram_mib_200ms": {
+          "0": {
+            "first_mib": 568,
+            "peak_mib": 722,
+            "samples": 166
+          }
+        },
+        "engine": "hybrid",
+        "frames": 50,
+        "size": [
+          1080,
+          1920
+        ],
+        "render_seconds": 14.744,
+        "seconds_per_frame": 0.2949,
+        "unique_images": 50,
+        "cached": false,
+        "plates": null,
+        "wall_seconds": 24.535916399996495,
+        "failure_rate": 0,
+        "sampled_peak_rss_bytes": 316518400,
+        "peak_vram_bytes": null,
+        "godot_version": "4.8.stable.official.6b1d9928d",
+        "runtime_bytes": 159915520,
+        "renderer": "gl_compatibility",
+        "renderer_attempts": [
+          {
+            "renderer": "gl_compatibility",
+            "success": true
+          }
+        ],
+        "adapter": "NVIDIA GeForce RTX 3060",
+        "worker_msaa": 0,
+        "worker_wall_seconds": 6.659447899997758,
+        "worker_draw_seconds": 1.214973,
+        "worker_png_seconds": 2.695534,
+        "model_loading_seconds": 0,
+        "runtime_import_seconds": 0,
+        "ai_profile": "sdxs-cuda",
+        "native_size": [
+          512,
+          512
+        ],
+        "ai_stages": [],
+        "model_fingerprint_seconds": 2.27221930000087,
+        "ai_upscale_seconds": 0.17998099999749684,
+        "background_cache_hits": 10,
+        "background_cache_requests": 10,
+        "ai_inference_seconds": 0,
+        "first_inference_seconds": null,
+        "warm_inference_seconds": 0,
+        "to_checkpoint_seconds": {
+          "10": 2.3410847000013746
+        },
+        "composition_seconds": 1.333554400011053,
+        "png_seconds": 3.9435464999878604,
+        "sprite_cache_hits": 24,
+        "sprite_cache_requests": 100,
+        "directory": "hybrid-sdxs-cuda-portrait-warm\\hybrid-20261212-151240-52f3ddca"
+      },
+      {
+        "label": "lightning4-square-cold",
+        "exit_code": 0,
+        "process_wall_seconds": 256.69563220000055,
+        "process_peak_rss_bytes": 6333521920,
+        "adapter_vram_mib_200ms": {
+          "0": {
+            "first_mib": 646,
+            "peak_mib": 12026,
+            "samples": 1236
+          }
+        },
+        "model_loading_seconds": 5.576838600001793,
+        "runtime_import_seconds": 6.320440999999846,
+        "peak_vram_bytes": 11262990848,
+        "device": {
+          "index": 0,
+          "name": "NVIDIA GeForce RTX 3060",
+          "vram_bytes": 12884377600,
+          "capability": [
+            8,
+            6
+          ],
+          "fp16": true
+        },
+        "precision": "torch.float16",
+        "cpu_offload": false,
+        "oom_retries": 0,
+        "initial_batch": 1,
+        "final_batch": 1,
+        "initial_free_vram_bytes": 11739856896,
+        "vae_tiling": true,
+        "steps": 4,
+        "scheduler": "EulerDiscreteScheduler",
+        "peak_vram_reserved_bytes": 15026094080,
+        "ai_profile": "lightning4",
+        "native_size": [
+          1024,
+          1024
+        ],
+        "ai_stages": [
+          {
+            "images": 1,
+            "inference_seconds": 6.322019300001557,
+            "png_seconds": 0.0645805999993172
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.317593800002214,
+            "png_seconds": 0.06232620000082534
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.117890400000761,
+            "png_seconds": 0.06406249999781721
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.152441499998531,
+            "png_seconds": 0.05045759999848087
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.25903400000243,
+            "png_seconds": 0.05876019999777782
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.206486499999301,
+            "png_seconds": 0.05380950000107987
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.221716899999592,
+            "png_seconds": 0.061983700001292164
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.182679000001372,
+            "png_seconds": 0.052913299998181174
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.191463399998611,
+            "png_seconds": 0.0513035999974818
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.20016620000024,
+            "png_seconds": 0.05098100000031991
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.225463999999192,
+            "png_seconds": 0.05428800000299816
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.179834899998241,
+            "png_seconds": 0.04929610000181128
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.192739699999947,
+            "png_seconds": 0.06496619999961695
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.198444599998766,
+            "png_seconds": 0.057413200000155484
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.225090299998556,
+            "png_seconds": 0.052992600001743995
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.1942299000002095,
+            "png_seconds": 0.06194160000086413
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.180029099999956,
+            "png_seconds": 0.0534802000001946
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.228256099999271,
+            "png_seconds": 0.04739999999947031
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.211814499998582,
+            "png_seconds": 0.08485389999987092
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.203741600002104,
+            "png_seconds": 0.0511099999966973
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.737488400001894,
+            "png_seconds": 0.047854000000370434
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.3573437000013655,
+            "png_seconds": 0.0529047999989416
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.564980800001649,
+            "png_seconds": 0.05279060000248137
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.380668300000252,
+            "png_seconds": 0.05416920000061509
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.442035699998087,
+            "png_seconds": 0.05858569999691099
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.442650199998752,
+            "png_seconds": 0.05382790000294335
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.550723700001981,
+            "png_seconds": 0.04899920000025304
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.433799099999305,
+            "png_seconds": 0.05216429999927641
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.207166600001074,
+            "png_seconds": 0.051267200000438606
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.213755899996613,
+            "png_seconds": 0.04798500000106287
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.20487890000004,
+            "png_seconds": 0.06209829999716021
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.208627399999386,
+            "png_seconds": 0.05536290000236477
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.204424499999732,
+            "png_seconds": 0.07650810000268393
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.195123599998624,
+            "png_seconds": 0.06211759999860078
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.217014499998186,
+            "png_seconds": 0.05435560000114492
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.1922505000002275,
+            "png_seconds": 0.21626259999902686
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.208198899999843,
+            "png_seconds": 0.047057200001290767
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.205992100000003,
+            "png_seconds": 0.047224700003425824
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.190926400002354,
+            "png_seconds": 0.05385450000176206
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.1957430000002205,
+            "png_seconds": 0.052428700000746176
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.230379799999355,
+            "png_seconds": 0.053065199997945456
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.181100499998138,
+            "png_seconds": 0.061105299999326235
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.210074700000405,
+            "png_seconds": 0.05231469999853289
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.231942999998864,
+            "png_seconds": 0.05279329999757465
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.200187400001596,
+            "png_seconds": 0.05150109999885899
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.146207100002357,
+            "png_seconds": 0.057541400001355214
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.174041700000089,
+            "png_seconds": 0.05137979999926756
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.183851100002357,
+            "png_seconds": 0.051770999998552725
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.206490299999132,
+            "png_seconds": 0.05590179999853717
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.204700399997819,
+            "png_seconds": 0.055169999999634456
+          }
+        ],
+        "model_fingerprint_seconds": 6.444585799999913,
+        "ai_upscale_seconds": 1.6999983927235007e-06,
+        "background_cache_hits": 0,
+        "background_cache_requests": 50,
+        "ai_inference_seconds": 214.53390389999913,
+        "first_inference_seconds": 6.322019300001557,
+        "warm_inference_seconds": 208.21188459999757,
+        "to_checkpoint_seconds": {
+          "1": 24.735816899999918,
+          "5": 41.8185682000003,
+          "10": 63.09230810000008,
+          "20": 105.71002380000209,
+          "50": 235.82405310000104
+        },
+        "png_output_seconds": 2.5709707000060007,
+        "wall_seconds": 240.14995309999722,
+        "failure_rate": 0,
+        "unique_images": 50,
+        "sampled_peak_rss_bytes": 6066036736,
+        "directory": "lightning4-square-cold"
+      },
+      {
+        "label": "lightning4-square-warm",
+        "exit_code": 0,
+        "process_wall_seconds": 27.20583429999897,
+        "process_peak_rss_bytes": 1222209536,
+        "adapter_vram_mib_200ms": {
+          "0": {
+            "first_mib": 537,
+            "peak_mib": 683,
+            "samples": 132
+          }
+        },
+        "model_loading_seconds": 0,
+        "runtime_import_seconds": 0,
+        "peak_vram_bytes": null,
+        "ai_profile": "lightning4",
+        "native_size": [
+          1024,
+          1024
+        ],
+        "ai_stages": [],
+        "model_fingerprint_seconds": 6.286542199999531,
+        "ai_upscale_seconds": 6.000009307172149e-07,
+        "background_cache_hits": 50,
+        "background_cache_requests": 50,
+        "ai_inference_seconds": 0,
+        "first_inference_seconds": null,
+        "warm_inference_seconds": 0,
+        "to_checkpoint_seconds": {
+          "1": 6.325330299998313,
+          "5": 6.421804099998553,
+          "10": 6.542080899998837,
+          "20": 6.778818099999626,
+          "50": 7.492051999997784
+        },
+        "png_output_seconds": 2.7246398000097543,
+        "wall_seconds": 11.59550390000004,
+        "failure_rate": 0,
+        "unique_images": 50,
+        "sampled_peak_rss_bytes": 231600128,
+        "directory": "lightning4-square-warm"
+      },
+      {
+        "label": "hybrid-lightning4-wide-cold",
+        "exit_code": 0,
+        "process_wall_seconds": 95.6974698999984,
+        "process_peak_rss_bytes": 6323642368,
+        "adapter_vram_mib_200ms": {
+          "0": {
+            "first_mib": 536,
+            "peak_mib": 12061,
+            "samples": 465
+          }
+        },
+        "engine": "hybrid",
+        "frames": 50,
+        "size": [
+          1920,
+          1080
+        ],
+        "render_seconds": 75.311,
+        "seconds_per_frame": 1.5062,
+        "unique_images": 50,
+        "cached": false,
+        "plates": null,
+        "wall_seconds": 85.30950459999804,
+        "failure_rate": 0,
+        "sampled_peak_rss_bytes": 3102236672,
+        "peak_vram_bytes": 10253400576,
+        "godot_version": "4.8.stable.official.6b1d9928d",
+        "runtime_bytes": 159915520,
+        "renderer": "gl_compatibility",
+        "renderer_attempts": [
+          {
+            "renderer": "gl_compatibility",
+            "success": true
+          }
+        ],
+        "adapter": "NVIDIA GeForce RTX 3060",
+        "worker_msaa": 0,
+        "worker_wall_seconds": 6.441235999998753,
+        "worker_draw_seconds": 1.252713,
+        "worker_png_seconds": 3.03863,
+        "model_loading_seconds": 5.574185600002238,
+        "runtime_import_seconds": 5.687064599998848,
+        "device": {
+          "index": 0,
+          "name": "NVIDIA GeForce RTX 3060",
+          "vram_bytes": 12884377600,
+          "capability": [
+            8,
+            6
+          ],
+          "fp16": true
+        },
+        "precision": "torch.float16",
+        "cpu_offload": false,
+        "oom_retries": 0,
+        "initial_batch": 1,
+        "final_batch": 1,
+        "initial_free_vram_bytes": 11739856896,
+        "vae_tiling": true,
+        "steps": 4,
+        "scheduler": "EulerDiscreteScheduler",
+        "peak_vram_reserved_bytes": 13172211712,
+        "ai_profile": "lightning4",
+        "native_size": [
+          1344,
+          768
+        ],
+        "ai_stages": [
+          {
+            "images": 1,
+            "inference_seconds": 4.865975400000025,
+            "png_seconds": 0.06509460000233958
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.461614499999996,
+            "png_seconds": 0.05758040000000619
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.285729200000787,
+            "png_seconds": 0.061891599998489255
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.342516699998669,
+            "png_seconds": 0.05417269999816199
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.412885300000198,
+            "png_seconds": 0.06362029999945662
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.195526699997572,
+            "png_seconds": 0.06626880000112578
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.1772571000001335,
+            "png_seconds": 0.058610800002497854
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.169030400000338,
+            "png_seconds": 0.057558000000426546
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.21221019999939,
+            "png_seconds": 0.05060360000061337
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.218647599998803,
+            "png_seconds": 0.1124405000009574
+          }
+        ],
+        "model_fingerprint_seconds": 5.907995900000969,
+        "ai_upscale_seconds": 0.31517560000065714,
+        "background_cache_hits": 0,
+        "background_cache_requests": 10,
+        "ai_inference_seconds": 43.34139309999591,
+        "first_inference_seconds": 4.865975400000025,
+        "warm_inference_seconds": 38.47541769999589,
+        "to_checkpoint_seconds": {
+          "10": 61.17151999999987
+        },
+        "composition_seconds": 2.0076914000055694,
+        "png_seconds": 4.749649700010195,
+        "sprite_cache_hits": 24,
+        "sprite_cache_requests": 100,
+        "directory": "hybrid-lightning4-wide-cold\\hybrid-20261212-151758-3988600f"
+      },
+      {
+        "label": "hybrid-lightning4-wide-warm",
+        "exit_code": 0,
+        "process_wall_seconds": 38.845394700001634,
+        "process_peak_rss_bytes": 1222643712,
+        "adapter_vram_mib_200ms": {
+          "0": {
+            "first_mib": 595,
+            "peak_mib": 741,
+            "samples": 189
+          }
+        },
+        "engine": "hybrid",
+        "frames": 50,
+        "size": [
+          1920,
+          1080
+        ],
+        "render_seconds": 19.448,
+        "seconds_per_frame": 0.389,
+        "unique_images": 50,
+        "cached": false,
+        "plates": null,
+        "wall_seconds": 29.028938899999048,
+        "failure_rate": 0,
+        "sampled_peak_rss_bytes": 316309504,
+        "peak_vram_bytes": null,
+        "godot_version": "4.8.stable.official.6b1d9928d",
+        "runtime_bytes": 159915520,
+        "renderer": "gl_compatibility",
+        "renderer_attempts": [
+          {
+            "renderer": "gl_compatibility",
+            "success": true
+          }
+        ],
+        "adapter": "NVIDIA GeForce RTX 3060",
+        "worker_msaa": 0,
+        "worker_wall_seconds": 6.437600199998997,
+        "worker_draw_seconds": 1.171748,
+        "worker_png_seconds": 3.063033,
+        "model_loading_seconds": 0,
+        "runtime_import_seconds": 0,
+        "ai_profile": "lightning4",
+        "native_size": [
+          1344,
+          768
+        ],
+        "ai_stages": [],
+        "model_fingerprint_seconds": 5.974287199998798,
+        "ai_upscale_seconds": 0.25062289999914356,
+        "background_cache_hits": 10,
+        "background_cache_requests": 10,
+        "ai_inference_seconds": 0,
+        "first_inference_seconds": null,
+        "warm_inference_seconds": 0,
+        "to_checkpoint_seconds": {
+          "10": 6.202062199998181
+        },
+        "composition_seconds": 1.9475808999886794,
+        "png_seconds": 4.31861219998973,
+        "sprite_cache_hits": 24,
+        "sprite_cache_requests": 100,
+        "directory": "hybrid-lightning4-wide-warm\\hybrid-20261212-151933-a94dcd69"
+      },
+      {
+        "label": "hybrid-lightning4-portrait-cold",
+        "exit_code": 0,
+        "process_wall_seconds": 94.0483200000017,
+        "process_peak_rss_bytes": 6357495808,
+        "adapter_vram_mib_200ms": {
+          "0": {
+            "first_mib": 594,
+            "peak_mib": 12005,
+            "samples": 458
+          }
+        },
+        "engine": "hybrid",
+        "frames": 50,
+        "size": [
+          1080,
+          1920
+        ],
+        "render_seconds": 73.428,
+        "seconds_per_frame": 1.4686,
+        "unique_images": 50,
+        "cached": false,
+        "plates": null,
+        "wall_seconds": 83.36539639999683,
+        "failure_rate": 0,
+        "sampled_peak_rss_bytes": 3097153536,
+        "peak_vram_bytes": 10252352000,
+        "godot_version": "4.8.stable.official.6b1d9928d",
+        "runtime_bytes": 159915520,
+        "renderer": "gl_compatibility",
+        "renderer_attempts": [
+          {
+            "renderer": "gl_compatibility",
+            "success": true
+          }
+        ],
+        "adapter": "NVIDIA GeForce RTX 3060",
+        "worker_msaa": 0,
+        "worker_wall_seconds": 6.11889710000105,
+        "worker_draw_seconds": 1.187163,
+        "worker_png_seconds": 2.694119,
+        "model_loading_seconds": 5.210265500001697,
+        "runtime_import_seconds": 5.723638800001936,
+        "device": {
+          "index": 0,
+          "name": "NVIDIA GeForce RTX 3060",
+          "vram_bytes": 12884377600,
+          "capability": [
+            8,
+            6
+          ],
+          "fp16": true
+        },
+        "precision": "torch.float16",
+        "cpu_offload": false,
+        "oom_retries": 0,
+        "initial_batch": 1,
+        "final_batch": 1,
+        "initial_free_vram_bytes": 11739856896,
+        "vae_tiling": true,
+        "steps": 4,
+        "scheduler": "EulerDiscreteScheduler",
+        "peak_vram_reserved_bytes": 13172211712,
+        "ai_profile": "lightning4",
+        "native_size": [
+          768,
+          1344
+        ],
+        "ai_stages": [
+          {
+            "images": 1,
+            "inference_seconds": 4.642059599998902,
+            "png_seconds": 0.06605660000059288
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.172954899997421,
+            "png_seconds": 0.0580063000015798
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.172915800001647,
+            "png_seconds": 0.061606100000062725
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.186841800001275,
+            "png_seconds": 0.059128199998667696
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.1755697000007785,
+            "png_seconds": 0.056409000000712695
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.193974100002379,
+            "png_seconds": 0.061857400000008056
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.177445399996941,
+            "png_seconds": 0.05374609999853419
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.16215419999935,
+            "png_seconds": 0.05510190000131843
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.167548800000077,
+            "png_seconds": 0.055083200000808574
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.194178199999442,
+            "png_seconds": 0.05180319999999483
+          }
+        ],
+        "model_fingerprint_seconds": 5.946197600002051,
+        "ai_upscale_seconds": 0.2755902999997488,
+        "background_cache_hits": 0,
+        "background_cache_requests": 10,
+        "ai_inference_seconds": 42.24564249999821,
+        "first_inference_seconds": 4.642059599998902,
+        "warm_inference_seconds": 37.60358289999931,
+        "to_checkpoint_seconds": {
+          "10": 59.71716450000167
+        },
+        "composition_seconds": 1.3697393000038574,
+        "png_seconds": 5.38322740001604,
+        "sprite_cache_hits": 24,
+        "sprite_cache_requests": 100,
+        "directory": "hybrid-lightning4-portrait-cold\\hybrid-20261212-152013-a6bd7c10"
+      },
+      {
+        "label": "hybrid-lightning4-portrait-warm",
+        "exit_code": 0,
+        "process_wall_seconds": 39.37456519999978,
+        "process_peak_rss_bytes": 1222758400,
+        "adapter_vram_mib_200ms": {
+          "0": {
+            "first_mib": 594,
+            "peak_mib": 772,
+            "samples": 192
+          }
+        },
+        "engine": "hybrid",
+        "frames": 50,
+        "size": [
+          1080,
+          1920
+        ],
+        "render_seconds": 19.192,
+        "seconds_per_frame": 0.3838,
+        "unique_images": 50,
+        "cached": false,
+        "plates": null,
+        "wall_seconds": 29.325271599998814,
+        "failure_rate": 0,
+        "sampled_peak_rss_bytes": 318853120,
+        "peak_vram_bytes": null,
+        "godot_version": "4.8.stable.official.6b1d9928d",
+        "runtime_bytes": 159915520,
+        "renderer": "gl_compatibility",
+        "renderer_attempts": [
+          {
+            "renderer": "gl_compatibility",
+            "success": true
+          }
+        ],
+        "adapter": "NVIDIA GeForce RTX 3060",
+        "worker_msaa": 0,
+        "worker_wall_seconds": 6.1337253999990935,
+        "worker_draw_seconds": 1.169693,
+        "worker_png_seconds": 2.692223,
+        "model_loading_seconds": 0,
+        "runtime_import_seconds": 0,
+        "ai_profile": "lightning4",
+        "native_size": [
+          768,
+          1344
+        ],
+        "ai_stages": [],
+        "model_fingerprint_seconds": 5.8874623000010615,
+        "ai_upscale_seconds": 0.2505153000020073,
+        "background_cache_hits": 10,
+        "background_cache_requests": 10,
+        "ai_inference_seconds": 0,
+        "first_inference_seconds": null,
+        "warm_inference_seconds": 0,
+        "to_checkpoint_seconds": {
+          "10": 6.139333099999931
+        },
+        "composition_seconds": 1.3295717999972112,
+        "png_seconds": 5.04208219998327,
+        "sprite_cache_hits": 24,
+        "sprite_cache_requests": 100,
+        "directory": "hybrid-lightning4-portrait-warm\\hybrid-20261212-152147-b1962f78"
+      }
+    ],
+    "failures": []
+  },
+  "supplemental": {
+    "phase31-oom-sdxs": {
+      "directory": "phase31-oom-sdxs",
+      "metrics": {
+        "profile": "sdxs-cuda",
+        "limit": 0.15,
+        "images": 8,
+        "batches": [
+          {
+            "images": 4,
+            "seconds": 0.7782688000006601
+          },
+          {
+            "images": 4,
+            "seconds": 0.20153550000031828
+          }
+        ],
+        "model_loading_seconds": 2.6469528000016,
+        "runtime_import_seconds": 4.143651700000191,
+        "device": {
+          "index": 0,
+          "name": "NVIDIA GeForce RTX 3060",
+          "vram_bytes": 12884377600,
+          "capability": [
+            8,
+            6
+          ],
+          "fp16": true
+        },
+        "precision": "torch.float16",
+        "cpu_offload": false,
+        "oom_retries": 1,
+        "initial_batch": 8,
+        "final_batch": 4,
+        "initial_free_vram_bytes": 11739856896,
+        "vae_tiling": false,
+        "steps": 1,
+        "scheduler": "PNDMScheduler",
+        "peak_vram_bytes": 1824206336,
+        "peak_vram_reserved_bytes": 1902116864
+      }
+    },
+    "phase31-oom-lightning": {
+      "directory": "phase31-oom-lightning",
+      "metrics": {
+        "profile": "lightning4",
+        "limit": 0.58,
+        "images": 2,
+        "batches": [
+          {
+            "images": 1,
+            "seconds": 8.458259299997735
+          },
+          {
+            "images": 1,
+            "seconds": 5.518470699997124
+          }
+        ],
+        "model_loading_seconds": 5.248816100000113,
+        "runtime_import_seconds": 4.391238799998973,
+        "device": {
+          "index": 0,
+          "name": "NVIDIA GeForce RTX 3060",
+          "vram_bytes": 12884377600,
+          "capability": [
+            8,
+            6
+          ],
+          "fp16": true
+        },
+        "precision": "torch.float16",
+        "cpu_offload": true,
+        "oom_retries": 1,
+        "initial_batch": 1,
+        "final_batch": 1,
+        "initial_free_vram_bytes": 11739856896,
+        "vae_tiling": true,
+        "steps": 4,
+        "scheduler": "EulerDiscreteScheduler",
+        "peak_vram_bytes": 7165111296,
+        "peak_vram_reserved_bytes": 7470055424
+      }
+    },
+    "phase31-art-direction-wide": {
+      "directory": "phase31-art-direction-wide\\hybrid-20261212-152312-5265673a",
+      "metrics": {
+        "engine": "hybrid",
+        "frames": 50,
+        "size": [
+          1920,
+          1080
+        ],
+        "render_seconds": 77.279,
+        "seconds_per_frame": 1.5456,
+        "unique_images": 50,
+        "cached": false,
+        "plates": null,
+        "wall_seconds": 88.90263440000126,
+        "failure_rate": 0,
+        "sampled_peak_rss_bytes": 3110096896,
+        "peak_vram_bytes": 10253400576,
+        "godot_version": "4.8.stable.official.6b1d9928d",
+        "runtime_bytes": 159915520,
+        "renderer": "gl_compatibility",
+        "renderer_attempts": [
+          {
+            "renderer": "gl_compatibility",
+            "success": true
+          }
+        ],
+        "adapter": "NVIDIA GeForce RTX 3060",
+        "worker_msaa": 0,
+        "worker_wall_seconds": 10.405422299998463,
+        "worker_draw_seconds": 1.26518,
+        "worker_png_seconds": 3.049816,
+        "model_loading_seconds": 4.723428500001319,
+        "runtime_import_seconds": 5.741142999999283,
+        "device": {
+          "index": 0,
+          "name": "NVIDIA GeForce RTX 3060",
+          "vram_bytes": 12884377600,
+          "capability": [
+            8,
+            6
+          ],
+          "fp16": true
+        },
+        "precision": "torch.float16",
+        "cpu_offload": false,
+        "oom_retries": 0,
+        "initial_batch": 1,
+        "final_batch": 1,
+        "initial_free_vram_bytes": 11739856896,
+        "vae_tiling": true,
+        "steps": 4,
+        "scheduler": "EulerDiscreteScheduler",
+        "peak_vram_reserved_bytes": 13172211712,
+        "ai_profile": "lightning4",
+        "native_size": [
+          1344,
+          768
+        ],
+        "ai_stages": [
+          {
+            "images": 1,
+            "inference_seconds": 4.602061600002344,
+            "png_seconds": 0.09814290000213077
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.195233300000837,
+            "png_seconds": 0.05970280000110506
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.221970599999622,
+            "png_seconds": 0.06795570000031148
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.191647299998294,
+            "png_seconds": 0.29872769999929005
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.173819300001924,
+            "png_seconds": 0.06559779999952298
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.188174200000503,
+            "png_seconds": 0.052717299997311784
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.193948899999668,
+            "png_seconds": 0.05300609999903827
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.185773599998356,
+            "png_seconds": 0.051768399996944936
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.188022800000908,
+            "png_seconds": 0.054497999997693114
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.205310099998314,
+            "png_seconds": 0.050940699999046046
+          }
+        ],
+        "model_fingerprint_seconds": 6.025208600000042,
+        "ai_upscale_seconds": 0.282683099998394,
+        "background_cache_hits": 0,
+        "background_cache_requests": 10,
+        "ai_inference_seconds": 42.34596170000077,
+        "first_inference_seconds": 4.602061600002344,
+        "warm_inference_seconds": 37.74390009999843,
+        "to_checkpoint_seconds": {
+          "10": 59.70060600000215
+        },
+        "composition_seconds": 1.8819560000119964,
+        "png_seconds": 4.43418920001568,
+        "sprite_cache_hits": 24,
+        "sprite_cache_requests": 100
+      }
+    },
+    "phase31-art-direction-portrait": {
+      "directory": "phase31-art-direction-portrait\\hybrid-20261212-152450-6cdaf7ae",
+      "metrics": {
+        "engine": "hybrid",
+        "frames": 50,
+        "size": [
+          1080,
+          1920
+        ],
+        "render_seconds": 72.068,
+        "seconds_per_frame": 1.4414,
+        "unique_images": 50,
+        "cached": false,
+        "plates": null,
+        "wall_seconds": 81.72360750000007,
+        "failure_rate": 0,
+        "sampled_peak_rss_bytes": 3111677952,
+        "peak_vram_bytes": 10252352000,
+        "godot_version": "4.8.stable.official.6b1d9928d",
+        "runtime_bytes": 159915520,
+        "renderer": "gl_compatibility",
+        "renderer_attempts": [
+          {
+            "renderer": "gl_compatibility",
+            "success": true
+          }
+        ],
+        "adapter": "NVIDIA GeForce RTX 3060",
+        "worker_msaa": 0,
+        "worker_wall_seconds": 5.769288999999844,
+        "worker_draw_seconds": 1.17729,
+        "worker_png_seconds": 2.661052,
+        "model_loading_seconds": 4.75316980000207,
+        "runtime_import_seconds": 6.185310699998809,
+        "device": {
+          "index": 0,
+          "name": "NVIDIA GeForce RTX 3060",
+          "vram_bytes": 12884377600,
+          "capability": [
+            8,
+            6
+          ],
+          "fp16": true
+        },
+        "precision": "torch.float16",
+        "cpu_offload": false,
+        "oom_retries": 0,
+        "initial_batch": 1,
+        "final_batch": 1,
+        "initial_free_vram_bytes": 11739856896,
+        "vae_tiling": true,
+        "steps": 4,
+        "scheduler": "EulerDiscreteScheduler",
+        "peak_vram_reserved_bytes": 13172211712,
+        "ai_profile": "lightning4",
+        "native_size": [
+          768,
+          1344
+        ],
+        "ai_stages": [
+          {
+            "images": 1,
+            "inference_seconds": 4.54559750000044,
+            "png_seconds": 0.05516879999777302
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.219870400000218,
+            "png_seconds": 0.05489719999968656
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.1663988000000245,
+            "png_seconds": 0.05554070000289357
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.179578799998126,
+            "png_seconds": 0.056254300001455704
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.180307200000243,
+            "png_seconds": 0.05658240000047954
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.189261900002748,
+            "png_seconds": 0.052221099998860154
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.182127100000798,
+            "png_seconds": 0.05196129999967525
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.187692899999092,
+            "png_seconds": 0.052266799997596536
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.143482800001948,
+            "png_seconds": 0.05467789999966044
+          },
+          {
+            "images": 1,
+            "inference_seconds": 4.152355400001397,
+            "png_seconds": 0.04527880000023288
+          }
+        ],
+        "model_fingerprint_seconds": 5.855309800001123,
+        "ai_upscale_seconds": 0.24024769999959972,
+        "background_cache_hits": 0,
+        "background_cache_requests": 10,
+        "ai_inference_seconds": 42.146672800005035,
+        "first_inference_seconds": 4.54559750000044,
+        "warm_inference_seconds": 37.601075300004595,
+        "to_checkpoint_seconds": {
+          "10": 59.48732120000204
+        },
+        "composition_seconds": 1.2739288000193483,
+        "png_seconds": 4.749283800007106,
+        "sprite_cache_hits": 24,
+        "sprite_cache_requests": 100
+      }
+    },
+    "phase31-ai-upscale": {
+      "directory": "phase31-ai-upscale",
+      "metrics": {
+        "inputs": 4,
+        "target_scale": 2,
+        "model": "realesrgan-x4plus-anime",
+        "gpu_index": null,
+        "lanczos": {
+          "resize_seconds": 0.11025080000399612,
+          "png_seconds": 0.3971951999992598,
+          "wall_seconds": 0.5643718999999692
+        },
+        "realesrgan": {
+          "attempts": [
+            {
+              "tile": 256,
+              "exit_code": 0,
+              "failure_rate": 0.0,
+              "worker_seconds": 7.296894700000848
+            }
+          ],
+          "resize_seconds": 0.41868889999750536,
+          "png_seconds": 0.3655114999928628,
+          "wall_seconds": 8.395161399999779,
+          "failure_rate": 0.0
+        }
+      }
+    },
+    "phase31-vae-tile512": {
+      "directory": "phase31-vae-tile512",
+      "metrics": {
+        "default_tile_sample_min_size": 1024,
+        "test_tile_sample_min_size": 512,
+        "stages": [
+          3.601542700002028,
+          3.293193599998631,
+          3.3028892999973323,
+          3.2893944999996165,
+          3.2877639000034833
+        ],
+        "inference_seconds": 16.77478400000109,
+        "model_loading_seconds": 4.543396000000939,
+        "runtime_import_seconds": 5.606282699998701,
+        "device": {
+          "index": 0,
+          "name": "NVIDIA GeForce RTX 3060",
+          "vram_bytes": 12884377600,
+          "capability": [
+            8,
+            6
+          ],
+          "fp16": true
+        },
+        "precision": "torch.float16",
+        "cpu_offload": false,
+        "oom_retries": 0,
+        "initial_batch": 1,
+        "final_batch": 1,
+        "initial_free_vram_bytes": 11739856896,
+        "vae_tiling": true,
+        "steps": 4,
+        "scheduler": "EulerDiscreteScheduler",
+        "peak_vram_bytes": 8253643264,
+        "peak_vram_reserved_bytes": 9409921024,
+        "baseline_first_five_inference_seconds": 23.168979000005493,
+        "mean_absolute_rgb_delta_0_to_255": [
+          2.5709218978881836,
+          1.6761407852172852,
+          2.2157157262166343,
+          1.500204086303711,
+          1.7980690002441406
+        ]
+      }
+    }
+  },
+  "cold_warm_regression": [
+    {
+      "label": "sdxs-cuda-square-cold",
+      "identical_pixels": 50,
+      "expected_images": 50,
+      "cold_cache_hits": 0,
+      "warm_cache_hits": 50
+    },
+    {
+      "label": "hybrid-sdxs-cuda-wide-cold",
+      "identical_pixels": 50,
+      "expected_images": 50,
+      "cold_cache_hits": 0,
+      "warm_cache_hits": 10
+    },
+    {
+      "label": "hybrid-sdxs-cuda-portrait-cold",
+      "identical_pixels": 50,
+      "expected_images": 50,
+      "cold_cache_hits": 0,
+      "warm_cache_hits": 10
+    },
+    {
+      "label": "lightning4-square-cold",
+      "identical_pixels": 50,
+      "expected_images": 50,
+      "cold_cache_hits": 0,
+      "warm_cache_hits": 50
+    },
+    {
+      "label": "hybrid-lightning4-wide-cold",
+      "identical_pixels": 50,
+      "expected_images": 50,
+      "cold_cache_hits": 0,
+      "warm_cache_hits": 10
+    },
+    {
+      "label": "hybrid-lightning4-portrait-cold",
+      "identical_pixels": 50,
+      "expected_images": 50,
+      "cold_cache_hits": 0,
+      "warm_cache_hits": 10
+    }
+  ],
+  "unit_tests": 7
+}

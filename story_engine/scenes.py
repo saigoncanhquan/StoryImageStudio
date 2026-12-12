@@ -1,0 +1,200 @@
+"""Biên dịch toàn bộ timeline trước khi chọn cảnh để dựng."""
+from copy import deepcopy
+import hashlib
+import json
+
+from .schema import check
+
+ART = {"storybook":"watercolor children's picture book, warm gouache textures",
+       "cartoon":"cel animation, ink outlines, flat saturated colors",
+       "paper-cut":"layered cut paper diorama, torn edges and soft shadows",
+       "3d-cartoon":"rounded stylized 3D animation, soft global illumination",
+       "low-poly":"faceted low poly diorama, angular geometric trees"}
+# Chiều cao, độ phóng nền, cao độ đường chân trời biểu kiến
+CAMERA = {"establishing":(.30,1,.47),"wide":(.42,1.04,.47),"medium":(.60,1.23,.49),
+          "close_up":(.82,1.62,.52),"over_shoulder":(.63,1.37,.50),"low_angle":(.68,1.19,.59),
+          "high_angle":(.47,1.11,.33),"two_shot":(.57,1.16,.48),"group":(.46,1.07,.45),
+          "action":(.51,1.13,.43)}
+POSE = {"walk":"step","chase":"run","give":"reach","talk":"reach","celebrate":"cheer",
+        "take":"kneel","put":"kneel","fear":"hide","surprise":"listen"}
+MOOD = {"fear":"afraid","surprise":"surprised","celebrate":"happy","hug":"happy","chase":"determined"}
+PAIR = {"chase","give","hug","face"}
+TIMES = ("dawn","day","dusk","night")
+
+
+def fingerprint(value):
+    return hashlib.sha256(json.dumps(value,ensure_ascii=False,sort_keys=True).encode()).hexdigest()
+
+
+def background(board,place,world):
+    loc = board["locations"][place]
+    view = world["view"]
+    if view!="main" and view not in loc.get("views",{}):
+        raise ValueError(f"{place} thiếu góc nhìn {view}.")
+    angle = loc.get("views",{}).get(view,"front view")
+    prompt = (f"{ART[board['style']]}, {loc['prompt']}, {angle}, {world['time']}, "
+              f"{world['lighting']} light from {loc.get('light','left')}, {world['weather']}, "
+              "empty scenery, clear dry level ground in lower third, distant horizon, no people, no text")
+    env = dict(deepcopy(loc),prompt=prompt,tone={"day":"coast","night":"night"}.get(world["time"],"dawn"),
+               location=place,**world)
+    ref = loc.get("references",{}).get(view,loc.get("image"))
+    if ref:
+        env["image"] = ref
+    return env
+
+
+def layout(scene,portrait):
+    ids,action,cam = scene["actors"],scene["action"],scene["camera"]
+    n = len(ids)
+    height,zoom,horizon = CAMERA[cam]
+    if n==1:
+        xs = [.37 if action in ("point","run","walk") else .50]
+    elif n==2:
+        spread = {"hug":.128,"give":.175,"talk":.21,"chase":.31}.get(action,.24)
+        if not portrait:
+            spread *= .72
+        xs = [.50-spread,.50+spread]
+        if cam=="over_shoulder":
+            xs = [.23,.69]
+    else:
+        xs = [.5,.20,.80]
+    result = {}
+    for j,name in enumerate(ids):
+        moving = action in ("walk","run","chase")
+        gaze = "right" if moving or n==1 or xs[j]<.5 else "left"
+        if cam=="over_shoulder" and j==0:
+            gaze = "right"
+        depth = (-.3 if j==0 else .43) if cam=="over_shoulder" else (.22 if j and n==3 else .0)
+        if action=="chase" and j:
+            depth = .28
+        active = j==0 or action in ("chase","walk","hug","give","face","celebrate")
+        pose = POSE.get(action,action if action in ("point","hug","sit","run","hide","carry","kneel") else "look")
+        result[name] = dict(x=xs[j],depth=depth,gaze=gaze,motion="right" if moving and active else "still",
+                            pose=pose if active else "listen")
+    return result,height,zoom,horizon
+
+
+def compile_board(board,portrait=False):
+    check(board)
+    cast,props = board["characters"],board["props"]
+    scenes,environments,seen,locked = [],{},{},{}
+    for name,identity in cast.items():
+        if "base" in identity.get("variants",{}):
+            raise ValueError(f"{name} dùng tên biến thể dành riêng base.")
+        for item in identity.get("attachments",{}):
+            if item not in props:
+                raise ValueError(f"{name} thiếu phụ kiện {item}.")
+    states = {name:dict(held="",variant="base",expression="neutral") for name in cast}
+    world = dict(time="day",lighting="soft",weather="clear",view="main")
+    views = {}
+    ground_items = {}
+    consumed = set()
+    for scene in board["scenes"]:
+        sid,names,place = scene["id"],scene["actors"],scene["location"]
+        action,prop = scene["action"],scene.get("prop")
+        def require(condition,message):
+            if not condition:
+                raise ValueError(f"Cảnh {sid} — {message}")
+        require(sid not in seen,"ID bị lặp.")
+        seen[sid] = True
+        require(place in board["locations"],f"Chưa khai báo địa điểm {place}.")
+        require(set(names)<=cast.keys(),"Nhân vật chưa khai báo.")
+        require(set(scene.get("state",{}))<=set(names),"Trạng thái gán cho nhân vật ngoài cảnh.")
+        require(not prop or prop in props,"Đạo cụ chưa khai báo.")
+        require(prop not in consumed,"Đạo cụ đã chuyển trạng thái.")
+        require(len(names)>1 or action not in PAIR and scene["camera"] not in ("two_shot","over_shoulder"),
+                "Tương tác hoặc góc máy cần hai nhân vật.")
+        require(scene["camera"]!="group" or len(names)>=3,"Cảnh nhóm cần ba nhân vật.")
+        if "time" in scene and not scene.get("transition"):
+            require(TIMES.index(scene["time"])>=TIMES.index(world["time"]) or not scenes,
+                    "Thời gian đi lùi. Cần transition cho hồi tưởng hoặc ngày mới.")
+        for key in ("time","lighting","weather"):
+            if key in scene:
+                world[key] = scene[key]
+        world["view"] = views[place] = scene.get("view",views.get(place,"main"))
+        env = background(board,place,world)
+        plate_state = world["view"] if env.get("pin_view") else world
+        setting = place+"_"+fingerprint(plate_state)[:12]
+        environments.setdefault(setting,env)
+        require(set(env.get("anchors",{}))<=props.keys(),"Điểm neo cho đạo cụ chưa khai báo.")
+        conf,height,zoom,horizon = layout(scene,portrait)
+        lead = names[0]
+        if "replaces" in scene:
+            old = scene["replaces"]
+            require(prop and old!=prop and ground_items.get(old)==place and prop not in ground_items
+                    and not any(v["held"]==prop for v in states.values()) and action not in ("give","put","take"),
+                    "Cần vật cũ tại địa điểm và vật mới chưa sử dụng.")
+            consumed.add(old)
+            del ground_items[old]
+        if "water_target" in scene:
+            require(ground_items.get(scene["water_target"])==place
+                    and props.get(states[lead]["held"],{}).get("kind")=="watering_can",
+                    "Cần cầm bình tưới và có vật được tưới tại đây.")
+        if action in ("take","give","put"):
+            require(prop,"Hành động thiếu prop.")
+            if action=="take":
+                require(not states[lead]["held"] and not any(v["held"]==prop for v in states.values()),
+                        "Tay đã bận hoặc đạo cụ đang thuộc nhân vật khác.")
+                require(ground_items.get(prop,place)==place,"Đạo cụ nằm tại địa điểm khác.")
+                ground_items.pop(prop,None)
+                states[lead]["held"] = prop
+            else:
+                require(states[lead]["held"]==prop,"Không thể trao hoặc đặt đạo cụ chưa cầm.")
+                states[lead]["held"] = ""
+                if action=="give":
+                    require(not states[names[1]]["held"],"Người nhận đang cầm đạo cụ khác.")
+                    states[names[1]]["held"] = prop
+                else:
+                    ground_items[prop] = place
+        for j,name in enumerate(names):
+            c = conf[name]
+            identity = cast[name]
+            changes = scene.get("state",{}).get(name,{})
+            state = states[name]
+            if "held" in changes:
+                require(changes["held"]==state["held"] or not scenes and action not in ("take","put","give"),
+                        "Thay đổi vật cầm cần take, give hoặc put.")
+                state["held"] = changes["held"]
+            if "variant" in changes:
+                state["variant"] = changes["variant"]
+            require(state["variant"]=="base" or state["variant"] in identity.get("variants",{}),
+                    f"{name} thiếu biến thể {state['variant']}.")
+            state["expression"] = changes.get("expression",MOOD.get(action,state["expression"])
+                                               if not j or action in ("hug","celebrate") else state["expression"])
+            c.update(state)
+            c.update(changes)
+            if "animation" in c:
+                require(c["animation"] in identity.get("animations",{}),"Clip chưa khai báo.")
+                c["animation"] = identity["animations"][c["animation"]]
+            if action=="carry" and not j:
+                require(state["held"] and (not prop or prop==state["held"]),"Vật mang không khớp.")
+            if "animation_frame" in c:
+                require("animation" in c,"Cần chọn clip để đặt khung animation.")
+            if c["motion"]!="still" and "gaze" not in changes:
+                c["gaze"] = c["motion"]
+            c.update(yaw={"left":-29,"right":29,"front":0}[c["gaze"]],scale=identity["scale"])
+            if scene["camera"]=="over_shoulder" and not j:
+                c["yaw"] = 142
+        held = [v["held"] for v in states.values() if v["held"]]
+        require(len(held)==len(set(held)) and set(held)<=props.keys(),"Đạo cụ bị trùng hoặc thiếu.")
+        if prop and prop not in held:
+            require(ground_items.get(prop,place)==place,"Đạo cụ không ở địa điểm này.")
+            ground_items[prop] = place
+        for key in board.get("locks",[]):
+            if "." in key:
+                name,field = key.split(".",1)
+                require(name in cast and field in ("variant","expression","held","gaze","motion","x","depth","pose"),
+                        f"Khóa không hợp lệ {key}.")
+                if name not in conf:
+                    continue
+                value = conf[name][field]
+            else:
+                require(key in world or key=="location",f"Khóa không hợp lệ {key}.")
+                value = place if key=="location" else world[key]
+            require(locked.setdefault(key,value)==value,f"Vi phạm khóa {key}.")
+        scenes.append(dict(scene,setting=setting,placement=conf,lighting=world["lighting"],world=world.copy(),
+                           ground_props=[k for k,v in ground_items.items() if v==place],
+                           prop=prop or "",zoom=zoom,pan=(conf[lead]["x"]-.5)*.8,
+                           direction=dict(style=board["style"],height=height,horizon=horizon)))
+    return dict(story_version=1,cast=deepcopy(cast),environments=environments,shots=scenes,
+                props={"":dict(kind="none"),**deepcopy(props)})

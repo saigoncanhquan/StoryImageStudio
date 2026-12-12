@@ -1,0 +1,138 @@
+{
+  "mi": {
+    "name": "Mi",
+    "species": "rabbit",
+    "appearance": "Thỏ tai dài",
+    "coat": "#FFEDD4",
+    "scarf": "#DC4544",
+    "scale": 0.93,
+    "build": 0.92,
+    "outfit": "Khăn choàng",
+    "rig": "woodland-v1",
+    "variants": {
+      "festival": {
+        "scarf": "#92278F",
+        "outfit": "Khăn hội tím"
+      }
+    }
+  },
+  "bac": {
+    "name": "Bấc",
+    "species": "bear",
+    "appearance": "Gấu tai tròn",
+    "coat": "#B77349",
+    "scarf": "#2B839F",
+    "scale": 1.08,
+    "build": 1.1,
+    "outfit": "Khăn choàng",
+    "rig": "woodland-v1",
+    "variants": {
+      "festival": {
+        "scarf": "#92278F",
+        "outfit": "Khăn hội tím"
+      }
+    }
+  },
+  "nau": {
+    "name": "Nâu",
+    "species": "fox",
+    "appearance": "Cáo tai nhọn",
+    "coat": "#DA6228",
+    "scarf": "#F8BC32",
+    "scale": 1,
+    "build": 1,
+    "outfit": "Khăn choàng",
+    "rig": "woodland-v1",
+    "variants": {
+      "festival": {
+        "scarf": "#92278F",
+        "outfit": "Khăn hội tím"
+      }
+    }
+  },
+  "bong": {
+    "name": "Bông",
+    "species": "bear",
+    "appearance": "Gấu tai tròn",
+    "coat": "#F0C681",
+    "scarf": "#477C55",
+    "scale": 1.08,
+    "build": 1.08,
+    "outfit": "Khăn choàng",
+    "rig": "woodland-v1",
+    "variants": {
+      "festival": {
+        "scarf": "#92278F",
+        "outfit": "Khăn hội tím"
+      }
+    }
+  },
+  "mun": {
+    "name": "Mun",
+    "species": "rabbit",
+    "appearance": "Thỏ tai dài",
+    "coat": "#8882AF",
+    "scarf": "#FFD541",
+    "scale": 0.87,
+    "build": 0.96,
+    "outfit": "Khăn choàng",
+    "rig": "woodland-v1",
+    "variants": {
+      "festival": {
+        "scarf": "#92278F",
+        "outfit": "Khăn hội tím"
+      }
+    }
+  },
+  "su": {
+    "name": "Su",
+    "species": "fox",
+    "appearance": "Cáo tai nhọn",
+    "coat": "#E4745C",
+    "scarf": "#3681AB",
+    "scale": 0.96,
+    "build": 0.96,
+    "outfit": "Khăn choàng",
+    "rig": "woodland-v1",
+    "variants": {
+      "festival": {
+        "scarf": "#92278F",
+        "outfit": "Khăn hội tím"
+      }
+    }
+  },
+  "ga": {
+    "name": "Gạo",
+    "species": "bear",
+    "appearance": "Gấu tai tròn",
+    "coat": "#E1B686",
+    "scarf": "#A13351",
+    "scale": 1.05,
+    "build": 1.1,
+    "outfit": "Khăn choàng",
+    "rig": "woodland-v1",
+    "variants": {
+      "festival": {
+        "scarf": "#92278F",
+        "outfit": "Khăn hội tím"
+      }
+    }
+  },
+  "may": {
+    "name": "Mây",
+    "species": "rabbit",
+    "appearance": "Thỏ tai dài",
+    "coat": "#F4D2BA",
+    "scarf": "#31766D",
+    "scale": 0.9,
+    "build": 0.94,
+    "outfit": "Khăn choàng",
+    "rig": "woodland-v1",
+    "variants": {
+      "festival": {
+        "scarf": "#92278F",
+        "outfit": "Khăn hội tím"
+      }
+    }
+  }
+}

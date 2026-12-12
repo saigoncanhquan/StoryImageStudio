@@ -12,13 +12,14 @@ import time
 from datetime import datetime
 from uuid import uuid4
 
-from dependencies import MODELS, godot_binary, is_flat_lcm, model_path, nvidia_devices
+from dependencies import GPU_MODELS, MODELS, godot_binary, gpu_model, is_flat_lcm, model_path, nvidia_devices
 from paths import PathManager, SOURCE_ROOT
 
 
-def launch_worker(command, timeout, memory, environment):
+def launch_worker(command, timeout, memory, environment, first_image=None):
     with subprocess.Popen(command, env=environment) as process:
-        deadline = time.monotonic()+timeout
+        started = time.monotonic()
+        deadline = started+timeout
         while True:
             memory.sample()
             code = process.poll()
@@ -26,10 +27,12 @@ def launch_worker(command, timeout, memory, environment):
                 if code:
                     raise subprocess.CalledProcessError(code,command)
                 return
-            if time.monotonic() >= deadline:
+            now = time.monotonic()
+            startup_timeout = first_image is not None and now >= started+60 and not first_image.is_file()
+            if startup_timeout or now >= deadline:
                 process.kill()
                 process.wait()
-                raise subprocess.TimeoutExpired(command,timeout)
+                raise subprocess.TimeoutExpired(command,60 if startup_timeout else timeout)
             time.sleep(.1)
 
 
@@ -64,7 +67,8 @@ def load_story(path, paths=None):
     paths = paths or PathManager()
     data = json.loads(path.read_text(encoding="utf-8"))
     cast = data["cast"]
-    if not 1 <= len(cast) <= 3 or not data["shots"]:
+    directed = data.get("story_version")==1
+    if not cast or (not directed and len(cast)>3) or not data["shots"]:
         raise ValueError("Cần 1–3 nhân vật và ít nhất một cảnh.")
     for actor in cast.values():
         if not {"species", "coat", "scarf"} <= actor.keys() or actor["species"] not in {"fox","bear","rabbit"}:
@@ -77,7 +81,9 @@ def load_story(path, paths=None):
             raise ValueError("Danh sách nhân vật trong cảnh không hợp lệ.")
         if shot["setting"] not in data.get("environments", sprite.PALETTES) or shot["prop"] not in data.get("props", {"map","tower","lantern"}):
             raise ValueError("Bối cảnh hoặc đạo cụ chưa được hỗ trợ.")
-        if "environments" in data and (shot["camera"] not in production.CAMERAS or
+        if directed:
+            from story_engine.scenes import CAMERA
+        if "environments" in data and (shot["camera"] not in (CAMERA if directed else production.CAMERAS) or
                                         set(shot["placement"]) != set(actors)):
             raise ValueError("Góc máy hoặc vị trí nhân vật không hợp lệ.")
     for actor in cast.values():
@@ -90,8 +96,9 @@ def load_story(path, paths=None):
             actor["sprites"][pose] = production.asset_file(paths.asset(path,filename,"sprites"),".png")
     for category in ("environments","props"):
         for entry in data.get(category, {}).values():
-            if "image" in entry:
-                entry["image"] = production.asset_file(paths.asset(path,entry["image"],category),".png")
+            for field in (("image", "foreground") if category == "environments" else ("image",)):
+                if field in entry:
+                    entry[field] = production.asset_file(paths.asset(path,entry[field],category),".png")
     return data
 
 
@@ -105,13 +112,19 @@ def main():
     parser.add_argument("--output", type=Path)
     parser.add_argument("--godot", default=os.environ.get("GODOT_BIN"))
     parser.add_argument("--plates", type=Path, help="Thư mục nền PNG theo tên setting")
-    parser.add_argument("--ai", choices=MODELS)
+    parser.add_argument("--ai", choices=[*MODELS, *GPU_MODELS, "auto"])
     parser.add_argument("--ai-threads", type=int, choices=range(1,65), default=4)
+    parser.add_argument("--ai-batch", type=int, choices=range(0,9), default=0)
+    parser.add_argument("--ai-cache", type=Path, help="Thư mục cache PNG riêng cho nền CUDA")
     parser.add_argument("--model", type=Path)
+    parser.add_argument("--lightning-unet", type=Path)
     parser.add_argument("--renderer", choices=["auto","gl_compatibility","forward_plus"], default="auto")
+    parser.add_argument("--msaa", choices=(0,2,4), type=int, default=0)
+    parser.add_argument("--match-light", action="store_true", help="Ghép ánh sáng và bóng tiếp xúc theo nền")
     parser.add_argument("--atlas", action="store_true", help="Xuất atlas RGBA từ lớp nhân vật Godot của lô hybrid")
     parser.add_argument("--no-cache", action="store_true", help="Đo lại chi phí dựng từng lớp sprite")
     parser.add_argument("--prepare", action="store_true", help="Tạo venv kế thừa cho lệnh runtime")
+    parser.add_argument("--cuda-env", action="store_true", help="Chọn venv riêng cho CUDA khi dùng runtime --prepare")
     parser.add_argument("--base-python", type=Path, help="Python gốc dùng với runtime --prepare")
     args = parser.parse_args()
     try:
@@ -120,22 +133,51 @@ def main():
         parser.error(str(error))
     if args.engine == "doctor":
         from doctor import report
-        report(paths,args.story,args.godot,args.ai,args.model)
+        report(paths,args.story,args.godot,args.ai,args.model,args.lightning_unet)
         return
-    from python_runtime import ensure_runtime, inventory, prepare
+    from python_runtime import ensure_runtime, inventory, prepare, select_runtime
     if args.engine=="runtime":
         try:
             if args.prepare:
-                print(prepare(paths,args.base_python))
+                print(prepare(paths,args.base_python,args.cuda_env))
             else:
                 print(json.dumps(inventory(paths),ensure_ascii=False,indent=2))
         except (ValueError,subprocess.SubprocessError) as error:
             parser.error(str(error))
         return
+    ai_auto = args.ai == "auto"
+    if args.lightning_unet and args.ai != "lightning4":
+        parser.error("--lightning-unet cần --ai lightning4.")
     try:
-        if args.ai:
-            snapshot = model_path(args.ai,args.model,paths,check_runtime=False)
-            runtime = "lcm-ir" if args.ai == "lcm" and is_flat_lcm(snapshot) else "openvino"
+        if args.ai == "auto":
+            if args.model or args.lightning_unet:
+                raise ValueError("Chọn backend AI cụ thể khi chỉ định --model hoặc --lightning-unet.")
+            args.ai = None
+            for choice in ("lightning4", "sdxs-cuda", "sdxs", "lcm"):
+                try:
+                    if choice in GPU_MODELS:
+                        snapshot = gpu_model(choice, paths=paths)
+                        runtime = "cuda"
+                    else:
+                        snapshot = model_path(choice, paths=paths, check_runtime=False)
+                        runtime = "lcm-ir" if choice == "lcm" and is_flat_lcm(snapshot) else "openvino"
+                    _, info = select_runtime(paths, runtime)
+                    if choice == "lightning4":
+                        from doctor import hardware_profile
+                        if hardware_profile(info["packages"]["torch"]["details"]) != "NVIDIA_RTX_12GB":
+                            continue
+                except ValueError:
+                    continue
+                args.ai = choice
+                ensure_runtime(paths,runtime,__file__,sys.argv[1:])
+                break
+        elif args.ai:
+            if args.ai in GPU_MODELS:
+                snapshot = gpu_model(args.ai,args.model,args.lightning_unet,paths)
+                runtime = "cuda"
+            else:
+                snapshot = model_path(args.ai,args.model,paths,check_runtime=False)
+                runtime = "lcm-ir" if args.ai == "lcm" and is_flat_lcm(snapshot) else "openvino"
             ensure_runtime(paths,runtime,__file__,sys.argv[1:])
         elif os.getenv("STORYIMAGESTUDIO_PYTHON"):
             ensure_runtime(paths,"core",__file__,sys.argv[1:])
@@ -163,9 +205,9 @@ def main():
         args.engine = "hybrid" if extended and any("model" in a for a in story["cast"].values()) else "sprite"
     if args.atlas and args.engine != "hybrid":
         parser.error("--atlas cần chế độ hybrid.")
-    if (args.engine == "hybrid" or args.ai) and not extended:
+    if (args.engine == "hybrid" or args.ai or ai_auto) and not extended:
         parser.error("Chế độ hybrid và AI cần storyboard có thư viện environments.")
-    if args.ai and (args.plates or args.engine == "godot"):
+    if (args.ai or ai_auto) and (args.plates or args.engine == "godot"):
         parser.error("--ai dùng với sprite/hybrid và không đi cùng --plates.")
     shots = story["shots"]
     n = len(shots) if args.count is None else args.count
@@ -180,7 +222,9 @@ def main():
             parser.error(str(error))
     out = (output_base/f"{args.engine}-{datetime.now():%Y%m%d-%H%M%S}-{uuid4().hex[:8]}").resolve()
     out.mkdir(parents=True)
-    job = dict(size_px=size,output=str(out),cast=story["cast"],frames=frames)
+    directed = story.get("story_version")==1
+    enhanced = directed or args.match_light or (args.engine == "hybrid" and args.ai == "lightning4")
+    job = dict(size_px=size,output=str(out),cast=story["cast"],frames=frames,match_light=enhanced)
     if extended:
         job.update(environments=story["environments"],props=story["props"])
     manifest = out/"job.json"
@@ -188,37 +232,99 @@ def main():
     start = time.perf_counter()
     extra = {}
     if args.engine in {"godot","hybrid"}:
-        worker_dir = out/"layers" if args.engine == "hybrid" else out
+        worker_frames = frames
+        layer_ids = {}
+        if directed and args.engine=="hybrid":
+            worker_frames = []
+            for i,shot in enumerate(frames):
+                for name in shot["actors"]:
+                    worker_frames.append(dict(shot,actors=[name]))
+                    layer_ids[i,name] = len(worker_frames)
         environment = paths.godot_environment(out if args.output else None)
-        worker_dir.mkdir(exist_ok=True)
-        worker = out/"worker-job.json"
-        worker.write_text(json.dumps(dict(job,output=str(worker_dir),transparent=args.engine=="hybrid"),
-                                     ensure_ascii=False),encoding="utf-8")
         renderer = args.renderer
         if renderer == "auto":
             renderer = "forward_plus" if nvidia_devices() else "gl_compatibility"
         launches = [renderer] if renderer == "gl_compatibility" else [renderer,"gl_compatibility"]
+        attempts = []
+        worker_start = time.perf_counter()
         for method in launches:
+            worker_dir = out/("layers" if args.engine == "hybrid" else "godot-frames")/method
+            worker_dir.mkdir(parents=True)
+            worker = out/f"worker-job-{method}.json"
+            worker.write_text(json.dumps(dict(job,frames=worker_frames,output=str(worker_dir),transparent=args.engine=="hybrid",
+                                              msaa=args.msaa),ensure_ascii=False),encoding="utf-8")
             try:
+                first_image = worker_dir/"001.png" if method == "forward_plus" else None
                 launch_worker([str(binary),"--path",str(SOURCE_ROOT/"godot"),"--rendering-method",method,
                                "--log-file",str(out/f"{method}.log"),"--",str(worker)],
-                              600,memory,environment)
+                              600,memory,environment,first_image)
                 metrics = json.loads((worker_dir/"worker.json").read_text(encoding="utf-8"))
+                if metrics["renderer"] != method:
+                    raise ValueError(f"Godot đã chuyển từ {method} sang {metrics['renderer']}.")
+                if len(list(worker_dir.glob("*.png"))) != len(worker_frames):
+                    raise ValueError(f"Worker không xuất đủ ảnh bằng {method}.")
+                with Image.open(worker_dir/"001.png") as sample:
+                    extremes = sample.convert("L").getextrema()
+                    if args.engine == "hybrid" and sample.mode == "RGBA":
+                        low, high = sample.getchannel("A").getextrema()
+                        valid_layer = low == 0 and high > 0
+                    else:
+                        valid_layer = args.engine != "hybrid"
+                    if sample.format != "PNG" or sample.size != size or extremes[0] == extremes[1] or not valid_layer:
+                        raise ValueError(f"Ảnh smoke test không hợp lệ cho {method}.")
+                attempts.append(dict(renderer=method, success=True))
                 break
-            except (OSError, subprocess.SubprocessError):
+            except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
+                attempts.append(dict(renderer=method, success=False, error=str(error)))
                 if method == launches[-1]:
                     raise
+        if args.engine == "godot":
+            for index in range(1, n+1):
+                name = f"{index:03}.png"
+                (worker_dir/name).replace(out/name)
+            (worker_dir/"worker.json").replace(out/"worker.json")
         executables = [binary]
         sibling = binary.with_name(binary.name.replace("_console.exe",".exe"))
         if sibling != binary and sibling.is_file():
             executables.append(sibling)
         extra.update(godot_version=version, runtime_bytes=sum(p.stat().st_size for p in executables),
-                     renderer=metrics["renderer"],worker_draw_seconds=metrics["draw_seconds"],
+                     renderer=metrics["renderer"],renderer_attempts=attempts,adapter=metrics.get("adapter"),
+                     worker_msaa=args.msaa,worker_wall_seconds=time.perf_counter()-worker_start,
+                     worker_draw_seconds=metrics["draw_seconds"],
                      worker_png_seconds=metrics["png_seconds"])
     if args.engine != "godot":
         backgrounds = {}
-        settings = {s["setting"] for s in frames}
-        if args.ai:
+        settings = list(dict.fromkeys(s["setting"] for s in frames))
+        if directed:
+            settings = [s for s in settings if "image" not in story["environments"][s]]
+            if not settings:
+                args.ai = None
+        if args.ai in GPU_MODELS:
+            from gpu_ai import generate
+            candidates = [args.ai]
+            if ai_auto and args.ai == "lightning4":
+                candidates.append("sdxs-cuda")
+            failures = []
+            selected = args.ai
+            for choice in candidates:
+                try:
+                    model = snapshot if choice == selected else gpu_model(choice,paths=paths)
+                    backgrounds, ai_metrics = generate(choice,model,story["environments"],settings,size,
+                                                       args.ai_cache or paths.background_roots(args.output)[0],
+                                                       args.ai_batch,memory.sample)
+                except (OSError, ValueError, RuntimeError) as error:
+                    if not ai_auto:
+                        parser.error(str(error))
+                    failures.append(dict(profile=choice,error=str(error)))
+                    continue
+                args.ai = choice
+                extra.update(ai_metrics)
+                break
+            else:
+                args.ai = None
+            if failures:
+                extra["ai_fallbacks"] = failures
+        elif args.ai:
             from backgrounds import generate
             compile_cache = paths.ensure("cache")/"openvino"/args.ai/f"threads-{args.ai_threads}"
             backgrounds, ai_metrics = generate(args.ai,snapshot,story["environments"],settings,size,
@@ -237,7 +343,16 @@ def main():
                 production.scenery.cache_clear()
                 production.pose_sprite.cache_clear()
             tick = time.perf_counter()
-            if args.engine == "hybrid":
+            if directed:
+                from story_engine.art import compose
+                layers = {}
+                if args.engine=="hybrid":
+                    for name in shot["actors"]:
+                        with Image.open(worker_dir/f"{layer_ids[i,name]:03}.png") as layer:
+                            layers[name] = layer.convert("RGBA")
+                frame, audit = compose(job,shot,backgrounds,layers)
+                extra.setdefault("layout",[]).append(audit)
+            elif args.engine == "hybrid":
                 with Image.open(worker_dir/f"{i+1:03}.png") as layer:
                     frame = production.compose(job,shot,backgrounds,layer.convert("RGBA"))
             elif extended:
@@ -265,7 +380,9 @@ def main():
                   seconds_per_frame=round(elapsed/n,4),unique_images=len(hashes),
                   cached=args.engine=="sprite" and not args.no_cache,plates=str(args.plates) if args.plates else None,
                   wall_seconds=time.perf_counter()-started, failure_rate=0,
-                  sampled_peak_rss_bytes=memory.peak, peak_vram_bytes=None, **extra)
+                  sampled_peak_rss_bytes=memory.peak, **({"peak_vram_bytes": None} | extra))
+    if ai_auto:
+        report["ai_auto_selected"] = args.ai or "offline"
     if extended:
         production.contact_sheet(out,frames)
     if args.atlas:

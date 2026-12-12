@@ -1,5 +1,60 @@
 # StoryImageStudio
 
+## Phase 4 · Dựng một truyện
+
+`story.py` quản lý storyboard và project. Lệnh `studio.py` cũ vẫn nhận các mẫu Phase 1–3.1. Ví dụ PowerShell sau tạo một project riêng và chỉ dựng lại những cảnh cần thiết.
+
+```powershell
+$project = 'D:\StoryImageStudioData\projects\den-dam-lau'
+python story.py validate examples/stories/lantern.json
+python story.py create $project examples/stories/lantern.json --profile QUALITY
+python story.py render $project --ids s01 s06 s07
+python story.py resume $project
+python story.py lock $project --ids s07
+python story.py render $project --portrait
+python story.py status $project
+python story.py regenerate $project --ids s06
+python story.py unlock $project --ids s07
+python story.py update $project examples/stories/lantern.json
+```
+
+Mỗi project dùng thư mục mới. `project.json` giữ cả văn bản, storyboard, lựa chọn khi tạo và danh mục ảnh theo chiều. Mỗi lượt thực sự dựng tạo một thư mục `outputs/<id>`. Mở `contact.jpg` ở đó để xem các cảnh hợp lệ theo thứ tự, không caption. `summary.json` ghi cảnh vừa dựng, cảnh sẵn sàng, cặp gần giống và số đo. CLI in đường dẫn bảng ảnh. Ảnh còn thiếu sẽ không có mặt trong bảng.
+
+| Profile | Chọn tự động | Dùng khi |
+|---|---|---|
+| LITE, mặc định | Sprite và nền offline | Máy Dell hoặc cần chạy nhẹ |
+| FAST | SDXS CUDA nếu qua kiểm tra, nền offline khi thiếu | Duyệt bố cục |
+| QUALITY | Lightning 4 bước trên cấu hình CUDA FP16 đủ VRAM, sau đó SDXS CUDA và offline | Chọn ảnh để xuất bản sau duyệt |
+
+FAST và QUALITY thử xuất một ảnh Godot Compatibility trước khi chọn Hybrid, fallback Sprite nếu thử thất bại. Ghi đè bằng `--engine sprite|hybrid|godot`, `--renderer gl_compatibility|forward_plus|auto`, `--ai offline|sdxs|sdxs-cuda|lightning4`. Trên Dell có thể chọn `--profile LITE --engine hybrid --ai sdxs` để dùng OpenVINO đã nghiệm thu. Godot thuần dùng nền 3D riêng, phù hợp kiểm tra hình khối. Dùng Hybrid để ghép nền, đạo cụ minh họa và kiểm tra bố cục. Lựa chọn tạm thời ở lệnh render chỉ áp dụng cho lượt đó. Lỗi trong khi dựng được ghi vào worker.log, tránh đổi model âm thầm giữa các cảnh.
+
+### Từ văn bản đến storyboard
+
+```powershell
+python story.py draft --text 'Thỏ Kem và Cáo Mận đi đến bến cá. Kem nhặt đèn. Kem trao đèn cho Mận.' --out runtime-data/nhap.json
+python story.py draft --input truyen.srt --out runtime-data/phu-de.json
+python story.py prompt --input truyen.txt --out runtime-data/yeu-cau.txt
+python story.py validate tra-loi.json --repair
+python story.py create D:\StoryImageStudioData\projects\truyen-moi tra-loi.json --repair
+python story.py compile examples/stories/garden.json --portrait --out runtime-data/bo-cuc.json
+python story.py library examples/stories/letter.json examples/stories/garden.json --out runtime-data/thu-vien.json
+python story.py draft --library runtime-data/thu-vien.json --input truyen.txt --out runtime-data/nhap-2.json
+```
+
+Dùng UTF-8. Bản nháp tách câu TXT hoặc giữ khối SRT, thời điểm bắt đầu và thời lượng. Quy tắc tiếng Việt nhận tên trong thư viện, các mẫu như “Thỏ Kem”, một số địa điểm, hành động và đạo cụ. Khi thiếu ánh xạ, kiểm tra tệp nháp đã ghi và bổ sung trước khi tạo project. Cần biên tập đại từ, câu nhiều hành động và nhân vật ngoài thư viện. Lệnh prompt chỉ ghi tệp để tự gửi cho LLM. Nhập câu trả lời theo [JSON Schema](story_engine/storyboard.schema.json). `--repair` chỉ gỡ hàng rào Markdown và dấu phẩy cuối ngoài chuỗi. Khóa lặp hoặc nội dung mâu thuẫn sẽ báo lỗi.
+
+Ba storyboard 30 cảnh gồm [Đốm sáng bên đầm lau](examples/stories/lantern.json), [Món quà từ hạt giống](examples/stories/garden.json) và [Lá thư mời hội](examples/stories/letter.json). Dùng `compile` để xem prompt, trạng thái và bố cục đã giải quyết đầy đủ. Các tệp ảnh, model, sprite và lớp che dùng đường dẫn tương đối tính từ project hoặc thư viện runtime cùng loại. Sao chép tệp tham chiếu vào project nếu muốn mang sang máy khác. Đặt `image` hoặc `references` theo góc nhìn để khóa tranh nền đã duyệt. Dùng `ground: natural` nếu tranh đã có sẵn mặt sàn.
+
+### Kiểm tra lại
+
+```powershell
+python -B -m unittest discover -s tests -v
+python benchmark_story.py runtime-data/kiem-tra-50
+python benchmark_story.py runtime-data/kiem-tra-truyen --stories QUALITY
+```
+
+Chọn thư mục mới cho từng phép đo. Lệnh đầu về SDXS chạy 50 prompt phân biệt, giữ nguyên seed và kiểm tra từng PNG cache. Kết quả và các giới hạn khi duyệt hình được ghi trong [TASKS.md](TASKS.md).
+
 ## Source và dữ liệu runtime
 
 Source dùng Git tại `D:\StoryImageStudio`. Godot portable, model, tài nguyên nhập, cache và các ảnh render mới dùng `D:\StoryImageStudioData` theo mặc định. Để tạo thư mục và kiểm tra trước khi render, chạy `python studio.py doctor`.
@@ -92,4 +147,36 @@ python benchmark_cpu.py --compare --count 20
 
 SDXS nạp snapshot Optimum, dùng PNDM một bước và kiểm tra pixel RGB hữu hạn trước khi lưu. SD15-LCM IR phẳng dùng OpenVINO Runtime trực tiếp với LCMScheduler bốn bước. Các tệp checkpoint không cần đổi định dạng. Compile cache lưu trong `cache/openvino`. Cache PNG lưu theo model, runtime, prompt, seed và thread, dùng lại nền gốc 512 px cho các tỷ lệ đầu ra. Prompt trùng trong một lần nạp pipeline có thể dùng lại embedding. Lệnh benchmark thử cấu hình thread trên các tiến trình riêng và đo các mốc 1, 5, 10, 20 ảnh trong một lô.
 
-Tùy chọn openvino nhận snapshot IR, lightning4 nhận pipeline Diffusers đã ghép trọng số Lightning bốn bước. Thư mục đích tạo nền phải mới. inference.json ghi thời gian nạp và thời gian từng nền. Xem TASKS.md để biết phần nào đã chạy trên phần cứng thật.
+`make_plates.py --profile openvino` nhận snapshot IR. Thư mục đích tạo nền phải mới. `inference.json` ghi kết quả đo. Xem TASKS.md để biết phần nào đã chạy trên phần cứng thật.
+
+## Phase 3 trên Windows có NVIDIA
+
+```powershell
+python studio.py doctor
+python studio.py runtime
+python dependencies.py --verify-gpu
+python studio.py sprite --story examples/production.json --ai sdxs-cuda
+python studio.py hybrid --story examples/production.json --ai lightning4 --renderer gl_compatibility
+python studio.py hybrid --story examples/production.json --ai auto --portrait
+```
+
+`doctor` xác định `NVIDIA_CUDA` hoặc `NVIDIA_RTX_12GB` qua phép nhân ma trận CUDA, khả năng FP16, compute capability và dung lượng VRAM. Khi CUDA chưa dùng được, phép thử Intel dùng đồ thị OpenVINO GPU hoặc ảnh Godot Compatibility. Nếu các phép thử GPU đều không thành công, profile là `CPU_ONLY`. Chỉ định Python với `STORYIMAGESTUDIO_PYTHON`, AI với `--ai` và renderer với `--renderer`. Các lệnh Sprite, SDXS OpenVINO và LCM của Dell tiếp tục dùng cùng storyboard.
+
+`--ai auto` ưu tiên Lightning trên profile 12 GB khi có snapshot và runtime phù hợp. SDXS CUDA, SDXS OpenVINO, LCM và nền offline là các lựa chọn tiếp theo. Khi chạy Lightning, truyền `--model` tới pipeline đã ghép hoặc dùng `--model` cho SDXL Base và `--lightning-unet` cho UNet 4 bước. Đường dẫn mặc định, danh sách tệp còn thiếu và cách tải thủ công nằm trong [DOWNLOADS.md](DOWNLOADS.md). Các tác vụ Diffusers chạy offline.
+
+SDXS sinh nền 512×512 và dùng một bước. Lightning chạy FP16 với Euler trailing, bốn bước và CFG 0. CLI lô sinh nền Lightning 1344×768 hoặc 768×1344 theo hướng ảnh, rồi crop và resize tới khung xuất. `make_plates.py --profile lightning4` hỗ trợ xuất 1024×1024. `--ai-batch 0` tự chọn batch. Khi thiếu VRAM, pipeline giảm batch hoặc chuyển từng module qua GPU. Godot kết thúc trước khi bắt đầu suy luận AI.
+
+`--match-light` thêm bóng tiếp xúc và điều chỉnh nhẹ màu nhân vật bằng vùng nền quanh chân. Hybrid Lightning tự bật tùy chọn này. Trường `foreground` trong environment nhận một PNG RGBA đã căn theo nền để che tiền cảnh. Placement quyết định vị trí và thứ tự sâu. Có thể thử `--msaa 2` hoặc `--msaa 4` cho Godot. Mặc định MSAA tắt.
+
+```powershell
+python benchmark_gpu.py --suite core
+python benchmark_gpu.py --suite ai
+python benchmark_gpu.py --suite upscale
+python upscale.py .\anh-nguon.png --tile 128 --factor 2
+```
+
+Benchmark core dùng cả 50 cảnh và tạo contact sheet cho từng tỷ lệ. Benchmark AI mặc định sinh ảnh vuông ở độ phân giải gốc của mỗi model trên cùng 10 prompt và năm lượt seed. Các mốc 1, 5, 10, 20 và 50 tính cộng dồn từ đầu một lượt, ghi sau khi nền tương ứng đã vào cache PNG. Lượt sau đọc lại cache trong tiến trình mới. Sau phép đo nền, hai backend chạy Hybrid ngang và dọc ở Full HD, mỗi lô ghép 50 cảnh với 10 nền dùng lại theo bối cảnh. `--ai-cache` cho phép chỉ định cache riêng khi cần cô lập phép đo.
+
+Trên card 12 GB, Lightning dùng VAE tiling để giảm bộ nhớ giải mã. Benchmark upscale dùng các nền minh họa offline và ghi ảnh so sánh cùng vùng crop. Lô render dùng Lanczos mặc định. Số liệu theo adapter trong JSON là VRAM lấy mẫu của toàn card. PyTorch báo riêng bộ nhớ cấp phát và giữ lại bởi allocator. Windows WDDM có thể đưa bộ nhớ GPU dự trữ sang RAM chia sẻ.
+
+Số liệu RTX 3060 đã xác minh nằm trong [benchmark Phase 3.1](benchmarks/phase31-rtx3060.json). Xem [nhận xét chất lượng và điều kiện đo](TASKS.md#phase-31--kiểm-chứng-sản-xuất-ai-trên-rtx-3060) trước khi chốt nền cho một lô video.

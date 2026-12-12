@@ -1,0 +1,631 @@
+{
+  "version": 1,
+  "title": "Món quà từ hạt giống",
+  "source": "Bông dậy sớm quét sân.\nMột hạt mầm nằm cạnh cổng.\nBông nhặt hạt mầm.\nMun chạy tới.\nBông khoe hạt với Mun.\nMun chỉ luống đất sau vườn.\nĐôi bạn cùng ra vườn.\nBông chọn luống đất đầy nắng.\nBông đặt hạt xuống đất.\nBông vun đất quanh hạt.\nMun ngồi chờ mãi.\nMun chợt nhớ còn thiếu nước.\nMun vội quay về.\nBình tưới nằm ngoài sân.\nMun cầm bình nước.\nMun mang nước ra vườn.\nMun cho Bông xem bình đầy nước.\nMun nghiêng bình tưới đất.\nMun đặt bình cạnh luống.\nHai bạn ngồi bên nhau chờ cây mọc.\nSáng hôm sau Bông thấy bông hoa vàng.\nMun chỉ những cánh vàng rực.\nHai bạn reo lên.\nBông nhẹ nhàng hái hoa.\nBông tặng Mun bông hoa đầu tiên.\nMun ôm hoa vào lòng.\nMun rủ Bông lên đồi.\nMun đặt hoa dưới gốc cây.\nHai bạn ôm nhau.\nĐôi bạn hẹn mùa sau trồng thêm hoa.",
+  "style": "storybook",
+  "characters": {
+    "bong": {
+      "name": "Bông",
+      "species": "bear",
+      "appearance": "Gấu tai tròn",
+      "coat": "#F0C681",
+      "scarf": "#477C55",
+      "scale": 1.08,
+      "build": 1.08,
+      "outfit": "Khăn choàng",
+      "rig": "woodland-v1",
+      "variants": {
+        "festival": {
+          "scarf": "#92278F",
+          "outfit": "Khăn hội tím"
+        }
+      }
+    },
+    "mun": {
+      "name": "Mun",
+      "species": "rabbit",
+      "appearance": "Thỏ tai dài",
+      "coat": "#8882AF",
+      "scarf": "#FFD541",
+      "scale": 0.87,
+      "build": 0.96,
+      "outfit": "Khăn choàng",
+      "rig": "woodland-v1",
+      "variants": {
+        "festival": {
+          "scarf": "#92278F",
+          "outfit": "Khăn hội tím"
+        }
+      }
+    }
+  },
+  "locations": {
+    "yard": {
+      "name": "Sân nhà",
+      "pin_view": true,
+      "prompt": "yellow cottage beside a green garden gate, terracotta pots",
+      "ground": "stone",
+      "seed": 417,
+      "light": "right"
+    },
+    "bed": {
+      "name": "Vườn hoa",
+      "pin_view": true,
+      "anchors": {"seed": 0.69, "flower": 0.69, "watering_can": 0.13},
+      "prompt": "walled garden with a low red fence, green hills and a rich brown flowerbed",
+      "ground": "grass",
+      "seed": 118,
+      "light": "left"
+    },
+    "hill": {
+      "name": "Đồi cỏ",
+      "prompt": "one ancient oak at the crest of a rolling green hill",
+      "ground": "grass",
+      "seed": 349,
+      "light": "left"
+    }
+  },
+  "props": {
+    "seed": {
+      "name": "Hạt mầm",
+      "kind": "seed"
+    },
+    "flower": {
+      "name": "Hoa hướng dương",
+      "kind": "flower"
+    },
+    "watering_can": {
+      "name": "Bình tưới",
+      "kind": "watering_can"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "caption": "Bông dậy sớm quét sân.",
+      "actors": [
+        "bong"
+      ],
+      "location": "yard",
+      "action": "look",
+      "camera": "establishing",
+      "duration": 2,
+      "state": {
+        "bong": {
+          "expression": "neutral"
+        }
+      },
+      "time": "dawn",
+      "lighting": "warm"
+    },
+    {
+      "id": "s02",
+      "caption": "Một hạt mầm nằm cạnh cổng.",
+      "actors": [
+        "bong"
+      ],
+      "location": "yard",
+      "action": "surprise",
+      "camera": "high_angle",
+      "duration": 2,
+      "state": {
+        "bong": {
+          "expression": "surprised"
+        }
+      },
+      "prop": "seed"
+    },
+    {
+      "id": "s03",
+      "caption": "Bông nhặt hạt mầm.",
+      "actors": [
+        "bong"
+      ],
+      "location": "yard",
+      "action": "take",
+      "camera": "medium",
+      "duration": 2,
+      "state": {
+        "bong": {
+          "expression": "happy"
+        }
+      },
+      "prop": "seed"
+    },
+    {
+      "id": "s04",
+      "caption": "Mun chạy tới.",
+      "actors": [
+        "mun"
+      ],
+      "location": "yard",
+      "action": "run",
+      "camera": "action",
+      "duration": 2,
+      "state": {
+        "mun": {
+          "expression": "happy"
+        }
+      }
+    },
+    {
+      "id": "s05",
+      "caption": "Bông khoe hạt với Mun.",
+      "actors": [
+        "bong",
+        "mun"
+      ],
+      "location": "yard",
+      "action": "talk",
+      "camera": "two_shot",
+      "duration": 2,
+      "state": {
+        "bong": {
+          "expression": "happy"
+        },
+        "mun": {
+          "expression": "neutral"
+        }
+      }
+    },
+    {
+      "id": "s06",
+      "caption": "Mun chỉ luống đất sau vườn.",
+      "actors": [
+        "mun",
+        "bong"
+      ],
+      "location": "yard",
+      "action": "point",
+      "camera": "over_shoulder",
+      "duration": 2,
+      "state": {
+        "mun": {
+          "expression": "determined"
+        },
+        "bong": {
+          "expression": "neutral"
+        }
+      }
+    },
+    {
+      "id": "s07",
+      "caption": "Đôi bạn cùng ra vườn.",
+      "actors": [
+        "bong",
+        "mun"
+      ],
+      "location": "yard",
+      "action": "walk",
+      "camera": "wide",
+      "duration": 2,
+      "state": {
+        "bong": {
+          "expression": "happy"
+        },
+        "mun": {
+          "expression": "neutral"
+        }
+      }
+    },
+    {
+      "id": "s08",
+      "caption": "Bông chọn luống đất đầy nắng.",
+      "actors": [
+        "bong"
+      ],
+      "location": "bed",
+      "action": "look",
+      "camera": "establishing",
+      "duration": 2,
+      "state": {
+        "bong": {
+          "expression": "neutral"
+        }
+      },
+      "time": "day",
+      "lighting": "soft"
+    },
+    {
+      "id": "s09",
+      "caption": "Bông đặt hạt xuống đất.",
+      "actors": [
+        "bong"
+      ],
+      "location": "bed",
+      "action": "put",
+      "camera": "high_angle",
+      "duration": 2,
+      "state": {
+        "bong": {
+          "expression": "determined"
+        }
+      },
+      "prop": "seed"
+    },
+    {
+      "id": "s10",
+      "caption": "Bông vun đất quanh hạt.",
+      "actors": [
+        "bong"
+      ],
+      "location": "bed",
+      "action": "kneel",
+      "camera": "close_up",
+      "duration": 2,
+      "state": {
+        "bong": {
+          "expression": "happy"
+        }
+      }
+    },
+    {
+      "id": "s11",
+      "caption": "Mun ngồi chờ mãi.",
+      "actors": [
+        "mun"
+      ],
+      "location": "bed",
+      "action": "sit",
+      "camera": "medium",
+      "duration": 2,
+      "state": {
+        "mun": {
+          "x": 0.34,
+          "expression": "worried"
+        }
+      }
+    },
+    {
+      "id": "s12",
+      "caption": "Mun chợt nhớ còn thiếu nước.",
+      "actors": [
+        "mun"
+      ],
+      "location": "bed",
+      "action": "surprise",
+      "camera": "close_up",
+      "duration": 2,
+      "state": {
+        "mun": {
+          "expression": "surprised"
+        }
+      }
+    },
+    {
+      "id": "s13",
+      "caption": "Mun vội quay về.",
+      "actors": [
+        "mun"
+      ],
+      "location": "bed",
+      "action": "run",
+      "camera": "action",
+      "duration": 2,
+      "state": {
+        "mun": {
+          "expression": "determined",
+          "motion": "left",
+          "gaze": "left"
+        }
+      }
+    },
+    {
+      "id": "s14",
+      "caption": "Bình tưới nằm ngoài sân.",
+      "actors": [
+        "mun"
+      ],
+      "location": "yard",
+      "action": "look",
+      "camera": "wide",
+      "duration": 2,
+      "state": {
+        "mun": {
+          "expression": "neutral"
+        }
+      },
+      "prop": "watering_can"
+    },
+    {
+      "id": "s15",
+      "caption": "Mun cầm bình nước.",
+      "actors": [
+        "mun"
+      ],
+      "location": "yard",
+      "action": "take",
+      "camera": "medium",
+      "duration": 2,
+      "state": {
+        "mun": {
+          "expression": "happy"
+        }
+      },
+      "prop": "watering_can"
+    },
+    {
+      "id": "s16",
+      "caption": "Mun mang nước ra vườn.",
+      "actors": [
+        "mun"
+      ],
+      "location": "yard",
+      "action": "carry",
+      "camera": "low_angle",
+      "duration": 2,
+      "state": {
+        "mun": {
+          "expression": "determined"
+        }
+      }
+    },
+    {
+      "id": "s17",
+      "caption": "Mun cho Bông xem bình đầy nước.",
+      "actors": [
+        "mun",
+        "bong"
+      ],
+      "location": "bed",
+      "action": "face",
+      "camera": "two_shot",
+      "duration": 2.33,
+      "state": {
+        "mun": {
+          "expression": "happy"
+        },
+        "bong": {
+          "expression": "neutral"
+        }
+      }
+    },
+    {
+      "id": "s18",
+      "water_target": "seed",
+      "caption": "Mun nghiêng bình tưới đất.",
+      "actors": [
+        "mun"
+      ],
+      "location": "bed",
+      "action": "kneel",
+      "camera": "high_angle",
+      "duration": 2,
+      "state": {
+        "mun": {
+          "x": 0.38,
+          "expression": "determined"
+        }
+      }
+    },
+    {
+      "id": "s19",
+      "caption": "Mun đặt bình cạnh luống.",
+      "actors": [
+        "mun"
+      ],
+      "location": "bed",
+      "action": "put",
+      "camera": "medium",
+      "duration": 2,
+      "state": {
+        "mun": {
+          "expression": "happy"
+        }
+      },
+      "prop": "watering_can"
+    },
+    {
+      "id": "s20",
+      "caption": "Hai bạn ngồi bên nhau chờ cây mọc.",
+      "actors": [
+        "bong",
+        "mun"
+      ],
+      "location": "bed",
+      "action": "sit",
+      "camera": "wide",
+      "duration": 2.67,
+      "state": {
+        "bong": {
+          "expression": "neutral",
+          "pose": "sit"
+        },
+        "mun": {
+          "pose": "sit",
+          "expression": "neutral"
+        }
+      }
+    },
+    {
+      "id": "s21",
+      "replaces": "seed",
+      "caption": "Sáng hôm sau Bông thấy bông hoa vàng.",
+      "actors": [
+        "bong"
+      ],
+      "location": "bed",
+      "action": "surprise",
+      "camera": "close_up",
+      "duration": 2.67,
+      "state": {
+        "bong": {
+          "expression": "surprised"
+        }
+      },
+      "transition": true,
+      "time": "dawn",
+      "lighting": "warm",
+      "prop": "flower"
+    },
+    {
+      "id": "s22",
+      "caption": "Mun chỉ những cánh vàng rực.",
+      "actors": [
+        "mun"
+      ],
+      "location": "bed",
+      "action": "point",
+      "camera": "medium",
+      "duration": 2,
+      "state": {
+        "mun": {
+          "expression": "happy"
+        }
+      }
+    },
+    {
+      "id": "s23",
+      "caption": "Hai bạn reo lên.",
+      "actors": [
+        "bong",
+        "mun"
+      ],
+      "location": "bed",
+      "action": "celebrate",
+      "camera": "two_shot",
+      "duration": 2,
+      "state": {
+        "bong": {
+          "expression": "happy"
+        },
+        "mun": {
+          "expression": "happy"
+        }
+      }
+    },
+    {
+      "id": "s24",
+      "caption": "Bông nhẹ nhàng hái hoa.",
+      "actors": [
+        "bong"
+      ],
+      "location": "bed",
+      "action": "take",
+      "camera": "high_angle",
+      "duration": 2,
+      "state": {
+        "bong": {
+          "expression": "happy"
+        }
+      },
+      "prop": "flower"
+    },
+    {
+      "id": "s25",
+      "caption": "Bông tặng Mun bông hoa đầu tiên.",
+      "actors": [
+        "bong",
+        "mun"
+      ],
+      "location": "bed",
+      "action": "give",
+      "camera": "two_shot",
+      "duration": 2.33,
+      "state": {
+        "bong": {
+          "expression": "happy"
+        },
+        "mun": {
+          "expression": "neutral"
+        }
+      },
+      "prop": "flower"
+    },
+    {
+      "id": "s26",
+      "caption": "Mun ôm hoa vào lòng.",
+      "actors": [
+        "mun"
+      ],
+      "location": "bed",
+      "action": "carry",
+      "camera": "close_up",
+      "duration": 2,
+      "state": {
+        "mun": {
+          "expression": "happy"
+        }
+      }
+    },
+    {
+      "id": "s27",
+      "caption": "Mun rủ Bông lên đồi.",
+      "actors": [
+        "mun",
+        "bong"
+      ],
+      "location": "hill",
+      "action": "walk",
+      "camera": "establishing",
+      "duration": 2,
+      "state": {
+        "mun": {
+          "expression": "happy"
+        },
+        "bong": {
+          "expression": "neutral"
+        }
+      },
+      "time": "day",
+      "lighting": "soft"
+    },
+    {
+      "id": "s28",
+      "caption": "Mun đặt hoa dưới gốc cây.",
+      "actors": [
+        "mun"
+      ],
+      "location": "hill",
+      "action": "put",
+      "camera": "low_angle",
+      "duration": 2,
+      "state": {
+        "mun": {
+          "expression": "happy"
+        }
+      },
+      "prop": "flower"
+    },
+    {
+      "id": "s29",
+      "caption": "Hai bạn ôm nhau.",
+      "actors": [
+        "bong",
+        "mun"
+      ],
+      "location": "hill",
+      "action": "hug",
+      "camera": "medium",
+      "duration": 2,
+      "state": {
+        "bong": {
+          "expression": "happy"
+        },
+        "mun": {
+          "expression": "happy"
+        }
+      }
+    },
+    {
+      "id": "s30",
+      "caption": "Đôi bạn hẹn mùa sau trồng thêm hoa.",
+      "actors": [
+        "bong",
+        "mun"
+      ],
+      "location": "hill",
+      "action": "celebrate",
+      "camera": "wide",
+      "duration": 2.67,
+      "state": {
+        "bong": {
+          "expression": "happy"
+        },
+        "mun": {
+          "expression": "happy"
+        }
+      }
+    }
+  ]
+}

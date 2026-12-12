@@ -1,5 +1,69 @@
 # Trạng thái ngày 11/12/2026
 
+## Phase 3.1 — Kiểm chứng sản xuất AI trên RTX 3060
+
+- [x] Xác minh 31/31 tệp, tổng 9.626.920.983 byte. Bảy tệp trọng số khớp SHA-256 Git LFS. Hai mươi bốn tệp cấu hình/tokenizer khớp Git blob SHA-1 từ metadata nguồn và đã có SHA-256 trong manifest. `python dependencies.py --verify-gpu` chạy lại phép kiểm tra cục bộ.
+- [x] Dependency Manager nhận đúng snapshot SDXS Diffusers và bộ SDXL Base FP16 ghép với UNet Lightning 4 bước. Đã suy luận thật trên venv CUDA hiện có, giữ PyTorch `2.8.0+cu128` và CUDA 12.8.
+- [x] Hai model sinh 50 nền khác nhau trên cùng 10 prompt, mỗi prompt có năm seed. So SDXS 512×512 một bước với Lightning 1024×1024 bốn bước. Cả hai dùng CFG 0. Lượt ấm dùng tiến trình mới và đọc đủ 50/50 PNG của từng model.
+
+| Số nền | SDXS lạnh | SDXS ấm | Lightning lạnh | Lightning ấm |
+|---:|---:|---:|---:|---:|
+| 1 | 12,19 s | 2,47 s | 24,74 s | 6,33 s |
+| 5 | 12,60 s | 2,49 s | 41,82 s | 6,42 s |
+| 10 | 13,03 s | 2,52 s | 63,09 s | 6,54 s |
+| 20 | 13,88 s | 2,59 s | 105,71 s | 6,78 s |
+| 50 | 16,23 s | 2,79 s | 235,82 s | 7,49 s |
+
+Mốc là thời gian cộng dồn của một lượt đến khi nền tương ứng đã ghi vào cache, hoặc đã đọc ở lượt ấm. Mốc lạnh gồm đọc và hash snapshot, import, nạp pipeline, suy luận và mã hóa PNG cache. Sao ảnh sang thư mục duyệt và tạo contact sheet là các bước đo riêng. Tổng thời gian suy luận 50 nền lần lượt 3,59 s và 214,53 s. SDXS dùng batch tự chọn tối đa 2, Lightning dùng batch 1.
+
+Các cặp ảnh gốc cho thấy SDXS thiên về màu sáng, bề mặt vẽ và đường nét thô hơn. Lightning có nhiều lớp và chi tiết hơn, thường cho màu dịu nhưng hay tạo khung giấy cắt, nhất là cảnh đêm. Cả hai đôi khi tạo thêm người ở chợ, lặp nguồn sáng hoặc dựng ngoại cảnh ở cảnh phòng đèn. SDXS phù hợp duyệt nhanh. Lightning phù hợp chọn nền chính sau khi duyệt bố cục. Nên giữ một nền đã duyệt cho mỗi bối cảnh liên tiếp để tránh đổi phong cách giữa các cảnh cùng địa điểm.
+
+| Hybrid 50 cảnh, 10 nền | Cache lạnh | Cache ấm |
+|---|---:|---:|
+| SDXS ngang | 35,54 s | 25,64 s |
+| SDXS dọc | 33,15 s | 24,54 s |
+| Lightning ngang | 85,31 s | 29,03 s |
+| Lightning dọc | 83,37 s | 29,33 s |
+
+Hybrid dùng Compatibility và ghép ánh sáng cho cả hai model. Thời gian tính đến hết xác minh PNG. Cả 12 lô chuẩn, gồm nền riêng và Hybrid, xuất 600 PNG với 0 lỗi. Đỉnh VRAM toàn card trong lượt 50 nền SDXS và Lightning lần lượt là 2.265 và 12.026 MiB. PyTorch báo Lightning vuông cấp phát tối đa 10,49 GiB và dự trữ 13,99 GiB trên Windows WDDM. VAE SDXL chuẩn chỉ cắt tile khi một cạnh vượt ngưỡng 1024 px. Hai độ phân giải Hybrid Lightning 1344×768 và 768×1344 vượt ngưỡng ở cạnh dài.
+
+- [x] Hồi quy so 300 cặp PNG lạnh/ấm của sáu phép đối chứng, tất cả trùng pixel. Cache Hybrid ấm đọc lại 10/10 nền, giữ nguyên thứ tự 50 cảnh. Bảy unit test đạt, gồm hai test mới cho phát hiện hỏng tệp cùng kích thước và mốc thời gian khi cache trộn hit/miss.
+- [x] Lỗi OOM thật được tạo bằng giới hạn allocator trong tiến trình thử riêng. SDXS ở giới hạn 15% VRAM giữ mô hình trên GPU, giảm batch 8 xuống 4 và sinh đủ 8 ảnh. Lightning ở giới hạn 58% chuyển sang model CPU offload sau một lần OOM và sinh đủ hai ảnh 1024×1024. Mỗi phép thử có một lần phục hồi. Các lô chuẩn không ghi nhận OOM.
+- [x] Thử bộ prompt dành mặt sàn ở tiền cảnh trên Lightning, giữ nguyên cast, seed, 50 cảnh và placement. Hai lô xuất thêm 100 PNG, lượt ngang 88,90 s và dọc 81,72 s. Cầu đá, hầm và phòng đèn rõ hơn. Bến cá vẫn có vị trí chân ngoài cầu gỗ và đầm lau vẫn cần căn lại vị trí trong vài cảnh. Bộ storyboard thử ở `runtime-data/phase31-verification/story-dry-foreground.json`. Các cặp trước/sau nằm trong `runtime-data/phase31-ai/so-sanh-huong-my-thuat-*.jpg`.
+- [x] So Lanczos và Real-ESRGAN anime trên hai nền SDXS và hai nền Lightning, cùng đầu ra 2×. Tile 256 thành công, thời gian 0,56 s với Lanczos và 8,40 s với Real-ESRGAN. Real-ESRGAN làm sạch nhiễu và siết viền, đồng thời làm mịn vân giấy và thay đổi một số nét đá. Giữ Lanczos mặc định.
+- [x] Thử riêng ngưỡng tile VAE 512 px với năm prompt/seed đầu của Lightning vuông. Suy luận mất 16,77 s so với 23,17 s của năm ảnh chuẩn. Đỉnh cấp phát PyTorch giảm từ khoảng 10,49 xuống 7,69 GiB. Sai lệch tuyệt đối trung bình theo kênh trên năm cặp ảnh là 1,50–2,57 mức trên thang 0–255. Giữ ngưỡng mặc định của checkpoint cho quy trình chuẩn trong khi phép thử 512 px mới có năm ảnh.
+
+Xem [benchmark Phase 3.1](benchmarks/phase31-rtx3060.json), gồm cả bộ prompt/seed, thời gian từng giai đoạn, đỉnh RSS và GPU, hồi quy pixel và các lượt thử bổ sung. Contact sheet và ảnh so sánh nằm ngoài Git trong `runtime-data/phase31-ai`. Bản dựng vẫn cần duyệt vị trí chân, nhân vật phụ do AI thêm và chênh lệch chất liệu giữa lớp 3D và sprite trước khi dùng cho video cuối.
+
+## Phase 3 trên RTX 3060 ngày 12/12/2026
+
+- [x] Workspace bắt đầu sạch trên `master`, commit `cfd928a50d14eba53daea68e8423c137b39332ae` khớp đầu nhánh GitHub. Storyboard 50 cảnh và benchmark Dell đều có trong commit.
+- [x] Máy B760M, Core i5-12400, Windows build 26200, 31,84 GiB RAM nhìn thấy và khoảng 442,58 GiB trống ổ D lúc kiểm kê. Driver NVIDIA 610.88, WDDM, 12.288 MiB VRAM. `nvidia-smi` báo CUDA UMD 13.3, PyTorch `2.8.0+cu128` dùng CUDA 12.8. Phép nhân ma trận FP32 và FP16 thành công, compute capability 8.6, profile `NVIDIA_RTX_12GB`.
+- [x] Dò Python 3.11, 3.13, các bản uv 3.10/3.12 và môi trường audio ở ổ D. Python 3.11 dùng torch CUDA, Transformers 5.23.0, Accelerate 1.15.0, Safetensors 0.8.0. Cả hai pipeline Diffusers 0.43.0 import trong venv CUDA riêng. Transformers trên môi trường này dùng CLIPImageProcessorPil do thiếu TorchVision. Python 3.13 dùng torch CPU, TorchVision 0.29.0 lỗi khi thiếu NumPy. OpenVINO và snapshot CPU của Dell chưa có trong runtime dự án tại máy RTX. Các lỗi pip check thừa kế liên quan riêng PyMuPDF và ViNeu thiếu ONNX Runtime.
+- [x] Metadata hai venv audio đọc được. Một venv có Python 3.10.19, torch 2.7.1+cu128 và Diffusers 0.33.1. Venv kia có Python 3.12.13, torch 2.8.0+cu128 và thiếu Diffusers. Cả hai phép thử import trong sandbox chạm giới hạn 90 giây. Venv CUDA riêng kế thừa Python 3.11 đã vượt qua kiểm tra.
+- [x] Godot 4.8 portable đã đối chiếu SHA-256 của ZIP. Compatibility dùng OpenGL 3.3 và Forward+ dùng Vulkan 1.4.341, cả hai báo adapter RTX 3060. Một phép thử vô hiệu hóa Vulkan xác nhận Godot chuyển sang Direct3D 12. Phép thử khác trên bản project cục bộ tắt thêm fallback Direct3D 12, xác nhận CLI phát hiện renderer tự đổi và xuất lại cả lô hai cảnh bằng Compatibility.
+- [x] Fixture glTF dùng texture RGB, cùng clip ở frame 0 và 30 và thêm một góc máy khác. Cả hai renderer xuất ba khung Hybrid với MSAA 2× và atlas RGBA. Điểm bao alpha thay đổi giữa frame 0/30 và khi chuyển camera. Ambient và shadow có trong đường dựng scene, bóng tiếp xúc trong module ghép. Shadow/ambient chưa có phép đo chất lượng A/B riêng. Tài nguyên rig sản xuất vẫn cần duyệt.
+- [x] Đã xem contact sheet Hybrid ngang và dọc. Màu khăn và hình dáng nhân vật nhất quán. Lớp 3D vẫn có chất liệu khác sprite, nhiều hành động trong caption chưa thể hiện trọn trong mẫu kỹ thuật. Depth và foreground hiện dựa vào placement và PNG RGBA đã căn chỉnh.
+- [x] Năm unit test Phase 1/2 đạt. So từng byte với bản source ban đầu và đối chứng Phase 2 tại máy RTX, 50 PNG Sprite Phase 1 và 100 PNG Sprite Phase 2 ngang/dọc đều trùng.
+- [x] Phép thử ép Forward+ lỗi khởi tạo và không có renderer thay thế bên trong Godot xác nhận CLI ngắt lượt thử sau 60 giây nếu chưa có ảnh đầu tiên, rồi xuất đủ hai ảnh bằng Compatibility. Fixture foreground RGBA xác nhận phần phủ che đúng vùng và phần trong suốt vẫn giữ nền bên dưới.
+- [x] Real-ESRGAN NCNN Vulkan xác nhận dùng RTX 3060 và chạy đủ 1, 5, 10, 20 nền offline. Tile tự động chạy cả bốn lô; tile 128 chạy thêm hai ảnh. Khi so ở 1024×1024, bản anime làm đường cong mượt hơn nhưng đổi độ dày và làm mất một số chi tiết dây mảnh, giữ Lanczos mặc định. Cần duyệt thêm trên nền SDXL sau khi có checkpoint.
+- [x] SDXS CUDA, SDXL-Lightning, Hybrid có AI, cache lạnh/ấm và phục hồi OOM được nghiệm thu ở Phase 3.1 trong mục trên.
+- [ ] Chạy bản Phase 3 trên Dell để kiểm tra lại iGPU và OpenVINO của máy đích. Số Dell dưới đây lấy nguyên từ benchmark Phase 2.
+
+| Lô 50 cảnh | RTX ngang | RTX dọc | Dell ngang |
+|---|---:|---:|---:|
+| Sprite | 4,53 s | 3,43 s | 7,62 s |
+| Godot Compatibility | 14,68 s | 11,27 s | 30,73 s |
+| Godot Forward+ | 14,72 s | 12,13 s | — |
+| Hybrid offline Compatibility | 12,95 s | 11,23 s | 24,32 s |
+| Hybrid offline Forward+ | 13,82 s | 13,27 s | — |
+
+Mười lô core xuất đủ 500 PNG hợp lệ, mỗi lô có 50 ảnh khác nhau và một contact sheet. Thời gian trong bảng là wall-clock đến hết xác minh PNG. JSON có thêm thời gian toàn tiến trình gồm contact sheet, thời gian Godot dựng/đọc texture, mã hóa PNG và RSS. Đỉnh VRAM toàn card cho Godot Compatibility/Forward+ ngang lần lượt 1.389 và 1.657 MiB theo `nvidia-smi` lấy mẫu 200 ms. Mức nền desktop khoảng 1,3 GiB. Log Godot ghi cảnh báo kho chứng thư Windows trong sandbox; kết quả render offline đã được xác minh.
+
+Real-ESRGAN x4 anime và thu về 1024×1024 mất lần lượt 3,25 / 4,68 / 6,97 / 11,88 giây cho 1 / 5 / 10 / 20 ảnh, gồm tiến trình NCNN và bước thu ảnh. Lanczos mất 0,03 / 0,13 / 0,90 / 0,66 giây trong các lượt tương ứng. Mỗi điểm là một lần đo. Thời gian mã hóa PNG dao động trong hai lượt cuối. Đỉnh VRAM toàn card của các lô Real-ESRGAN từ 2.495 đến 3.453 MiB.
+
+Các số đo, đối chứng và hạng mục chưa đo nằm trong [benchmark Phase 3](benchmarks/phase3-rtx3060.json). Contact sheet ngang 2500×980 được dựng lại từ PNG đã đo, cùng các sheet dọc, fixture và log thử nằm trong `runtime-data/phase3-core`, `runtime-data/phase3-upscale` và `runtime-data/phase3-fixtures`, đều được Git bỏ qua.
+
 ## Nghiệm thu CPU AI ngày 12/12/2026
 
 - [x] Hai wheel được cài bằng subprocess riêng với `PIP_CONFIG_FILE=NUL`, `--no-index` và `--no-deps`. Pip user dùng `global.target=D:/pip_packages` đã được vô hiệu trong lần cài. Transformers 5.15.1 và Hub 1.33.0 import từ venv. Tokenizers 0.22.2 dùng qua cấu hình cục bộ chỉ ưu tiên package đó. PyTorch global vẫn là bản CPU 2.14.0. `include-system-site-packages` giữ giá trị true và `pip check` sạch.

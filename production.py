@@ -3,7 +3,7 @@ from functools import lru_cache
 import math
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps, ImageStat
 import sprite
 
 CAMERAS = {"wide": .37, "medium": .48, "close_up": .67, "overhead": .40, "over_shoulder": .55}
@@ -67,6 +67,41 @@ def pose_sprite(species, coat, scarf, height, flip, pose, expression):
     return ImageOps.mirror(rotated) if flip else rotated
 
 
+def apply_contact_shadow(image, x, y, width, height):
+    radius_x, radius_y = max(3, int(width*.38)), max(2, int(height*.027))
+    padding = radius_y*3
+    shadow = Image.new("L", (2*(radius_x+padding), 2*(radius_y+padding)))
+    ImageDraw.Draw(shadow).ellipse((padding,padding,padding+2*radius_x,padding+2*radius_y),fill=78)
+    shadow = shadow.filter(ImageFilter.GaussianBlur(radius_y*.65))
+    image.paste((22,22,29), (int(x)-radius_x-padding,int(y)-radius_y-padding), shadow)
+
+
+def match_plate_light(display, plate, position):
+    x,y = position
+    radius = max(12, display.width//3)
+    width,height = plate.size
+    def limits(coordinate, axis):
+        return max(0,min(axis-1,coordinate-radius)), max(1,min(axis,coordinate+radius))
+    left,right = limits(x,width)
+    top,bottom = limits(y,height)
+    rgb = ImageStat.Stat(plate.crop((left,top,right,bottom))).mean
+    luminance = sum(rgb)/3
+    channels = [max(.78,min(1.1,.89+luminance/1800+(value-luminance)/720)) for value in rgb]
+    rgb = display.convert("RGB").point([min(255, round(value*scale))
+                                       for scale in channels for value in range(256)])
+    rgb.putalpha(display.getchannel("A"))
+    return rgb
+
+
+@lru_cache(maxsize=16)
+def foreground_image(path, size):
+    with Image.open(path) as source:
+        image = source.convert("RGBA")
+    if image.getchannel("A").getextrema()[0] == 255:
+        raise ValueError(f"Lớp tiền cảnh cần vùng trong suốt: {path}")
+    return ImageOps.fit(image,size,Image.Resampling.LANCZOS)
+
+
 def compose(job, shot, backgrounds, overlay=None):
     size = w,h = tuple(job["size_px"])
     environment = job["environments"][shot["setting"]]
@@ -74,6 +109,7 @@ def compose(job, shot, backgrounds, overlay=None):
     if plate is None and "image" in environment:
         plate = environment_image(environment["image"],size)
     image = (plate or scenery(shot["setting"],environment["tone"],size,environment["seed"])).copy()
+    foreground = foreground_image(environment["foreground"], size) if "foreground" in environment else None
     pan = shot.get("pan",0)
     zoom = max(1, shot.get("zoom",1))
     if zoom > 1:
@@ -81,6 +117,9 @@ def compose(job, shot, backgrounds, overlay=None):
         left = (w-crop_w)*(1+max(-1,min(1,pan)))/2
         top = (h-crop_h)/2
         image = image.resize(size,Image.Resampling.BICUBIC,box=(left,top,left+crop_w,top+crop_h))
+        if foreground is not None:
+            foreground = foreground.resize(size,Image.Resampling.BICUBIC,box=(left,top,left+crop_w,top+crop_h))
+    reference = image.copy() if job.get("match_light") else None
     actors = shot["actors"]
     order = sorted(enumerate(actors),key=lambda item:-shot["placement"][item[1]]["depth"])
     for slot,name in order:
@@ -88,15 +127,16 @@ def compose(job, shot, backgrounds, overlay=None):
         x = w*conf.get("x",(slot+.5)/len(actors))
         y = min(h*conf.get("y",.79 if w<h else .91),h*(.80 if w<h else .96))-conf["depth"]*h*.14
         height = int(min(h*CAMERAS[shot["camera"]],w*.45)*conf["scale"])
+        if reference is not None:
+            height = max(1,round(height/(1+.23*max(-.6,min(1.0,conf["depth"])))))
         if conf["pose"] == "kneel":
             height = int(height*.83)
         if overlay is not None and name == actors[0]:
             bounds = overlay.getchannel("A").getbbox()
             if bounds is None:
                 raise ValueError("Lớp nhân vật Godot trống.")
-            model = overlay.crop(bounds)
-            model.thumbnail((int(w*.34), height), Image.Resampling.LANCZOS)
-            image.paste(model,(int(x-model.width/2),int(y-model.height)),model)
+            display = overlay.crop(bounds)
+            display.thumbnail((int(w*.34), height), Image.Resampling.LANCZOS)
         else:
             actor = job["cast"][name]
             sprites = actor.get("sprites",{})
@@ -108,7 +148,13 @@ def compose(job, shot, backgrounds, overlay=None):
             else:
                 display = pose_sprite(actor["species"],actor["coat"],actor["scarf"],height=height,
                                       flip=conf["yaw"]<0,pose=conf["pose"],expression=conf["expression"])
-            image.paste(display,(int(x-display.width/2),int(y-display.height)),display)
+        if reference is not None:
+            bounds = display.getchannel("A").getbbox()
+            if bounds:
+                display = display.crop(bounds)
+            display = match_plate_light(display, reference, (int(x),int(y)))
+            apply_contact_shadow(image, x, y, display.width, display.height)
+        image.paste(display,(int(x-display.width/2),int(y-display.height)),display)
         if name == actors[0]:
             d = ImageDraw.Draw(image)
             radius = height*.065
@@ -124,18 +170,22 @@ def compose(job, shot, backgrounds, overlay=None):
                 d.polygon([(px-radius,py-radius),(px+radius,py-radius*.7),(px+radius,py+radius),(px-radius,py+radius*.6)],fill="#fce2a3",outline="#705046")
             else:
                 d.line((px-radius,py+radius,px+radius,py-radius),fill="#c29570",width=max(2,int(radius*.36)))
+    if foreground is not None:
+        image.paste(foreground,(0,0),foreground)
     return image
 
 
 def contact_sheet(output, frames, destination="contact-sheet.jpg"):
     width,height = 250,196
-    sheet = Image.new("RGB",(width*5,height*math.ceil(len(frames)/5)),"#181f28")
+    with Image.open(output/"001.png") as first_image:
+        columns = min(len(frames),10 if first_image.width > first_image.height else 5)
+    sheet = Image.new("RGB",(width*columns,height*math.ceil(len(frames)/columns)),"#181f28")
     draw = ImageDraw.Draw(sheet)
     font = ImageFont.truetype("DejaVuSans.ttf",14) if Path("DejaVuSans.ttf").is_file() else ImageFont.load_default(size=14)
     if Path("C:/Windows/Fonts/segoeui.ttf").is_file():
         font = ImageFont.truetype("C:/Windows/Fonts/segoeui.ttf",14)
     for index,shot in enumerate(frames):
-        x,y = (index%5)*width,(index//5)*height
+        x,y = (index%columns)*width,(index//columns)*height
         with Image.open(output/f"{index+1:03}.png") as image:
             thumb = ImageOps.contain(image.convert("RGB"),(width-12,138))
         sheet.paste(thumb,(x+(width-thumb.width)//2,y+5))

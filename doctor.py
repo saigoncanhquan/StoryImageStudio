@@ -6,8 +6,11 @@ import platform
 import shutil
 import subprocess
 import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
-from dependencies import DOWNLOADS, ModelFormatError, godot_binary, is_flat_lcm, model_path, nvidia_devices
+from dependencies import DOWNLOADS, GPU_MODELS, ModelFormatError, godot_binary, gpu_model, is_flat_lcm, model_path, nvidia_devices
+from python_runtime import check_python, select_runtime
 
 
 def windows_hardware():
@@ -33,7 +36,47 @@ def windows_hardware():
             "graphics":[name for name in adapters if name]}
 
 
-def report(paths, story=None, godot=None, profile=None, model=None):
+def hardware_profile(cuda, intel_gpu=()):
+    devices = cuda.get("devices", []) if cuda else []
+    if any(device["fp16"] and device["capability"][0] >= 7 and device["vram_bytes"] >= 11.5*1024**3
+           for device in devices):
+        return "NVIDIA_RTX_12GB"
+    if devices:
+        return "NVIDIA_CUDA"
+    return "INTEL_IGPU" if intel_gpu else "CPU_ONLY"
+
+
+def godot_probe(executable, paths):
+    from PIL import Image
+    from studio import load_story
+    scene = load_story(paths.source/"examples/beacon.json", paths)
+    with TemporaryDirectory(prefix="storyimage-godot-") as directory:
+        out = Path(directory)
+        job = out/"job.json"
+        job.write_text(json.dumps(dict(size_px=[192,108], output=directory,cast=scene["cast"],
+                                       frames=scene["shots"][:1]),ensure_ascii=False),encoding="utf-8")
+        result = subprocess.run([str(executable),"--path",str(paths.source/"godot"),"--rendering-method",
+                                 "gl_compatibility","--",str(job)], env=paths.godot_environment(out),
+                                capture_output=True,timeout=20)
+        if result.returncode:
+            return None
+        data = json.loads((out/"worker.json").read_text(encoding="utf-8"))
+        with Image.open(out/"001.png") as sample:
+            low, high = sample.convert("L").getextrema()
+            if sample.size != (192,108) or low == high:
+                return None
+        adapter = data.get("adapter", "")
+        return adapter if data.get("renderer")=="gl_compatibility" else None
+
+
+def intel_godot_probe(executable, paths):
+    adapter = godot_probe(executable, paths) or ""
+    if "intel" in adapter.lower() and ("graphics" in adapter.lower() or "iris" in adapter.lower()):
+        return adapter
+    return None
+
+
+def report(paths, story=None, godot=None, profile=None, model=None, weights=None):
     try:
         paths.initialize()
     except ValueError as error:
@@ -50,15 +93,26 @@ def report(paths, story=None, godot=None, profile=None, model=None):
         hardware["ram_bytes"] = None
     nvidia = nvidia_devices()
     cuda = None
-    try:
-        result = subprocess.run([sys.executable,"-c",
-            "import torch; print(torch.version.cuda or 'CPU'); print(torch.cuda.is_available())"],
-            capture_output=True,text=True,timeout=20)
-        if result.returncode==0:
-            version, available = result.stdout.strip().splitlines()[-2:]
-            cuda = {"torch_build":version,"available":available=="True"}
-    except (OSError, ValueError, subprocess.TimeoutExpired):
-        pass
+    cuda_runtime = {"status":"chưa qua smoke test"}
+    for profile_name in ("cuda", "cuda-hardware"):
+        try:
+            interpreter, info = select_runtime(paths, profile_name)
+        except ValueError:
+            continue
+        cuda = dict(info["packages"]["torch"]["details"], python=str(interpreter))
+        if profile_name == "cuda":
+            cuda_runtime = dict(status="đã qua smoke test", python=str(interpreter),
+                                packages={name:info["packages"][name]["version"]
+                                          for name in ("torch","diffusers","transformers","accelerate","safetensors")})
+        break
+    intel = []
+    if not cuda:
+        from python_runtime import python_candidates
+        for executable in python_candidates(paths):
+            info = check_python(executable, ("openvino",), pip_check=False)
+            intel = (info.get("packages", {}).get("openvino", {}).get("details") or {}).get("intel_gpu", [])
+            if intel:
+                break
     packages = {}
     for name in ("Pillow","numpy","scipy","psutil","torch","torchvision","transformers",
                  "diffusers","openvino","optimum-intel","huggingface-hub"):
@@ -69,6 +123,14 @@ def report(paths, story=None, godot=None, profile=None, model=None):
     try:
         exe, version = godot_binary(godot,paths)
         engine = {"status":"có","path":str(exe),"version":version}
+        if not cuda and not intel:
+            try:
+                adapter = intel_godot_probe(exe, paths)
+                if adapter:
+                    intel.append(adapter)
+                    engine["intel_adapter_smoke"] = adapter
+            except (ImportError, OSError, ValueError, subprocess.SubprocessError):
+                pass
     except ValueError as error:
         engine = {"status":"thiếu hoặc không tương thích","detail":str(error)}
     models = {}
@@ -83,15 +145,13 @@ def report(paths, story=None, godot=None, profile=None, model=None):
                 models[name] = {"status":"có bộ IR FastSD, cần backend tương thích","detail":str(error)}
             except ValueError as error:
                 models[name] = {"status":"thiếu snapshot tương thích","detail":str(error)}
-        else:
-            folder = item["destination"].split("/")[-1]
-            candidates = paths.model_candidates(folder,"gpu")
-            weight = next((p/item["filename"] for p in candidates if (p/item["filename"]).is_file()),None)
-            pipeline = next((p for p in [*candidates,*paths.model_candidates("lightning4","gpu")]
-                             if (p/"model_index.json").is_file()),None)
-            models[name] = {"status":"có cấu trúc pipeline" if pipeline else "thiếu pipeline đã ghép",
-                            "pipeline":str(pipeline) if pipeline else None,
-                            "weights":str(weight) if weight else None,"url":item["url"]}
+    for name in GPU_MODELS:
+        try:
+            snapshot = gpu_model(name, model if name == profile else None, weights if name == profile else None, paths)
+            models[name] = dict(status="có đủ tệp", pipeline=str(snapshot.path), variant=snapshot.variant,
+                                weights=str(snapshot.weights) if snapshot.weights else None)
+        except ValueError as error:
+            models[name] = dict(status="thiếu snapshot tương thích", detail=str(error))
     assets = {}
     for category in ("characters","environments","props","sprites"):
         locations = [root/"assets"/category for root in (paths.data,paths.source)]
@@ -117,8 +177,9 @@ def report(paths, story=None, godot=None, profile=None, model=None):
         "runtime_error":directory_error, "directories":{name:(paths.data/name).is_dir() for name in paths.RUNTIME_DIRS},
         "disk_path":str(disk), "free_disk_bytes":free_disk,
         "platform":platform.platform(), "python":sys.version.split()[0], "hardware":hardware,
-        "nvidia":nvidia, "cuda":cuda, "godot":engine, "packages":packages,
+        "nvidia":nvidia, "cuda":cuda, "cuda_runtime":cuda_runtime, "openvino_intel_gpu":intel,
+        "hardware_profile":hardware_profile(cuda, intel), "godot":engine, "packages":packages,
         "python_inventory_command":"python studio.py runtime",
         "models":models, "imported_assets":assets, "storyboards":stories,
-        "renderer_auto":"forward_plus" if nvidia else "gl_compatibility",
+        "renderer_auto_candidates":["forward_plus", "gl_compatibility"] if nvidia else ["gl_compatibility"],
     },ensure_ascii=False,indent=2))

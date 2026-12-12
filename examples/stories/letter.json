@@ -1,0 +1,638 @@
+{
+  "version": 1,
+  "title": "Lá thư mời hội",
+  "source": "Su mở cửa bưu điện.\nSu thấy phong thư cuối cùng.\nSu nhặt lá thư mời hội.\nSu ôm lá thư có dấu trái tim.\nSu chạy đi tìm Gạo.\nGạo ngồi dưới gốc táo.\nGạo nhặt một quả táo.\nCó tiếng gọi sau lưng.\nSu chạy đuổi theo Gạo.\nGạo quay lại nhìn Su.\nGạo đặt táo xuống.\nSu trao thư cho Gạo.\nGạo mở to mắt nhìn thư.\nGạo reo lên vì được mời dự hội.\nGạo nhớ đến Mây chưa biết tin.\nMây đang nấp cạnh hàng rào.\nGạo gọi Mây ra.\nGạo chuyển thư cho Mây.\nMây mỉm cười nhận lời.\nGạo cầm lại quả táo làm quà.\nBa bạn cùng lên đường.\nĐèn sân hội vừa sáng.\nSu chỉ giỏ quà trên sàn.\nGạo đặt táo bên giỏ.\nMây để thư mời cạnh giỏ.\nMây quàng khăn tím dự hội.\nMây ôm Su cảm ơn.\nGạo chạy ra giữa sân.\nSu ra hiệu cho Gạo bắt đầu.\nBa bạn cùng múa dưới cờ hội.",
+  "style": "paper-cut",
+  "characters": {
+    "su": {
+      "name": "Su",
+      "species": "fox",
+      "appearance": "Cáo tai nhọn",
+      "coat": "#E4745C",
+      "scarf": "#3681AB",
+      "scale": 0.96,
+      "build": 0.96,
+      "outfit": "Khăn choàng",
+      "rig": "woodland-v1",
+      "variants": {
+        "festival": {
+          "scarf": "#92278F",
+          "outfit": "Khăn hội tím"
+        }
+      }
+    },
+    "ga": {
+      "name": "Gạo",
+      "species": "bear",
+      "appearance": "Gấu tai tròn",
+      "coat": "#E1B686",
+      "scarf": "#A13351",
+      "scale": 1.05,
+      "build": 1.1,
+      "outfit": "Khăn choàng",
+      "rig": "woodland-v1",
+      "variants": {
+        "festival": {
+          "scarf": "#92278F",
+          "outfit": "Khăn hội tím"
+        }
+      }
+    },
+    "may": {
+      "name": "Mây",
+      "species": "rabbit",
+      "appearance": "Thỏ tai dài",
+      "coat": "#F4D2BA",
+      "scarf": "#31766D",
+      "scale": 0.9,
+      "build": 0.94,
+      "outfit": "Khăn choàng",
+      "rig": "woodland-v1",
+      "variants": {
+        "festival": {
+          "scarf": "#92278F",
+          "outfit": "Khăn hội tím"
+        }
+      }
+    }
+  },
+  "locations": {
+    "post": {
+      "name": "Bưu điện",
+      "prompt": "tiny coral post office with round windows, cobbled village street",
+      "ground": "stone",
+      "seed": 101,
+      "light": "left"
+    },
+    "grove": {
+      "anchors": {"apple": 0.12},
+      "name": "Vườn táo",
+      "prompt": "orchard of green apple trees behind a pale picket fence",
+      "ground": "grass",
+      "seed": 109,
+      "light": "right"
+    },
+    "square": {
+      "anchors": {"basket": 0.11, "apple": 0.88, "letter": 0.30},
+      "name": "Sân hội",
+      "prompt": "strings of colorful bunting and a red festival tent in village plaza",
+      "ground": "wood",
+      "seed": 923,
+      "light": "left"
+    }
+  },
+  "props": {
+    "letter": {
+      "name": "Thư mời",
+      "kind": "letter"
+    },
+    "apple": {
+      "name": "Táo đỏ",
+      "kind": "apple"
+    },
+    "basket": {
+      "name": "Giỏ mây",
+      "kind": "basket"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "caption": "Su mở cửa bưu điện.",
+      "actors": [
+        "su"
+      ],
+      "location": "post",
+      "action": "look",
+      "camera": "establishing",
+      "duration": 2,
+      "state": {
+        "su": {
+          "expression": "happy"
+        }
+      }
+    },
+    {
+      "id": "s02",
+      "caption": "Su thấy phong thư cuối cùng.",
+      "actors": [
+        "su"
+      ],
+      "location": "post",
+      "action": "point",
+      "camera": "medium",
+      "duration": 2,
+      "state": {
+        "su": {
+          "expression": "surprised"
+        }
+      },
+      "prop": "letter"
+    },
+    {
+      "id": "s03",
+      "caption": "Su nhặt lá thư mời hội.",
+      "actors": [
+        "su"
+      ],
+      "location": "post",
+      "action": "take",
+      "camera": "high_angle",
+      "duration": 2,
+      "state": {
+        "su": {
+          "expression": "determined"
+        }
+      },
+      "prop": "letter"
+    },
+    {
+      "id": "s04",
+      "caption": "Su ôm lá thư có dấu trái tim.",
+      "actors": [
+        "su"
+      ],
+      "location": "post",
+      "action": "carry",
+      "camera": "close_up",
+      "duration": 2.67,
+      "state": {
+        "su": {
+          "expression": "happy"
+        }
+      }
+    },
+    {
+      "id": "s05",
+      "caption": "Su chạy đi tìm Gạo.",
+      "actors": [
+        "su"
+      ],
+      "location": "post",
+      "action": "run",
+      "camera": "action",
+      "duration": 2,
+      "state": {
+        "su": {
+          "expression": "determined"
+        }
+      }
+    },
+    {
+      "id": "s06",
+      "caption": "Gạo ngồi dưới gốc táo.",
+      "actors": [
+        "ga"
+      ],
+      "location": "grove",
+      "action": "sit",
+      "camera": "wide",
+      "duration": 2,
+      "state": {
+        "ga": {
+          "expression": "neutral"
+        }
+      },
+      "prop": "apple"
+    },
+    {
+      "id": "s07",
+      "caption": "Gạo nhặt một quả táo.",
+      "actors": [
+        "ga"
+      ],
+      "location": "grove",
+      "action": "take",
+      "camera": "medium",
+      "duration": 2,
+      "state": {
+        "ga": {
+          "expression": "happy"
+        }
+      },
+      "prop": "apple"
+    },
+    {
+      "id": "s08",
+      "caption": "Có tiếng gọi sau lưng.",
+      "actors": [
+        "ga"
+      ],
+      "location": "grove",
+      "action": "surprise",
+      "camera": "close_up",
+      "duration": 2,
+      "state": {
+        "ga": {
+          "expression": "surprised"
+        }
+      }
+    },
+    {
+      "id": "s09",
+      "caption": "Su chạy đuổi theo Gạo.",
+      "actors": [
+        "su",
+        "ga"
+      ],
+      "location": "grove",
+      "action": "chase",
+      "camera": "action",
+      "duration": 2,
+      "state": {
+        "su": {
+          "expression": "determined"
+        },
+        "ga": {
+          "expression": "afraid"
+        }
+      }
+    },
+    {
+      "id": "s10",
+      "caption": "Gạo quay lại nhìn Su.",
+      "actors": [
+        "ga",
+        "su"
+      ],
+      "location": "grove",
+      "action": "face",
+      "camera": "over_shoulder",
+      "duration": 2,
+      "state": {
+        "ga": {
+          "expression": "worried"
+        },
+        "su": {
+          "expression": "neutral"
+        }
+      }
+    },
+    {
+      "id": "s11",
+      "caption": "Gạo đặt táo xuống.",
+      "actors": [
+        "ga"
+      ],
+      "location": "grove",
+      "action": "put",
+      "camera": "high_angle",
+      "duration": 2,
+      "state": {
+        "ga": {
+          "expression": "neutral"
+        }
+      },
+      "prop": "apple"
+    },
+    {
+      "id": "s12",
+      "caption": "Su trao thư cho Gạo.",
+      "actors": [
+        "su",
+        "ga"
+      ],
+      "location": "grove",
+      "action": "give",
+      "camera": "two_shot",
+      "duration": 2,
+      "state": {
+        "su": {
+          "expression": "happy"
+        },
+        "ga": {
+          "expression": "neutral"
+        }
+      },
+      "prop": "letter"
+    },
+    {
+      "id": "s13",
+      "caption": "Gạo mở to mắt nhìn thư.",
+      "actors": [
+        "ga"
+      ],
+      "location": "grove",
+      "action": "carry",
+      "camera": "medium",
+      "duration": 2,
+      "state": {
+        "ga": {
+          "expression": "surprised"
+        }
+      }
+    },
+    {
+      "id": "s14",
+      "caption": "Gạo reo lên vì được mời dự hội.",
+      "actors": [
+        "ga"
+      ],
+      "location": "grove",
+      "action": "celebrate",
+      "camera": "low_angle",
+      "duration": 2.67,
+      "state": {
+        "ga": {
+          "expression": "happy"
+        }
+      }
+    },
+    {
+      "id": "s15",
+      "caption": "Gạo nhớ đến Mây chưa biết tin.",
+      "actors": [
+        "ga"
+      ],
+      "location": "grove",
+      "action": "point",
+      "camera": "wide",
+      "duration": 2.33,
+      "state": {
+        "ga": {
+          "expression": "determined"
+        }
+      }
+    },
+    {
+      "id": "s16",
+      "caption": "Mây đang nấp cạnh hàng rào.",
+      "actors": [
+        "may"
+      ],
+      "location": "grove",
+      "action": "hide",
+      "camera": "close_up",
+      "duration": 2,
+      "state": {
+        "may": {
+          "expression": "afraid"
+        }
+      }
+    },
+    {
+      "id": "s17",
+      "caption": "Gạo gọi Mây ra.",
+      "actors": [
+        "ga",
+        "may"
+      ],
+      "location": "grove",
+      "action": "talk",
+      "camera": "over_shoulder",
+      "duration": 2,
+      "state": {
+        "ga": {
+          "expression": "happy"
+        },
+        "may": {
+          "expression": "neutral"
+        }
+      }
+    },
+    {
+      "id": "s18",
+      "caption": "Gạo chuyển thư cho Mây.",
+      "actors": [
+        "ga",
+        "may"
+      ],
+      "location": "grove",
+      "action": "give",
+      "camera": "two_shot",
+      "duration": 2,
+      "state": {
+        "ga": {
+          "expression": "happy"
+        },
+        "may": {
+          "expression": "neutral"
+        }
+      },
+      "prop": "letter"
+    },
+    {
+      "id": "s19",
+      "caption": "Mây mỉm cười nhận lời.",
+      "actors": [
+        "may"
+      ],
+      "location": "grove",
+      "action": "carry",
+      "camera": "close_up",
+      "duration": 2,
+      "state": {
+        "may": {
+          "expression": "happy"
+        }
+      }
+    },
+    {
+      "id": "s20",
+      "caption": "Gạo cầm lại quả táo làm quà.",
+      "actors": [
+        "ga",
+        "may"
+      ],
+      "location": "grove",
+      "action": "take",
+      "camera": "two_shot",
+      "duration": 2.33,
+      "state": {
+        "ga": {
+          "expression": "happy"
+        }
+      },
+      "prop": "apple"
+    },
+    {
+      "id": "s21",
+      "caption": "Ba bạn cùng lên đường.",
+      "actors": [
+        "su",
+        "ga",
+        "may"
+      ],
+      "location": "grove",
+      "action": "walk",
+      "camera": "group",
+      "duration": 2,
+      "state": {
+        "su": {
+          "expression": "happy"
+        },
+        "ga": {
+          "expression": "neutral"
+        }
+      }
+    },
+    {
+      "id": "s22",
+      "caption": "Đèn sân hội vừa sáng.",
+      "actors": [
+        "su",
+        "ga",
+        "may"
+      ],
+      "location": "square",
+      "action": "look",
+      "camera": "establishing",
+      "duration": 2,
+      "state": {
+        "su": {
+          "expression": "happy"
+        },
+        "ga": {
+          "expression": "neutral"
+        }
+      },
+      "time": "dusk",
+      "lighting": "warm"
+    },
+    {
+      "id": "s23",
+      "caption": "Su chỉ giỏ quà trên sàn.",
+      "actors": [
+        "su"
+      ],
+      "location": "square",
+      "action": "point",
+      "camera": "wide",
+      "duration": 2,
+      "state": {
+        "su": {
+          "expression": "happy"
+        }
+      },
+      "prop": "basket"
+    },
+    {
+      "id": "s24",
+      "caption": "Gạo đặt táo bên giỏ.",
+      "actors": [
+        "ga"
+      ],
+      "location": "square",
+      "action": "put",
+      "camera": "high_angle",
+      "duration": 2,
+      "state": {
+        "ga": {
+          "expression": "happy"
+        }
+      },
+      "prop": "apple"
+    },
+    {
+      "id": "s25",
+      "caption": "Mây để thư mời cạnh giỏ.",
+      "actors": [
+        "may"
+      ],
+      "location": "square",
+      "action": "put",
+      "camera": "medium",
+      "duration": 2,
+      "state": {
+        "may": {
+          "expression": "happy"
+        }
+      },
+      "prop": "letter"
+    },
+    {
+      "id": "s26",
+      "caption": "Mây quàng khăn tím dự hội.",
+      "actors": [
+        "may"
+      ],
+      "location": "square",
+      "action": "celebrate",
+      "camera": "close_up",
+      "duration": 2,
+      "state": {
+        "may": {
+          "expression": "happy",
+          "variant": "festival"
+        }
+      }
+    },
+    {
+      "id": "s27",
+      "caption": "Mây ôm Su cảm ơn.",
+      "actors": [
+        "may",
+        "su"
+      ],
+      "location": "square",
+      "action": "hug",
+      "camera": "two_shot",
+      "duration": 2,
+      "state": {
+        "may": {
+          "expression": "happy"
+        },
+        "su": {
+          "expression": "happy"
+        }
+      }
+    },
+    {
+      "id": "s28",
+      "caption": "Gạo chạy ra giữa sân.",
+      "actors": [
+        "ga"
+      ],
+      "location": "square",
+      "action": "run",
+      "camera": "action",
+      "duration": 2,
+      "state": {
+        "ga": {
+          "expression": "happy"
+        }
+      }
+    },
+    {
+      "id": "s29",
+      "caption": "Su ra hiệu cho Gạo bắt đầu.",
+      "actors": [
+        "su",
+        "ga"
+      ],
+      "location": "square",
+      "action": "face",
+      "camera": "over_shoulder",
+      "duration": 2.33,
+      "state": {
+        "su": {
+          "expression": "happy"
+        },
+        "ga": {
+          "expression": "neutral"
+        }
+      }
+    },
+    {
+      "id": "s30",
+      "caption": "Ba bạn cùng múa dưới cờ hội.",
+      "actors": [
+        "may",
+        "ga",
+        "su"
+      ],
+      "location": "square",
+      "action": "celebrate",
+      "camera": "group",
+      "duration": 2.33,
+      "state": {
+        "may": {
+          "expression": "happy"
+        },
+        "ga": {
+          "expression": "happy"
+        }
+      }
+    }
+  ]
+}

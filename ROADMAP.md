@@ -1,9 +1,15 @@
 # Lộ trình
 
-Phase 2 giữ cả A và B, bổ sung C và bộ cung cấp nền AI. Ba đường đã xuất 50 ảnh thật với tài nguyên minh họa kỹ thuật. Mốc tiếp theo là thay bằng asset có rig, chạy AI trên máy Dell và đo lại các lô trước khi bắt đầu UI.
+Một source dùng trên Dell và RTX. Phase 4 cung cấp dịch vụ và CLI để biên tập, kiểm tra và dựng từng cảnh. Chưa mở giao diện desktop.
 
 1. **POC CPU offline** — kiểm tra CLI, sprite, mã nhân vật ổn định và xuất PNG ngang/dọc trên Dell.
 2. **Đối chứng 3D** — chạy cùng manifest và độ phân giải trên Godot standard, so sánh tổng thời gian, độ nhất quán, bố cục và chi phí thay đạo cụ.
 3. **Nền sinh cục bộ** — đối chiếu SDXS/OpenVINO với decoder gốc và TAESD trên CPU. Trên máy RTX 3060, đối chiếu SDXS với SDXL-Lightning bốn bước. Đo nạp lạnh, nền mới, nền tái dùng và giới hạn bộ nhớ.
-4. **Lô truyện thật** — biên tập 30–50 cảnh khác nhau, kiểm tra nhân vật ở cả hai tỷ lệ; tính tổng từ khi đọc truyện đã chia cảnh đến PNG cuối kể cả sinh nền. Ngân sách tối đa 600 giây cho 50 ảnh. Nếu vượt, giảm số nền độc lập, thử backend C++ hoặc engine C theo kết quả đo.
-5. **UI PySide6** — khi core đã xác minh, xây màn hình chọn truyện, xem trước, chọn backend, tiến độ và xuất lô.
+4. **Sản xuất truyện** — nhập TXT, SRT hoặc JSON, nhập kết quả LLM, tách hồ sơ và trạng thái, điều phối ba profile, lưu project và dựng chọn lọc. Bộ nghiệm thu gồm ba truyện, mỗi truyện 30 cảnh ngang và dọc. Tách phép đo 50 prompt SDXS khỏi phép đo dựng truyện dùng lại nền. Duyệt bố cục không chữ và ghi lại cặp gần giống.
+5. **UI PySide6** — dự kiến dùng dịch vụ Project cho trình biên tập timeline, bảng lỗi continuity, khóa ảnh và duyệt contact sheet. Chạy các thao tác dựng ngoài luồng UI. Không tải model trong quá trình mở project.
+
+## Việc cần kiểm chứng tiếp
+
+- Chạy lại project Phase 4 trên Dell với Sprite, Hybrid Compatibility và SDXS OpenVINO. Dùng đúng các storyboard trong `examples/stories`.
+- Duyệt mù khả năng hiểu truyện với người xem độc lập. Đánh giá tay chạm đạo cụ, tư thế ôm, diện tích đứng của nhân vật và vật che do AI tạo.
+- Đánh giá thay đổi phối cảnh khi dịch máy sang góc nhìn khác và khả năng dùng chung nền tham chiếu giữa hai tỷ lệ. Duyệt lại Cartoon và Low-poly trên truyện dài trước khi chốt cho xuất bản.

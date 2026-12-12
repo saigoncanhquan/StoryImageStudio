@@ -44,8 +44,253 @@
       "sha256": "39a90a8a2a25c1372633c1e8eb1a96f85eab937bcb58cfc6ec9baf66242ec23c",
       "url": "https://huggingface.co/ByteDance/SDXL-Lightning/resolve/main/sdxl_lightning_4step_unet.safetensors",
       "destination": "models/gpu/SDXL-Lightning",
-      "note": "UNet tùy chọn. make_plates cần pipeline SDXL Diffusers đã ghép đúng trọng số.",
+      "note": "Gh?p UNet Lightning 4 b??c v?i c?c th?nh ph?n FP16 c?a SDXL Base. Xem gpu_snapshots.",
       "status": "optional"
     }
-  ]
+  ],
+  "gpu_snapshots": [
+    {
+      "id": "sdxs",
+      "repo": "IDKiro/sdxs-512-0.9",
+      "revision": "main",
+      "destination": "models/gpu/sdxs-512-0.9",
+      "license": "OpenRAIL++",
+      "total_bytes": 2685733471,
+      "files": [
+        {
+          "filename": "feature_extractor/preprocessor_config.json",
+          "bytes": 342,
+          "sha256": "2a1da83b5e1032aaeef397552ddb408dca0d8cd1dc58f61bf6abf38d6f33a0a2",
+          "git_blob_sha1": "5294955ff7801083f720b34b55d0f1f51313c5c5"
+        },
+        {
+          "filename": "model_index.json",
+          "bytes": 545,
+          "sha256": "ed9d54586fae5f6f47400c5f7fbde440c7ff50081d3b62ce4d4c3880c53f3cb9",
+          "git_blob_sha1": "41c0ff0b068576c85ee04cd689a970c4ee5a5e75"
+        },
+        {
+          "filename": "scheduler/scheduler_config.json",
+          "bytes": 480,
+          "sha256": "91d57030b1a965f4878c952acaaa84d6956b640697b69fc642a13d3bf83e5e9c",
+          "git_blob_sha1": "7a311bc7598bcb840f57022b47948238afeb4f46"
+        },
+        {
+          "filename": "text_encoder/config.json",
+          "bytes": 613,
+          "sha256": "7e33bfc475f6cf76e69b28b101993ca834d1f22ff4d35caefde32d63d4f42fba",
+          "git_blob_sha1": "f9ac7c0b3b341525cd1b65e1a715128fee97b25c"
+        },
+        {
+          "filename": "text_encoder/model.safetensors",
+          "bytes": 1361597018,
+          "sha256": "cce6febb0b6d876ee5eb24af35e27e764eb4f9b1d0b7c026c8c3333d4cfc916c"
+        },
+        {
+          "filename": "tokenizer/merges.txt",
+          "bytes": 524619,
+          "sha256": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+          "git_blob_sha1": "76e821f1b6f0a9709293c3b6b51ed90980b3166b"
+        },
+        {
+          "filename": "tokenizer/special_tokens_map.json",
+          "bytes": 460,
+          "sha256": "f118ab3a983206e4f32583448de6bd6aae4ee21869135cef1f5848a753cdaab6",
+          "git_blob_sha1": "ae0c5be6f35217e51c4c000fd325d8de0294e99c"
+        },
+        {
+          "filename": "tokenizer/tokenizer_config.json",
+          "bytes": 807,
+          "sha256": "d562b18a0c6d32a168fce3d7a342fce64579ebacffb98fb71b0affc494fc32d8",
+          "git_blob_sha1": "65d055d1103982d6ba7cf1c5c876a9413077daf5"
+        },
+        {
+          "filename": "tokenizer/vocab.json",
+          "bytes": 1059962,
+          "sha256": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349",
+          "git_blob_sha1": "469be27c5c010538f845f518c4f5e8574c78f7c8"
+        },
+        {
+          "filename": "unet/config.json",
+          "bytes": 1834,
+          "sha256": "d248682d3f6364e9dbd25c4ac5960735439d060fcd379aa5c6992d740648d30f",
+          "git_blob_sha1": "99e377de9e059f1c9c7bcae5a690f43dee813acd"
+        },
+        {
+          "filename": "unet/diffusion_pytorch_model.safetensors",
+          "bytes": 1312752864,
+          "sha256": "c2afb7dbea11b64d0bfbc4d1a45854aa65408b8a74a732438225d3f2ec85c71c"
+        },
+        {
+          "filename": "vae/config.json",
+          "bytes": 635,
+          "sha256": "ad96f19ac8241278e5a472fe8bfec939bc80addea71c17f2501019b712cda23d",
+          "git_blob_sha1": "f305d3653e6bbed9dbb18e7a0ae04cb9e58e3158"
+        },
+        {
+          "filename": "vae/diffusion_pytorch_model.safetensors",
+          "bytes": 9793292,
+          "sha256": "d7956d561b1efbd861ad9b03fd8f01510f9e87eddc07bdfd20837009433f6ee5"
+        }
+      ]
+    },
+    {
+      "id": "sdxl",
+      "repo": "stabilityai/stable-diffusion-xl-base-1.0",
+      "revision": "main",
+      "destination": "models/gpu/sdxl-base",
+      "license": "OpenRAIL++",
+      "total_bytes": 1806037776,
+      "files": [
+        {
+          "filename": "model_index.json",
+          "bytes": 609,
+          "sha256": "6d7b93508390ab91ac5bfbe4aeb4dc2d83f7bb1b05fb069d714b5b0c75f70d44",
+          "git_blob_sha1": "6cc5138ddb67e9309c9b4e058e33e52087f1d215"
+        },
+        {
+          "filename": "scheduler/scheduler_config.json",
+          "bytes": 479,
+          "sha256": "af3e45a949aff8b8341ab8b811429ec03fee857a700a1d9477363e4fff9666e2",
+          "git_blob_sha1": "e5bc8421e047838523be7acfb6720f167f7382f6"
+        },
+        {
+          "filename": "text_encoder/config.json",
+          "bytes": 565,
+          "sha256": "39b8b2e4b1949e36969caa425b6c81c68bace99198dd9078ce05d16ad401fe7f",
+          "git_blob_sha1": "cde352ada4bb95fdad2fc503b8121257cef215a6"
+        },
+        {
+          "filename": "text_encoder/model.fp16.safetensors",
+          "bytes": 246144152,
+          "sha256": "660c6f5b1abae9dc498ac2d21e1347d2abdb0cf6c0c0c8576cd796491d9a6cdd"
+        },
+        {
+          "filename": "text_encoder_2/config.json",
+          "bytes": 575,
+          "sha256": "a892d1c3a69a7e9247a24de2bc1d5891e3109a54696e53be20093af671072c34",
+          "git_blob_sha1": "da1848b5ed17b676f021578838f12c4023b86379"
+        },
+        {
+          "filename": "text_encoder_2/model.fp16.safetensors",
+          "bytes": 1389382176,
+          "sha256": "ec310df2af79c318e24d20511b601a591ca8cd4f1fce1d8dff822a356bcdb1f4"
+        },
+        {
+          "filename": "tokenizer/merges.txt",
+          "bytes": 524619,
+          "sha256": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+          "git_blob_sha1": "76e821f1b6f0a9709293c3b6b51ed90980b3166b"
+        },
+        {
+          "filename": "tokenizer/special_tokens_map.json",
+          "bytes": 472,
+          "sha256": "c4864a9376a8401918425bed71fc14fc0e81f9b59ec45c1cf96cccb2df508eac",
+          "git_blob_sha1": "2c2130b544c0c5a72d5d00da071ba130a9800fb2"
+        },
+        {
+          "filename": "tokenizer/tokenizer_config.json",
+          "bytes": 737,
+          "sha256": "19d7b034cb0cc3ce9766c2231373ab8aa8991fc72e2c8f76558bfaae3de0d563",
+          "git_blob_sha1": "2e8612a429492973fe60635b3f44a28b065cfac0"
+        },
+        {
+          "filename": "tokenizer/vocab.json",
+          "bytes": 1059962,
+          "sha256": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349",
+          "git_blob_sha1": "469be27c5c010538f845f518c4f5e8574c78f7c8"
+        },
+        {
+          "filename": "tokenizer_2/merges.txt",
+          "bytes": 524619,
+          "sha256": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+          "git_blob_sha1": "76e821f1b6f0a9709293c3b6b51ed90980b3166b"
+        },
+        {
+          "filename": "tokenizer_2/special_tokens_map.json",
+          "bytes": 460,
+          "sha256": "f118ab3a983206e4f32583448de6bd6aae4ee21869135cef1f5848a753cdaab6",
+          "git_blob_sha1": "ae0c5be6f35217e51c4c000fd325d8de0294e99c"
+        },
+        {
+          "filename": "tokenizer_2/tokenizer_config.json",
+          "bytes": 725,
+          "sha256": "c9d23941f76a41cbd50eda9290f57be7828f0a7a677939e9ef181f7e12bd1bdf",
+          "git_blob_sha1": "a8438e020c4497a429240d6b89e0bf9a6e2ffa92"
+        },
+        {
+          "filename": "tokenizer_2/vocab.json",
+          "bytes": 1059962,
+          "sha256": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349",
+          "git_blob_sha1": "469be27c5c010538f845f518c4f5e8574c78f7c8"
+        },
+        {
+          "filename": "unet/config.json",
+          "bytes": 1680,
+          "sha256": "30ebc70750223e59006f7f2b4e1e6c102570aa19a9c4ae3e1fbe7591332dbae6",
+          "git_blob_sha1": "c8714c90f0e2409156da42781954416cb7df36af"
+        },
+        {
+          "filename": "vae/config.json",
+          "bytes": 642,
+          "sha256": "0b331c8ac22ded5f9997a144a575c1d113d6169aff262c353f39015bd24a6264",
+          "git_blob_sha1": "a66a171ba7c8efb1a8fc3bdc64e65318eade8e13"
+        },
+        {
+          "filename": "vae/diffusion_pytorch_model.fp16.safetensors",
+          "bytes": 167335342,
+          "sha256": "bcb60880a46b63dea58e9bc591abe15f8350bde47b405f9c38f4be70c6161e68"
+        }
+      ]
+    },
+    {
+      "id": "lightning",
+      "repo": "ByteDance/SDXL-Lightning",
+      "revision": "main",
+      "destination": "models/gpu/SDXL-Lightning",
+      "license": "OpenRAIL++",
+      "total_bytes": 5135149736,
+      "files": [
+        {
+          "filename": "sdxl_lightning_4step_unet.safetensors",
+          "bytes": 5135149736,
+          "sha256": "39a90a8a2a25c1372633c1e8eb1a96f85eab937bcb58cfc6ec9baf66242ec23c"
+        }
+      ]
+    }
+  ],
+  "gpu_wheels": [
+    {
+      "filename": "diffusers-0.43.0-py3-none-any.whl",
+      "bytes": 6518637,
+      "url": "https://files.pythonhosted.org/packages/6f/11/c07b85f2de44a3b554531e8f6d227082faf4cbd2715b0d35fbe64ae202be/diffusers-0.43.0-py3-none-any.whl",
+      "sha256": "8afb8ff1b09d693854de0412d8bdc94fc9e6e6e4efefb2386c616f64a4dc9ac6",
+      "license": "Apache-2.0",
+      "destination": "downloads"
+    },
+    {
+      "filename": "importlib_metadata-8.7.0-py3-none-any.whl",
+      "bytes": 27656,
+      "url": "https://files.pythonhosted.org/packages/20/b0/36bd937216ec521246249be3bf9855081de4c5e06a0c9b4219dbeda50373/importlib_metadata-8.7.0-py3-none-any.whl",
+      "sha256": "e5dd1551894c77868a30651cef00984d50e1002d06942a7101d34870c5f02afd",
+      "license": "Apache-2.0",
+      "destination": "downloads"
+    },
+    {
+      "filename": "zipp-4.1.2-py3-none-any.whl",
+      "bytes": 10581,
+      "url": "https://files.pythonhosted.org/packages/b8/44/7bd2007260da11cccca29ba2d4c345f1287aa663db38ee7cefeabf6386a5/zipp-4.1.2-py3-none-any.whl",
+      "sha256": "b30cb6cd253122169c47de245ca24a86bac2a5d3802ba15bf7ba6414eb9e144d",
+      "license": "MIT",
+      "destination": "downloads"
+    }
+  ],
+  "gpu_upscale": {
+    "filename": "realesrgan-ncnn-vulkan-20220424-windows.zip",
+    "bytes": 45474481,
+    "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesrgan-ncnn-vulkan-20220424-windows.zip",
+    "license": "BSD-3-Clause",
+    "destination": "tools/realesrgan",
+    "verified_archive_sha256": "abc02804e17982a3be33675e4d471e91ea374e65b70167abc09e31acb412802d"
+  }
 }

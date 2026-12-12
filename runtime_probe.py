@@ -13,6 +13,7 @@ PACKAGES = {
     "transformers": "transformers", "diffusers": "diffusers",
     "optimum-intel": "optimum.intel", "huggingface-hub": "huggingface_hub",
     "psutil": "psutil", "pip": "pip",
+    "accelerate": "accelerate", "safetensors": "safetensors",
 }
 
 
@@ -27,10 +28,24 @@ def smoke(name, module):
             assert decoded.getpixel((0,0))==(255,0,0)
     elif name == "torch":
         assert (module.ones(2)+1).tolist()==[2,2]
-        available = module.cuda.is_available()
-        if available:
-            assert (module.ones(2,device="cuda")+1).tolist()==[2,2]
-        return dict(build=module.version.cuda or "CPU", available=available)
+        devices = []
+        for index in range(module.cuda.device_count() if module.cuda.is_available() else 0):
+            try:
+                device = f"cuda:{index}"
+                matrix = module.ones((16, 16), device=device)
+                assert (matrix @ matrix)[0, 0].item() == 16
+                properties = module.cuda.get_device_properties(index)
+                try:
+                    half = matrix.half()
+                    fp16 = (half @ half)[0, 0].item() == 16
+                except RuntimeError:
+                    fp16 = False
+                devices.append(dict(index=index, name=properties.name, vram_bytes=properties.total_memory,
+                                    capability=list(properties.major_minor) if hasattr(properties, "major_minor")
+                                    else [properties.major, properties.minor], fp16=fp16))
+            except (RuntimeError, AssertionError):
+                continue
+        return dict(build=module.version.cuda or "CPU", available=bool(devices), devices=devices)
     elif name == "numpy":
         assert module.arange(3).sum()==3
     elif name == "torchvision":
@@ -47,11 +62,24 @@ def smoke(name, module):
         core = module.Core()
         compiled = core.compile_model(graph,"CPU")
         assert compiled([np.array([-2],dtype=np.float32)])[0].tolist()==[0]
-        return dict(devices=core.available_devices)
+        intel_gpu = []
+        for device in core.available_devices:
+            if device.startswith("GPU"):
+                try:
+                    name = core.get_property(device, "FULL_DEVICE_NAME")
+                    device_type = str(core.get_property(device, "DEVICE_TYPE")).upper()
+                    if "intel" in name.lower() and device_type.endswith("INTEGRATED"):
+                        if core.compile_model(graph,device)([np.array([-2],dtype=np.float32)])[0].tolist()==[0]:
+                            intel_gpu.append(name)
+                except RuntimeError:
+                    continue
+        return dict(devices=core.available_devices, intel_gpu=intel_gpu)
     elif name == "optimum-intel":
         getattr(module,"OVStableDiffusionPipeline")
     elif name == "diffusers":
         getattr(module,"DiffusionPipeline")
+        getattr(module,"StableDiffusionPipeline")
+        getattr(module,"StableDiffusionXLPipeline")
     elif name == "transformers":
         getattr(module,"CLIPTokenizer")
 

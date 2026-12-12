@@ -1,5 +1,34 @@
 # Kiến trúc StoryImageStudio
 
+## Phase 4 · Dịch vụ sản xuất
+
+Luồng biên tập đi từ văn bản đến storyboard phiên bản 1, sau đó đến job tương thích với `studio.py`. Chỉ job có `story_version=1` dùng bố cục mới. Các lệnh Phase 1–3.1 vẫn dùng đường xử lý trước đây. Không nhập torch trong editor. Máy Dell và RTX nhận cùng danh sách cảnh theo thứ tự.
+
+### Story Director và Character Studio
+
+- `story_engine.director.draft` nhận chuỗi tiếng Việt hoặc SRT. `import_board` đọc TXT, SRT, JSON. `prompt` xuất chỉ dẫn kèm schema và nguyên văn đầu vào. Ứng dụng không kết nối LLM. `parse_json` từ chối khóa trùng và chỉ sửa cú pháp trong phạm vi cho phép. Bản nháp chưa gán đủ vai hoặc địa điểm cần người viết bổ sung.
+- `story_engine.schema.check` duyệt tập từ khóa JSON Schema dùng trong dự án. Chạy `python -m story_engine.schema` sau khi sửa cấu trúc để đồng bộ [schema JSON](story_engine/storyboard.schema.json). Kiểm tra tham chiếu, thời gian, quyền sở hữu và khóa nằm ở bước biên dịch.
+- `character_library` gộp hồ sơ theo ID, từ chối ghi đè hồ sơ khác cùng ID. Project chụp bản sao hồ sơ lúc tạo để thư viện cập nhật không tự làm đổi truyện cũ. Tám nhân vật trong `characters.json` dùng tạo hình nội bộ thỏ, gấu, cáo. `scale` quy định chiều cao tương đối, `build` quy định độ rộng, `coat` và `scarf` định màu. Trang phục mặc định là khăn. Ngoại hình khác cần khai báo `variants` hoặc tài nguyên riêng. `attachments` ánh xạ ID đạo cụ sang head hoặc belt.
+- Sprite đọc PNG theo pose hoặc pose:expression. Hybrid dựng từng vai bằng mesh Godot nội bộ hoặc GLB/glTF của hồ sơ. `animations` ánh xạ ID sang clip thật, `animation_frame` tính ở 30 FPS. Thuộc tính rig là tên hồ sơ rig. Chưa có tự động gắn xương hay chuyển chuyển động giữa các bộ xương. Điểm gắn phụ kiện dùng tọa độ lớp ảnh.
+
+### Scene Director và continuity
+
+`story_engine.scenes.compile_board(board, portrait)` luôn giải quyết cả truyện trước khi lọc ID. Mỗi cảnh có tối đa ba vai đồng thời, vai đầu là chủ thể, vai thứ hai là đối tác. Bố cục theo hành động và góc máy có thể bị ghi đè trong state. Tọa độ x chuẩn hóa theo chiều ngang. Độ sâu tăng đưa chân lên cao và giảm kích thước. Góc qua vai quay chủ thể về phía đối tác. Góc cao và thấp điều chỉnh camera Godot, vị trí chân trời và tỷ lệ nhân vật.
+
+Biểu cảm, variant, vật đang cầm, thời điểm, ánh sáng, thời tiết và góc nhìn theo địa điểm được kế thừa đến khi có thay đổi. Vị trí, hướng nhìn, chuyển động và pose được tính theo hành động của từng cảnh. Dùng `locks` như `["mi.variant","bac.motion","weather"]` để ràng buộc qua các lần xuất hiện. Sự kiện take, give và put chuyển quyền sở hữu, kể cả khi người cầm ra ngoài khung. `replaces` đánh dấu vật cũ biến thành prop mới tại cùng nơi. `water_target` yêu cầu bình tưới và một vật tại mặt đất. Dùng `transition` khi qua ngày hoặc hồi tưởng. Các ràng buộc kiểm tra dữ liệu có cấu trúc, phần văn xuôi vẫn cần người biên tập đối chiếu.
+
+### Background Studio và các lớp ảnh
+
+Giữ một prompt và seed cho từng tổ hợp địa điểm, view, thời điểm, ánh sáng và thời tiết. Với `pin_view`, chỉ dùng nền của lần đầu nhìn thấy góc đó và điều chỉnh sắc độ sau khi ghép. Ảnh tham chiếu `references[view]` được ưu tiên trước `image`, cả hai đều bỏ qua suy luận. Giá trị `views` là mô tả các góc. Hai tỷ lệ có thể dùng hai ảnh sinh khác nhau. Muốn giữ chính xác kiến trúc giữa cả hai, dùng cùng ảnh tham chiếu. Không có công đoạn dựng lại hình học từ ảnh.
+
+Hybrid mở rộng danh sách vai thành các lớp RGBA trong một worker, rồi trả lại đúng thứ tự theo cặp cảnh và vai. Worker kết thúc trước khi AI chiếm VRAM. `story_engine.art.compose` crop nền và foreground cùng khung, vẽ mặt sàn theo chân trời, ghép từng vai từ xa đến gần, bóng tiếp xúc và bóng lệch hướng sáng. `anchors` ánh xạ đạo cụ đặt xuống sang vị trí ngang. `obstacles` là danh sách hình chữ nhật trái, trên, phải, dưới chuẩn hóa theo nền trước khi zoom. Báo cáo layout ghi khung bao, chân và cảnh báo biên lớp, chồng khung hoặc chạm vật cản đã khai báo. Không tự suy ra vật cản, mặt nước hay độ sâu từ ảnh AI.
+
+### Project và giao diện Phase 5
+
+`story_engine.project.Project` cung cấp create, load, save, update, approve, render. Các lệnh tốn thời gian là đồng bộ, nên gọi từ worker ngoài luồng giao diện. Mỗi project có một tiến trình ghi tại một thời điểm. `choose` chọn cấu hình cục bộ trước khi gọi tiến trình studio. Cả hai hướng có danh mục kết quả riêng. Các trạng thái gồm pending, done, stale, failed, cảnh chưa dựng chưa có mục. Khóa duyệt áp dụng theo ID, mỗi hướng có thể xuất lần đầu. Không ghi đè ảnh cũ. Thay đổi ảnh hưởng nội dung đã khóa bị từ chối khi update.
+
+Khóa từng cảnh gồm cảnh đã giải quyết, hồ sơ, môi trường, đạo cụ liên quan, băm nội dung asset và cấu hình renderer. Khi đổi checkpoint tại chỗ với cùng tên backend, dùng regenerate để buộc gọi lại engine và kiểm tra hash checkpoint trong cache nền. Đầu ra dùng SHA-256 tệp PNG và đường dẫn tương đối. Project lưu bằng tệp tạm và thay thế nguyên tử. Nếu worker bị ngắt, resume xác minh PNG hoàn chỉnh đúng lần chạy và đúng khung trước khi tái sử dụng. Job chẩn đoán, log, cache và đường dẫn máy nằm trong thư mục lượt chạy cục bộ. Bảng duyệt không chữ so mọi cặp thumbnail RGB 48×48 với ngưỡng sai lệch tuyệt đối trung bình dưới 3 mức trên 255. Chỉ số này phục vụ sàng lọc.
+
 ## Ranh giới source và runtime
 
 PathManager xác định gốc source từ vị trí mã nguồn và mặc định tìm thư mục StoryImageStudioData bên cạnh. Biến môi trường ưu tiên cao hơn config.local.json. Cấu trúc runtime gồm models/cpu, models/gpu, assets theo bốn nhóm, tools/godot, downloads, cache và outputs. Lệnh doctor tạo cây thư mục khi quyền ghi cho phép và báo từng đường dẫn nếu thiếu.
@@ -28,7 +57,7 @@ Pillow vẽ nền gồm các lớp phong cảnh và ghép sprite RGBA với hìn
 
 Godot 4 standard dùng Compatibility, camera trực giao, SubViewport độc lập và vật liệu dùng lại. Mesh nhân vật được tạo từ cùng hồ sơ với Sprite. Mỗi cảnh dựng đạo cụ, thay ánh sáng nền và chờ frame_post_draw trước khi đọc texture về PNG. Chạy trong phiên desktop có ngữ cảnh đồ họa. Lô 3D có tính thời gian khởi động tiến trình Godot.
 
-Engine C dự kiến xuất lớp nhân vật RGBA và lớp chiều sâu từ Godot để ghép nền đã cache. Hiện POC B xuất ảnh cảnh hoàn chỉnh. Chưa triển khai C hoặc UI.
+Từ Phase 2, Engine C đã ghép RGBA theo thứ tự sâu trong placement. Phase 4 tách từng nhân vật thành lớp riêng. Chưa xuất depth buffer vật lý.
 
 ## Các nguồn đã đối chiếu
 
@@ -43,3 +72,11 @@ Engine C dự kiến xuất lớp nhân vật RGBA và lớp chiều sâu từ G
 | [SDXL-Lightning](https://huggingface.co/ByteDance/SDXL-Lightning) | OpenRAIL++ cho trọng số | Đánh giá trên RTX 3060 12 GB với SDXL base và đúng checkpoint bốn bước. Ghi cả đỉnh VRAM trước khi chọn mặc định. |
 
 Các gói cụ thể có trang tác giả ghi CC0 gồm [Quaternius Farm Animal](https://quaternius.com/packs/farmanimal.html), [Kenney Nature Kit](https://kenney.nl/assets/nature-kit) và [KayKit Adventurers bản miễn phí](https://kaylousberg.itch.io/kaykit-adventurers). Khi nhập gói, giữ license đi kèm, nguồn và phiên bản. Các gói này chưa được đưa vào repo.
+
+## Phase 3 CUDA và điều phối GPU
+
+Dependency Manager phân giải snapshot GPU, biến thể trọng số và UNet Lightning rời. Runtime Manager kiểm tra import cả hai pipeline Diffusers và chạy phép tính CUDA trước khi chọn Python. `gpu_ai.py` giữ một pipeline cho cả lô nền và lưu nền ở độ phân giải sinh. Cache dựa trên hàm băm nội dung các tệp được nạp, cấu hình lô, phiên bản package, prompt và seed. SDXL Lightning đọc cấu hình UNet từ SDXL Base và nạp trực tiếp trọng số Lightning. Khi VRAM thiếu, engine giảm batch và có thể dùng model CPU offload.
+
+Godot ghi log và ảnh từng renderer vào thư mục thử riêng. CLI xác minh chế độ renderer thực tế, số ảnh và ảnh thử đầu tiên trước khi nhận kết quả. Lô Hybrid kết thúc worker Godot trước khi sinh nền CUDA. Bố cục Pillow dùng điểm neo chân, thứ tự theo depth và lớp foreground tùy chọn. Tùy chọn ghép ánh sáng chỉ áp dụng sau khi chọn nền và khung crop cuối.
+
+Real-ESRGAN chạy qua chương trình Vulkan riêng. Công cụ đối chiếu đưa ảnh Lanczos và ảnh Real-ESRGAN về cùng độ phân giải để duyệt chi tiết. Tiến trình Godot, CUDA và upscale chạy nối tiếp trong công cụ benchmark.

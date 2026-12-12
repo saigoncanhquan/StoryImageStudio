@@ -1,0 +1,877 @@
+{
+  "date": "2026-12-12",
+  "ai_follow_up": "benchmarks/phase31-rtx3060.json",
+  "source_commit": "cfd928a50d14eba53daea68e8423c137b39332ae",
+  "host": {
+    "cpu": "Intel Core i5-12400",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "vram_mib": 12288,
+    "nvidia_driver": "610.88",
+    "driver_cuda_umd": "13.3",
+    "torch_cuda": "12.8",
+    "cuda_compute_capability": [
+      8,
+      6
+    ],
+    "cuda_smoke_fp32": true,
+    "cuda_smoke_fp16": true,
+    "hardware_profile": "NVIDIA_RTX_12GB",
+    "ram_bytes": 34186280960,
+    "disk_free_bytes_initial": 475214045184,
+    "windows_build": 26200,
+    "python": "3.11.7",
+    "torch": "2.8.0+cu128",
+    "pillow": "12.3.0",
+    "diffusers": "0.43.0",
+    "transformers": "5.23.0",
+    "accelerate": "1.15.0",
+    "safetensors": "0.8.0",
+    "godot": "4.8.stable.official.6b1d9928d"
+  },
+  "story": "examples/production.json",
+  "dell_reference": "benchmarks/phase2-dell-7450.json",
+  "conditions": {
+    "cli_wall": "??n h?t ki?m tra PNG; kh?ng t?nh contact sheet v? kh?i ??ng Python.",
+    "process_wall": "G?m kh?i ??ng Python, x? l? PNG, xu?t contact sheet v? ??ng ti?n tr?nh.",
+    "adapter_vram": "To?n GPU tr?n Windows WDDM, g?m desktop, l?y m?u nvidia-smi m?i 200 ms.",
+    "rss": "??nh l?y m?u; c? th? th?p h?n ??nh t?c th?i.",
+    "core": "M?i l? 50 c?nh, m?t ti?n tr?nh Godot m?i l?. MSAA t?t. Cache t?i nguy?n ???c d?ng theo renderer.",
+    "upscale": "L? n?n offline 512?512. ??ch so s?nh 1024?1024, Real-ESRGAN ch?y x4 r?i thu v? ??ch. M?i l? kh?i ??ng ti?n tr?nh m?i."
+  },
+  "runs": [
+    {
+      "label": "sprite-wide",
+      "exit_code": 0,
+      "process_wall_seconds": 5.695010799998272,
+      "adapter_vram_mib_200ms": {
+        "0": {
+          "first_mib": 1321,
+          "peak_mib": 1321,
+          "samples": 28
+        }
+      },
+      "engine": "sprite",
+      "frames": 50,
+      "size": [
+        1920,
+        1080
+      ],
+      "render_seconds": 3.423,
+      "seconds_per_frame": 0.0685,
+      "unique_images": 50,
+      "cached": true,
+      "plates": null,
+      "wall_seconds": 4.531880999998975,
+      "failure_rate": 0,
+      "sampled_peak_rss_bytes": 287469568,
+      "peak_vram_bytes": null,
+      "composition_seconds": 1.6014557999951649,
+      "png_seconds": 1.5460621999955038,
+      "sprite_cache_hits": 30,
+      "sprite_cache_requests": 150,
+      "directory": "sprite-wide\\sprite-20261212-130916-6182cc97",
+      "dell_wall_seconds": 7.623247299998184,
+      "wall_ratio_to_dell": 0.5944816981078463
+    },
+    {
+      "label": "sprite-portrait",
+      "exit_code": 0,
+      "process_wall_seconds": 4.425120500000048,
+      "adapter_vram_mib_200ms": {
+        "0": {
+          "first_mib": 1321,
+          "peak_mib": 1321,
+          "samples": 21
+        }
+      },
+      "engine": "sprite",
+      "frames": 50,
+      "size": [
+        1080,
+        1920
+      ],
+      "render_seconds": 2.626,
+      "seconds_per_frame": 0.0525,
+      "unique_images": 50,
+      "cached": true,
+      "plates": null,
+      "wall_seconds": 3.4291505999972287,
+      "failure_rate": 0,
+      "sampled_peak_rss_bytes": 240345088,
+      "peak_vram_bytes": null,
+      "composition_seconds": 1.1352651999986847,
+      "png_seconds": 1.2111297000010381,
+      "sprite_cache_hits": 32,
+      "sprite_cache_requests": 150,
+      "directory": "sprite-portrait\\sprite-20261212-130921-4f94a9f2",
+      "dell_wall_seconds": 6.398475999998482,
+      "wall_ratio_to_dell": 0.5359324001524804
+    },
+    {
+      "label": "godot-gl_compatibility-wide",
+      "exit_code": 0,
+      "process_wall_seconds": 16.133307500000228,
+      "adapter_vram_mib_200ms": {
+        "0": {
+          "first_mib": 1321,
+          "peak_mib": 1389,
+          "samples": 79
+        }
+      },
+      "engine": "godot",
+      "frames": 50,
+      "size": [
+        1920,
+        1080
+      ],
+      "render_seconds": 12.053,
+      "seconds_per_frame": 0.2411,
+      "unique_images": 50,
+      "cached": false,
+      "plates": null,
+      "wall_seconds": 14.683833300001425,
+      "failure_rate": 0,
+      "sampled_peak_rss_bytes": 331100160,
+      "peak_vram_bytes": null,
+      "godot_version": "4.8.stable.official.6b1d9928d",
+      "runtime_bytes": 159915520,
+      "renderer": "gl_compatibility",
+      "renderer_attempts": [
+        {
+          "renderer": "gl_compatibility",
+          "success": true
+        }
+      ],
+      "adapter": "NVIDIA GeForce RTX 3060",
+      "worker_msaa": 0,
+      "worker_wall_seconds": 12.052932099999452,
+      "worker_draw_seconds": 2.648029,
+      "worker_png_seconds": 6.434786,
+      "directory": "godot-gl_compatibility-wide\\godot-20261212-130927-09c6251f",
+      "dell_wall_seconds": 30.730125399997632,
+      "wall_ratio_to_dell": 0.4778318704811584
+    },
+    {
+      "label": "godot-gl_compatibility-portrait",
+      "exit_code": 0,
+      "process_wall_seconds": 12.500040200000512,
+      "adapter_vram_mib_200ms": {
+        "0": {
+          "first_mib": 1322,
+          "peak_mib": 1395,
+          "samples": 61
+        }
+      },
+      "engine": "godot",
+      "frames": 50,
+      "size": [
+        1080,
+        1920
+      ],
+      "render_seconds": 9.658,
+      "seconds_per_frame": 0.1932,
+      "unique_images": 50,
+      "cached": false,
+      "plates": null,
+      "wall_seconds": 11.268573100001959,
+      "failure_rate": 0,
+      "sampled_peak_rss_bytes": 325586944,
+      "peak_vram_bytes": null,
+      "godot_version": "4.8.stable.official.6b1d9928d",
+      "runtime_bytes": 159915520,
+      "renderer": "gl_compatibility",
+      "renderer_attempts": [
+        {
+          "renderer": "gl_compatibility",
+          "success": true
+        }
+      ],
+      "adapter": "NVIDIA GeForce RTX 3060",
+      "worker_msaa": 0,
+      "worker_wall_seconds": 9.65737739999895,
+      "worker_draw_seconds": 2.354875,
+      "worker_png_seconds": 4.480723,
+      "directory": "godot-gl_compatibility-portrait\\godot-20261212-130942-1d30fbcd"
+    },
+    {
+      "label": "godot-forward_plus-wide",
+      "exit_code": 0,
+      "process_wall_seconds": 16.03867159999936,
+      "adapter_vram_mib_200ms": {
+        "0": {
+          "first_mib": 1325,
+          "peak_mib": 1657,
+          "samples": 78
+        }
+      },
+      "engine": "godot",
+      "frames": 50,
+      "size": [
+        1920,
+        1080
+      ],
+      "render_seconds": 13.053,
+      "seconds_per_frame": 0.2611,
+      "unique_images": 50,
+      "cached": false,
+      "plates": null,
+      "wall_seconds": 14.721229399998265,
+      "failure_rate": 0,
+      "sampled_peak_rss_bytes": 795267072,
+      "peak_vram_bytes": null,
+      "godot_version": "4.8.stable.official.6b1d9928d",
+      "runtime_bytes": 159915520,
+      "renderer": "forward_plus",
+      "renderer_attempts": [
+        {
+          "renderer": "forward_plus",
+          "success": true
+        }
+      ],
+      "adapter": "NVIDIA GeForce RTX 3060",
+      "worker_msaa": 0,
+      "worker_wall_seconds": 13.0524966999983,
+      "worker_draw_seconds": 2.207792,
+      "worker_png_seconds": 6.62379,
+      "directory": "godot-forward_plus-wide\\godot-20261212-130955-102cffcd"
+    },
+    {
+      "label": "godot-forward_plus-portrait",
+      "exit_code": 0,
+      "process_wall_seconds": 13.49152889999823,
+      "adapter_vram_mib_200ms": {
+        "0": {
+          "first_mib": 1325,
+          "peak_mib": 1662,
+          "samples": 66
+        }
+      },
+      "engine": "godot",
+      "frames": 50,
+      "size": [
+        1080,
+        1920
+      ],
+      "render_seconds": 10.4,
+      "seconds_per_frame": 0.208,
+      "unique_images": 50,
+      "cached": false,
+      "plates": null,
+      "wall_seconds": 12.132454800001142,
+      "failure_rate": 0,
+      "sampled_peak_rss_bytes": 806309888,
+      "peak_vram_bytes": null,
+      "godot_version": "4.8.stable.official.6b1d9928d",
+      "runtime_bytes": 159915520,
+      "renderer": "forward_plus",
+      "renderer_attempts": [
+        {
+          "renderer": "forward_plus",
+          "success": true
+        }
+      ],
+      "adapter": "NVIDIA GeForce RTX 3060",
+      "worker_msaa": 0,
+      "worker_wall_seconds": 10.399838699999236,
+      "worker_draw_seconds": 2.0268,
+      "worker_png_seconds": 4.327402,
+      "directory": "godot-forward_plus-portrait\\godot-20261212-131011-d7969dd3"
+    },
+    {
+      "label": "hybrid-gl_compatibility-wide",
+      "exit_code": 0,
+      "process_wall_seconds": 14.28522140000132,
+      "adapter_vram_mib_200ms": {
+        "0": {
+          "first_mib": 1324,
+          "peak_mib": 1471,
+          "samples": 70
+        }
+      },
+      "engine": "hybrid",
+      "frames": 50,
+      "size": [
+        1920,
+        1080
+      ],
+      "render_seconds": 11.334,
+      "seconds_per_frame": 0.2267,
+      "unique_images": 50,
+      "cached": false,
+      "plates": null,
+      "wall_seconds": 12.949571699999069,
+      "failure_rate": 0,
+      "sampled_peak_rss_bytes": 317009920,
+      "peak_vram_bytes": null,
+      "godot_version": "4.8.stable.official.6b1d9928d",
+      "runtime_bytes": 159915520,
+      "renderer": "gl_compatibility",
+      "renderer_attempts": [
+        {
+          "renderer": "gl_compatibility",
+          "success": true
+        }
+      ],
+      "adapter": "NVIDIA GeForce RTX 3060",
+      "worker_msaa": 0,
+      "worker_wall_seconds": 7.149247600002127,
+      "worker_draw_seconds": 1.236035,
+      "worker_png_seconds": 3.298851,
+      "composition_seconds": 1.9265150999854086,
+      "png_seconds": 1.954537400000845,
+      "sprite_cache_hits": 24,
+      "sprite_cache_requests": 100,
+      "directory": "hybrid-gl_compatibility-wide\\hybrid-20261212-131024-98781bb1",
+      "dell_wall_seconds": 24.318975999998656,
+      "wall_ratio_to_dell": 0.5324883621744512
+    },
+    {
+      "label": "hybrid-gl_compatibility-portrait",
+      "exit_code": 0,
+      "process_wall_seconds": 12.233257399999275,
+      "adapter_vram_mib_200ms": {
+        "0": {
+          "first_mib": 1324,
+          "peak_mib": 1364,
+          "samples": 59
+        }
+      },
+      "engine": "hybrid",
+      "frames": 50,
+      "size": [
+        1080,
+        1920
+      ],
+      "render_seconds": 9.888,
+      "seconds_per_frame": 0.1978,
+      "unique_images": 50,
+      "cached": false,
+      "plates": null,
+      "wall_seconds": 11.229299100003118,
+      "failure_rate": 0,
+      "sampled_peak_rss_bytes": 314650624,
+      "peak_vram_bytes": null,
+      "godot_version": "4.8.stable.official.6b1d9928d",
+      "runtime_bytes": 159915520,
+      "renderer": "gl_compatibility",
+      "renderer_attempts": [
+        {
+          "renderer": "gl_compatibility",
+          "success": true
+        }
+      ],
+      "adapter": "NVIDIA GeForce RTX 3060",
+      "worker_msaa": 0,
+      "worker_wall_seconds": 6.400613099998736,
+      "worker_draw_seconds": 1.224472,
+      "worker_png_seconds": 2.943169,
+      "composition_seconds": 1.173164400002861,
+      "png_seconds": 2.040838299995812,
+      "sprite_cache_hits": 26,
+      "sprite_cache_requests": 100,
+      "directory": "hybrid-gl_compatibility-portrait\\hybrid-20261212-131039-f0f7b78a"
+    },
+    {
+      "label": "hybrid-forward_plus-wide",
+      "exit_code": 0,
+      "process_wall_seconds": 14.969015300001047,
+      "adapter_vram_mib_200ms": {
+        "0": {
+          "first_mib": 1324,
+          "peak_mib": 1525,
+          "samples": 73
+        }
+      },
+      "engine": "hybrid",
+      "frames": 50,
+      "size": [
+        1920,
+        1080
+      ],
+      "render_seconds": 12.46,
+      "seconds_per_frame": 0.2492,
+      "unique_images": 50,
+      "cached": false,
+      "plates": null,
+      "wall_seconds": 13.8232786999979,
+      "failure_rate": 0,
+      "sampled_peak_rss_bytes": 790016000,
+      "peak_vram_bytes": null,
+      "godot_version": "4.8.stable.official.6b1d9928d",
+      "runtime_bytes": 159915520,
+      "renderer": "forward_plus",
+      "renderer_attempts": [
+        {
+          "renderer": "forward_plus",
+          "success": true
+        }
+      ],
+      "adapter": "NVIDIA GeForce RTX 3060",
+      "worker_msaa": 0,
+      "worker_wall_seconds": 9.142908300000272,
+      "worker_draw_seconds": 1.758516,
+      "worker_png_seconds": 3.122032,
+      "composition_seconds": 1.7651079000170284,
+      "png_seconds": 1.2729936000032467,
+      "sprite_cache_hits": 24,
+      "sprite_cache_requests": 100,
+      "directory": "hybrid-forward_plus-wide\\hybrid-20261212-131051-1740e5c7"
+    },
+    {
+      "label": "hybrid-forward_plus-portrait",
+      "exit_code": 0,
+      "process_wall_seconds": 14.308100700000068,
+      "adapter_vram_mib_200ms": {
+        "0": {
+          "first_mib": 1326,
+          "peak_mib": 1523,
+          "samples": 69
+        }
+      },
+      "engine": "hybrid",
+      "frames": 50,
+      "size": [
+        1080,
+        1920
+      ],
+      "render_seconds": 11.883,
+      "seconds_per_frame": 0.2377,
+      "unique_images": 50,
+      "cached": false,
+      "plates": null,
+      "wall_seconds": 13.267125400001532,
+      "failure_rate": 0,
+      "sampled_peak_rss_bytes": 803708928,
+      "peak_vram_bytes": null,
+      "godot_version": "4.8.stable.official.6b1d9928d",
+      "runtime_bytes": 159915520,
+      "renderer": "forward_plus",
+      "renderer_attempts": [
+        {
+          "renderer": "forward_plus",
+          "success": true
+        }
+      ],
+      "adapter": "NVIDIA GeForce RTX 3060",
+      "worker_msaa": 0,
+      "worker_wall_seconds": 8.20005350000065,
+      "worker_draw_seconds": 1.553135,
+      "worker_png_seconds": 2.935254,
+      "composition_seconds": 1.1597778000141261,
+      "png_seconds": 2.2481506999829435,
+      "sprite_cache_hits": 26,
+      "sprite_cache_requests": 100,
+      "directory": "hybrid-forward_plus-portrait\\hybrid-20261212-131106-932840d7"
+    }
+  ],
+  "upscale_runs": [
+    {
+      "label": "upscale-1",
+      "exit_code": 0,
+      "process_wall_seconds": 3.4694316999994044,
+      "process_peak_rss_bytes": 598360064,
+      "adapter_vram_mib_200ms": {
+        "0": {
+          "first_mib": 1398,
+          "peak_mib": 2495,
+          "samples": 17
+        }
+      },
+      "inputs": 1,
+      "target_scale": 2,
+      "model": "realesrgan-x4plus-anime",
+      "gpu_index": null,
+      "lanczos": {
+        "resize_seconds": 0.011938999999983935,
+        "png_seconds": 0.01470780000090599,
+        "wall_seconds": 0.027998600002320018
+      },
+      "realesrgan": {
+        "attempts": [
+          {
+            "tile": 0,
+            "exit_code": 0,
+            "failure_rate": 0.0,
+            "worker_seconds": 3.0122430000010354
+          }
+        ],
+        "resize_seconds": 0.04663960000107181,
+        "png_seconds": 0.17632510000112234,
+        "wall_seconds": 3.249194500000158,
+        "failure_rate": 0.0
+      },
+      "directory": "upscale-1"
+    },
+    {
+      "label": "upscale-5",
+      "exit_code": 0,
+      "process_wall_seconds": 5.0604794999999285,
+      "process_peak_rss_bytes": 598884352,
+      "adapter_vram_mib_200ms": {
+        "0": {
+          "first_mib": 1396,
+          "peak_mib": 3453,
+          "samples": 25
+        }
+      },
+      "inputs": 5,
+      "target_scale": 2,
+      "model": "realesrgan-x4plus-anime",
+      "gpu_index": null,
+      "lanczos": {
+        "resize_seconds": 0.05785150000156136,
+        "png_seconds": 0.06715089999852353,
+        "wall_seconds": 0.13027059999876656
+      },
+      "realesrgan": {
+        "attempts": [
+          {
+            "tile": 0,
+            "exit_code": 0,
+            "failure_rate": 0.0,
+            "worker_seconds": 4.268849500000215
+          }
+        ],
+        "resize_seconds": 0.22772169999734615,
+        "png_seconds": 0.12348730000303476,
+        "wall_seconds": 4.684215999997832,
+        "failure_rate": 0.0
+      },
+      "directory": "upscale-5"
+    },
+    {
+      "label": "upscale-10",
+      "exit_code": 0,
+      "process_wall_seconds": 8.240145100000518,
+      "process_peak_rss_bytes": 633282560,
+      "adapter_vram_mib_200ms": {
+        "0": {
+          "first_mib": 1371,
+          "peak_mib": 3452,
+          "samples": 40
+        }
+      },
+      "inputs": 10,
+      "target_scale": 2,
+      "model": "realesrgan-x4plus-anime",
+      "gpu_index": null,
+      "lanczos": {
+        "resize_seconds": 0.12119279999751598,
+        "png_seconds": 0.7642959999975574,
+        "wall_seconds": 0.8963774000003468
+      },
+      "realesrgan": {
+        "attempts": [
+          {
+            "tile": 0,
+            "exit_code": 0,
+            "failure_rate": 0.0,
+            "worker_seconds": 6.2243462999977055
+          }
+        ],
+        "resize_seconds": 0.43383750000066357,
+        "png_seconds": 0.19251890001396532,
+        "wall_seconds": 6.969844600000215,
+        "failure_rate": 0.0
+      },
+      "directory": "upscale-10"
+    },
+    {
+      "label": "upscale-20",
+      "exit_code": 0,
+      "process_wall_seconds": 13.263610800000606,
+      "process_peak_rss_bytes": 634023936,
+      "adapter_vram_mib_200ms": {
+        "0": {
+          "first_mib": 1369,
+          "peak_mib": 3452,
+          "samples": 65
+        }
+      },
+      "inputs": 20,
+      "target_scale": 2,
+      "model": "realesrgan-x4plus-anime",
+      "gpu_index": null,
+      "lanczos": {
+        "resize_seconds": 0.23154359999898588,
+        "png_seconds": 0.41130660000271746,
+        "wall_seconds": 0.6648303999972995
+      },
+      "realesrgan": {
+        "attempts": [
+          {
+            "tile": 0,
+            "exit_code": 0,
+            "failure_rate": 0.0,
+            "worker_seconds": 10.295819499999197
+          }
+        ],
+        "resize_seconds": 0.8754227999997966,
+        "png_seconds": 0.4649440999965009,
+        "wall_seconds": 11.87575850000212,
+        "failure_rate": 0.0
+      },
+      "directory": "upscale-20"
+    }
+  ],
+  "upscale_tile_128": {
+    "inputs": 2,
+    "target_scale": 2,
+    "model": "realesrgan-x4plus-anime",
+    "gpu_index": null,
+    "lanczos": {
+      "resize_seconds": 0.03408800000033807,
+      "png_seconds": 0.029685199999221368,
+      "wall_seconds": 0.06708679999792366
+    },
+    "realesrgan": {
+      "attempts": [
+        {
+          "tile": 128,
+          "exit_code": 0,
+          "failure_rate": 0.0,
+          "worker_seconds": 6.021184400000493
+        }
+      ],
+      "resize_seconds": 0.08785429999988992,
+      "png_seconds": 0.04092529999979888,
+      "wall_seconds": 6.174421300001995,
+      "failure_rate": 0.0
+    }
+  },
+  "smoke": {
+    "godot_forward_plus_d3d12": {
+      "engine": "hybrid",
+      "frames": 2,
+      "size": [
+        1920,
+        1080
+      ],
+      "render_seconds": 5.102,
+      "seconds_per_frame": 2.5511,
+      "unique_images": 2,
+      "cached": false,
+      "plates": null,
+      "wall_seconds": 5.6729252000004635,
+      "failure_rate": 0,
+      "sampled_peak_rss_bytes": 473755648,
+      "peak_vram_bytes": null,
+      "godot_version": "4.8.stable.official.6b1d9928d",
+      "runtime_bytes": 159915520,
+      "renderer": "forward_plus",
+      "renderer_attempts": [
+        {
+          "renderer": "forward_plus",
+          "success": true
+        }
+      ],
+      "adapter": "NVIDIA GeForce RTX 3060",
+      "worker_msaa": 0,
+      "worker_wall_seconds": 4.9793637999973726,
+      "worker_draw_seconds": 1.067008,
+      "worker_png_seconds": 0.112012,
+      "composition_seconds": 0.06450679999761633,
+      "png_seconds": 0.04712430000290624,
+      "sprite_cache_hits": 0,
+      "sprite_cache_requests": 4
+    },
+    "godot_wrapper_compatibility_fallback": {
+      "engine": "hybrid",
+      "frames": 2,
+      "size": [
+        1920,
+        1080
+      ],
+      "render_seconds": 4.905,
+      "seconds_per_frame": 2.4525,
+      "unique_images": 2,
+      "cached": false,
+      "plates": null,
+      "wall_seconds": 5.391097199997603,
+      "failure_rate": 0,
+      "sampled_peak_rss_bytes": 309465088,
+      "peak_vram_bytes": null,
+      "godot_version": "4.8.stable.official.6b1d9928d",
+      "runtime_bytes": 159915520,
+      "renderer": "gl_compatibility",
+      "renderer_attempts": [
+        {
+          "renderer": "forward_plus",
+          "success": false,
+          "error": "Worker không xuất đủ ảnh bằng forward_plus."
+        },
+        {
+          "renderer": "gl_compatibility",
+          "success": true
+        }
+      ],
+      "adapter": "NVIDIA GeForce RTX 3060",
+      "worker_msaa": 0,
+      "worker_wall_seconds": 4.767640600002778,
+      "worker_draw_seconds": 0.054457,
+      "worker_png_seconds": 0.11972,
+      "composition_seconds": 0.07352719999471446,
+      "png_seconds": 0.0516972999976133,
+      "sprite_cache_hits": 0,
+      "sprite_cache_requests": 4
+    },
+    "gltf_forward_plus": {
+      "engine": "hybrid",
+      "frames": 3,
+      "size": [
+        1920,
+        1080
+      ],
+      "render_seconds": 5.499,
+      "seconds_per_frame": 1.8331,
+      "unique_images": 3,
+      "cached": false,
+      "plates": null,
+      "wall_seconds": 5.972562999999354,
+      "failure_rate": 0,
+      "sampled_peak_rss_bytes": 804270080,
+      "peak_vram_bytes": null,
+      "godot_version": "4.8.stable.official.6b1d9928d",
+      "runtime_bytes": 159915520,
+      "renderer": "forward_plus",
+      "renderer_attempts": [
+        {
+          "renderer": "forward_plus",
+          "success": true
+        }
+      ],
+      "adapter": "NVIDIA GeForce RTX 3060",
+      "worker_msaa": 2,
+      "worker_wall_seconds": 5.262163200000941,
+      "worker_draw_seconds": 1.550224,
+      "worker_png_seconds": 0.252818,
+      "composition_seconds": 0.1364633999983198,
+      "png_seconds": 0.08341890000156127,
+      "sprite_cache_hits": 2,
+      "sprite_cache_requests": 6
+    },
+    "gltf_compatibility": {
+      "engine": "hybrid",
+      "frames": 3,
+      "size": [
+        1920,
+        1080
+      ],
+      "render_seconds": 3.369,
+      "seconds_per_frame": 1.1232,
+      "unique_images": 3,
+      "cached": false,
+      "plates": null,
+      "wall_seconds": 4.0195794999999634,
+      "failure_rate": 0,
+      "sampled_peak_rss_bytes": 308248576,
+      "peak_vram_bytes": null,
+      "godot_version": "4.8.stable.official.6b1d9928d",
+      "runtime_bytes": 159915520,
+      "renderer": "gl_compatibility",
+      "renderer_attempts": [
+        {
+          "renderer": "gl_compatibility",
+          "success": true
+        }
+      ],
+      "adapter": "NVIDIA GeForce RTX 3060",
+      "worker_msaa": 2,
+      "worker_wall_seconds": 3.1162205999971775,
+      "worker_draw_seconds": 0.824714,
+      "worker_png_seconds": 0.263482,
+      "composition_seconds": 0.13711610000245855,
+      "png_seconds": 0.09854529999938677,
+      "sprite_cache_hits": 2,
+      "sprite_cache_requests": 6
+    },
+    "godot_forward_start_timeout": {
+      "engine": "hybrid",
+      "frames": 2,
+      "size": [
+        1920,
+        1080
+      ],
+      "render_seconds": 62.963,
+      "seconds_per_frame": 31.4817,
+      "unique_images": 2,
+      "cached": false,
+      "plates": null,
+      "wall_seconds": 63.54454489999989,
+      "failure_rate": 0,
+      "sampled_peak_rss_bytes": 308813824,
+      "peak_vram_bytes": null,
+      "godot_version": "4.8.stable.official.6b1d9928d",
+      "runtime_bytes": 159915520,
+      "renderer": "gl_compatibility",
+      "renderer_attempts": [
+        {
+          "renderer": "forward_plus",
+          "success": false,
+          "error": "Forward+ kh?ng c? ?nh ??u sau 60 gi?y trong ph?p th? ?p l?i driver."
+        },
+        {
+          "renderer": "gl_compatibility",
+          "success": true
+        }
+      ],
+      "adapter": "NVIDIA GeForce RTX 3060",
+      "worker_msaa": 0,
+      "worker_wall_seconds": 62.84116009999707,
+      "worker_draw_seconds": 0.782088,
+      "worker_png_seconds": 0.114891,
+      "composition_seconds": 0.06543790000432637,
+      "png_seconds": 0.04634079999595997,
+      "sprite_cache_hits": 0,
+      "sprite_cache_requests": 4
+    },
+    "foreground_alpha_verified": {
+      "engine": "hybrid",
+      "frames": 1,
+      "size": [
+        1920,
+        1080
+      ],
+      "render_seconds": 2.985,
+      "seconds_per_frame": 2.9845,
+      "unique_images": 1,
+      "cached": false,
+      "plates": null,
+      "wall_seconds": 3.408766000000469,
+      "failure_rate": 0,
+      "sampled_peak_rss_bytes": 310157312,
+      "peak_vram_bytes": null,
+      "godot_version": "4.8.stable.official.6b1d9928d",
+      "runtime_bytes": 159915520,
+      "renderer": "gl_compatibility",
+      "renderer_attempts": [
+        {
+          "renderer": "gl_compatibility",
+          "success": true
+        }
+      ],
+      "adapter": "NVIDIA GeForce RTX 3060",
+      "worker_msaa": 0,
+      "worker_wall_seconds": 2.90170869999929,
+      "worker_draw_seconds": 0.887052,
+      "worker_png_seconds": 0.059029,
+      "composition_seconds": 0.05565310000019963,
+      "png_seconds": 0.021512600000278326,
+      "sprite_cache_hits": 0,
+      "sprite_cache_requests": 2
+    }
+  },
+  "unmeasured": {
+    "sdxs_cuda": "Thi?u snapshot IDKiro/sdxs-512-0.9 d?ng Diffusers (manifest 2.685.733.471 byte).",
+    "lightning4": "Thi?u UNet Lightning 4 b??c v? b? th?nh ph?n SDXL Base FP16 (manifest 6.941.187.512 byte).",
+    "hybrid_lightning4": "C?ng ?i?u ki?n checkpoint v?i Lightning.",
+    "cuda_oom_recovery": "Ch? model th?t ?? ki?m ch?ng gi?m batch v? CPU offload khi thi?u VRAM.",
+    "intel_phase3": "Ch?a ch?y b?n Phase 3 tr?n Dell trong phi?n n?y."
+  },
+  "regression": {
+    "unit_tests_passed": 5,
+    "phase1_sprite_byte_identical": 50,
+    "phase2_sprite_wide_byte_identical": 50,
+    "phase2_sprite_portrait_byte_identical": 50
+  }
+}
