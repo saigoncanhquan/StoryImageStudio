@@ -9,3 +9,4 @@
 - Xin xác nhận trước thao tác phá hủy dữ liệu. Xuất mỗi lần chạy vào thư mục mới.
 - Build, chạy lô thật, kiểm tra ảnh và ghi điều kiện đo vào TASKS.md. Ghi rõ phần nào còn thiếu runtime hoặc chưa được thử trên máy đích.
 - Chỉ mở giai đoạn UI PySide6 sau khi đã đánh giá core. MVP không dùng ComfyUI.
+- Đọc và cập nhật HANDOVER.md (và TASKS.md) sau mỗi nhiệm vụ nhỏ hoặc trước khi dừng phiên; nếu chưa có HANDOVER.md thì tự khởi tạo để không phụ thuộc bộ nhớ hội thoại giữa các máy và các agent.
