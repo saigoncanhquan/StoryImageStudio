@@ -1,12 +1,18 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Event
+import json
 import unittest
+from unittest.mock import patch
 
 from story_engine.jobs import RenderService, RenderError, writer_lock
 from story_engine.registry import Registry
 from studio_gui.services import (open_project, parse_story, save_as, art_status,
                                  export_images, quick_preview, read)
+from story_engine.project import write_json
+from story_engine.eventlog import log_event
+from studio_gui.services import inspect_background, store_background
+from PIL import Image
 
 
 class ServiceTests(unittest.TestCase):
@@ -29,6 +35,65 @@ class ServiceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             Registry().create(self.root/"bad",self.board)
         self.assertFalse((self.root/"bad").exists())
+
+    def test_import_storyboard_and_legacy_shots_without_losing_source(self):
+        for path, expected in ((Path("examples/stories/garden.json"),30),
+                               (Path("examples/production.json"),50)):
+            source=path.read_text(encoding="utf-8-sig")
+            source_data=json.loads(source)
+            board=parse_story(source,"JSON",path.stem)
+            self.assertEqual(len(board["scenes"]),expected)
+            self.assertEqual(board["source"],source if "shots" in source_data else source_data["source"])
+            self.assertTrue(board["title"])
+        legacy=parse_story(Path("examples/production.json").read_text(encoding="utf-8-sig"),
+                           "JSON","production")
+        self.assertEqual(legacy["scenes"][0]["caption"],"Mai nhặt mảnh hải đồ mắc dưới cầu")
+        self.assertTrue(any("legacy" in warning for warning in legacy.get("warnings",[])))
+
+    def test_unknown_json_schema_reports_supported_shapes(self):
+        with self.assertRaisesRegex(ValueError,"storyboard v1.*legacy shots"):
+            parse_story('{"episodes": []}',"JSON","")
+
+    def test_atomic_json_write_cleans_temp_after_replace_error(self):
+        target=self.root/"atomic.json"
+        target.write_text('{"old": true}\n',encoding="utf-8")
+        with patch.object(Path,"replace",side_effect=OSError("denied")):
+            with self.assertRaises(OSError):
+                write_json(target,{"new":True})
+        self.assertEqual(json.loads(target.read_text(encoding="utf-8")),{"old":True})
+        self.assertEqual(list(self.root.glob("*.tmp")),[])
+
+    def test_event_log_is_utf8_jsonl_and_best_effort(self):
+        self.assertTrue(log_event("validation_failure",root=self.root,message="Lỗi tiếng Việt: thiếu ảnh",code="asset_missing"))
+        record=json.loads((self.root/"gui-events.jsonl").read_text(encoding="utf-8").splitlines()[0])
+        self.assertEqual(record["event"],"validation_failure")
+        self.assertEqual(record["message"],"Lỗi tiếng Việt: thiếu ảnh")
+        self.assertGreater(record["pid"],0)
+
+    def test_background_import_validates_hash_and_copies_project_relative(self):
+        source=self.root/"wall.png"
+        Image.new("RGB",(320,180),(32,64,96)).save(source)
+        info=inspect_background(source)
+        self.assertEqual((info["width"],info["height"]),(320,180))
+        with writer_lock(self.p.root), self.assertRaises(RenderError):
+            store_background(source,self.p.root)
+        relative,created,copied=store_background(source,self.p.root)
+        self.assertTrue(created)
+        self.assertEqual(relative.replace("\\","/").split("/")[:2],["assets","backgrounds"])
+        target=self.p.root/relative
+        self.assertEqual(inspect_background(target)["sha256"],info["sha256"])
+        self.assertFalse(store_background(source,self.p.root)[1])
+        board=json.loads(json.dumps(self.board))
+        board["locations"][board["scenes"][0]["location"]]["image"]=relative
+        self.p.stage_update(board)
+        self.p.save()
+        copy=save_as(self.p,self.root/"background-copy")
+        self.assertEqual(inspect_background(copy.root/relative)["sha256"],info["sha256"])
+        broken=self.root/"bad.webp"
+        broken.write_bytes(b"not an image")
+        with self.assertRaises((OSError,ValueError)):
+            inspect_background(broken)
+        self.assertFalse(list((self.p.root/"assets"/"backgrounds").glob("*.tmp")))
 
     def test_staged_edit_and_conflict(self):
         p = self.p

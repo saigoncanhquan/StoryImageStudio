@@ -14,6 +14,7 @@ from uuid import uuid4
 from PIL import Image
 
 from .director import read
+from .eventlog import log_event
 
 
 STAGES = frozenset("""
@@ -80,6 +81,7 @@ def writer_lock(root):
                 import fcntl
                 fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError as error:
+            log_event("project_write_lock_busy", project=root)
             raise RenderError("busy", "Project đang có tiến trình ghi.") from error
         yield  # Đóng tệp cũng nhả khóa.
 
@@ -90,6 +92,9 @@ def exclusive(method):
         with writer_lock(self.root):
             path = self.root/"project.json"
             if path.exists() and read(path).get("revision", 0) != self._revision:
+                log_event("project_revision_conflict", project=self.root,
+                          disk_revision=read(path).get("revision", 0),
+                          memory_revision=self._revision)
                 raise RenderError("conflict", "Project đã thay đổi. Cần nạp lại trước khi ghi.")
             return method(self, *args, **kwargs)
     return locked
@@ -187,8 +192,16 @@ class RenderJob:
                 creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if os.name == "nt" else 0,
                 env=dict(os.environ, STORYIMAGESTUDIO_PROGRESS=str(events), PYTHONIOENCODING="utf-8", PYTHONDONTWRITEBYTECODE="1"))
             tree = attach_tree(worker)
+            process_ids = {worker.pid}
+            log_event("engine_worker_started", worker_pid=worker.pid, project=directory.parent.parent,
+                      output=directory)
             try:
                 while worker.poll() is None:
+                    snapshot = process_tree_ids(worker.pid)
+                    if snapshot is None:
+                        process_ids = None
+                    elif process_ids is not None:
+                        process_ids.update(snapshot)
                     drain()
                     self.check()
                     try:
@@ -198,10 +211,46 @@ class RenderJob:
                 drain()
                 self.check()
             finally:
+                snapshot = process_tree_ids(worker.pid)
+                if snapshot is None:
+                    process_ids = None
+                elif process_ids is not None:
+                    process_ids.update(snapshot)
                 stop_worker(worker, tree)
+                deadline=time.monotonic()+5
+                while process_ids is not None and time.monotonic()<deadline and any(process_alive(pid) for pid in process_ids):
+                    time.sleep(.05)
+                alive=[process_alive(pid) for pid in process_ids] if process_ids is not None else []
+                reaped=None if process_ids is None or any(item is None for item in alive) else not any(alive)
+                log_event("engine_worker_stopped", worker_pid=worker.pid, project=directory.parent.parent,
+                          process_tree=sorted(process_ids) if process_ids is not None else [], returncode=worker.returncode,
+                          process_tree_reaped=reaped)
             if worker.returncode:
                 raise RenderError("worker", f"Lỗi dựng. Xem {directory/'worker.log'}",
                                   returncode=worker.returncode)
+
+
+def process_tree_ids(pid):
+    """Best-effort snapshot used for diagnostics; psutil remains optional."""
+    try:
+        import psutil
+        return [item.pid for item in psutil.Process(pid).children(recursive=True)]
+    except ImportError:
+        return None
+    except OSError:
+        return []
+    except Exception:
+        return []
+
+
+def process_alive(pid):
+    try:
+        import psutil
+        return psutil.pid_exists(pid)
+    except ImportError:
+        return None
+    except Exception:
+        return False
 
 
 def validate_png(path, portrait):

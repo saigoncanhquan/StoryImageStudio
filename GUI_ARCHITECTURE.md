@@ -1,10 +1,22 @@
-# StoryImageStudio 5.0 · Kiến trúc desktop
+# StoryImageStudio 5.0.1 · Kiến trúc desktop
+
+## Current UX hardening
+
+Inspector chia thành các nhóm thu gọn: Phân cảnh, Nhân vật, Đạo cụ, Phông nền, Ánh sáng và Diễn xuất. Thiết lập toàn project mở qua **Dự án → Thiết lập toàn dự án**; dữ liệu scene giữ identifier gốc. Search lọc ID, caption, vai, địa điểm, action và camera. Tooltip giữ nguyên caption đầy đủ. Filmstrip có thể ẩn qua **Hiển thị → Hiện filmstrip** hoặc Ctrl+Shift+F; lựa chọn được lưu trong QSettings.
+
+Toolbar nhấn mạnh Dựng tất cả. Dựng lại, từ chối, ghi lỗi và xuất nằm trong **Sản xuất**. Ctrl+Enter dựng cảnh đã chọn, Ctrl+R cũng dựng cảnh đã chọn, Ctrl+F tìm cảnh, F11 phóng workspace. Các nút review phụ thuộc trạng thái ảnh/khóa; Duyệt chỉ bật khi các ảnh chọn đã render và còn mở khóa.
+
+Background Library duyệt ảnh `image`, `references`, `views` và ảnh file trong `backgrounds` của project hiện có. Ảnh người dùng chỉ được kiểm tra đầy đủ và băm trong `background_import` worker; Qt chỉ xem kích thước/thumbnail đã thu nhỏ. Tệp nhập dùng SHA-256 làm tên, lưu trong `assets/backgrounds/` và được Save As sao chép cùng project. Tỷ lệ khác hướng chỉ hiện cảnh báo, không tự crop.
+
+Canvas giữ transform khi key ảnh không đổi. Before/After bị vô hiệu khi chưa có tệp `before`; ảnh hiện hành không được dùng thay ảnh cũ. Bảng fallback hiển thị scene, nội dung, actor, asset, action/pose yêu cầu, kết quả, nguyên nhân và capability; nhấp đúp mở scene tương ứng.
+
+**Hiển thị:** máy Dell chỉ có màn hình 1920×1080 ở 96 DPI/100%. Đã chụp cửa sổ 1366×768 và 1920×1000 ở 100%; đã chạy Qt scale mô phỏng 125% và 150%, trong đó cửa sổ 910×512 logical mô phỏng vùng 1366×768 vật lý. Đây không phải kiểm thử màn hình vật lý ở 125%/150% hay đổi DPI giữa nhiều màn hình. Ảnh và cấu hình chi tiết ở [GUI_ACCEPTANCE_501.md](GUI_ACCEPTANCE_501.md).
 
 ## Khởi động và môi trường
 
 Chạy `python studio.py gui` tại thư mục mã nguồn. Qt dùng Fusion, hỗ trợ scale của Qt 6, lưu theme, cửa sổ, hai splitter và mười dự án gần nhất bằng QSettings. F11 phóng vùng làm việc. Esc trả về bố cục cũ. Bảng nào bị thu gọn có thể mở lại qua **Hiển thị → Hiện lại các bảng**.
 
-Trước tiên kiểm tra `python -c "import PySide6, PIL; print(PySide6.__version__, PIL.__version__)"`. Máy đo có sẵn PySide6 6.11.2, Pillow 12.3.0, psutil 7.2.2 và Python 3.11.7. Phiên này không cài gói. Khi thiếu Qt, có thể tạo môi trường riêng dùng các wheel đã có, ví dụ trên Windows với Python 3.11 x64 và kho wheel tương thích ở D:\Wheels.
+Kiểm tra môi trường bằng `python -c "import PySide6, PIL; print(PySide6.__version__, PIL.__version__)"`. Số ở phần Phase 5.0 dưới đây là môi trường RTX cũ; host nghiệm thu Phase 5.0.1 là Dell OptiPlex 7450, Python 3.13.6, PySide6 6.11.0 và Pillow 13.0.0. Không cài hoặc nâng package trong Phase 5.0.1. Khi thiếu Qt, có thể tạo môi trường riêng từ wheel đã kiểm tra.
 
 ```powershell
 python -m venv .venv-gui
@@ -22,7 +34,7 @@ psutil phục vụ benchmark. Giữ môi trường AI tách biệt. Dùng **Hệ
 | studio_gui/window.py, widgets.py, dialogs.py, theme.py | Trình bày, nhận thao tác, lựa chọn, xác nhận, so trước/sau và lưu giao diện |
 | studio_gui/controller.py · Controller và ProjectState | Giữ bản làm việc, hướng, trạng thái chưa lưu, điều phối tạo, mở, dựng và duyệt |
 | studio_gui/controller.py · JobManager | Một tác vụ chính mỗi lúc, phát tín hiệu trạng thái, đọc Future và queue theo nhịp 50 ms |
-| studio_gui/services.py | Mở và đối chiếu nội dung, lưu bản sao, tạo ảnh nháp, thumbnail, xuất PNG, xác minh model và chẩn đoán |
+| studio_gui/services.py | Mở/đối chiếu nội dung, Save As, ảnh nháp, thumbnail, xuất PNG, xác minh model, chẩn đoán và xác minh/lưu ảnh nền |
 | story_engine | Registry staging, schema, continuity, quyết định pose theo rig, phiên bản, writer lock và RenderService |
 
 Mỗi lần dựng dùng bản sao Project đã lưu. Worker gửi sự kiện có job ID, stage, completed và total. Khi chưa biết tổng, chỉ hiện stage và thời gian. Màn hình ghi riêng số ảnh mới và số ảnh sẵn dùng, bao gồm ảnh đã khóa. Nhật ký có cấu hình, cảnh báo, đường dẫn và 32 KiB cuối worker.log. Mọi lô gọi cùng Project.render và biên dịch toàn truyện trước khi lọc ID. Việc đọc ảnh hàng loạt chạy ở worker. Qt chỉ tạo QPixmap và QIcon cho giao diện. Xem nhanh dùng compose Sprite offline 800×450 hoặc 450×800, không ghi vào outputs. Không gọi inference khi nhập liệu. Inspector gom cập nhật mô tả trong 220 ms và chỉ áp dụng thay đổi khi người dùng yêu cầu hoặc chuyển cảnh.

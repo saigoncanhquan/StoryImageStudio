@@ -1,3 +1,19 @@
+# Phase 5.0.1 · GUI Hardening & UX Polish · 14/12/2026
+
+**Trạng thái:** hoàn thành code và kiểm thử cục bộ; nghiệm thu DPI vật lý đa màn hình và GPU RTX không áp dụng trên Dell hiện tại. Không bắt đầu 5.1.
+
+- [x] An toàn/lifecycle: ghi event UTF-8; save JSON nguyên tử và dọn tệp tạm; bỏ kết quả/lỗi từ tác vụ project cũ; không nhận ảnh cũ làm ảnh hiện hành. Test Sprite đổi project trong lúc render; test hủy Godot và đóng GUI khi worker Godot chạy trên Windows, xác nhận process tree đã kết thúc.
+- [x] Import: storyboard v1 và `examples/production.json` legacy 50 cảnh đều qua `compile_board`; giữ source gốc, cảnh báo transition, props nhân bản theo địa điểm và pose carry không đủ dữ liệu.
+- [x] Background Library: duyệt local references/variants, search, hướng ảnh, time/lighting, preview, import PNG/JPEG/WebP, xác thực format/kích thước/SHA, cảnh báo aspect ratio, lưu project-relative và Save As. Hash/copy import chạy trong worker; test file hỏng, SHA và portability.
+- [x] UX: inspector thu gọn; project settings tách riêng; search/status filter/tooltip/filmstrip; action, pose, camera, lighting và trạng thái hiển thị tiếng Việt nhưng lưu identifier gốc; toolbar một hành động chính; nút theo trạng thái; preview giữ zoom và compare yêu cầu ảnh `before`.
+- [x] Fallback: dialog bảng đủ 18 warning Lantern wide hiện có với scene, caption, actor, asset, action/pose, kết quả, nguyên nhân, capability/đánh giá; nhấp đúp chuyển cảnh. Warning không tự sửa nội dung.
+- [x] Hiển thị: Qt Windows thật 1920×1080/96 DPI; chụp cửa sổ 1366×768 và 1920×1000; Qt scaling mô phỏng 125% và 150%, 150% ở 910×512 logical vừa khít 1365×768 pixmap. Đổi DPI vật lý/đa màn hình: NOT_TESTED.
+- [x] `python -B -X utf8 -m compileall -q studio_gui story_engine tests studio.py` và `python -B -X utf8 -m unittest discover -s tests -v`: 73/73 PASS. Test thật Godot/Windows chạy được. Log: `runtime-data/phase501-temp/phase501-unittest.txt`.
+- [ ] RTX 3060/CUDA/Lightning/Forward+: NOT_TESTED — registry Windows chỉ thấy Intel HD Graphics 630; không có `nvidia-smi`. Không thay kết quả bằng benchmark 5.0/4.2.
+- [x] Git checkpoint 5.0.1: đã lưu trong kho Git cục bộ `runtime-data/phase501-repo`, nhánh `codex/phase501-gui-hardening`; không push và không đổi `.git` chính.
+
+**Bằng chứng giao diện và thông tin host:** [GUI_ACCEPTANCE_501.md](GUI_ACCEPTANCE_501.md), [phase501-dell.json](benchmarks/phase501-dell.json), log unit test và screenshot trong `runtime-data/phase501-temp/`.
+
 # Phase 5.0 · Kết quả ngày 14/12/2026
 
 **Đã triển khai GUI. Nghiệm thu một phần.** Trên Windows build 26200, i5-12400, RTX 3060 12 GB, driver 610.88, Godot 4.8, Python 3.11.7, PySide6 6.11.2. Không thay các package dùng chung. Không tải model hoặc bộ GLB. Chi tiết ở [benchmark RTX](benchmarks/phase50-rtx3060.json) và [tài liệu GUI](GUI_ARCHITECTURE.md).

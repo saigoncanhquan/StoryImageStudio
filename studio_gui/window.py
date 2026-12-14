@@ -7,25 +7,38 @@ import json
 import sys
 
 from PySide6.QtCore import Qt, QSettings, QTimer, QSize, Signal
-from PySide6.QtGui import QAction, QIcon, QPixmap, QKeySequence, QShortcut
+from PySide6.QtGui import QAction, QIcon, QPixmap, QKeySequence, QShortcut, QColor, QBrush
 from PySide6.QtWidgets import (
     QApplication, QMainWindow, QWidget, QSplitter, QVBoxLayout, QLabel, QListWidget,
     QListWidgetItem, QAbstractItemView, QListView, QFileDialog, QMessageBox, QInputDialog,
-    QToolBar, QDialog, QFormLayout, QPlainTextEdit, QSizePolicy, QStyle)
+    QToolBar, QDialog, QFormLayout, QPlainTextEdit, QSizePolicy, QStyle, QLineEdit,
+    QToolButton, QMenu)
 from paths import SOURCE_ROOT, PathManager
 from story_engine.director import read
 from story_engine.registry import Registry
 from story_engine.project import local
+from story_engine.jobs import writer_lock, RenderError
 from .controller import Controller
-from .dialogs import StoryEditor, AssetBrowser, choose_target, report
+from .dialogs import (StoryEditor, AssetBrowser, BackgroundLibraryDialog, ProjectSettingsDialog,
+                      FallbackWarningDialog, choose_target, report)
 from .theme import stylesheet
-from .widgets import Canvas, Inspector, header, note, row, button, combo
+from .widgets import (Canvas, Inspector, header, note, row, button, combo, ACTION_UI, POSE_UI)
 from . import services
+from story_engine.eventlog import log_event
 
 TECH = {"pending":"Chờ dựng","done":"Đã dựng","stale":"Ảnh cũ","failed":"Lỗi","cancelled":"Đã hủy"}
 ART = {"pending":"Chưa duyệt","approved":"Đã duyệt","rejected":"Từ chối","issue":"Cần sửa"}
 FILTERS = {"all":"Tất cả","pending":"Chờ dựng","done":"Đã dựng","approved":"Đã duyệt",
            "rejected":"Từ chối","warning":"Cảnh báo","failed":"Lỗi","locked":"Đã khóa","issue":"Cần sửa"}
+STAGES_UI = {"preparing":"Chuẩn bị","validating":"Xác minh","loading_runtime":"Nạp runtime",
+             "loading_model":"Nạp model","compiling_model":"Biên dịch model",
+             "generating_background":"Tạo nền","rendering_character":"Dựng nhân vật",
+             "composing":"Ghép ảnh","verifying":"Kiểm tra ảnh","saving":"Lưu ảnh",
+             "done":"Hoàn tất","cancelled":"Đã hủy","failed":"Lỗi"}
+TASKS_UI = {"render":"dựng ảnh","open":"mở project","new":"tạo project","save":"lưu project",
+            "save_as":"sao chép project","review":"cập nhật duyệt","preview":"xem nháp",
+            "background_import":"nhập ảnh nền","export":"xuất PNG","registry":"nạp registry",
+            "assets":"nạp thư viện","quick":"Doctor nhanh","full":"Doctor đầy đủ"}
 USER = Qt.ItemDataRole.UserRole
 
 
@@ -54,6 +67,7 @@ class Window(QMainWindow):
         self.sid = None
         self.pending = self.closing = self.focus_mode = self.before = False
         self.quick = self.after_save = None
+        self.background_context = None
         self.events = []
         self.thumbs = {}
         self.placeholder = self.style().standardIcon(QStyle.StandardPixmap.SP_FileIcon)
@@ -82,6 +96,9 @@ class Window(QMainWindow):
         self.menuBar().setNativeMenuBar(False)
         QShortcut(QKeySequence("Esc"),self,activated=self.escape)
         QShortcut(QKeySequence("Ctrl+Return"),self,activated=lambda:self.produce("selected"))
+        QShortcut(QKeySequence("Ctrl+F"),self,activated=lambda:(self.search.setFocus(),self.search.selectAll()))
+        QShortcut(QKeySequence("Ctrl+Shift+F"),self,activated=lambda:self.film_action.toggle())
+        QShortcut(QKeySequence("Ctrl+R"),self,activated=lambda:self.produce("selected"))
         self.show_info("Sẵn sàng")
 
     def action(self,menu,title,fn,shortcut=""):
@@ -98,8 +115,9 @@ class Window(QMainWindow):
         self.action(file,"Tạo / nhập truyện…",self.new,"Ctrl+N")
         self.action(file,"Mở dự án…",self.browse,"Ctrl+O")
         self.recent_menu = file.addMenu("Gần đây")
-        self.action(file,"Lưu",self.save,"Ctrl+S")
+        self.save_action=self.action(file,"Lưu",self.save,"Ctrl+S")
         self.action(file,"Lưu thành…",lambda:self.save(True),"Ctrl+Shift+S")
+        self.settings_action=self.action(file,"Thiết lập toàn dự án…",self.project_settings)
         self.action(file,"Đóng dự án",lambda:self.guard(lambda:self.ctrl.adopt(None)),"Ctrl+W")
         self.action(file,"Thoát",self.close,"Alt+F4")
         view = menu.addMenu("Hiển thị")
@@ -108,11 +126,18 @@ class Window(QMainWindow):
         self.action(view,"Hiện lại các bảng",self.reset_panels)
         self.action(view,"Văn bản nguồn",self.source)
         self.action(view,"Cảnh báo",self.warnings)
+        self.film_action=view.addAction("Hiện filmstrip")
+        self.film_action.setCheckable(True)
+        self.film_action.setChecked(bool(self.prefs.value("filmstrip",True,type=bool)))
+        self.film_action.toggled.connect(self.toggle_filmstrip)
         render = menu.addMenu("Sản xuất")
+        self.render_actions=[]
         for key,label in (("all","Dựng tất cả"),("selected","Dựng đã chọn"),
                           ("regenerate","Dựng lại"),("resume","Tiếp tục lô dở")):
-            self.action(render,label,lambda k=key:self.produce(k))
-        self.action(render,"Xuất PNG…",self.export,"Ctrl+E")
+            self.render_actions.append(self.action(render,label,lambda k=key:self.produce(k)))
+        self.export_action=self.action(render,"Xuất PNG…",self.export,"Ctrl+E")
+        self.reject_action=self.action(render,"Từ chối ảnh đã chọn",lambda:self.review("rejected"))
+        self.issue_action=self.action(render,"Ghi lỗi ảnh đã chọn",lambda:self.review("issue"))
         self.action(render,"Nhật ký worker",self.logs)
         self.action(render,"Giải quyết ghi chú chung từ CLI",lambda:self.review("resolve"))
         tools = menu.addMenu("Tài nguyên")
@@ -139,9 +164,8 @@ class Window(QMainWindow):
             return w
         add("＋ Mới",self.new)
         add("Mở",self.browse)
-        add("Lưu",self.save)
+        self.save_button=add("Lưu",self.save)
         bar.addSeparator()
-        add("Thư viện",self.assets)
         self.side = combo({"wide":"16:9   Ngang","portrait":"9:16   Dọc"})
         self.side.setMinimumWidth(119)
         self.side.currentIndexChanged.connect(self.change_side)
@@ -149,38 +173,46 @@ class Window(QMainWindow):
         spacer = QWidget()
         spacer.setSizePolicy(QSizePolicy.Policy.Expanding,QSizePolicy.Policy.Preferred)
         bar.addWidget(spacer)
-        add("Tiếp tục",lambda:self.produce("resume"))
-        add("Dựng đã chọn",lambda:self.produce("selected"))
-        add("▶  Dựng tất cả",lambda:self.produce("all"),True)
+        self.render_button=add("▶  Dựng tất cả",lambda:self.produce("all"),True)
         self.cancel_button = add("Hủy lô",self.jobs.cancel)
         self.cancel_button.setEnabled(False)
-        add("Xuất PNG",self.export)
-        add("Sáng / tối",self.theme).setToolTip("Đổi giao diện sáng / tối")
-        self.log_button = add("Nhật ký",self.logs)
-        self.top_buttons = [b for b in bar.findChildren(type(self.cancel_button)) if b not in (self.cancel_button,self.log_button)]
+        self.top_buttons = [b for b in bar.findChildren(type(self.cancel_button)) if b is not self.cancel_button]
 
         self.rows = QSplitter(Qt.Orientation.Vertical)
         self.columns = QSplitter()
         self.setCentralWidget(self.rows)
         self.rows.addWidget(self.columns)
         left,l = panel()
-        left.setMinimumWidth(242)
+        left.setMinimumWidth(190)
         left.setMaximumWidth(370)
         self.count = header("PHÂN CẢNH")
+        self.search = QLineEdit()
+        self.search.setPlaceholderText("Tìm cảnh…  Ctrl+F")
+        self.search.textChanged.connect(self.refresh)
         self.filter = combo(FILTERS)
-        self.filter.setMinimumWidth(108)
+        self.filter.setMinimumWidth(90)
         self.filter.currentIndexChanged.connect(self.refresh)
         l.addLayout(row(self.count,None,self.filter))
+        l.addWidget(self.search)
         self.list = QListWidget()
         self.list.setIconSize(QSize(62,48))
         self.list.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
         self.list.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         self.list.currentItemChanged.connect(self.choose)
+        self.list.itemSelectionChanged.connect(self.update_controls)
         self.list.setUniformItemSizes(True)
         l.addWidget(self.list)
-        l.addLayout(row(*[button(t,lambda k=key:self.safe(lambda:self.modify(k)),tip)
-                        for t,key,tip in [("＋","new","Thêm cảnh"),("Nhân bản","duplicate","Nhân bản cảnh"),
-                                          ("↑","up","Lên"),("↓","down","Xuống"),("Xóa","remove","Xóa cảnh")]]))
+        add_scene=button("＋",lambda:self.safe(lambda:self.modify("new")),"Thêm cảnh")
+        more=QToolButton()
+        more.setText("•••")
+        more.setToolTip("Thêm thao tác với cảnh")
+        more_menu=QMenu(more)
+        for label,key in (("Nhân bản","duplicate"),("Đưa lên","up"),("Đưa xuống","down"),("Xóa cảnh","remove")):
+            action=more_menu.addAction(label)
+            action.triggered.connect(lambda checked=False,k=key:self.safe(lambda:self.modify(k)))
+        more.setMenu(more_menu)
+        more.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+        l.addLayout(row(add_scene,more,None))
         self.columns.addWidget(left)
         center,c = panel()
         self.title = QLabel()
@@ -188,7 +220,8 @@ class Window(QMainWindow):
         self.title.setMinimumWidth(40)
         self.title.setTextFormat(Qt.TextFormat.PlainText)
         self.title.setSizePolicy(QSizePolicy.Policy.Expanding,QSizePolicy.Policy.Preferred)
-        c.addLayout(row(self.title,button("Trước / Sau",self.compare),button("−",lambda:self.canvas.zoom(.8)),
+        self.compare_button=button("So sánh",self.compare,"So sánh ảnh hiện hành với ảnh trước")
+        c.addLayout(row(self.title,self.compare_button,button("−",lambda:self.canvas.zoom(.8)),
                         button("Vừa",lambda:self.canvas.fit()),button("+",lambda:self.canvas.zoom(1.25)),
                         button("F11",self.focus,"Toàn màn hình · F11")))
         self.canvas = Canvas()
@@ -198,22 +231,23 @@ class Window(QMainWindow):
         self.badge.setTextFormat(Qt.TextFormat.PlainText)
         c.addWidget(self.badge)
         self.warnings_button = button("Cảnh báo",self.warnings)
-        c.addLayout(row(button("Xem nhanh",lambda:self.safe(self.preview)),
-                        button("Dựng lại",lambda:self.safe(lambda:self.produce("regenerate"))),
-                        self.warnings_button,None,button("Duyệt",lambda:self.safe(lambda:self.review("approved")),primary=True),
-                        button("Từ chối",lambda:self.safe(lambda:self.review("rejected"))),
-                        button("Ghi lỗi",lambda:self.safe(lambda:self.review("issue")))))
+        self.preview_button=button("Nháp",lambda:self.safe(self.preview),"Xem trước bố cục Sprite")
+        self.approve_button=button("Duyệt",lambda:self.safe(lambda:self.review("approved")),primary=True)
+        self.review_buttons=[self.preview_button,self.approve_button]
+        c.addLayout(row(self.preview_button,self.warnings_button,None,self.approve_button))
         self.job_line = note()
         self.job_line.setWordWrap(False)
         self.job_line.setMinimumWidth(75)
         self.job_line.setSizePolicy(QSizePolicy.Policy.Expanding,QSizePolicy.Policy.Preferred)
-        c.addLayout(row(self.job_line,button("Khóa",lambda:self.safe(lambda:self.review("lock"))),
-                        button("Mở khóa",lambda:self.safe(lambda:self.review("unlock")))))
+        self.lock_button=button("Khóa",lambda:self.safe(lambda:self.review("lock")))
+        self.unlock_button=button("Mở khóa",lambda:self.safe(lambda:self.review("unlock")))
+        c.addLayout(row(self.job_line,self.lock_button,self.unlock_button))
         self.columns.addWidget(center)
         self.inspector = Inspector()
         self.inspector.edited.connect(self.mark_pending)
         self.inspector.apply.connect(lambda:self.safe(self.apply))
         self.inspector.discard.connect(self.show_scene)
+        self.inspector.backgroundRequested.connect(self.background_library)
         self.columns.addWidget(self.inspector)
         self.columns.setStretchFactor(1,1)
         self.film = QListWidget()
@@ -226,22 +260,65 @@ class Window(QMainWindow):
         self.film.setMinimumHeight(90)
         self.film.currentItemChanged.connect(self.from_film)
         self.rows.addWidget(self.film)
+        self.film.setVisible(bool(self.prefs.value("filmstrip",True,type=bool)))
         self.rows.setStretchFactor(0,1)
         self.reset_panels()
         self.status = QLabel()
         self.status.setTextFormat(Qt.TextFormat.PlainText)
         self.status.setSizePolicy(QSizePolicy.Policy.Ignored,QSizePolicy.Policy.Preferred)
         self.statusBar().addWidget(self.status,1)
+        self.update_controls()
 
     def reset_panels(self):
         self.columns.setSizes([292,max(460,self.width()-610),302])
         self.rows.setSizes([max(370,self.height()-217),114])
 
+    def update_scene_title(self):
+        if self.sid and self.sid in getattr(self,"by_id",{}):
+            caption=self.by_id[self.sid]["caption"].replace("\n"," ")
+            self.title.setText(self.sid if self.width()<1100 else self.sid+"   /   "+elide(caption,65))
+
     def safe(self,fn):
         try:
             fn()
         except Exception as error:
+            log_event("validation_failure", component="window",
+                      exception_type=type(error).__name__, message=str(error)[:1000])
             QMessageBox.warning(self,"StoryImageStudio",str(error))
+
+    def update_controls(self):
+        project=self.state.project is not None
+        idle=not self.jobs.busy
+        self.save_action.setEnabled(project and idle)
+        self.settings_action.setEnabled(project and idle)
+        self.export_action.setEnabled(project and idle)
+        selected_ids=self.selected() if project else []
+        selected=bool(selected_ids)
+        resumable=project and any(row.get("status") in ("pending","failed","cancelled")
+                                  for row in self.state.rows.values())
+        for index,action in enumerate(self.render_actions):
+            valid=project and (index==0 or index==1 and selected or index==2 and selected or index==3 and resumable)
+            action.setEnabled(valid and idle)
+        for widget in (self.save_button,self.render_button):
+            widget.setEnabled(project and idle)
+        has_scene=project and bool(self.sid)
+        row_data=self.state.rows.get(self.sid,{}) if has_scene else {}
+        rendered=row_data.get("status")=="done"
+        locked=bool(has_scene and self.sid in self.state.project.data["locked"])
+        art=services.art_status(self.state.project,self.state.side,self.sid) if has_scene else "pending"
+        selected_reviewable=bool(selected_ids) and all(
+            self.state.rows.get(sid,{}).get("status")=="done" and sid not in self.state.project.data["locked"]
+            for sid in selected_ids) if project else False
+        selected_approved=selected_reviewable and all(
+            services.art_status(self.state.project,self.state.side,sid)=="approved" for sid in selected_ids)
+        self.preview_button.setEnabled(has_scene and idle)
+        self.approve_button.setEnabled(selected_reviewable and idle and not selected_approved)
+        self.reject_action.setEnabled(selected_reviewable and idle)
+        self.issue_action.setEnabled(selected_reviewable and idle)
+        self.warnings_button.setEnabled(project and idle)
+        self.lock_button.setEnabled(has_scene and idle and rendered and art=="approved" and not locked)
+        self.unlock_button.setEnabled(has_scene and idle and locked)
+        self.side.setEnabled(project and idle)
 
     def show_info(self,text):
         root = str(self.state.project.root) if self.state.project else "Chưa mở dự án"
@@ -252,6 +329,78 @@ class Window(QMainWindow):
     def theme(self):
         self.dark = not self.dark
         self.setStyleSheet(stylesheet(self.dark))
+
+    def toggle_filmstrip(self,visible):
+        self.film.setVisible(visible)
+        self.prefs.setValue("filmstrip",visible)
+        if visible:
+            sizes=self.rows.sizes()
+            self.rows.setSizes([max(280,sizes[0]-70),114])
+
+    def project_settings(self):
+        if not self.state.project or not self.apply():
+            return
+        dialog=ProjectSettingsDialog(self,self.state.board,self.state.project.data["settings"])
+        if not dialog.exec():
+            return
+        style,settings=dialog.values()
+        board=deepcopy(self.state.board)
+        board["style"]=style
+        try:
+            self.state.edit(board,settings)
+        except (ValueError,TypeError,KeyError) as error:
+            QMessageBox.warning(self,"Không áp dụng được thiết lập",str(error))
+            return
+        self.refresh()
+
+    def background_library(self):
+        if not self.state.project or not self.sid or not self.apply():
+            return
+        scene=deepcopy(self.by_id[self.sid])
+        dialog=BackgroundLibraryDialog(self,deepcopy(self.state.board),self.state.project.root,
+                                       scene,self.state.side)
+        if not dialog.exec():
+            return
+        values=dialog.values()
+        context=dict(root=self.state.project.root,sid=self.sid,values=values)
+        if values["source"]:
+            self.background_context=context
+            self.jobs.start("background_import",
+                            lambda:services.store_background(values["source"],context["root"]))
+            return
+        self.apply_background(context,None)
+
+    def apply_background(self,context,stored):
+        board=deepcopy(self.state.board)
+        changed_asset=None
+        try:
+            values=context["values"]
+            location=board["locations"][values["location"]]
+            if stored:
+                relative,created,_=stored
+                changed_asset=(self.state.project.root/relative,created)
+                location["image"]=relative
+            elif values["existing"]:
+                location["image"]=values["existing"]
+            target=next(item for item in board["scenes"] if item["id"]==context["sid"])
+            target["location"]=values["location"]
+            if values["variant"] is None:
+                target.pop("background_variant",None)
+            else:
+                target["background_variant"]=values["variant"]
+            self.state.edit(board)
+        except (OSError,ValueError,TypeError,KeyError,StopIteration) as error:
+            if changed_asset and changed_asset[1]:
+                try:
+                    with writer_lock(context["root"]):
+                        changed_asset[0].unlink(missing_ok=True)
+                except (OSError,RenderError):
+                    pass
+            QMessageBox.warning(self,"Không áp dụng được phông nền",str(error))
+            return
+        self.pending=False
+        self.refresh()
+        self.background_context=None
 
     def focus(self):
         if self.focus_mode:
@@ -417,12 +566,17 @@ class Window(QMainWindow):
                     flags.add("warning")
                 if locked:
                     flags.add("locked")
+                loc = board["locations"][s["location"]]["name"]
+                actors_text=" ".join(board["characters"][a]["name"]+" "+a for a in s["actors"])
+                prop_text=board.get("props",{}).get(s.get("prop"),{}).get("name",s.get("prop",""))
+                haystack=" ".join((k,s["caption"],actors_text,loc,s["action"],s["camera"],prop_text)).casefold()
+                if self.search.text().strip().casefold() not in haystack:
+                    continue
                 if self.filter.currentData() not in flags:
                     continue
                 if k==self.sid:
                     current = self.list.count()
                 actors = ", ".join(board["characters"][a]["name"] for a in s["actors"])
-                loc = board["locations"][s["location"]]["name"]
                 desc = f'{k}   {elide(" ".join(s["caption"].split()),25)}\n{actors}  ·  {loc}\n{TECH[tech]}  ·  {ART[art]}'
                 if locked:
                     desc += "  ·  Khóa"
@@ -433,18 +587,27 @@ class Window(QMainWindow):
                     item.setData(USER,k)
                     item.setToolTip(s["caption"]+"\n"+desc+"\n"+"\n".join(messages))
                     item.setIcon(self.thumbs.get(row_data.get("sha256"),self.placeholder))
+                    color=QColor("#b83232") if tech=="failed" else QColor("#a66a00") if messages else QColor("#2c6a49") if art=="approved" else None
+                    if color:
+                        item.setForeground(QBrush(color))
                     view.addItem(item)
         for view in (self.list,self.film):
             view.setCurrentRow(current if view.count() else -1)
             view.blockSignals(False)
         self.sid = self.list.currentItem().data(USER) if self.list.currentItem() else None
         self.count.setText(f"PHÂN CẢNH   {self.list.count()}/{len(self.by_id)}")
-        self.warnings_button.setText(f"Cảnh báo  {sum(map(len,self.messages.values()))}")
+        self.warnings_button.setText(f"⚠ {sum(map(len,self.messages.values()))}")
+        self.warnings_button.setToolTip(f"Mở danh sách cảnh báo · {sum(map(len,self.messages.values()))} mục")
         self.show_scene()
+        self.update_controls()
 
     def from_film(self,item):
         if item:
-            self.list.setCurrentRow(self.film.row(item))
+            sid=item.data(USER)
+            for index in range(self.list.count()):
+                if self.list.item(index).data(USER)==sid:
+                    self.list.setCurrentRow(index)
+                    break
 
     def choose(self,item):
         if item is None:
@@ -488,13 +651,18 @@ class Window(QMainWindow):
             layout.addStretch()
             self.inspector.setWidget(start)
             self.inspector.setEnabled(True)
+            self.compare_button.setEnabled(False)
             self.badge.setText("Không có cảnh phù hợp." if self.state.project else "Tạo dự án từ truyện hoặc mở project.json để bắt đầu.")
+            self.update_controls()
             return
         s = self.by_id[self.sid]
         self.inspector.load(self.state,s,self.directions[self.sid])
-        self.title.setText(self.sid+"   /   "+elide(s["caption"].replace("\n"," "),65))
+        row_data=self.state.rows.get(self.sid,{})
+        self.compare_button.setEnabled(bool(row_data.get("before") or self.quick))
+        self.update_scene_title()
         self.title.setToolTip(s["caption"])
         self.draw()
+        self.update_controls()
 
     def draw(self):
         if not self.sid:
@@ -505,25 +673,34 @@ class Window(QMainWindow):
         if self.quick and not self.before:
             pix.loadFromData(self.quick)
             label = "NHÁP SPRITE  ·  Không dùng AI, chưa lưu ảnh"
+            display_key=("quick",self.sid,self.quick)
         else:
             path = item.get("before" if self.before and not self.quick else "file")
-            if self.before and not path:
-                path = item.get("file")
             if path:
-                pix.load(str(local(self.state.project.root,path)))
-            label = "TRƯỚC  ·  Ảnh tham chiếu" if self.before else (
+                image_path=local(self.state.project.root,path)
+                pix.load(str(image_path))
+                display_key=(str(image_path),item.get("sha256"),"before" if self.before else "current")
+            else:
+                display_key=("missing",self.sid,"before" if self.before else "current")
+            label = "ẢNH TRƯỚC" if self.before else (
                 "HIỆN HÀNH" if status=="done" and not pix.isNull() else TECH[status].upper())
             if pix.isNull():
-                label = "Chưa có ảnh  ·  "+TECH[status]
+                label = "Chưa có ảnh trước" if self.before else "Chưa có ảnh  ·  "+TECH[status]
             elif not self.before:
                 label += "  ·  "+item.get("settings",{}).get("engine","")+"  ·  "+str(pix.width())+" × "+str(pix.height())
-        self.canvas.display(pix)
+        self.canvas.display(pix,display_key)
+        self.compare_button.setText("Hiện hành" if self.before else "So sánh")
         self.badge.setText(("ĐANG SỬA  ·  Ảnh chưa cập nhật" if self.pending else label)
                            +"    /    "+ART[services.art_status(self.state.project,self.state.side,self.sid)]
                            +("    /    Đã khóa" if self.sid in self.state.project.data["locked"] else ""))
 
     def compare(self):
         if self.sid:
+            row_data=self.state.rows.get(self.sid,{})
+            if not self.quick and not row_data.get("before"):
+                self.before=False
+                self.draw()
+                return
             if self.quick:
                 self.quick = None
                 self.before = False
@@ -540,13 +717,12 @@ class Window(QMainWindow):
         if not self.pending:
             return True
         try:
-            s,style,settings = self.inspector.values()
+            s = self.inspector.values()
             board = deepcopy(self.state.board)
             if s.get("prop"):
                 board["props"].setdefault(s["prop"],self.inspector.props[s["prop"]])
-            board["style"] = style
             board["scenes"] = [s if old["id"]==self.sid else old for old in board["scenes"]]
-            self.state.edit(board,settings)
+            self.state.edit(board)
         except (ValueError,TypeError,KeyError) as error:
             QMessageBox.warning(self,"Cần chỉnh lại",str(error))
             return False
@@ -659,16 +835,95 @@ class Window(QMainWindow):
 
     def warnings(self):
         if self.state.project:
-            messages = [f"{k}    {w}" for k,items in self.messages.items() for w in items]
-            unmatched = [w for w in self.state.board.get("warnings",[]) if w.split(" ")[0] not in self.by_id]
-            report(self,"Cảnh báo dự án","\n".join(messages+unmatched) or "Chưa có cảnh báo.")
+            rows=[]
+            known=set()
+            board=self.state.board
+            for sid,(requested,shot) in self.directions.items():
+                for message in shot.get("rig_warnings",[]):
+                    actor=next((name for name in shot["actors"] if message.startswith(name+" ")),"")
+                    if actor:
+                        request=requested.get(actor,{})
+                        actual=shot["placement"].get(actor,{})
+                        pose=actual.get("animation",actual.get("pose",""))
+                        if actual.get("nuzzle"):
+                            pose="Áp đầu / cọ má"
+                        profile=board["characters"][actor]
+                        caps=profile.get("asset",{}).get("capabilities",[])
+                        if actual.get("nuzzle") and shot.get("action")=="hug":
+                            verdict="Phù hợp theo capability · thay thế gần nghĩa"
+                        elif request.get("pose")!=actual.get("pose") and shot.get("action") in ("take","carry","give","put","point"):
+                            verdict="Có thể làm mất ý nghĩa cảnh · cần duyệt"
+                        else:
+                            verdict="Cần chỉnh pose hoặc đổi asset"
+                        rows.append(dict(scene=sid,caption=self.by_id[sid]["caption"],actor=profile["name"],
+                            asset=profile.get("asset",{}).get("id",profile.get("model","Chưa gán asset")),
+                            action=ACTION_UI.get(shot.get("action",""),shot.get("action","")),
+                            requested=POSE_UI.get(request.get("pose",""),request.get("pose","")),
+                            actual=POSE_UI.get(pose,pose),cause=message,
+                            capability=", ".join(caps)+" · "+verdict))
+                    else:
+                        rows.append(dict(scene=sid,caption=self.by_id[sid]["caption"],cause=message,
+                                         capability="Fallback của rig"))
+                    known.add((sid,message))
+            for sid,messages in self.messages.items():
+                for message in messages:
+                    if (sid,message) not in known:
+                        rows.append(dict(scene=sid,caption=self.by_id[sid]["caption"],cause=message,
+                                         capability="Cảnh báo project / render"))
+            dialog=FallbackWarningDialog(self,rows)
+            dialog.sceneSelected.connect(self.select_warning_scene)
+            dialog.exec()
+
+    def select_warning_scene(self,sid):
+        self.filter.setCurrentIndex(self.filter.findData("all"))
+        self.search.clear()
+        for index in range(self.list.count()):
+            if self.list.item(index).data(USER)==sid:
+                self.list.setCurrentRow(index)
+                break
 
     def reference(self):
         data = read(SOURCE_ROOT/"benchmarks/phase42-rtx3060.json")
-        rows = data["dell_crosscheck"]["hybrid"]["lantern-"+self.state.side]["warnings"]
-        report(self,"Lantern · Hybrid GLB · Nghiệm thu Dell 4.2",
-               f"{len(rows)} cảnh báo đã ghi nhận trên Dell · {self.side.currentText()}\n\n"+
-               "\n".join(r["scene"]+"    "+r["message"] for r in rows))
+        warnings=data["dell_crosscheck"]["hybrid"]["lantern-"+self.state.side]["warnings"]
+        from benchmark42 import BINDINGS
+        from benchmark_visual import STORIES
+        source=read(STORIES/"lantern.json")
+        scenes={scene["id"]:scene for scene in source["scenes"]}
+        asset_ids={slot.split(".",1)[1]:asset for slot,asset in BINDINGS["lantern"].items()}
+        manifest_path=SOURCE_ROOT/data.get("assets",{}).get("manifest","runtime-data/library41/manifest.json")
+        try:
+            manifest=read(manifest_path)
+            assets={item["id"]:item for item in manifest.get("assets",[])}
+        except (OSError,ValueError,KeyError,TypeError):
+            assets={}
+        rows=[]
+        for item in warnings:
+            sid,message=item["scene"],item["message"]
+            actor=message.split(" ",1)[0]
+            scene=scenes.get(sid,{})
+            action=scene.get("action","")
+            requested=scene.get("state",{}).get(actor,{}).get("pose",action)
+            nuzzle="áp đầu" in message
+            actual="Áp đầu / cọ má" if nuzzle else POSE_UI.get("look","look")
+            asset_id=asset_ids.get(actor,"")
+            capabilities=assets.get(asset_id,{}).get("capabilities",[])
+            if nuzzle and action=="hug":
+                verdict="Chấp nhận được · áp đầu/cọ má là thay thế gần nghĩa, không phải ôm humanoid"
+            elif action in ("take","carry","give","put","point"):
+                verdict="Có thể làm mất ý nghĩa cảnh · đổi asset nếu cần giữ hành động"
+            elif action=="sit" and "sit" not in capabilities:
+                verdict="Cần đổi asset · manifest rig không có animation ngồi"
+            else:
+                verdict="Cần chỉnh pose · giữ nội dung lời thoại, hướng nhân vật vào tương tác"
+            rows.append(dict(scene=sid,caption=scene.get("caption",""),actor=actor,
+                asset=asset_id or "MISSING",action=ACTION_UI.get(action,action),
+                requested=POSE_UI.get(requested,requested),actual=actual,
+                cause=message,capability=(", ".join(capabilities) if capabilities else "MISSING · capability manifest")
+                    +" · "+verdict))
+        dialog=FallbackWarningDialog(self,rows)
+        dialog.setWindowTitle(f"Lantern · Hybrid GLB · Dell 4.2 · {len(rows)} fallback")
+        dialog.sceneSelected.connect(self.select_warning_scene)
+        dialog.exec()
 
     def assets(self):
         self.jobs.start("assets",lambda:services.asset_rows(self.registry,self.state.project))
@@ -716,7 +971,7 @@ class Window(QMainWindow):
         for b in self.top_buttons:
             b.setEnabled(False)
         self.cancel_button.setEnabled(name=="render")
-        self.show_info("Đang xử lý · "+name)
+        self.show_info("Đang xử lý · "+TASKS_UI.get(name,name))
         if name=="render":
             self.events.clear()
             self.badge.setText("ĐANG DỰNG  ·  Ảnh hiển thị là kết quả trước")
@@ -725,10 +980,10 @@ class Window(QMainWindow):
     def tick(self):
         if self.jobs.busy:
             elapsed = monotonic()-self.jobs.start_time
-            label = self.jobs.task
-            if label=="render" and self.events:
+            label = TASKS_UI.get(self.jobs.task,self.jobs.task)
+            if self.jobs.task=="render" and self.events:
                 e = self.events[-1]
-                label = f'{e["job_id"][:9]}   ·   {e["stage"]}'
+                label = f'{e["job_id"][:9]}   ·   {STAGES_UI.get(e["stage"],e["stage"])}'
                 if e["total"]:
                     label += f'   ·   {e["completed"]}/{e["total"]}'
             self.job_line.setText(f"{label}   ·   {elapsed:.1f} s")
@@ -745,6 +1000,7 @@ class Window(QMainWindow):
         for b in self.top_buttons:
             b.setEnabled(True)
         self.cancel_button.setEnabled(False)
+        self.update_controls()
         self.job_line.setText(f"Hoàn tất   ·   {monotonic()-self.jobs.start_time:.1f} s")
         self.show_info("Sẵn sàng")
         if self.closing:
@@ -753,6 +1009,10 @@ class Window(QMainWindow):
 
     def finished(self,name,value):
         if self.idle():
+            return
+        if name=="stale":
+            self.after_save = None
+            self.show_info("Đã bỏ kết quả của project đã đóng hoặc đã đổi.")
             return
         if name=="save" and self.after_save:
             fn,self.after_save = self.after_save,None
@@ -771,6 +1031,12 @@ class Window(QMainWindow):
         elif name=="preview":
             self.quick,self.before = value,False
             self.draw()
+        elif name=="background_import":
+            context,self.background_context=self.background_context,None
+            if context and self.state.project and self.state.project.root==context["root"]:
+                self.apply_background(context,value)
+            else:
+                self.show_info("Đã nhập ảnh nền, nhưng project đã đổi; tệp nền chưa được gán.")
         elif name=="export":
             self.show_info("Đã xuất · "+str(value))
             QMessageBox.information(self,"Đã xuất PNG",str(value))
@@ -786,7 +1052,12 @@ class Window(QMainWindow):
 
     def failed(self,error):
         self.after_save = None
+        if error.get("task")=="background_import":
+            self.background_context=None
         closing = self.idle()
+        if error.get("stale_project"):
+            self.show_info("Đã bỏ lỗi từ tác vụ thuộc project cũ.")
+            return
         if error["task"]=="render":
             self.events.append(error)
             self.draw()
@@ -806,6 +1077,11 @@ class Window(QMainWindow):
                     QTimer.singleShot(0,self,self.close)
                     return
                 self.closing = True
+                log_event("gui_shutdown_wait", task=self.jobs.task,
+                          project=self.state.project.root if self.state.project else None)
+                if self.jobs.cancel_event:
+                    log_event("job_cancel_requested", task=self.jobs.task,
+                              project=self.state.project.root if self.state.project else None)
                 self.jobs.cancel()
                 self.show_info("Đang chờ kết thúc an toàn")
                 QTimer.singleShot(15000,self,self.close_timeout)
@@ -827,9 +1103,16 @@ class Window(QMainWindow):
         self.prefs.setValue("rows",self.rows.saveState())
         self.prefs.setValue("dark",self.dark)
         self.prefs.sync()
+        log_event("gui_shutdown", project=self.state.project.root if self.state.project else None)
         self.jobs.close()
         self.reader.shutdown(wait=False,cancel_futures=True)
+        log_event("gui_shutdown_complete", project=self.state.project.root if self.state.project else None)
         event.accept()
+
+    def resizeEvent(self,event):
+        super().resizeEvent(event)
+        if hasattr(self,"title"):
+            self.update_scene_title()
 
     def close_timeout(self):
         if self.closing and self.jobs.busy:
@@ -838,8 +1121,11 @@ class Window(QMainWindow):
 
 
 def main():
+    started = monotonic()
     app = QApplication.instance() or QApplication([sys.argv[0]])
     app.setStyle("Fusion")
     window = Window()
     window.show()
+    log_event("gui_startup", startup_seconds=monotonic()-started,
+              runtime=PathManager().data)
     return app.exec()

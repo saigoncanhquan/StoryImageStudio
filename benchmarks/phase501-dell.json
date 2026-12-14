@@ -1,0 +1,108 @@
+{
+  "phase": "5.0.1",
+  "kind": "GUI hardening and UX acceptance evidence",
+  "captured_at": "2026-12-15",
+  "source_base_commit": "f680f1128970118a2a0e6c6dab466652a6cbab90",
+  "tested_source_commit": "36e56abe8daf260d2babc0f267886c41e60bd5eb",
+  "host": {
+    "device": "Dell OptiPlex 7450 AIO",
+    "cpu": "Intel Core i5-7500T",
+    "gpu": "Intel HD Graphics 630",
+    "os": "Windows 10 build 19045",
+    "python": "3.13.6",
+    "pyside6": "6.11.0",
+    "pillow": "13.0.0",
+    "configured_runtime": "D:/StoryImageStudio/runtime-data/path-review",
+    "runtime_source": "PathManager and config.local.json",
+    "nvidia_adapter": false,
+    "nvidia_smi_available": false
+  },
+  "verification": {
+    "compileall": {
+      "status": "PASS",
+      "command": "python -B -X utf8 -m compileall -q studio_gui story_engine tests studio.py"
+    },
+    "unit_tests": {
+      "status": "PASS",
+      "passed": 73,
+      "failed": 0,
+      "duration_seconds": 69.238,
+      "command": "python -B -X utf8 -m unittest discover -s tests -v",
+      "log": "runtime-data/phase501-temp/phase501-unittest.txt"
+    },
+    "git_diff_check": {
+      "status": "PASS",
+      "command": "git diff --check"
+    },
+    "windows_godot_process_cancellation": {
+      "status": "PASS",
+      "evidence": "runtime-data/phase501-temp/p0/p0-godot-cancel.jsonl",
+      "process_tree_reaped": true
+    },
+    "windows_gui_close_during_godot_render": {
+      "status": "PASS",
+      "evidence": "runtime-data/phase501-temp/p0/p0-godot-window-close.jsonl",
+      "process_tree_reaped": true
+    }
+  },
+  "fallback_review": {
+    "lantern_warning_rows_per_orientation": 18,
+    "categories_checked": [
+      "Chấp nhận được",
+      "Cần chỉnh pose",
+      "Cần đổi asset",
+      "Có thể làm mất ý nghĩa cảnh"
+    ],
+    "automatic_story_edits": false
+  },
+  "gui_display_checks": {
+    "physical_display": {
+      "resolution": "1920x1080",
+      "logical_dpi": 96,
+      "device_pixel_ratio": 1.0,
+      "screenshots": [
+        "runtime-data/phase501-temp/gui-phase501-1366x768.png",
+        "runtime-data/phase501-temp/gui-phase501-1920x1000.png"
+      ]
+    },
+    "qt_scale_simulations": [
+      {
+        "scale": 1.25,
+        "logical_window": "1536x820",
+        "pixmap": "1920x1025",
+        "screenshot": "runtime-data/phase501-temp/gui-phase501-125pct-sim.png"
+      },
+      {
+        "scale": 1.5,
+        "logical_window": "910x512",
+        "pixmap": "1365x768",
+        "screenshot": "runtime-data/phase501-temp/gui-phase501-150pct-small-sim.png",
+        "result": "window fits; inspector scrolls vertically"
+      }
+    ],
+    "physical_multi_monitor_dpi": "NOT_TESTED"
+  },
+  "performance": {
+    "cold_start_seconds": "NOT_MEASURED",
+    "model_load_seconds": "NOT_MEASURED",
+    "inference_seconds": "NOT_MEASURED",
+    "composition_seconds": "NOT_MEASURED",
+    "cache_hit_seconds": "NOT_MEASURED",
+    "ram": "NOT_MEASURED",
+    "vram": "NOT_APPLICABLE_NO_NVIDIA_GPU",
+    "render_total_seconds": "NOT_MEASURED"
+  },
+  "gpu_acceptance": {
+    "rtx_3060": "NOT_TESTED",
+    "sdxs_cuda": "NOT_TESTED",
+    "sdxl_lightning": "NOT_TESTED",
+    "hybrid_forward_plus": "NOT_TESTED",
+    "hybrid_glb_sdxs": "NOT_TESTED",
+    "hybrid_glb_lightning": "NOT_TESTED"
+  },
+  "notes": [
+    "No benchmark, rendering, model load, or asset download was run for this GUI-only acceptance.",
+    "Qt scale-factor checks are simulations and are not physical DPI acceptance.",
+    "The actual host has Intel HD 630; RTX/CUDA/Forward+ performance is not inferred from other machines or phases."
+  ]
+}

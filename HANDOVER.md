@@ -1,3 +1,19 @@
+# Bàn giao 15/12/2026 · Phase 5.0.1 GUI Hardening
+
+Mở GUI bằng `python -B -X utf8 studio.py gui`. Đọc đầu [TASKS.md](TASKS.md) và [GUI_ARCHITECTURE.md](GUI_ARCHITECTURE.md). Không bắt đầu 5.1.
+
+**Trạng thái hiện tại:** GUI hardening và UX polish đã triển khai. 73/73 test Windows đạt, gồm Sprite render khi đổi project, hủy Godot thật, đóng GUI giữa lúc Godot chạy và xác nhận process tree đã kết thúc. Legacy `production.json` 50 cảnh và storyboard v1 30 cảnh qua adapter/compile. Background Library import thực tế trong worker, kiểm tra format/hash, và Save As copy ảnh project-relative. `compileall` đạt. Xem `runtime-data/phase501-temp/phase501-unittest.txt`.
+
+**Host/runtime:** Dell OptiPlex 7450 AIO, Intel i5-7500T, Intel HD Graphics 630, Windows 10 build 19045, Python 3.13.6, PySide6 6.11.0, Pillow 13.0.0. Không có NVIDIA/RTX 3060. `PathManager` lấy runtime `runtime-data/path-review` từ `config.local.json`; đây là runtime cấu hình hiện hành, khác với các thư mục chứa acceptance 4.2/5.0. Không tải model/asset và không cài/nâng package.
+
+**UI evidence:** ảnh thật ở 1366×768 và 1920×1000, scale Qt mô phỏng 125% và 150% (150% thử 910×512 logical); chi tiết và giới hạn ở [GUI_ACCEPTANCE_501.md](GUI_ACCEPTANCE_501.md). Màn hình vật lý chỉ 1920×1080, 96 DPI; kéo giữa nhiều màn hình hoặc DPI phần cứng khác chưa kiểm tra. RTX/CUDA/Lightning/Forward+ là NOT_TESTED.
+
+**Git:** Checkpoint 5.0.1 nằm trong kho Git cục bộ riêng `runtime-data/phase501-repo`, nhánh `codex/phase501-gui-hardening`, bắt đầu từ `f680f11`. `.git` chính được giữ nguyên vì ACL deny ghi. Checkpoint chưa push. Lấy mã commit hiện hành bằng `git -C runtime-data/phase501-repo rev-parse HEAD`.
+
+**Cửa sổ/UI:** toolbar một hành động chính; Inspector nhóm; Thiết lập project trong menu Dự án; export/reject/issue/rebuild trong Sản xuất; background tại nhóm Phông nền; filmstrip tại Hiển thị. Ảnh so sánh chỉ hiện khi có before. Fallback Lantern 18 cảnh có bảng chi tiết từ benchmark Phase 4.2.
+
+## Nhật ký Phase 5.0
+
 # Bàn giao 14/12/2026 · Production GUI
 
 Mở bằng `python studio.py gui`. Đọc [GUI_ARCHITECTURE.md](GUI_ARCHITECTURE.md) và phần đầu [TASKS.md](TASKS.md). Tự kiểm tra bằng `python -B -X utf8 -m unittest discover -s tests -v`. Không cần thêm model, GLB hoặc đổi Python dùng chung.

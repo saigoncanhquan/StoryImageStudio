@@ -1,6 +1,6 @@
 # StoryImageStudio
 
-## Studio desktop · Phase 5.0
+## Studio desktop · Phase 5.0.1
 
 Từ thư mục source, dùng Python đã có Pillow và PySide6. Đã chạy trên Windows với Python 3.11.7, PySide6 6.11.2, Pillow 12.3.0. CLI core vẫn dùng được khi thiếu Qt. Nếu thiếu Qt, dùng môi trường riêng theo [hướng dẫn](GUI_ARCHITECTURE.md).
 
@@ -8,13 +8,13 @@ Từ thư mục source, dùng Python đã có Pillow và PySide6. Đã chạy tr
 python studio.py gui
 ```
 
-1. Chọn **Mới** và mở `examples/stories/lantern.json` hoặc dán “Mi đi đến bến cá. Mi chạy.” ở chế độ TXT. Bấm **Tạo nháp / Đọc JSON**. Sửa phân vai, bối cảnh, hành động và kiểm tra. Chọn tên thư mục dự án chưa tồn tại. Mở lại bằng `project.json`.
+1. Chọn **Mới** và mở `examples/stories/lantern.json` hoặc dán “Mi đi đến bến cá. Mi chạy.” ở chế độ TXT. Bấm **Tạo nháp / Đọc JSON**. Sửa phân vai, bối cảnh, hành động và kiểm tra. Chọn tên thư mục dự án chưa tồn tại. Mở lại bằng `project.json`. JSON hỗ trợ storyboard v1 và schema `shots` cũ; adapter giữ JSON gốc trong `source` và báo các ánh xạ suy giảm.
 2. Để dùng GLB, nạp manifest qua **Tài nguyên → Nạp registry** trước khi tạo dự án. Trong Story Director, ánh xạ từng vai vào đúng asset, chọn engine Hybrid. Style chỉ định mỹ thuật. Danh tính vẫn theo hồ sơ đã gán. Máy thiếu GLB nên dùng Sprite cho nhân vật người hoặc fantasy.
-3. Chọn cảnh ở cột trái. Dùng Ctrl hoặc Shift để chọn nhiều. Chỉnh ở bảng phải rồi **Áp dụng**, **Ctrl+S**. Kéo xuống cuối bảng phải để đổi profile, engine, AI và Godot cho toàn dự án. LITE + Sprite + offline dùng được khi không có model.
-4. **Xem nhanh** cho ảnh nháp Sprite. **Dựng đã chọn** (Ctrl+Enter) hoặc **Dựng tất cả** tạo ảnh Full HD theo hướng đang chọn. **Dựng lại** buộc chạy lại cảnh đã chọn. Dùng **Trước / Sau** để so ảnh, kéo để di chuyển, cuộn để phóng và F11 để xem lớn.
-5. Duyệt riêng từng hướng. Khóa bảo vệ ID ở cả hai hướng. Chọn **Xuất PNG** (Ctrl+E) để tạo thư mục mới chứa ảnh và `manifest.json`. Xem đường dẫn ở thanh trạng thái và **Hệ thống**.
+3. Tìm cảnh theo ID, lời kể, vai, địa điểm, action hoặc camera; lọc theo trạng thái và chọn nhiều cảnh bằng Ctrl/Shift. Inspector chia nhóm có thể thu gọn. **Dự án → Thiết lập toàn dự án** giữ style, engine, AI, profile và Godot ngoài luồng sửa scene. Dùng **Phông nền → Thư viện phông nền** để chọn reference/variant hoặc nhập PNG/JPEG/WebP; ảnh được kiểm tra và sao chép trong worker vào project.
+4. **Nháp** xem bố cục Sprite. **Ctrl+Enter** dựng cảnh đã chọn; **Dự án → Sản xuất** có dựng tất cả, dựng lại và tiếp tục. Toolbar chỉ nhấn mạnh **Dựng tất cả** và Hủy. So sánh chỉ bật khi có ảnh trước. Zoom và pan giữ trạng thái khi ảnh không đổi; dùng **Vừa** để fit và F11 để xem lớn.
+5. Duyệt riêng từng hướng. Khóa bảo vệ ID ở cả hai hướng. **Sản xuất → Xuất PNG** (Ctrl+E) tạo thư mục mới chứa ảnh và `manifest.json`. Cảnh báo fallback mở bảng có scene, asset, action/pose yêu cầu, kết quả, capability và cách đi tới scene.
 
-[Kiến trúc và kiểm thử GUI](GUI_ARCHITECTURE.md) · [Số đo RTX](benchmarks/phase50-rtx3060.json) · [Trạng thái Dell](benchmarks/phase50-dell.json)
+[Kiến trúc và kiểm thử GUI](GUI_ARCHITECTURE.md) · [Nghiệm thu Phase 5.0.1](GUI_ACCEPTANCE_501.md) · [Ảnh GUI sau hiệu chỉnh](runtime-data/phase501-temp/gui-phase501-1366x768.png) · [Số đo RTX Phase 5.0](benchmarks/phase50-rtx3060.json)
 
 ## Phase 4.2 và chuẩn bị GUI
 

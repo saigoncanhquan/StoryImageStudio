@@ -1,5 +1,17 @@
 # Kiến trúc StoryImageStudio
 
+## Phase 5.0.1 · Gia cố GUI
+
+`studio_gui/window.py` vẫn là cửa sổ điều phối, `Controller` và `Services` giữ nguyên ranh giới. Inspector nhóm phân cảnh, nhân vật, diễn xuất, camera, đạo cụ, nền và ánh sáng; cấu hình toàn project nằm trong `ProjectSettingsDialog`. Các nhãn action, pose, camera, ánh sáng và trạng thái được dịch ở lớp trình bày, `currentData()` vẫn giữ identifier schema.
+
+Tìm kiếm lọc theo ID, caption, vai, địa điểm, action và camera. Filmstrip bật/tắt qua **Hiển thị**. Toolbar giữ một hành động chính; dựng lại, từ chối, ghi lỗi, xuất, thư viện và cấu hình nằm trong menu hoặc Inspector. Preview giữ zoom/pan khi nguồn ảnh giữ nguyên. So sánh chỉ hoạt động khi có tệp `before`; không giả định ảnh hiện hành là ảnh trước.
+
+Background Library chỉ đọc thumbnail/reference/variant đang có, không sinh nền. Import PNG/JPEG/WebP được xác minh định dạng, kích thước, SHA-256 và nội dung trong job worker; tệp được sao chép thành `assets/backgrounds/<sha>.<ext>` để Save As đóng gói cùng project. Cảnh báo tỷ lệ cho biết khả năng cắt/kéo giãn. Không có ảnh thật thì giao diện nêu rõ thiếu reference.
+
+JSON `shots` cũ được chuyển qua `adapt_legacy_shots`: văn bản nguồn được giữ nguyên trong `storyboard.source`, trường/action không chuyển được xuất cảnh báo. Adapter không suy đoán thao tác `carry` từ pose; thời gian lùi hoặc cùng đạo cụ xuất hiện ở địa điểm khác được đánh dấu `transition`/tham chiếu riêng và cảnh báo để người biên tập soát lại.
+
+Nhật ký UTF-8 JSONL do `story_engine.eventlog` ghi ở `<runtime>/logs/gui-events.jsonl`; chỉ lưu ID tác vụ, trạng thái, mã lỗi và đường dẫn, không lưu prompt/model content. Khi dừng Godot, event lưu PID/tree, mã thoát và trạng thái thu hồi; Windows chờ tối đa 5 giây để xác nhận worker và con đã thoát.
+
 ## Phase 5.0 · Ứng dụng desktop
 
 `studio.py gui` nạp Qt theo nhu cầu. [GUI_ARCHITECTURE.md](GUI_ARCHITECTURE.md) mô tả luồng điều khiển, dữ liệu và kiểm thử. Engine 4.2 vẫn giữ phiên bản cũ cho đầu vào cũ. Trường tùy chọn `scene.state.<actor>.scale` giới hạn 0,75–1,2 và ưu tiên hơn scale của hồ sơ trong cảnh đó. Không đặt trường này sẽ giữ cách tính cũ.

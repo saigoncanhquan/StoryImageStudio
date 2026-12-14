@@ -5,11 +5,13 @@ from dataclasses import dataclass
 from pathlib import Path
 from queue import Empty
 from time import monotonic
+from uuid import uuid4
 
 from PySide6.QtCore import QObject, Signal, QTimer
 from story_engine.jobs import RenderService
 from story_engine.project import Project
 from story_engine.registry import Registry
+from story_engine.eventlog import log_event
 from . import services
 
 
@@ -44,6 +46,7 @@ class JobManager(QObject):
         self.render = RenderService()
         self.future = self.cancel_event = None
         self.task = ""
+        self.request_id = None
         self.timer = QTimer(self,interval=50)
         self.timer.timeout.connect(self.poll)
 
@@ -55,6 +58,7 @@ class JobManager(QObject):
         if self.busy:
             raise RuntimeError("Đang xử lý tác vụ khác.")
         self.task = name
+        self.request_id = uuid4().hex
         self.start_time = monotonic()
         if name=="render":
             self.future,self.cancel_event = self.render.submit(operation,**kwargs)
@@ -62,12 +66,16 @@ class JobManager(QObject):
             self.future = self.worker.submit(operation)
         self.timer.start()
         self.started.emit(name)
+        log_event("job_started", task=name, request_id=self.request_id,
+                  process_id=__import__("os").getpid())
 
     def poll(self):
         finished = self.future.done()
         while True:
             try:
-                self.progress.emit(self.render.events.get_nowait())
+                event = self.render.events.get_nowait()
+                log_event("job_progress", **event)
+                self.progress.emit(event)
             except Empty:
                 break
         if not finished:
@@ -79,15 +87,23 @@ class JobManager(QObject):
             result = future.result()
         except Exception as error:
             details = getattr(error,"details",dict(code=type(error).__name__,message=str(error)))
+            log_event("job_failed", task=self.task, request_id=self.request_id,
+                      duration_seconds=monotonic()-self.start_time,
+                      error_code=details.get("code"), message=str(details.get("message",error))[:1000])
             self.failed.emit(dict(details,task=self.task))
         else:
+            log_event("job_finished", task=self.task, request_id=self.request_id,
+                      duration_seconds=monotonic()-self.start_time,
+                      result_job_id=result.get("job_id") if isinstance(result,dict) else None)
             self.completed.emit(self.task,result)
 
     def cancel(self):
         if self.cancel_event:
+            log_event("job_cancel_requested", task=self.task, request_id=self.request_id)
             self.cancel_event.set()
 
     def close(self):
+        log_event("job_manager_closed", task=self.task, busy=self.busy)
         self.render.close()
         self.worker.shutdown(wait=False,cancel_futures=True)
 
@@ -104,22 +120,53 @@ class Controller(QObject):
         self.jobs.completed.connect(self.finish)
         self.jobs.failed.connect(self.fail)
         self.render_copy = None
+        self.generation = 0
+        self.job_context = None
+        self.jobs.started.connect(self.capture_context)
+
+    def capture_context(self, name):
+        root = self.state.project.root if self.state.project else None
+        self.job_context = (name, self.generation, root)
+
+    def context_is_current(self, name):
+        context = self.job_context
+        root = self.state.project.root if self.state.project else None
+        if not context or context[0] != name:
+            return True
+        return context[1] == self.generation and context[2] == root
 
     def adopt(self, project):
+        self.generation += 1
         self.state.project = project
         self.state.dirty = False
         self.changed.emit()
 
     def finish(self, name, value):
+        if not self.context_is_current(name):
+            self.job_context = None
+            self.render_copy = None
+            log_event("stale_job_result_ignored", task=name,
+                      active_project=self.state.project.root if self.state.project else None)
+            self.result.emit("stale", dict(task=name))
+            return
         if name in ("open","new","save","save_as","review"):
             self.adopt(value)
         elif name=="render":
             self.adopt(self.render_copy)
+        self.job_context = None
         self.result.emit(name,value)
 
     def fail(self, details):
-        if details["task"]=="render" and details.get("job_id"):
+        task = details["task"]
+        stale = not self.context_is_current(task)
+        self.job_context = None
+        if stale:
+            details = dict(details, stale_project=True)
+            log_event("stale_job_failure_ignored", task=task, code=details.get("code"),
+                      active_project=self.state.project.root if self.state.project else None)
+        elif task=="render" and details.get("job_id") and self.render_copy:
             self.adopt(self.render_copy)
+        self.render_copy = None
         self.error.emit(details)
 
     def open(self, path):

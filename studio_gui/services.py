@@ -2,6 +2,7 @@
 from copy import deepcopy
 from pathlib import Path
 from uuid import uuid4
+import hashlib
 import io
 import json
 import shutil
@@ -16,16 +17,202 @@ from story_engine.jobs import writer_lock, RenderError, validate_png
 from story_engine.model_cache import cpu_files, model_fingerprint
 from story_engine.project import Project, prepare_assets, local, digest, write_json, scene_key
 from story_engine.scenes import compile_board, direct_rigs, fingerprint
-from story_engine.schema import POSES
+from story_engine.schema import POSES, PROPS, VIEWS, EMOTIONS
 
 
 def parse_story(text, kind, title, repair=False, registry=None):
     if kind == "JSON":
         result = parse_json(text, repair)
-        if not isinstance(result, dict) or not result.get("scenes"):
-            raise ValueError("Cần storyboard v1 có danh sách scenes.")
-        return result
+        if isinstance(result, dict) and result.get("scenes"):
+            return result
+        if isinstance(result, dict) and "shots" in result:
+            return adapt_legacy_shots(result, text, title)
+        keys = ", ".join(sorted(result)) if isinstance(result, dict) else type(result).__name__
+        raise ValueError("Không nhận diện được schema JSON. Hỗ trợ storyboard v1 có scenes hoặc legacy shots "
+                         f"(cast, environments, props, shots). Trường nhận được: {keys}.")
     return draft(text, title, kind=="SRT", registry=registry)
+
+
+def adapt_legacy_shots(data, source_text, title=""):
+    """Đổi schema shots cũ sang storyboard v1, giữ nguyên JSON gốc trong source."""
+    required = ("cast", "environments", "props", "shots")
+    missing = [key for key in required[:3] if not isinstance(data.get(key), dict)]
+    if not isinstance(data.get("shots"), list) or not data["shots"]:
+        missing.append("shots")
+    if missing:
+        raise ValueError("Schema legacy shots cần object cast/environments/props và danh sách shots không rỗng. "
+                         f"Thiếu hoặc sai kiểu: {', '.join(missing) or 'shots'}.")
+    library = read(LIBRARY)
+    prototypes = {profile["species"]: profile for profile in library.values()}
+    characters = {}
+    warnings = []
+    for actor_id, legacy in data["cast"].items():
+        if not isinstance(actor_id, str) or not isinstance(legacy, dict):
+            raise ValueError("Schema legacy shots có cast không hợp lệ.")
+        species = legacy.get("species")
+        if species not in prototypes:
+            raise ValueError(f"Cast {actor_id}: species {species!r} chưa có hồ sơ tương thích trong thư viện.")
+        profile = deepcopy(prototypes[species])
+        profile.update(name=actor_id.replace("_", " ").title(),
+                       coat=legacy.get("coat", profile["coat"]),
+                       scarf=legacy.get("scarf", profile["scarf"]))
+        characters[actor_id] = profile
+
+    locations = {}
+    for location_id, legacy in data["environments"].items():
+        if not isinstance(legacy, dict):
+            raise ValueError(f"Địa điểm legacy {location_id} không phải object.")
+        prompt_text = legacy.get("prompt")
+        if not isinstance(prompt_text, str) or not prompt_text.strip():
+            raise ValueError(f"Địa điểm legacy {location_id} thiếu prompt; không thể dựng nền.")
+        locations[location_id] = dict(
+            name=str(legacy.get("label") or location_id.replace("_", " ").title()),
+            prompt=prompt_text,
+            seed=legacy.get("seed", 1),
+            ground="natural",
+        )
+
+    prop_profiles = {}
+    unused_props = []
+    for prop_id, legacy in data["props"].items():
+        if not isinstance(legacy, dict):
+            raise ValueError(f"Đạo cụ legacy {prop_id} không phải object.")
+        kind = legacy.get("kind")
+        if prop_id in PROPS["enum"]:
+            mapped_kind = prop_id
+        elif kind in PROPS["enum"]:
+            mapped_kind = kind
+        elif legacy.get("image"):
+            mapped_kind = str(kind or "custom")
+        else:
+            unused_props.append(prop_id)
+            continue
+        prop_profiles[prop_id] = dict(name=str(legacy.get("name") or prop_id.replace("_", " ").title()),
+                                      kind=mapped_kind)
+
+    scenes = []
+    aliases = {"overhead": "high_angle"}
+    valid_cameras = set(VIEWS["enum"])
+    valid_actions = set("look talk listen face chase give point hug walk sit run hide surprise fear celebrate take carry put kneel".split())
+    valid_poses = set(POSES["enum"])
+    valid_emotions = set(EMOTIONS["enum"])
+    lighting_map = {"coast": ("day", "soft"), "dawn": ("dawn", "warm"),
+                    "day": ("day", "soft"), "dusk": ("dusk", "warm"),
+                    "night": ("night", "night"), "warm": ("day", "warm"),
+                    "soft": ("day", "soft"), "cool": ("day", "cool")}
+    legacy_state_fields = set()
+    used_props = set()
+    time_order = {name: index for index, name in enumerate(("dawn", "day", "dusk", "night"))}
+    last_time = None
+    inferred_transitions = []
+    prop_places = {}
+    prop_location_aliases = {}
+    for index, shot in enumerate(data["shots"], 1):
+        if not isinstance(shot, dict):
+            raise ValueError(f"Shot {index}: cần object.")
+        sid = shot.get("id")
+        actors = shot.get("actors")
+        location = shot.get("setting")
+        if not isinstance(sid, str) or not isinstance(actors, list) or not actors:
+            raise ValueError(f"Shot {index}: thiếu ID hoặc actors.")
+        if location not in locations:
+            raise ValueError(f"Shot {sid}: setting {location!r} không có trong environments.")
+        missing_actors = [actor for actor in actors if actor not in characters]
+        if missing_actors:
+            raise ValueError(f"Shot {sid}: cast chưa khai báo {', '.join(missing_actors)}.")
+        if len(actors) > 3:
+            raise ValueError(f"Shot {sid}: có {len(actors)} nhân vật; giới hạn project là 3.")
+        placements = shot.get("placement", {})
+        state = {}
+        for actor in actors:
+            placement = placements.get(actor, {}) if isinstance(placements, dict) else {}
+            if not isinstance(placement, dict):
+                raise ValueError(f"Shot {sid}: placement của {actor} không hợp lệ.")
+            converted = {}
+            for key in ("yaw", "depth", "scale"):
+                if key in placement:
+                    converted[key] = placement[key]
+            pose = placement.get("pose")
+            if pose:
+                converted["pose"] = pose if pose in valid_poses else "look"
+                if pose not in valid_poses:
+                    warnings.append(f"{sid} — {actor}: pose legacy {pose!r} chưa có trong v1; dùng look. JSON gốc được giữ trong source.")
+            expression = placement.get("expression")
+            if expression:
+                if expression in valid_emotions:
+                    converted["expression"] = expression
+                else:
+                    warnings.append(f"{sid} — {actor}: expression legacy {expression!r} không tương thích v1; giữ trong source.")
+            for key in placement.keys() - {"yaw", "depth", "scale", "pose", "expression"}:
+                legacy_state_fields.add(key)
+            if converted:
+                state[actor] = converted
+        camera_source = shot.get("camera", "medium")
+        camera = aliases.get(camera_source, camera_source)
+        if camera not in valid_cameras:
+            warnings.append(f"{sid} — camera legacy {camera_source!r} chưa có trong v1; dùng medium.")
+            camera = "medium"
+        pose_action = state.get(actors[0], {}).get("pose", "look")
+        if pose_action == "carry" and "action" not in shot:
+            # Carry is a valid character pose but a scene action with continuity
+            # semantics. Legacy placement alone does not prove which prop is held.
+            warnings.append(f"{sid} — pose carry được giữ, nhưng không suy diễn hành động mang/vật cầm; dùng action look.")
+            pose_action = "look"
+        action_source = shot.get("action", pose_action)
+        action = action_source if action_source in valid_actions else "look"
+        if action_source not in valid_actions:
+            warnings.append(f"{sid} — action legacy {action_source!r} chưa có trong v1; dùng look.")
+        scene = dict(id=sid, caption=shot.get("caption", ""), location=location, actors=actors,
+                     duration=shot.get("duration", 2), action=action, camera=camera)
+        if state:
+            scene["state"] = state
+        prop = shot.get("prop")
+        if prop:
+            if prop in prop_profiles:
+                alias_key = (prop, location)
+                if alias_key in prop_location_aliases:
+                    scene_prop = prop_location_aliases[alias_key]
+                elif prop not in prop_places or prop_places[prop] == location:
+                    scene_prop = prop
+                    prop_places[prop] = location
+                    prop_location_aliases[alias_key] = prop
+                else:
+                    scene_prop = f"{prop[:42]}_{fingerprint([prop, location, sid])[:12]}"
+                    prop_profiles[scene_prop] = deepcopy(prop_profiles[prop])
+                    prop_location_aliases[alias_key] = scene_prop
+                    warnings.append(f"{sid} — đạo cụ {prop!r} xuất hiện tại địa điểm khác mà không có sự kiện chuyển; "
+                                    "tạo tham chiếu cảnh riêng giữ nguyên hình và tên, kiểm tra continuity. JSON gốc được giữ trong Source.")
+                scene["prop"] = scene_prop
+                used_props.add(scene_prop)
+            else:
+                warnings.append(f"{sid} — đạo cụ legacy {prop!r} không có hình v1; nội dung gốc được giữ trong source.")
+        light_source = shot.get("lighting")
+        if light_source:
+            if light_source in lighting_map:
+                scene["time"], scene["lighting"] = lighting_map[light_source]
+                if last_time is not None and time_order[scene["time"]] < time_order[last_time]:
+                    scene["transition"] = True
+                    inferred_transitions.append(sid)
+                last_time = scene["time"]
+            else:
+                warnings.append(f"{sid} — lighting legacy {light_source!r} chưa có trong v1; giữ prompt gốc trong source.")
+        for key in shot.keys() - {"id", "caption", "setting", "actors", "placement", "camera", "lighting", "prop", "duration", "action"}:
+            legacy_state_fields.add(key)
+        scenes.append(scene)
+    if unused_props:
+        warnings.append("Đạo cụ chưa có hình tương ứng trong thư viện v1: " + ", ".join(unused_props) + ". Nội dung JSON gốc được giữ trong source.")
+    if legacy_state_fields:
+        warnings.append("Trường legacy không ánh xạ trực tiếp sang v1: " + ", ".join(sorted(legacy_state_fields)) + ". Xem JSON gốc trong Source.")
+    if inferred_transitions:
+        warnings.append("Đánh dấu transition tại các cảnh có thời gian lùi theo ánh sáng legacy: " +
+                        ", ".join(inferred_transitions) + ". Kiểm tra lại timeline; JSON gốc được giữ trong Source.")
+    board = dict(version=1, title=str(data.get("title") or title or "Truyện"), source=source_text,
+                 style=data.get("style", "storybook"), characters=characters, locations=locations,
+                 props={key: prop_profiles[key] for key in sorted(used_props)}, scenes=scenes)
+    if warnings:
+        board["warnings"] = warnings
+    compile_board(board)
+    return board
 
 
 def open_project(path):
@@ -167,6 +354,53 @@ def quick_preview(p, side, sid):
     buffer = io.BytesIO()
     image.save(buffer,format="PNG")
     return buffer.getvalue()
+
+
+def inspect_background(source):
+    """Validate a user background without changing project files."""
+    path = Path(source)
+    size = path.stat().st_size
+    if size <= 0 or size > 100 * 1024 * 1024:
+        raise ValueError("Ảnh nền phải lớn hơn 0 và không quá 100 MiB.")
+    with Image.open(path) as image:
+        image.verify()
+    with Image.open(path) as image:
+        fmt = image.format
+        width, height = image.size
+    extensions = {"PNG":"png", "JPEG":"jpg", "WEBP":"webp"}
+    if fmt not in extensions:
+        raise ValueError("Chỉ nhận ảnh nền PNG, JPEG hoặc WebP.")
+    if width < 64 or height < 64 or width * height > 80_000_000:
+        raise ValueError("Kích thước ảnh nền cần ít nhất 64×64 và tối đa 80 megapixel.")
+    digest_value = hashlib.sha256(path.read_bytes()).hexdigest()
+    return dict(path=path, format=fmt, extension=extensions[fmt], width=width, height=height,
+                bytes=size, sha256=digest_value, orientation="portrait" if height > width else "landscape")
+
+
+def store_background(source, project_root):
+    info = inspect_background(source)
+    root = Path(project_root).resolve()
+    relative = Path("assets") / "backgrounds" / f'{info["sha256"]}.{info["extension"]}'
+    destination = root / relative
+    with writer_lock(root):
+        folder = root / "assets" / "backgrounds"
+        folder.mkdir(parents=True, exist_ok=True)
+        if destination.exists():
+            if hashlib.sha256(destination.read_bytes()).hexdigest() != info["sha256"]:
+                raise ValueError("Tệp nền cùng SHA-256 đã tồn tại nhưng nội dung không khớp.")
+            return relative.as_posix(), False, info
+        temporary = destination.with_name(destination.name + "." + uuid4().hex + ".tmp")
+        try:
+            shutil.copyfile(info["path"], temporary)
+            if hashlib.sha256(temporary.read_bytes()).hexdigest() != info["sha256"]:
+                raise ValueError("Ảnh nền thay đổi trong lúc sao chép; không nhập tệp.")
+            with Image.open(temporary) as image:
+                image.verify()
+            temporary.replace(destination)
+        except BaseException:
+            temporary.unlink(missing_ok=True)
+            raise
+    return relative.as_posix(), True, info
 
 
 def export_plan(p, side, mode, ids):

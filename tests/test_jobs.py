@@ -75,7 +75,18 @@ class JobTest(unittest.TestCase):
         project = Project.load(self.root)
         self.assertEqual({r["status"] for r in project.data["outputs"]["wide"].values()},{"failed"})
         self.assertFalse(project.technical()["passed"])
-        self.assertEqual(project.render()["rendered"],["s001","s002"])
-        row = project.data["outputs"]["wide"]["s001"]
+
+    def test_locked_image_is_not_regenerated_or_overwritten(self):
+        self.project.render(selected=["s001"])
+        self.project.approve(["s001"])
+        row=self.project.data["outputs"]["wide"]["s001"]
+        image=self.root/row["file"]
+        original=image.read_bytes()
+        result=self.project.render(selected=["s001"],regenerate=True)
+        self.assertEqual(result["rendered"],[])
+        self.assertEqual(image.read_bytes(),original)
+        self.assertEqual(row["sha256"],__import__("hashlib").sha256(original).hexdigest())
+        self.assertEqual(self.project.render()["rendered"],["s002"])
+        row = self.project.data["outputs"]["wide"]["s001"]
         (self.root/row["file"]).write_bytes(b"broken")
-        self.assertFalse(project.technical()["passed"])
+        self.assertFalse(self.project.technical()["passed"])

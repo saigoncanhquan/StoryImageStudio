@@ -3,6 +3,7 @@ from copy import deepcopy
 from pathlib import Path, PureWindowsPath
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import time
@@ -61,9 +62,22 @@ def choose(settings):
 
 
 def write_json(path,data):
+    path = Path(path)
+    path.parent.mkdir(parents=True,exist_ok=True)
     temp = path.with_name(uuid4().hex+".tmp")
-    temp.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
-    temp.replace(path)
+    try:
+        with temp.open("x",encoding="utf-8",newline="\n") as stream:
+            json.dump(data,stream,indent=2,ensure_ascii=False)
+            stream.write("\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+        temp.replace(path)
+    except BaseException:
+        try:
+            temp.unlink(missing_ok=True)
+        except OSError:
+            pass
+        raise
 
 
 def digest(path,check=None):

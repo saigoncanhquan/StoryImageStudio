@@ -1,5 +1,14 @@
 # Quyết định Kiến trúc & Kỹ thuật (DECISIONS.md)
 
+## Ngày 14/12/2026 · Phase 5.0.1
+
+- Giữ `Window`, `Controller` và `Services`; chỉ tách/hide control ở mức nhỏ. Thiết lập style/engine/backend/profile/renderer là cấu hình toàn project, không đặt trong Inspector cảnh. Dịch label hiển thị nhưng `currentData()` giữ nguyên identifier JSON/API.
+- Background Library chỉ dùng reference/variant file sẵn có hoặc ảnh do người dùng nhập. Nhập ảnh kiểm tra ở worker, xác minh SHA-256, lưu project-relative để Save As portable; cảnh báo lệch aspect ratio thay vì tự crop.
+- Khi chưa có `before`, nút so sánh bị disable và không giả ảnh hiện tại thành ảnh cũ. Canvas giữ zoom/pan khi nguồn ảnh không đổi.
+- Legacy `shots` giữ nguyên payload nguồn trong `storyboard.source`; adapter cảnh báo mọi mapping suy giảm và không suy diễn carry/transfer từ pose. Render fallback chỉ hiển thị thông tin/capability và đường dẫn đến scene, không tự đổi diễn xuất.
+- Toolbar có một hành động chính. Các hành động hiếm dùng nằm trong menu; disable review theo trạng thái ảnh/khóa. Filmstrip và nhóm Inspector có thể thu gọn.
+- Nhật ký GUI dùng JSONL UTF-8 tại runtime, bỏ qua lỗi ghi log và không chứa prompt hay model content. Windows kiểm tra tiến trình worker sau hủy/đóng GUI.
+
 ## Ngày 14/12/2026 · Phase 5.0
 
 - Người dùng chấp thuận mở PySide6 sau review dfccdc4. Không có 4.3. Qt chỉ nạp khi chạy GUI. Không thay package AI hoặc tải GLB, model.
