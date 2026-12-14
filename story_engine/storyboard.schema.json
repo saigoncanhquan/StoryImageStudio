@@ -861,6 +861,11 @@
                   "minimum": -0.4,
                   "maximum": 0.7
                 },
+                "scale": {
+                  "type": "number",
+                  "minimum": 0.75,
+                  "maximum": 1.2
+                },
                 "gaze": {
                   "type": "string",
                   "enum": [

@@ -112,15 +112,17 @@ def inspect_document(file,paths,full):
 
 
 def probe_runtime(profile, timeout):
-    from story_engine.jobs import stop_worker
+    from story_engine.jobs import attach_tree, stop_worker
     with subprocess.Popen([sys.executable,"-B",__file__,profile],stdout=subprocess.PIPE,
                           stderr=subprocess.PIPE,start_new_session=os.name!="nt",
                           env=dict(os.environ,PYTHONIOENCODING="utf-8")) as process:
+        tree = attach_tree(process)
         try:
             output,errors = process.communicate(timeout=timeout)
         except subprocess.TimeoutExpired:
-            stop_worker(process)
             return dict(available=None,status="timeout")
+        finally:
+            stop_worker(process,tree)
     if process.returncode:
         return dict(available=False,status=errors.decode("utf-8","replace")[-600:])
     return json.loads(output)
@@ -229,7 +231,7 @@ def report(paths, story=None, godot=None, profile=None, model=None, weights=None
         documents[str(file)] = row
     for name,item in models.items():
         runtime = "cuda" if name in GPU_MODELS else "lcm-ir" if name=="lcm" and "IR phẳng" in item["status"] else "openvino"
-        receipt = paths.data/"cache"/"inference"/(name+".json")
+        receipt = paths.runtime_path("cache/inference")/(name+".json")
         proof = read(receipt) if receipt.is_file() else None
         item.update(files_present="path" in item or "pipeline" in item,
                     runtime=runtime,runtime_available=probes.get(runtime,{}).get("available"),

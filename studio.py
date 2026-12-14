@@ -108,7 +108,7 @@ def main():
     from story_engine.jobs import worker_stage
     started = time.perf_counter()
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("engine", choices=["sprite","godot","hybrid","auto","doctor","runtime"])
+    parser.add_argument("engine", choices=["sprite","godot","hybrid","auto","doctor","runtime","gui"])
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--quick",action="store_true",help="Chỉ kiểm kê, bỏ qua import runtime AI.")
     mode.add_argument("--full",action="store_true",help="Dò runtime và đọc thư viện.")
@@ -136,6 +136,9 @@ def main():
     parser.add_argument("--cuda-env", action="store_true", help="Chọn venv riêng cho CUDA khi dùng runtime --prepare")
     parser.add_argument("--base-python", type=Path, help="Python gốc dùng với runtime --prepare")
     args = parser.parse_args()
+    if args.engine=="gui":
+        from studio_gui.window import main as run_gui
+        raise SystemExit(run_gui())
     try:
         paths = PathManager()
     except ValueError as error:

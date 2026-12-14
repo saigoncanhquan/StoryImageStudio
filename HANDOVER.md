@@ -1,3 +1,33 @@
+# Bàn giao 14/12/2026 · Production GUI
+
+Mở bằng `python studio.py gui`. Đọc [GUI_ARCHITECTURE.md](GUI_ARCHITECTURE.md) và phần đầu [TASKS.md](TASKS.md). Tự kiểm tra bằng `python -B -X utf8 -m unittest discover -s tests -v`. Không cần thêm model, GLB hoặc đổi Python dùng chung.
+
+**Hiện trạng**. 60/60 test Windows và compileall đạt. Kiểm tra lại 240 ảnh GUI hai truyện, 50 ảnh đo tải và 180 PNG riêng cho GPU. Hủy, tiếp tục, duyệt, khóa, xuất, kiểm tra hash thành công. Bốn lô Hybrid GUI dùng hình học thủ tục. Thiếu GLB khiến Tower sai hình dáng người, ưu tiên mở `runtime-data/accept50-3d95e444/tower-sprite/project.json`. Mẫu Hybrid Lightning có ảnh thật ở `runtime-data/gpu50-204c4189/hybrid-lightning/project.json`. Chỉ duyệt và khóa thử s01 Lantern Sprite. Ảnh còn lại cần người dùng duyệt.
+
+**Bằng chứng**. [Số đo RTX](benchmarks/phase50-rtx3060.json), `runtime-data/accept50-3d95e444/Phase50-Evidence.zip` gồm ảnh chụp, log test, worker, sự kiện và manifest. Đã xem ảnh trên Qt Windows và thử thêm scale 125%. Chẩn đoán tại runtime-data/diag50-9f00efe9. Không lấy thời gian từ máy này làm số Dell.
+
+**Git**. Nhánh master gốc ở 1d29b3a, thư mục .git chính bị giới hạn quyền ghi. Các checkpoint 2d86da9, ce2ea5b, 468a5d4, 0a28e7e và mốc tài liệu cuối nằm trong nhánh phase50 của kho Git cục bộ `runtime-data/phase50-git`, dùng cùng cây source. Lịch sử đi kèm `runtime-data/accept50-3d95e444/StoryImageStudio-Phase50.bundle`. Xem bằng `git bundle list-heads runtime-data/accept50-3d95e444/StoryImageStudio-Phase50.bundle`. Có thể clone bundle vào thư mục mới. Không reset cây nguồn hiện hành. Chưa push.
+
+**Việc còn lại**. Trên Dell có manifest local, chạy `python -B -X utf8 benchmark50.py --manifest runtime-data/library41/manifest.json` và lưu số liệu mới vào [phase50-dell.json](benchmarks/phase50-dell.json) khi đã đối chiếu. Trên RTX cần bộ rig đã có để hoàn tất ma trận benchmark42.py. Xác minh GLB trước khi kết luận về 7 cảnh mỹ thuật. Chưa kiểm tra chuyển cửa sổ giữa màn hình nhiều DPI. Không mở 4.3.
+
+## Nhật ký trước bàn giao
+
+# Phase 5.0 · 14/12/2026 · Hiệu chỉnh giao diện và bảo vệ trạng thái
+
+Đã kiểm tra 60/60 test Windows, compileall. Đã bổ sung vai, địa điểm, đạo cụ, cảnh báo Tower khi thiếu GLB cho người, tiếp tục lô hủy sớm, kiểm tra ảnh cũ và thứ tự xuất. Dell 4.2 có 18 cảnh báo Lantern mỗi hướng, đã hiện trong cửa sổ đối chiếu và xác nhận bằng metadata rig. Tái dùng icon, tránh nạp lại thumbnail khi có SHA-256. Lô 50 cảnh có max tick 109 ms ở lần đo sau, trước tối ưu 488 ms. Qt Windows 100%, thử thêm QT_SCALE_FACTOR=1.25 trên vùng 1092×564. Chưa kiểm chứng đổi DPI giữa hai màn hình.
+
+# Phase 5.0 · 14/12/2026 · Studio PySide6 và smoke Windows
+
+Chạy python studio.py gui. 6/6 test Qt ban đầu đạt, gồm worker thật trên Windows, test xung đột, lỗi worker, cảnh báo rig từ metadata pack41 và đóng khi dựng. Nghiệm thu GUI 30 cảnh đang chạy, thư mục runtime-data/accept50-cfa82f8a. Đã đo 6 lô core 180 PNG Lantern ngang trên RTX, dùng nhân vật thủ tục, chưa có library41 ở đây.
+
+# Phase 5.0 · 14/12/2026 · Dự án, duyệt và xuất ảnh
+
+Thêm stage_update, scale từng vai, review_images theo hướng, ảnh trước, cảnh báo và dịch vụ lưu bản sao, xuất manifest, kiểm tra model. Controller dùng bản làm việc, worker và hàng đợi. 45 test cũ và 4 test dịch vụ đạt. Sprite 2 cảnh thật, duyệt, khóa, dựng lại, xuất vào thư mục tạm, kiểm tra xung đột. Hai lượt Hybrid RTX không GLB qua Compatibility và Forward+.
+
+# Phase 5.0 · 14/12/2026 · Vòng đời worker
+
+Khởi điểm 1d29b3a, sau dfccdc4 chỉ thêm Review41.ps1. Máy i5-12400 RTX 3060, Python 3.11.7, Qt 6.11.2 có sẵn. RenderService hủy cả hàng đợi và job đang chạy, dùng Job Object Windows. 45/45 test đạt khi đặt STORYIMAGESTUDIO_CACHE_DIR dưới runtime-data/phase50-cache. .git chính chỉ đọc, dùng kho Git cục bộ runtime-data/phase50-git trên cùng cây làm việc để tạo checkpoint. Chưa có phiên Dell.
+
 # Phase 4.2 · 13/12/2026
 
 Đã bảo toàn commit `7bdb2dc` và các thay đổi Phase 4.2 đang có trong workspace. Đọc 10 mục của `runtime-data/library41/manifest.json`, xác minh SHA-256, không tải lại GLB. Doctor quick nhận đúng loại tài liệu; doctor full có timeout từng probe và JSON UTF-8. Registry transaction, model fingerprint cache, progress service, cancellation Windows và các sửa bố cục có test.

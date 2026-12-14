@@ -3,7 +3,7 @@ from contextlib import contextmanager
 from functools import wraps
 import math
 from pathlib import Path
-from threading import Event
+from threading import Event, RLock
 from concurrent.futures import ThreadPoolExecutor
 import os
 import signal
@@ -35,13 +35,29 @@ class RenderService:
         from queue import SimpleQueue
         self.events = SimpleQueue()
         self.pool = ThreadPoolExecutor(max_workers=1,thread_name_prefix="story-render")
+        self._lock = RLock()
+        self._active = {}
+        self._closed = False
 
     def submit(self,project,**options):
-        cancel = Event()
-        future = self.pool.submit(project.render,progress=self.events.put,cancel=cancel,**options)
-        return future,cancel
+        with self._lock:
+            if self._closed:
+                raise RuntimeError("Dịch vụ đã đóng.")
+            cancel = Event()
+            future = self.pool.submit(project.render,progress=self.events.put,cancel=cancel,**options)
+            self._active[future] = cancel
+            future.add_done_callback(self._finished)
+            return future,cancel
+
+    def _finished(self, future):
+        with self._lock:
+            self._active.pop(future, None)
 
     def close(self):
+        with self._lock:
+            self._closed = True
+            for event in self._active.values():
+                event.set()
         self.pool.shutdown(wait=False,cancel_futures=True)
 
 
@@ -79,7 +95,34 @@ def exclusive(method):
     return locked
 
 
-def stop_worker(process):
+def attach_tree(process):
+    """Đưa worker vào Job Object riêng trước khi nó tạo Godot hoặc runtime AI."""
+    if os.name != "nt":
+        return None
+    import ctypes
+    from ctypes import wintypes
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel.CreateJobObjectW.restype = wintypes.HANDLE
+    kernel.AssignProcessToJobObject.argtypes = [wintypes.HANDLE, wintypes.HANDLE]
+    kernel.TerminateJobObject.argtypes = [wintypes.HANDLE, wintypes.UINT]
+    kernel.CloseHandle.argtypes = [wintypes.HANDLE]
+    handle = kernel.CreateJobObjectW(None, None)
+    if handle:
+        if kernel.AssignProcessToJobObject(handle, int(process._handle)):
+            return kernel, handle
+        kernel.CloseHandle(handle)
+    return None
+
+
+def stop_worker(process, tree=None):
+    if tree:
+        kernel, handle = tree
+        try:
+            if kernel.TerminateJobObject(handle, 1):
+                process.wait(timeout=10)
+                return
+        finally:
+            kernel.CloseHandle(handle)
     if process.poll() is not None:
         return
     try:
@@ -143,6 +186,7 @@ class RenderJob:
                 start_new_session=os.name != "nt",
                 creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if os.name == "nt" else 0,
                 env=dict(os.environ, STORYIMAGESTUDIO_PROGRESS=str(events), PYTHONIOENCODING="utf-8", PYTHONDONTWRITEBYTECODE="1"))
+            tree = attach_tree(worker)
             try:
                 while worker.poll() is None:
                     drain()
@@ -154,7 +198,7 @@ class RenderJob:
                 drain()
                 self.check()
             finally:
-                stop_worker(worker)
+                stop_worker(worker, tree)
             if worker.returncode:
                 raise RenderError("worker", f"Lỗi dựng. Xem {directory/'worker.log'}",
                                   returncode=worker.returncode)

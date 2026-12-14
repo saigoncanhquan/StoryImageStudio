@@ -1,5 +1,13 @@
 # Kiến trúc StoryImageStudio
 
+## Phase 5.0 · Ứng dụng desktop
+
+`studio.py gui` nạp Qt theo nhu cầu. [GUI_ARCHITECTURE.md](GUI_ARCHITECTURE.md) mô tả luồng điều khiển, dữ liệu và kiểm thử. Engine 4.2 vẫn giữ phiên bản cũ cho đầu vào cũ. Trường tùy chọn `scene.state.<actor>.scale` giới hạn 0,75–1,2 và ưu tiên hơn scale của hồ sơ trong cảnh đó. Không đặt trường này sẽ giữ cách tính cũ.
+
+`Project.stage_update` kiểm tra cả hai hướng trên bản làm việc. `Project.save` ghi nguyên tử dưới writer lock và kiểm tra revision. Mỗi hàng ảnh có thể lưu `before`, `warnings` và `art`. Dựng phiên bản mới sẽ bỏ quyết định mỹ thuật của ảnh trước khỏi hàng hiện hành. Lệnh khóa chung vẫn qua `Project.approve`. Cảnh đang bị từ chối hoặc còn lỗi không khóa được.
+
+RenderService theo dõi Future và Event dưới RLock. Đóng dịch vụ phát tín hiệu hủy, hủy phần chờ và trả về ngay. Windows dùng Job Object để kết thúc cây worker và probe, dự phòng taskkill khi không gắn được. `STORYIMAGESTUDIO_CACHE_DIR` tùy chọn chuyển cache chung sang nơi ghi được, giữ nguyên vị trí model, Python và Godot.
+
 ## Bổ sung Phase 4.1
 
 Registry v1 nhận `{"version":1,"assets":[...]}`. Mỗi mục có id, type (human, animal, fantasy, character, prop, environment), version dạng chuỗi, source, license, metadata dạng object, capabilities dạng danh sách và profile theo [schema](story_engine/storyboard.schema.json). Các tệp tính từ thư mục manifest. Registry tính fingerprint SHA-256 gồm metadata, hồ sơ và nội dung tệp, đối chiếu nếu đã khai báo. Nhiều manifest không được trùng ID. Có thể dùng ID chuỗi thay cho hồ sơ trong bản nháp hoặc ánh xạ bằng tệp --bindings như `{"characters.an":"knight","props.key":"key1"}`. Bước create sao chép tệp vào assets trong project và giữ ID vai của storyboard. Legacy vẫn nhận hồ sơ trực tiếp. Prop tùy chỉnh cần ảnh PNG, kể cả khi ảnh được kết xuất từ GLB.

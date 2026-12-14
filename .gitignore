@@ -48,3 +48,7 @@ cache/
 *.mp4
 
 /kernel.errors.txt
+*.bundle
+*.log
+*.jsonl
+/.venv-gui/

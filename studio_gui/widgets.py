@@ -1,0 +1,292 @@
+"""Thành phần giao diện dùng chung và bảng thuộc tính."""
+from copy import deepcopy
+from PySide6.QtCore import Qt, Signal, QTimer
+from PySide6.QtGui import QPainter
+from PySide6.QtWidgets import (
+    QLabel, QComboBox, QFormLayout, QGraphicsScene, QGraphicsView, QHBoxLayout,
+    QPushButton, QPlainTextEdit, QScrollArea, QWidget, QLineEdit, QVBoxLayout)
+from story_engine.project import ENGINES, BACKENDS, PROFILES
+from story_engine.director import ITEMS
+from story_engine.schema import SCENE, EMOTIONS, VIEWS
+from .services import poses
+
+STYLES_UI = {"storybook":"Storybook 2D","3d-cartoon":"Cartoon 3D","low-poly":"Nature Low-poly",
+             "cartoon":"Cartoon","paper-cut":"Paper-cut"}
+
+
+def combo(options, current=None, optional=False):
+    box = QComboBox()
+    box.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+    box.setMinimumContentsLength(4)
+    if optional:
+        box.addItem("Tự động",None)
+    for key in options:
+        box.addItem(str(options[key] if isinstance(options,dict) else key),key)
+    if current is not None:
+        if box.findData(current)<0:
+            box.addItem(str(current)+" ⚠",current)
+        box.setCurrentIndex(box.findData(current))
+    return box
+
+
+def button(text, fn, tip="", primary=False):
+    b = QPushButton(text)
+    b.clicked.connect(lambda:fn())
+    b.setToolTip(tip or text)
+    b.setAutoDefault(False)
+    if primary:
+        b.setObjectName("primary")
+    return b
+
+
+def row(*widgets):
+    layout = QHBoxLayout()
+    layout.setSpacing(5)
+    for w in widgets:
+        if w is None:
+            layout.addStretch()
+        else:
+            layout.addWidget(w)
+    return layout
+
+
+def header(text):
+    label = QLabel(text)
+    label.setObjectName("heading")
+    return label
+
+
+def note(text=""):
+    label = QLabel(text)
+    label.setTextFormat(Qt.TextFormat.PlainText)
+    label.setWordWrap(True)
+    label.setObjectName("note")
+    return label
+
+
+class Canvas(QGraphicsView):
+    def __init__(self):
+        super().__init__()
+        self.setScene(QGraphicsScene(self))
+        self.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
+        self.setObjectName("canvas")
+        self.setDragMode(self.DragMode.ScrollHandDrag)
+        self.setTransformationAnchor(self.ViewportAnchor.AnchorUnderMouse)
+        self.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.fitted = True
+        self.setMinimumSize(165,110)
+
+    def display(self, pixmap=None):
+        self.scene().clear()
+        if pixmap and not pixmap.isNull():
+            self.scene().addPixmap(pixmap)
+        self.scene().setSceneRect(self.scene().itemsBoundingRect())
+        self.fit()
+
+    def fit(self):
+        self.fitted = True
+        if self.scene().items():
+            self.fitInView(self.sceneRect(), Qt.AspectRatioMode.KeepAspectRatio)
+
+    def zoom(self, factor):
+        if self.scene().items() and .025 < self.transform().m11()*factor < 10:
+            self.fitted = False
+            self.scale(factor,factor)
+
+    def wheelEvent(self,event):
+        self.zoom(1.2 if event.angleDelta().y()>0 else 1/1.2)
+
+    def resizeEvent(self,event):
+        super().resizeEvent(event)
+        if self.fitted:
+            self.fit()
+
+
+class Inspector(QScrollArea):
+    edited = Signal()
+    apply = Signal()
+    discard = Signal()
+
+    def __init__(self):
+        super().__init__()
+        self.setWidgetResizable(True)
+        self.setMinimumWidth(254)
+        self.timer = QTimer(self,interval=220,singleShot=True)
+        self.timer.timeout.connect(self.describe)
+        self.loading = False
+
+    def change(self):
+        if not self.loading:
+            self.edited.emit()
+            self.timer.start()
+
+    def field(self, name, label, options, current, optional=False):
+        widget = combo(options,current,optional)
+        widget.currentIndexChanged.connect(self.change)
+        self.fields[name] = widget
+        self.form.addRow(label,widget)
+        return widget
+
+    def load(self, state, scene, direction):
+        self.timer.stop()
+        scroll = self.verticalScrollBar().value()
+        self.loading = True
+        self.scene = deepcopy(scene)
+        self.board = state.board
+        self.config = state.project.data["settings"]
+        self.direction = direction
+        self.fields = {}
+        panel = QWidget()
+        outer = QVBoxLayout(panel)
+        outer.setContentsMargins(10,6,10,10)
+        outer.setSpacing(6)
+        self.setWidget(panel)
+        outer.addLayout(row(header("THUỘC TÍNH    /    "+scene["id"]),None,
+                            button("Bỏ",self.discard.emit),button("Áp dụng",self.apply.emit,primary=True)))
+        self.caption = QPlainTextEdit(scene["caption"])
+        self.caption.setFixedHeight(58)
+        self.caption.textChanged.connect(self.change)
+        outer.addWidget(self.caption)
+        self.form = QFormLayout()
+        self.form.setVerticalSpacing(4)
+        self.form.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.AllNonFixedFieldsGrow)
+        outer.addLayout(self.form)
+        board = self.board
+        self.field("location","Địa điểm",{k:v["name"] for k,v in board["locations"].items()},scene["location"])
+        self.field("action","Hành động",SCENE["properties"]["action"]["enum"],scene["action"])
+        self.field("camera","Góc máy",VIEWS["enum"],scene["camera"])
+        self.props = {key:dict(kind=key,name=word) for word,key in ITEMS.items()} | board["props"]
+        self.field("prop","Đạo cụ",{k:v["name"] for k,v in self.props.items()},scene.get("prop"),True)
+        self.field("lighting","Ánh sáng",SCENE["properties"]["lighting"]["enum"],scene.get("lighting"),True)
+        self.field("background_variant","Nền",list(board["locations"][scene["location"]].get("backgrounds",{})),
+                   scene.get("background_variant"),True)
+        self.fields["location"].currentIndexChanged.connect(self.background)
+        self.form.addRow(header("NHÂN VẬT    /    TỐI ĐA 3"))
+        names = {k:v["name"]+"  ·  "+k for k,v in board["characters"].items()}
+        self.actors = []
+        for i, name in enumerate((scene["actors"]+[None,None])[:3]):
+            actor = self.field("actor"+str(i),["Chủ thể","Vai 2","Vai 3"][i],names,name,i>0)
+            self.actors.append(actor)
+        self.person = combo({k:names[k] for k in scene["actors"]})
+        self.form.addRow("Chỉnh vai",self.person)
+        self.states = deepcopy(scene.get("state",{}))
+        self.person.currentIndexChanged.connect(self.switch_actor)
+        self.actor_panel = QWidget()
+        self.form.addRow(self.actor_panel)
+        self.info = note()
+        self.form.addRow(self.info)
+        self.form.addRow(header("TOÀN DỰ ÁN"))
+        self.field("style","Phong cách",STYLES_UI,board["style"])
+        self.field("engine","Engine",ENGINES,self.config["engine"])
+        self.field("profile","Cấu hình",PROFILES,self.config["profile"])
+        self.field("ai","Nền AI",BACKENDS,self.config["ai"])
+        self.field("renderer","Godot",["gl_compatibility","forward_plus","auto"],self.config["renderer"])
+        self.fields["engine"].currentIndexChanged.connect(self.switch_actor)
+        self.form.addRow(note("Phong cách và engine áp dụng toàn truyện. Chọn Sprite cho Storybook 2D. Dùng Hybrid với rig KayKit cho Cartoon 3D, Quaternius cho Nature Low-poly. Đổi nhân vật rồi Áp dụng để chỉnh vai mới."))
+        outer.addStretch()
+        self.person_key = None
+        self.switch_actor()
+        self.loading = False
+        QTimer.singleShot(0, self, lambda:self.verticalScrollBar().setValue(scroll))
+
+    def background(self):
+        widget = self.fields["background_variant"]
+        widget.clear()
+        widget.addItem("Tự động",None)
+        for key in self.board["locations"][self.fields["location"].currentData()].get("backgrounds",{}):
+            widget.addItem(key,key)
+
+    def capture_actor(self):
+        if self.person_key is None:
+            return
+        changes = self.states.setdefault(self.person_key,{})
+        for name,widget in self.actor_fields.items():
+            if isinstance(widget,QComboBox):
+                value = widget.currentData()
+            else:
+                value = widget.text().strip().replace(",",".")
+                if value:
+                    try:
+                        value = int(value) if name=="animation_frame" else float(value)
+                    except ValueError:
+                        pass
+                else:
+                    value = None
+            if value is None:
+                changes.pop(name,None)
+            else:
+                changes[name] = value
+        if not changes:
+            self.states.pop(self.person_key)
+
+    def switch_actor(self):
+        self.capture_actor()
+        self.person_key = k = self.person.currentData()
+        if not k:
+            return
+        profile = self.board["characters"][k]
+        state = self.states.get(k,{})
+        engine = self.fields["engine"].currentData()
+        if engine=="auto":
+            engine = self.direction[1]["preview_engine"]
+        self.actor_fields = {}
+        old = self.actor_panel
+        self.actor_panel = QWidget()
+        self.form.replaceWidget(old,self.actor_panel)
+        old.deleteLater()
+        form = QFormLayout(self.actor_panel)
+        form.setContentsMargins(0,0,0,0)
+        form.setVerticalSpacing(4)
+        form.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.AllNonFixedFieldsGrow)
+        for key,label,choices in [
+            ("variant","Biến thể",["base",*profile.get("variants",{})]),
+            ("pose","Tư thế",poses(profile,engine)),("expression","Biểu cảm",EMOTIONS["enum"]),
+            ("gaze","Hướng nhìn",["left","right","front"]),("animation","Animation",list(profile.get("animations",{})))]:
+            widget = combo(choices,state.get(key),True)
+            if key=="animation" and (engine=="sprite" or not choices):
+                widget.setEnabled(False)
+            widget.currentIndexChanged.connect(self.change)
+            form.addRow(label,widget)
+            self.actor_fields[key] = widget
+        for key,label,hint in [("animation_frame","Khung","0…"),("x","Vị trí X","0.08 – 0.92"),
+                               ("depth","Độ sâu","−0.4 – 0.7"),("scale","Tỷ lệ","0.75 – 1.2"),("yaw","Góc xoay","−360 – 360")]:
+            if key=="animation_frame" and not profile.get("animations"):
+                continue
+            widget = QLineEdit(str(state.get(key,"")))
+            widget.setPlaceholderText(hint)
+            widget.textChanged.connect(self.change)
+            form.addRow(label,widget)
+            self.actor_fields[key] = widget
+        self.describe()
+
+    def describe(self):
+        name = self.person_key
+        profile = self.board["characters"][name]
+        requested,shot = self.direction
+        actual = shot["placement"][name]
+        pose = actual.get("animation",actual["pose"])
+        if actual.get("nuzzle"):
+            pose += " (áp đầu)"
+        supported = poses(profile,self.fields["engine"].currentData())
+        self.info.setText(f'{shot["preview_engine"]} · {shot["action"]} / {requested[name]["pose"]} → {pose}\n'
+                          + "Hỗ trợ · "+(", ".join(supported) or "Chưa khai báo")
+                          + ("\nChưa xác nhận blend shape." if profile.get("model") else ""))
+
+    def values(self):
+        self.capture_actor()
+        s = deepcopy(self.scene)
+        s["caption"] = self.caption.toPlainText()
+        s["actors"] = [c.currentData() for c in self.actors if c.currentData()]
+        state = {k:v for k,v in self.states.items() if k in s["actors"]}
+        if state:
+            s["state"] = state
+        else:
+            s.pop("state",None)
+        for key in ("location","action","camera","prop","lighting","background_variant"):
+            value = self.fields[key].currentData()
+            if value is None:
+                s.pop(key,None)
+            else:
+                s[key] = value
+        settings = self.config | {k:self.fields[k].currentData() for k in ("engine","profile","ai","renderer")}
+        return s,self.fields["style"].currentData(),settings

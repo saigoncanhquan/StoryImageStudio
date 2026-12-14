@@ -1,5 +1,12 @@
 # Quyết định Kiến trúc & Kỹ thuật (DECISIONS.md)
 
+## Ngày 14/12/2026 · Phase 5.0
+
+- Người dùng chấp thuận mở PySide6 sau review dfccdc4. Không có 4.3. Qt chỉ nạp khi chạy GUI. Không thay package AI hoặc tải GLB, model.
+- Một thao tác ghi mỗi lúc. Chỉ thay dự án đang hiển thị khi nhập hoặc mở thành công. Bản sửa chưa lưu tách khỏi bản giao cho worker. Khi hủy, dùng chứng cứ của core để tiếp tục và giữ lần xuất cũ trên đĩa.
+- Chọn hướng ở toolbar. Duyệt mỹ thuật theo ảnh, khóa theo ID chung. Hiển thị riêng ảnh cũ, nháp, tham chiếu và ảnh hiện hành. Chỉ xuất PNG đã đối chiếu file, nội dung cảnh và tài nguyên.
+- Giữ style và engine cấp dự án theo schema hiện hành. Sprite là lựa chọn sản xuất độc lập. Không tự thay vai theo style. Biến thể và hoạt ảnh dựa trên hồ sơ. Cảnh báo Lantern của 4.2 được ghi rõ nguồn Dell khi xem đối chiếu.
+
 Tài liệu này ghi nhận các quyết định kiến trúc cốt lõi của **StoryImageStudio** và lý do lựa chọn, nhằm đảm bảo mọi agent tiếp quản và người phát triển hiểu rõ ranh giới kỹ thuật trước khi chỉnh sửa mã nguồn.
 
 ---
@@ -43,7 +50,7 @@ Tài liệu này ghi nhận các quyết định kiến trúc cốt lõi của *
   - Ở góc `over_shoulder` (`yaw > 100`), vẽ đạo cụ cầm tay (`held`) và phụ kiện `belt` **trước** thân nhân vật để tránh dán đạo cụ đè lên sống lưng.
 - **Lý do**: Khắc phục các lỗi trực quan thực tế phát hiện trong quá trình kiểm tra contact sheet 30 cảnh của Phase 4 mà không cần thêm dependency hay model nặng.
 
-## 9. Trì hoãn Phase 5 GUI (PySide6) và loại trừ ComfyUI trong MVP
+## 9. Lịch sử trước 14/12/2026 · Điều kiện mở Phase 5 đã được thay thế bằng quyết định ở đầu tài liệu
 - **Quyết định**: Chỉ triển khai giao diện desktop PySide6 sau khi core Phase 4 đạt đầy đủ tiêu chí nghiệm thu. MVP không dùng ComfyUI.
 - **Lý do**: Giữ lõi ổn định, dễ kiểm thử tự động trên CLI/JSON và tránh kéo theo hệ sinh thái node nặng ngoài phạm vi kiểm soát offline.
 

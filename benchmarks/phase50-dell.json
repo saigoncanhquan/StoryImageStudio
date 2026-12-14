@@ -1,0 +1,13 @@
+{
+  "phase": "5.0",
+  "date": "2026-12-14",
+  "target": "Dell OptiPlex 7450 AIO / Intel HD 630",
+  "status": "NOT_TESTED",
+  "reason": "Máy chạy phiên này là i5-12400 và RTX 3060. Không dùng số liệu Dell 4.2 cho GUI 5.0.",
+  "command": "python -B -X utf8 benchmark50.py --manifest runtime-data/library41/manifest.json",
+  "startup_seconds": null,
+  "idle_rss": null,
+  "peak_tree_rss": null,
+  "responsiveness": null,
+  "runs": []
+}

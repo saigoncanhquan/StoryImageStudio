@@ -248,7 +248,18 @@ class Project:
 
     @exclusive
     def update(self,board):
+        self.stage_update(board)
+        self._save()
+
+    def stage_update(self,board,settings=None):
+        """Kiểm tra trên bản làm việc. save() vẫn kiểm tra writer và revision."""
         old = self.data["storyboard"]
+        config = self.data["settings"] if settings is None else settings
+        if (config["profile"] not in PROFILES or config["ai"] not in BACKENDS
+                or config["engine"] not in ENGINES
+                or config["renderer"] not in ("gl_compatibility","forward_plus","auto")
+                or config["engine"]=="godot" and config["ai"] not in ("offline","auto")):
+            raise ValueError("Cấu hình sản xuất không hợp lệ.")
         outputs = deepcopy(self.data["outputs"])
         for portrait in (False,True):
             def content(source):
@@ -261,11 +272,33 @@ class Project:
             for sid in list(group):
                 if sid not in after:
                     del group[sid]
-                elif before.get(sid)!=after[sid]:
+                elif before.get(sid)!=after[sid] or (config != self.data["settings"] and sid not in self.data["locked"]):
                     group[sid]["status"]="stale"
         if "review" in self.data:
             self.data["review"] = {k:v for k,v in self.data["review"].items() if k in after}
-        self.data.update(storyboard=deepcopy(board),outputs=outputs)
+        self.data.update(storyboard=deepcopy(board),outputs=outputs,settings=deepcopy(config))
+
+    @exclusive
+    def review_images(self, ids, orientation, decision, issue=""):
+        """Quyết định cho đúng phiên bản PNG, độc lập khóa toàn cảnh."""
+        if decision not in ("approved","rejected","issue") or not ids:
+            raise ValueError("Cần chọn ảnh và trạng thái duyệt.")
+        group = self.data["outputs"].get(orientation,{})
+        job = compile_board(self.data["storyboard"], orientation=="portrait")
+        assets = prepare_assets(self.root, job)
+        shots = {s["id"]:s for s in job["shots"]}
+        notes = self.data.get("review",{})
+        for sid in ids:
+            row = group.get(sid,{})
+            if sid in self.data["locked"]:
+                raise ValueError(f"Hãy mở khóa {sid} trước.")
+            if (row.get("status")!="done" or digest(local(self.root,row["file"]))!=row["sha256"]
+                    or scene_key(job,shots[sid],{},assets)!=row["content"]):
+                raise ValueError(f"{sid} chưa có ảnh hiện hành hợp lệ.")
+            if decision=="approved" and sid in notes:
+                raise ValueError(f"{sid} còn lỗi chung cần giải quyết.")
+        for sid in ids:
+            group[sid]["art"] = dict(status=decision,issue=issue)
         self._save()
 
     @exclusive
@@ -283,6 +316,8 @@ class Project:
                     row = group.get(sid,{})
                     if row.get("status")!="done":
                         continue
+                    if row.get("art",{}).get("status") in ("issue","rejected"):
+                        raise ValueError(f"{sid} còn lỗi mỹ thuật ở {orientation}.")
                     path = local(self.root,row["file"])
                     job = compile_board(self.data["storyboard"],orientation=="portrait")
                     assets = prepare_assets(self.root,job)
@@ -370,6 +405,8 @@ class Project:
     def render(self,portrait=False,selected=None,regenerate=False,*,progress=None,cancel=None,
                timeout=None,**override):
         task = RenderJob("portrait" if portrait else "wide",progress,cancel,timeout)
+        if selected is not None:
+            selected = list(selected)
         task.emit("preparing")
         try:
             result = self._render(task,portrait,selected,regenerate,override)
@@ -383,6 +420,8 @@ class Project:
                 if row.get("job_id")==task.id and row["status"]=="pending":
                     row.update(status=state,error=error.details)
             self.data["last_job"] = dict(status=state,**error.details)
+            if state=="cancelled" and not task.total:
+                self.data["last_job"]["retry"] = dict(selected=selected,regenerate=regenerate)
             self._save()
             task.emit(state,error=error.details)
             if error is exc:
@@ -448,9 +487,13 @@ class Project:
         input_hash = digest(run/"input.json")
         self.data["last_job"] = dict(status="pending",job_id=task.id,orientation=orientation)
         for index,s in enumerate(todo,1):
+            previous = group.get(s["id"],{})
+            before = previous.get("file") or previous.get("before")
             group[s["id"]] = dict(status="pending",job_id=task.id,input_sha256=input_hash,key=keys[s["id"]],frame=index,
                                   content=scene_key(job,s,{},assets),settings=settings,
                                   attempt=run.relative_to(self.root).as_posix())
+            if before:
+                group[s["id"]]["before"] = before
         self._save()
         task.run(cmd,run)
         task.emit("verifying",len(todo))
@@ -467,6 +510,8 @@ class Project:
         task.emit("saving",len(todo))
         for sid,path in files.items():
             group[sid].update(status="done",file=path.relative_to(self.root).as_posix(),sha256=hashes[sid])
+            if "layout" in report:
+                group[sid]["warnings"] = report["layout"][group[sid]["frame"]-1]["warnings"]
             ready[sid] = path
         self.data["last_job"]["status"] = "done"
         self._save()

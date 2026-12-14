@@ -1,5 +1,21 @@
 # StoryImageStudio
 
+## Studio desktop · Phase 5.0
+
+Từ thư mục source, dùng Python đã có Pillow và PySide6. Đã chạy trên Windows với Python 3.11.7, PySide6 6.11.2, Pillow 12.3.0. CLI core vẫn dùng được khi thiếu Qt. Nếu thiếu Qt, dùng môi trường riêng theo [hướng dẫn](GUI_ARCHITECTURE.md).
+
+```powershell
+python studio.py gui
+```
+
+1. Chọn **Mới** và mở `examples/stories/lantern.json` hoặc dán “Mi đi đến bến cá. Mi chạy.” ở chế độ TXT. Bấm **Tạo nháp / Đọc JSON**. Sửa phân vai, bối cảnh, hành động và kiểm tra. Chọn tên thư mục dự án chưa tồn tại. Mở lại bằng `project.json`.
+2. Để dùng GLB, nạp manifest qua **Tài nguyên → Nạp registry** trước khi tạo dự án. Trong Story Director, ánh xạ từng vai vào đúng asset, chọn engine Hybrid. Style chỉ định mỹ thuật. Danh tính vẫn theo hồ sơ đã gán. Máy thiếu GLB nên dùng Sprite cho nhân vật người hoặc fantasy.
+3. Chọn cảnh ở cột trái. Dùng Ctrl hoặc Shift để chọn nhiều. Chỉnh ở bảng phải rồi **Áp dụng**, **Ctrl+S**. Kéo xuống cuối bảng phải để đổi profile, engine, AI và Godot cho toàn dự án. LITE + Sprite + offline dùng được khi không có model.
+4. **Xem nhanh** cho ảnh nháp Sprite. **Dựng đã chọn** (Ctrl+Enter) hoặc **Dựng tất cả** tạo ảnh Full HD theo hướng đang chọn. **Dựng lại** buộc chạy lại cảnh đã chọn. Dùng **Trước / Sau** để so ảnh, kéo để di chuyển, cuộn để phóng và F11 để xem lớn.
+5. Duyệt riêng từng hướng. Khóa bảo vệ ID ở cả hai hướng. Chọn **Xuất PNG** (Ctrl+E) để tạo thư mục mới chứa ảnh và `manifest.json`. Xem đường dẫn ở thanh trạng thái và **Hệ thống**.
+
+[Kiến trúc và kiểm thử GUI](GUI_ARCHITECTURE.md) · [Số đo RTX](benchmarks/phase50-rtx3060.json) · [Trạng thái Dell](benchmarks/phase50-dell.json)
+
 ## Phase 4.2 và chuẩn bị GUI
 
 Core Phase 4.2 đã qua bộ test trên Dell và có API đồng bộ để gọi từ worker thread. Phase 5 PySide6 có thể bắt đầu; UI không được chạy render/model nặng trên main thread. Giới hạn là tối đa 3 nhân vật trong một cảnh. Ba hướng sản xuất: Storybook 2D (sprite), Cartoon 3D (KayKit/humanoid), Nature Low-poly (Quaternius bốn chân).

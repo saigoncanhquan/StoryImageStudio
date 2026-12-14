@@ -1,3 +1,41 @@
+# Phase 5.0 · Kết quả ngày 14/12/2026
+
+**Đã triển khai GUI. Nghiệm thu một phần.** Trên Windows build 26200, i5-12400, RTX 3060 12 GB, driver 610.88, Godot 4.8, Python 3.11.7, PySide6 6.11.2. Không thay các package dùng chung. Không tải model hoặc bộ GLB. Chi tiết ở [benchmark RTX](benchmarks/phase50-rtx3060.json) và [tài liệu GUI](GUI_ARCHITECTURE.md).
+
+- [x] Kiểm tra cửa sổ hiện qua nhánh `studio.py gui`, compileall, 60/60 unittest. Log UTF-8 ở `runtime-data/accept50-3d95e444/unittest.txt`. Test Qt cô lập QSettings và dùng offscreen. Nghiệm thu dùng Qt Windows và engine thật.
+- [x] Tạo, mở, sửa camera và tỷ lệ, lưu hai truyện. 240/240 PNG được kiểm tra lại với Project.technical ở cả 8 tổ hợp. Duyệt, khóa và xuất một ảnh. Test dựng lại ảnh bị từ chối, đóng khi đang dựng, bản sao, tranh chấp ghi và ảnh bị thay.
+- [x] Lô tải riêng 50 cảnh biến thể từ s01. Sprite 11,317 giây, kiểm tra 1,029 giây, xuất 0,957 giây. Kiểm lại thứ tự, kích thước và SHA-256 cho đủ 50 file. Không cộng dữ liệu các lần đo thử trước vào số nghiệm thu.
+- [x] Đã kiểm tra ảnh chụp sáng/tối, khung ngang/dọc, bảng ảnh Hybrid Lightning và Tower. Bài đo Qt 100% dùng vùng 1366×705 và 1920×1000. Đã xem thêm ảnh QT_SCALE_FACTOR=1.25. Đã xem 18 cảnh báo từ dữ liệu Dell 4.2 trong GUI, test metadata pack41 tái hiện 18 cảnh báo. Không dùng chúng làm kết quả render GLB 5.0.
+- [x] Doctor quick/full, CUDA chạy được. 31/31 file GPU qua kiểm tra hash. OpenVINO và LCM-IR không sẵn sàng. Giữ runtime gốc, chuyển cache chung sang runtime-data/phase50-cache. Sáu phép đo dùng benchmark42.measure, Lantern ngang, 30 cảnh mỗi lượt. Hybrid Compatibility 20,71 s, Forward+ 16,87 s, Sprite SDXS CUDA 86,33 s, Sprite Lightning 126,75 s, Hybrid SDXS 47,51 s, Hybrid Lightning 63,90 s. Tất cả 180 ảnh đạt kiểm tra và hit cache khi chạy lại. Thời gian gồm chi phí nạp và kiểm tra, khác thời gian inference.
+- [ ] Dell 5.0 và nghiệm thu hai máy với GLB là NOT_TESTED. Máy này không có runtime-data/library41/manifest.json hoặc bản sao GLB. Chưa đo đủ ma trận 4.2 RTX cả hai truyện, hai hướng với rig thật. Giữ nguyên báo cáo 4.2 ban đầu. Còn cần đánh giá nét mặt, góc tối, tương tác ôm và quỳ. Không mặc định duyệt mỹ thuật dựa trên PNG hợp lệ.
+
+| Lô Qt thật, nhân vật thủ tục | Ngang | Dọc |
+|---|---:|---:|
+| Lantern Sprite | 0,611 s cho 1 ảnh, hủy lô kế sau 0,780 s, tiếp tục 29 ảnh trong 6,767 s | 6,546 s |
+| Lantern Hybrid | 12,738 s | 11,779 s |
+| Tower Sprite | 7,738 s | 7,692 s |
+| Tower Hybrid | 12,109 s | 13,591 s |
+
+Khởi động 1,354 s tính từ đầu script, RSS rỗi 157,9 MiB, đỉnh GUI khi dựng 218,1 MiB và đỉnh cây 483,4 MiB trong lô offline. QTimer 50 ms có p95 khoảng 63–68 ms khi dựng 29–50 ảnh, khoảng lớn nhất 419 ms lúc tiếp tục. Có chạy test đồng thời trong một phần lần đo. Tệp đo và sự kiện trong runtime-data/accept50-3d95e444. Kết quả core ở runtime-data/gpu50-204c4189, chẩn đoán ở runtime-data/diag50-9f00efe9. Tower Hybrid chưa có GLB hiển thị gấu thay người, GUI cảnh báo 30 cảnh mỗi hướng. Dùng Tower Sprite hoặc gán GLB. Cảnh ôm trong Hybrid Lightning vẫn giống đưa tay về phía nhau.
+
+## Nhật ký milestone theo thứ tự mới đến cũ
+
+# Phase 5.0 · 14/12/2026 · Hiệu chỉnh giao diện và bảo vệ trạng thái
+
+Đã kiểm tra 60/60 test Windows, compileall. Đã bổ sung vai, địa điểm, đạo cụ, cảnh báo Tower khi thiếu GLB cho người, tiếp tục lô hủy sớm, kiểm tra ảnh cũ và thứ tự xuất. Dell 4.2 có 18 cảnh báo Lantern mỗi hướng, đã hiện trong cửa sổ đối chiếu và xác nhận bằng metadata rig. Tái dùng icon, tránh nạp lại thumbnail khi có SHA-256. Lô 50 cảnh có max tick 109 ms ở lần đo sau, trước tối ưu 488 ms. Qt Windows 100%, thử thêm QT_SCALE_FACTOR=1.25 trên vùng 1092×564. Chưa kiểm chứng đổi DPI giữa hai màn hình.
+
+# Phase 5.0 · 14/12/2026 · Studio PySide6 và smoke Windows
+
+Chạy python studio.py gui. 6/6 test Qt ban đầu đạt, gồm worker thật trên Windows, test xung đột, lỗi worker, cảnh báo rig từ metadata pack41 và đóng khi dựng. Nghiệm thu GUI 30 cảnh đang chạy, thư mục runtime-data/accept50-cfa82f8a. Đã đo 6 lô core 180 PNG Lantern ngang trên RTX, dùng nhân vật thủ tục, chưa có library41 ở đây.
+
+# Phase 5.0 · 14/12/2026 · Dự án, duyệt và xuất ảnh
+
+Thêm stage_update, scale từng vai, review_images theo hướng, ảnh trước, cảnh báo và dịch vụ lưu bản sao, xuất manifest, kiểm tra model. Controller dùng bản làm việc, worker và hàng đợi. 45 test cũ và 4 test dịch vụ đạt. Sprite 2 cảnh thật, duyệt, khóa, dựng lại, xuất vào thư mục tạm, kiểm tra xung đột. Hai lượt Hybrid RTX không GLB qua Compatibility và Forward+.
+
+# Phase 5.0 · 14/12/2026 · Vòng đời worker
+
+Khởi điểm 1d29b3a, sau dfccdc4 chỉ thêm Review41.ps1. Máy i5-12400 RTX 3060, Python 3.11.7, Qt 6.11.2 có sẵn. RenderService hủy cả hàng đợi và job đang chạy, dùng Job Object Windows. 45/45 test đạt khi đặt STORYIMAGESTUDIO_CACHE_DIR dưới runtime-data/phase50-cache. .git chính chỉ đọc, dùng kho Git cục bộ runtime-data/phase50-git trên cùng cây làm việc để tạo checkpoint. Chưa có phiên Dell.
+
 # Phase 4.2 · 13/12/2026
 
 ## Trạng thái hiện tại

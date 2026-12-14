@@ -32,8 +32,15 @@ class PathManager:
         if value:
             self.data = (self.source / Path(value).expanduser()).resolve()
 
+    def runtime_path(self, folder):
+        relative = Path(folder)
+        cache = os.environ.get("STORYIMAGESTUDIO_CACHE_DIR")
+        if cache and relative.parts[:1] == ("cache",):
+            return Path(cache).resolve().joinpath(*relative.parts[1:])
+        return self.data / relative
+
     def ensure(self, folder):
-        path = self.data / folder
+        path = self.runtime_path(folder)
         try:
             path.mkdir(parents=True, exist_ok=True)
         except OSError as error:
@@ -61,9 +68,9 @@ class PathManager:
     def background_roots(self, output=None):
         if output is not None:
             # Giữ cache cũ của những lệnh dùng --output.
-            return [output/".background-cache", self.data/"cache/backgrounds",
+            return [output/".background-cache", self.runtime_path("cache/backgrounds"),
                     self.source/"outputs/.background-cache"]
-        return [self.data/"cache/backgrounds", self.source/"outputs/.background-cache"]
+        return [self.runtime_path("cache/backgrounds"), self.source/"outputs/.background-cache"]
 
     def godot_environment(self, output=None):
         cache = self.ensure("cache/godot") if output is None else output/"godot-userdata"

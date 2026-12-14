@@ -1,4 +1,5 @@
 import hashlib
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -62,6 +63,7 @@ class BackgroundMilestoneTest(unittest.TestCase):
                                 lambda: None, (4,4), (1,3,5))
 
             with (
+                patch.dict(os.environ, {"STORYIMAGESTUDIO_CACHE_DIR":str(root/"runtime-cache")}),
                 patch("gpu_ai.importlib.metadata.version", return_value="test"),
                 patch("gpu_ai.CudaImageEngine", TestEngine),
             ):

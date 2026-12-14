@@ -1,0 +1,690 @@
+{
+  "phase": "5.0",
+  "date": "2026-12-14",
+  "base": "1d29b3a",
+  "status": "PARTIAL",
+  "gui": {
+    "startup_seconds": 1.3544258000001719,
+    "host": {
+      "machine": "B760M GAMING PLUS WIFI DDR4",
+      "cpu": "12th Gen Intel(R) Core(TM) i5-12400",
+      "graphics": [
+        "NVIDIA GeForce RTX 3060"
+      ]
+    },
+    "nvidia": [
+      {
+        "name": "NVIDIA GeForce RTX 3060",
+        "vram_mib": 12288,
+        "driver": "610.88"
+      }
+    ],
+    "python": "3.11.7",
+    "pyside": "6.11.2",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "qt": "windows",
+    "dpr": 1.0,
+    "runs": [
+      {
+        "task": "gallery",
+        "seconds": 0.1722047000002931,
+        "peak_gui_rss": 178581504,
+        "peak_tree_rss": 178581504,
+        "max_tick_ms": 72.62760000003254,
+        "p95_tick_ms": 72.62760000003254
+      },
+      {
+        "task": "lantern-sprite-create",
+        "seconds": 0.13536299999987023,
+        "peak_gui_rss": 186888192,
+        "peak_tree_rss": 186888192,
+        "max_tick_ms": 80.52390000011656,
+        "p95_tick_ms": 80.52390000011656
+      },
+      {
+        "task": "lantern-sprite-open",
+        "seconds": 0.14771859999973458,
+        "peak_gui_rss": 187183104,
+        "peak_tree_rss": 187183104,
+        "max_tick_ms": 85.60459999989689,
+        "p95_tick_ms": 85.60459999989689
+      },
+      {
+        "task": "save",
+        "seconds": 0.15438850000009552,
+        "peak_gui_rss": 187228160,
+        "peak_tree_rss": 187228160,
+        "max_tick_ms": 78.06090000030963,
+        "p95_tick_ms": 78.06090000030963
+      },
+      {
+        "task": "selected",
+        "seconds": 0.6106806999996479,
+        "peak_gui_rss": 205930496,
+        "peak_tree_rss": 281735168,
+        "max_tick_ms": 102.59989999985919,
+        "p95_tick_ms": 102.59989999985919,
+        "job_id": "0c7d962ad1664caa9ede758674d1ce2a",
+        "rendered": 1,
+        "ready": 1,
+        "warnings": 0,
+        "settings": {
+          "engine": "sprite",
+          "ai": "offline",
+          "renderer": "gl_compatibility",
+          "engine_version": "4.2",
+          "composer_version": "4.2",
+          "model_fingerprint": "offline"
+        }
+      },
+      {
+        "task": "cancel",
+        "seconds": 0.7797709000001305,
+        "peak_gui_rss": 188493824,
+        "peak_tree_rss": 281509888,
+        "max_tick_ms": 360.9992000001512,
+        "p95_tick_ms": 360.9992000001512,
+        "error": {
+          "code": "cancelled",
+          "job_id": "785c73caa2b840f09a6de748d1e84362",
+          "message": "Đã hủy lô dựng.",
+          "orientation": "wide",
+          "task": "render"
+        }
+      },
+      {
+        "task": "resume",
+        "seconds": 6.767157100000077,
+        "peak_gui_rss": 214188032,
+        "peak_tree_rss": 330903552,
+        "max_tick_ms": 419.1771000000699,
+        "p95_tick_ms": 63.46930000017892,
+        "job_id": "f402b71e3a3d41219ae418653aaf4bdf",
+        "rendered": 29,
+        "ready": 30,
+        "warnings": 0,
+        "settings": {
+          "engine": "sprite",
+          "ai": "offline",
+          "renderer": "gl_compatibility",
+          "engine_version": "4.2",
+          "composer_version": "4.2",
+          "model_fingerprint": "offline"
+        }
+      },
+      {
+        "task": "approve",
+        "seconds": 0.07212500000014188,
+        "peak_gui_rss": 190222336,
+        "peak_tree_rss": 190222336,
+        "max_tick_ms": 71.7835999998897,
+        "p95_tick_ms": 71.7835999998897
+      },
+      {
+        "task": "lock",
+        "seconds": 0.17704649999996036,
+        "peak_gui_rss": 190758912,
+        "peak_tree_rss": 190758912,
+        "max_tick_ms": 90.31470000036279,
+        "p95_tick_ms": 90.31470000036279
+      },
+      {
+        "task": "export",
+        "seconds": 0.09022279999999228,
+        "peak_gui_rss": 190849024,
+        "peak_tree_rss": 190849024,
+        "max_tick_ms": 58.084900000267226,
+        "p95_tick_ms": 58.084900000267226
+      },
+      {
+        "task": "lantern-sprite-wide",
+        "seconds": 0.15336670000033337,
+        "peak_gui_rss": 190951424,
+        "peak_tree_rss": 190951424,
+        "max_tick_ms": 90.22629999981291,
+        "p95_tick_ms": 90.22629999981291,
+        "job_id": "273f5a296bee4719a382756855afa834",
+        "rendered": 0,
+        "ready": 30,
+        "warnings": 0,
+        "settings": {
+          "engine": "sprite",
+          "ai": "offline",
+          "renderer": "gl_compatibility",
+          "engine_version": "4.2",
+          "composer_version": "4.2",
+          "model_fingerprint": "offline"
+        }
+      },
+      {
+        "task": "lantern-sprite-wide-audit",
+        "seconds": 0.5644225000000915,
+        "peak_gui_rss": 199782400,
+        "peak_tree_rss": 199782400,
+        "max_tick_ms": 63.840499999969325,
+        "p95_tick_ms": 63.840499999969325
+      },
+      {
+        "task": "lantern-sprite-portrait",
+        "seconds": 6.545741899999939,
+        "peak_gui_rss": 215179264,
+        "peak_tree_rss": 332709888,
+        "max_tick_ms": 163.90369999999166,
+        "p95_tick_ms": 65.06160000026284,
+        "job_id": "6c5e4c62e5974fe1ba562f32307d7493",
+        "rendered": 30,
+        "ready": 30,
+        "warnings": 0,
+        "settings": {
+          "engine": "sprite",
+          "ai": "offline",
+          "renderer": "gl_compatibility",
+          "engine_version": "4.2",
+          "composer_version": "4.2",
+          "model_fingerprint": "offline"
+        }
+      },
+      {
+        "task": "lantern-sprite-portrait-audit",
+        "seconds": 0.5352652999999918,
+        "peak_gui_rss": 202723328,
+        "peak_tree_rss": 202723328,
+        "max_tick_ms": 351.04779999983293,
+        "p95_tick_ms": 351.04779999983293
+      },
+      {
+        "task": "lantern-hybrid-create",
+        "seconds": 0.07857270000022254,
+        "peak_gui_rss": 191160320,
+        "peak_tree_rss": 191160320,
+        "max_tick_ms": 59.59149999989677,
+        "p95_tick_ms": 59.59149999989677
+      },
+      {
+        "task": "lantern-hybrid-open",
+        "seconds": 0.16149940000013885,
+        "peak_gui_rss": 191442944,
+        "peak_tree_rss": 191442944,
+        "max_tick_ms": 90.10200000011537,
+        "p95_tick_ms": 90.10200000011537
+      },
+      {
+        "task": "save",
+        "seconds": 0.06723599999986618,
+        "peak_gui_rss": 191492096,
+        "peak_tree_rss": 191492096,
+        "max_tick_ms": 66.57420000010461,
+        "p95_tick_ms": 66.57420000010461
+      },
+      {
+        "task": "lantern-hybrid-wide",
+        "seconds": 12.738348999999744,
+        "peak_gui_rss": 217325568,
+        "peak_tree_rss": 506830848,
+        "max_tick_ms": 103.08490000033999,
+        "p95_tick_ms": 66.6519999999764,
+        "job_id": "f9d0df5735b448c6bd51938083c6b89d",
+        "rendered": 30,
+        "ready": 30,
+        "warnings": 0,
+        "settings": {
+          "engine": "hybrid",
+          "ai": "offline",
+          "renderer": "gl_compatibility",
+          "engine_version": "4.2",
+          "composer_version": "4.2",
+          "model_fingerprint": "offline"
+        }
+      },
+      {
+        "task": "lantern-hybrid-wide-audit",
+        "seconds": 0.5914685000002464,
+        "peak_gui_rss": 202235904,
+        "peak_tree_rss": 202235904,
+        "max_tick_ms": 362.59719999998197,
+        "p95_tick_ms": 362.59719999998197
+      },
+      {
+        "task": "lantern-hybrid-portrait",
+        "seconds": 11.779426800000238,
+        "peak_gui_rss": 216637440,
+        "peak_tree_rss": 434130944,
+        "max_tick_ms": 352.20620000018243,
+        "p95_tick_ms": 66.5116999998645,
+        "job_id": "28f4bce2130646cb9e9b52e975c4bf75",
+        "rendered": 30,
+        "ready": 30,
+        "warnings": 0,
+        "settings": {
+          "engine": "hybrid",
+          "ai": "offline",
+          "renderer": "gl_compatibility",
+          "engine_version": "4.2",
+          "composer_version": "4.2",
+          "model_fingerprint": "offline"
+        }
+      },
+      {
+        "task": "lantern-hybrid-portrait-audit",
+        "seconds": 0.5218260999999984,
+        "peak_gui_rss": 200491008,
+        "peak_tree_rss": 200491008,
+        "max_tick_ms": 63.422799999898416,
+        "p95_tick_ms": 63.422799999898416
+      },
+      {
+        "task": "tower-sprite-create",
+        "seconds": 0.4217033999998421,
+        "peak_gui_rss": 193605632,
+        "peak_tree_rss": 193605632,
+        "max_tick_ms": 364.28539999997156,
+        "p95_tick_ms": 364.28539999997156
+      },
+      {
+        "task": "tower-sprite-open",
+        "seconds": 0.14535750000004555,
+        "peak_gui_rss": 193662976,
+        "peak_tree_rss": 193662976,
+        "max_tick_ms": 73.07760000003327,
+        "p95_tick_ms": 73.07760000003327
+      },
+      {
+        "task": "save",
+        "seconds": 0.1457719999998517,
+        "peak_gui_rss": 193671168,
+        "peak_tree_rss": 193671168,
+        "max_tick_ms": 79.39329999999245,
+        "p95_tick_ms": 79.39329999999245
+      },
+      {
+        "task": "tower-sprite-wide",
+        "seconds": 7.737959900000078,
+        "peak_gui_rss": 219070464,
+        "peak_tree_rss": 335400960,
+        "max_tick_ms": 96.83820000009291,
+        "p95_tick_ms": 64.32820000009087,
+        "job_id": "52354b5da43b45bbbd4956e3b68d259c",
+        "rendered": 30,
+        "ready": 30,
+        "warnings": 0,
+        "settings": {
+          "engine": "sprite",
+          "ai": "offline",
+          "renderer": "gl_compatibility",
+          "engine_version": "4.2",
+          "composer_version": "4.2",
+          "model_fingerprint": "offline"
+        }
+      },
+      {
+        "task": "tower-sprite-wide-audit",
+        "seconds": 0.575262400000156,
+        "peak_gui_rss": 208998400,
+        "peak_tree_rss": 208998400,
+        "max_tick_ms": 80.34550000002127,
+        "p95_tick_ms": 80.34550000002127
+      },
+      {
+        "task": "tower-sprite-portrait",
+        "seconds": 7.692156600000089,
+        "peak_gui_rss": 218943488,
+        "peak_tree_rss": 344219648,
+        "max_tick_ms": 98.33620000017618,
+        "p95_tick_ms": 64.09649999977773,
+        "job_id": "7a9e75269904476da679dd33ff53c0da",
+        "rendered": 30,
+        "ready": 30,
+        "warnings": 0,
+        "settings": {
+          "engine": "sprite",
+          "ai": "offline",
+          "renderer": "gl_compatibility",
+          "engine_version": "4.2",
+          "composer_version": "4.2",
+          "model_fingerprint": "offline"
+        }
+      },
+      {
+        "task": "tower-sprite-portrait-audit",
+        "seconds": 0.5230764999996609,
+        "peak_gui_rss": 211365888,
+        "peak_tree_rss": 211365888,
+        "max_tick_ms": 363.9605999997002,
+        "p95_tick_ms": 363.9605999997002
+      },
+      {
+        "task": "tower-hybrid-create",
+        "seconds": 0.14603600000009465,
+        "peak_gui_rss": 195653632,
+        "peak_tree_rss": 195653632,
+        "max_tick_ms": 83.61869999998817,
+        "p95_tick_ms": 83.61869999998817
+      },
+      {
+        "task": "tower-hybrid-open",
+        "seconds": 0.13632109999980457,
+        "peak_gui_rss": 195665920,
+        "peak_tree_rss": 195665920,
+        "max_tick_ms": 69.03119999969931,
+        "p95_tick_ms": 69.03119999969931
+      },
+      {
+        "task": "save",
+        "seconds": 0.15372840000009091,
+        "peak_gui_rss": 195661824,
+        "peak_tree_rss": 195661824,
+        "max_tick_ms": 78.66839999996955,
+        "p95_tick_ms": 78.66839999996955
+      },
+      {
+        "task": "tower-hybrid-wide",
+        "seconds": 12.109385900000234,
+        "peak_gui_rss": 221597696,
+        "peak_tree_rss": 441827328,
+        "max_tick_ms": 98.58420000000478,
+        "p95_tick_ms": 64.84899999986737,
+        "job_id": "e974c9a7fed94320bbf953e4c62ad950",
+        "rendered": 30,
+        "ready": 30,
+        "warnings": 30,
+        "settings": {
+          "engine": "hybrid",
+          "ai": "offline",
+          "renderer": "gl_compatibility",
+          "engine_version": "4.2",
+          "composer_version": "4.2",
+          "model_fingerprint": "offline"
+        }
+      },
+      {
+        "task": "tower-hybrid-wide-audit",
+        "seconds": 0.5789356000000225,
+        "peak_gui_rss": 209588224,
+        "peak_tree_rss": 209588224,
+        "max_tick_ms": 353.07879999982106,
+        "p95_tick_ms": 353.07879999982106
+      },
+      {
+        "task": "tower-hybrid-portrait",
+        "seconds": 13.590600399999857,
+        "peak_gui_rss": 221360128,
+        "peak_tree_rss": 439042048,
+        "max_tick_ms": 356.0069000000112,
+        "p95_tick_ms": 67.67740000032063,
+        "job_id": "2bb7f300bb28423b98d421ed209a3c8d",
+        "rendered": 30,
+        "ready": 30,
+        "warnings": 30,
+        "settings": {
+          "engine": "hybrid",
+          "ai": "offline",
+          "renderer": "gl_compatibility",
+          "engine_version": "4.2",
+          "composer_version": "4.2",
+          "model_fingerprint": "offline"
+        }
+      },
+      {
+        "task": "tower-hybrid-portrait-audit",
+        "seconds": 0.5307597000000897,
+        "peak_gui_rss": 208220160,
+        "peak_tree_rss": 208220160,
+        "max_tick_ms": 51.06889999979103,
+        "p95_tick_ms": 51.06889999979103
+      },
+      {
+        "task": "create-50",
+        "seconds": 0.08026539999991655,
+        "peak_gui_rss": 198012928,
+        "peak_tree_rss": 198012928,
+        "max_tick_ms": 79.49220000000423,
+        "p95_tick_ms": 79.49220000000423
+      },
+      {
+        "task": "sprite-50",
+        "seconds": 11.316945099999884,
+        "peak_gui_rss": 228646912,
+        "peak_tree_rss": 302272512,
+        "max_tick_ms": 108.85650000000169,
+        "p95_tick_ms": 67.93840000000273,
+        "job_id": "82656c79d1d647f6abaffe4cec9c8e44",
+        "rendered": 50,
+        "ready": 50,
+        "warnings": 0,
+        "settings": {
+          "engine": "sprite",
+          "ai": "offline",
+          "renderer": "gl_compatibility",
+          "engine_version": "4.2",
+          "composer_version": "4.2",
+          "model_fingerprint": "offline"
+        }
+      },
+      {
+        "task": "sprite-50-audit",
+        "seconds": 1.0289703999997073,
+        "peak_gui_rss": 212328448,
+        "peak_tree_rss": 212328448,
+        "max_tick_ms": 78.88470000034431,
+        "p95_tick_ms": 78.88470000034431
+      },
+      {
+        "task": "export-50",
+        "seconds": 0.9570987000001878,
+        "peak_gui_rss": 210698240,
+        "peak_tree_rss": 210698240,
+        "max_tick_ms": 64.0480000001844,
+        "p95_tick_ms": 64.0480000001844
+      }
+    ],
+    "glb": "NOT_TESTED",
+    "idle_rss": 165523456
+  },
+  "independent_check": {
+    "lantern-sprite-wide": {
+      "passed": true,
+      "count": 30,
+      "layout_warnings": 0
+    },
+    "lantern-sprite-portrait": {
+      "passed": true,
+      "count": 30,
+      "layout_warnings": 0
+    },
+    "lantern-hybrid-wide": {
+      "passed": true,
+      "count": 30,
+      "layout_warnings": 0
+    },
+    "lantern-hybrid-portrait": {
+      "passed": true,
+      "count": 30,
+      "layout_warnings": 0
+    },
+    "tower-sprite-wide": {
+      "passed": true,
+      "count": 30,
+      "layout_warnings": 0
+    },
+    "tower-sprite-portrait": {
+      "passed": true,
+      "count": 30,
+      "layout_warnings": 0
+    },
+    "tower-hybrid-wide": {
+      "passed": true,
+      "count": 30,
+      "layout_warnings": 0
+    },
+    "tower-hybrid-portrait": {
+      "passed": true,
+      "count": 30,
+      "layout_warnings": 0
+    },
+    "sprite-50": {
+      "passed": true,
+      "count": 50
+    }
+  },
+  "core42_lantern_wide": {
+    "hybrid": {
+      "adapter": "NVIDIA GeForce RTX 3060",
+      "renderer": "gl_compatibility",
+      "worker_wall_seconds": 12.335088799999994,
+      "wall_seconds": 17.493264499999896,
+      "model_loading_seconds": null,
+      "runtime_import_seconds": null,
+      "model_compilation_seconds": null,
+      "ai_inference_seconds": null,
+      "first_inference_seconds": null,
+      "composition_seconds": 2.650079500000629,
+      "background_cache_hits": null,
+      "background_cache_requests": null,
+      "sampled_peak_rss_bytes": 308748288,
+      "peak_vram_bytes": null,
+      "model_fingerprint_seconds": null,
+      "total_seconds": 20.710616800000025,
+      "cache_seconds": 0.037609599999996135,
+      "cache_hits": 30,
+      "frames": 30,
+      "sheet": "outputs/58804f6981474d48984717433593125e/contact.jpg",
+      "warnings": []
+    },
+    "forward": {
+      "adapter": "NVIDIA GeForce RTX 3060",
+      "renderer": "forward_plus",
+      "worker_wall_seconds": 8.937368300000117,
+      "wall_seconds": 14.03238680000004,
+      "model_loading_seconds": null,
+      "runtime_import_seconds": null,
+      "model_compilation_seconds": null,
+      "ai_inference_seconds": null,
+      "first_inference_seconds": null,
+      "composition_seconds": 2.641719399999374,
+      "background_cache_hits": null,
+      "background_cache_requests": null,
+      "sampled_peak_rss_bytes": 785219584,
+      "peak_vram_bytes": null,
+      "model_fingerprint_seconds": null,
+      "total_seconds": 16.869354499999872,
+      "cache_seconds": 0.036859499999991385,
+      "cache_hits": 30,
+      "frames": 30,
+      "sheet": "outputs/2052403dab9b456486d330bf99582176/contact.jpg",
+      "warnings": []
+    },
+    "sdxs": {
+      "adapter": null,
+      "renderer": null,
+      "worker_wall_seconds": null,
+      "wall_seconds": 29.448102000000063,
+      "model_loading_seconds": 2.7595695999998497,
+      "runtime_import_seconds": 9.279146100000162,
+      "model_compilation_seconds": null,
+      "ai_inference_seconds": 0.8083873000000494,
+      "first_inference_seconds": 0.6177809999999226,
+      "composition_seconds": 2.8193075000003773,
+      "background_cache_hits": 0,
+      "background_cache_requests": 3,
+      "sampled_peak_rss_bytes": 2749095936,
+      "peak_vram_bytes": 1531313152,
+      "model_fingerprint_seconds": 0.007136100000025181,
+      "total_seconds": 86.32606110000006,
+      "cache_seconds": 0.07489439999994829,
+      "cache_hits": 30,
+      "frames": 30,
+      "sheet": "outputs/2a512a5ef7e94de1987124cdc2807695/contact.jpg",
+      "warnings": []
+    },
+    "lightning": {
+      "adapter": null,
+      "renderer": null,
+      "worker_wall_seconds": null,
+      "wall_seconds": 47.34572819999994,
+      "model_loading_seconds": 5.022122500000023,
+      "runtime_import_seconds": 9.932779499999924,
+      "model_compilation_seconds": null,
+      "ai_inference_seconds": 14.566024399999833,
+      "first_inference_seconds": 5.147931599999993,
+      "composition_seconds": 2.8716282999996565,
+      "background_cache_hits": 0,
+      "background_cache_requests": 3,
+      "sampled_peak_rss_bytes": 3424190464,
+      "peak_vram_bytes": 10253400576,
+      "model_fingerprint_seconds": 0.010596800000030271,
+      "total_seconds": 126.74614859999997,
+      "cache_seconds": 0.07259589999989657,
+      "cache_hits": 30,
+      "frames": 30,
+      "sheet": "outputs/ef877a855c27456fbe85a94491cabdfd/contact.jpg",
+      "warnings": []
+    },
+    "hybrid-sdxs": {
+      "adapter": "NVIDIA GeForce RTX 3060",
+      "renderer": "gl_compatibility",
+      "worker_wall_seconds": 4.265048699999852,
+      "wall_seconds": 32.91478770000003,
+      "model_loading_seconds": 2.506446899999901,
+      "runtime_import_seconds": 9.456189499999937,
+      "model_compilation_seconds": null,
+      "ai_inference_seconds": 0.5154096999999638,
+      "first_inference_seconds": 0.35089749999997366,
+      "composition_seconds": 2.8597643999999036,
+      "background_cache_hits": 0,
+      "background_cache_requests": 3,
+      "sampled_peak_rss_bytes": 2791337984,
+      "peak_vram_bytes": 1531313152,
+      "model_fingerprint_seconds": 0.008501099999875805,
+      "total_seconds": 47.511828499999865,
+      "cache_seconds": 0.06358040000009169,
+      "cache_hits": 30,
+      "frames": 30,
+      "sheet": "outputs/3b84d696534c4bb195e240f2b9747e90/contact.jpg",
+      "warnings": []
+    },
+    "hybrid-lightning": {
+      "adapter": "NVIDIA GeForce RTX 3060",
+      "renderer": "gl_compatibility",
+      "worker_wall_seconds": 4.368717300000071,
+      "wall_seconds": 49.65155559999994,
+      "model_loading_seconds": 5.070427399999971,
+      "runtime_import_seconds": 9.085093200000074,
+      "model_compilation_seconds": null,
+      "ai_inference_seconds": 13.823726600000327,
+      "first_inference_seconds": 4.774903300000005,
+      "composition_seconds": 2.631781499999306,
+      "background_cache_hits": 0,
+      "background_cache_requests": 3,
+      "sampled_peak_rss_bytes": 3416866816,
+      "peak_vram_bytes": 10253400576,
+      "model_fingerprint_seconds": 0.00996779999991304,
+      "total_seconds": 63.895713300000125,
+      "cache_seconds": 0.0684704000000238,
+      "cache_hits": 30,
+      "frames": 30,
+      "sheet": "outputs/da61619c126849fa999b69f2d5cdcf23/contact.jpg",
+      "warnings": []
+    }
+  },
+  "diagnostics": {
+    "gpu_verified": 31,
+    "cuda": true,
+    "openvino": false,
+    "lcm_ir": false
+  },
+  "evidence": {
+    "gui": "runtime-data/accept50-3d95e444",
+    "core": "runtime-data/gpu50-204c4189",
+    "diagnostics": "runtime-data/diag50-9f00efe9"
+  },
+  "notes": [
+    "Hai truyện 30 cảnh, hai hướng, Sprite và Hybrid thủ tục. Đã kiểm tra lại 240 PNG bằng Project.technical. Không có bộ GLB trên máy đo.",
+    "Tower Hybrid có cảnh báo ở GUI cho các vai người và fantasy thiếu GLB. Dữ liệu cảnh báo layout của renderer ghi riêng.",
+    "Lantern Sprite ngang gồm một ảnh chọn riêng, hủy khi đang ghép, tiếp tục 29 ảnh. Lần Dựng tất cả sau đó là cache hit.",
+    "Lô tải thêm 50 cảnh lấy s01 của Lantern, thay ID và luân phiên góc máy. Đã kiểm tra thứ tự và SHA-256 của 50 ảnh xuất.",
+    "Sáu lượt core sử dụng benchmark42.measure trên Lantern ngang, mỗi lượt 30 PNG, kiểm tra kỹ thuật và chạy lại cache. Hybrid dùng hình học thủ tục, không có GLB. Không phải ma trận benchmark42 đầy đủ.",
+    "Đo từ đầu benchmark50.py tới lần xử lý sự kiện đầu. RSS tính theo byte. QTimer 50 ms, ghi khoảng cách tick theo ms. Có chạy unittest đồng thời trong một phần phép đo.",
+    "Qt Windows, cửa sổ 1366×705 và 1920×1000. Thử thêm QT_SCALE_FACTOR=1.25. Chưa thử đổi màn hình có DPI khác nhau.",
+    "Core GPU dùng môi trường python/cuda/.venv có sẵn. Không tải model hoặc tài nguyên mới. Dell 5.0 và GLB 5.0 NOT_TESTED."
+  ]
+}

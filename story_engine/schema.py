@@ -61,7 +61,7 @@ LOCATION = record(dict(asset=ASSET,name=TEXT,prompt=TEXT,seed={"type":"integer",
                        obstacles=sequence(dict(sequence(number(0,1),4,4),uniqueItems=False))),
                   "name prompt seed ground")
 STATE = record(dict(yaw=number(-360,360),pose=POSES,expression=EMOTIONS,variant=ID,held={"type":"string"},
-                    x=number(.08,.92),depth=number(-.4,.7),gaze=choices("left right front"),
+                    x=number(.08,.92),depth=number(-.4,.7),scale=number(.75,1.2),gaze=choices("left right front"),
                     motion=choices("left right still"),animation=ID,
                     animation_frame={"type":"integer","minimum":0}))
 SCENE = record(dict(id=ID,caption=TEXT,location=ID,actors=sequence(ID,1,3),duration=number(.001,86400),
