@@ -1,6 +1,6 @@
 """Chỉnh diễn xuất trên bản nháp của Visual Editor."""
 from functools import partial
-from PySide6.QtCore import Qt, QSize, QSignalBlocker
+from PySide6.QtCore import Qt, QSize, QSignalBlocker, Slot
 from PySide6.QtGui import QPixmap, QIcon, QUndoStack, QShortcut, QKeySequence
 from PySide6.QtWidgets import (QDialog, QVBoxLayout, QHBoxLayout, QGridLayout,
     QLabel, QToolButton, QComboBox, QDoubleSpinBox)
@@ -140,9 +140,11 @@ class CharacterStudio(QDialog):
         self.finished.connect(self.preview.stop)
         self.request(layout,("actors",role))
 
+    @Slot()
     def refresh_role(self):
         self.request(self.data,("actors",self.person.currentData()))
 
+    @Slot()
     def filter_cards(self):
         group = GROUPS.get(self.category.currentData())
         while self.grid.count():
@@ -178,6 +180,7 @@ class CharacterStudio(QDialog):
                 card.hide()
         self.preview.request((self.role,data))
 
+    @Slot(object)
     def loaded(self,result):
         self.frame = result
         self.shown_role = self.role
@@ -235,6 +238,7 @@ class CharacterStudio(QDialog):
     def reset_acting(self):
         self.commit(transformed(self.data,("actors",self.role),dict(pose=None,expression=None,gaze=None)))
 
+    @Slot(float)
     def change_grass(self,value):
         data = self.data.copy()
         if value==100:

@@ -1,3 +1,7 @@
+## Dell 5.1B.1 · 15/12/2026 · PARTIAL
+
+Nhánh codex/dell51b1-acceptance từ 2cf3194. Đã khai báo slot Qt cho Character Studio để xử lý lỗi sập khi mở lại. Sprite và Hybrid đạt 240/240 ảnh kỹ thuật. Suite 90/91, đóng khi chạy Godot đạt khi thử riêng. Cần kiểm tra lại shutdown dưới tải, SDXS và mapping Deer. Xem [nghiệm thu Dell](DELL_ACCEPTANCE_51B1.md). Giữ phạm vi 5.1B.1.
+
 # StoryImageStudio Phase 5.0.1 — Nghiệm thu GUI
 
 Ngày hoàn tất: 15/12/2026

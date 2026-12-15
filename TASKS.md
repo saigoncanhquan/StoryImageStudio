@@ -1,3 +1,7 @@
+## Dell 5.1B.1 · 15/12/2026 · PARTIAL
+
+Nhánh codex/dell51b1-acceptance từ 2cf3194. Đã khai báo slot Qt cho Character Studio để xử lý lỗi sập khi mở lại. Sprite và Hybrid đạt 240/240 ảnh kỹ thuật. Suite 90/91, đóng khi chạy Godot đạt khi thử riêng. Cần kiểm tra lại shutdown dưới tải, SDXS và mapping Deer. Xem [nghiệm thu Dell](DELL_ACCEPTANCE_51B1.md). Giữ phạm vi 5.1B.1.
+
 # 15/12/2026 · Phase 5.1B.1 · Nhân vật và diễn xuất
 
 Kho riêng runtime-data/rtx501git, nhánh codex/phase51b-character-studio, cha 4888554184393a8a9c23e55c55412502d295c2ba. Dùng git --git-dir=runtime-data/rtx501git --work-tree=. status -sb. Không push, không nhập Dell. Đọc CHARACTER_STUDIO.md trước khi thử. Chạy python -B -X utf8 studio.py gui, chọn cảnh Sprite chưa khóa, Ctrl+E rồi Nhân vật và diễn xuất.

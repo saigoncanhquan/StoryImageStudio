@@ -1,0 +1,413 @@
+{
+  "date": "2026-12-15",
+  "baseline": "2cf31942d1d595030a33ea68e25fdf8617e7bbc0",
+  "hardware": {
+    "machine": "OptiPlex 7450 AIO",
+    "cpu": "Intel(R) Core(TM) i5-7500T CPU @ 2.70GHz",
+    "graphics": [
+      "Intel(R) HD Graphics 630"
+    ],
+    "logical_cpus": 4,
+    "ram_bytes": 34036035584
+  },
+  "profile": "LITE offline Full HD",
+  "status": "PARTIAL",
+  "runs": [
+    {
+      "project": "Tower-Sprite",
+      "orientation": "wide",
+      "seconds": 13.293920799998887,
+      "images": 30,
+      "pixel_identical": 30,
+      "status": "PASS",
+      "adapter": null,
+      "warnings": 0
+    },
+    {
+      "project": "Tower-Sprite",
+      "orientation": "portrait",
+      "seconds": 13.280094399997324,
+      "images": 30,
+      "pixel_identical": 30,
+      "status": "PASS",
+      "adapter": null,
+      "warnings": 0
+    },
+    {
+      "project": "Lantern-Sprite",
+      "orientation": "wide",
+      "seconds": 11.294120700000349,
+      "images": 30,
+      "pixel_identical": 30,
+      "status": "PASS",
+      "adapter": null,
+      "warnings": 0
+    },
+    {
+      "project": "Lantern-Sprite",
+      "orientation": "portrait",
+      "seconds": 10.71587869999712,
+      "images": 30,
+      "pixel_identical": 30,
+      "status": "PASS",
+      "adapter": null,
+      "warnings": 0
+    },
+    {
+      "project": "Tower-Hybrid",
+      "orientation": "wide",
+      "seconds": 35.466981500001566,
+      "images": 30,
+      "pixel_identical": 30,
+      "status": "PASS",
+      "adapter": "ANGLE (Intel, Intel(R) HD Graphics 630 (0x00005912) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.2114)",
+      "warnings": 0
+    },
+    {
+      "project": "Tower-Hybrid",
+      "orientation": "portrait",
+      "seconds": 45.85169160000078,
+      "images": 30,
+      "pixel_identical": 30,
+      "status": "PASS",
+      "adapter": "ANGLE (Intel, Intel(R) HD Graphics 630 (0x00005912) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.2114)",
+      "warnings": 0
+    },
+    {
+      "project": "Lantern-Hybrid",
+      "orientation": "wide",
+      "seconds": 34.34978179999962,
+      "images": 30,
+      "pixel_identical": 30,
+      "status": "PASS",
+      "adapter": "ANGLE (Intel, Intel(R) HD Graphics 630 (0x00005912) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.2114)",
+      "warnings": 18
+    },
+    {
+      "project": "Lantern-Hybrid",
+      "orientation": "portrait",
+      "seconds": 30.532379899999796,
+      "images": 30,
+      "pixel_identical": 30,
+      "status": "PASS",
+      "adapter": "ANGLE (Intel, Intel(R) HD Graphics 630 (0x00005912) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.2114)",
+      "warnings": 18
+    }
+  ],
+  "gui": [
+    {
+      "startup": 1.6240250000009837,
+      "screen": [
+        1920,
+        1080
+      ],
+      "dpi": 95.60270547243287,
+      "dpr": 1.0,
+      "platform": "windows"
+    },
+    {
+      "tag": "Towers11wide",
+      "move": {
+        "fps": 59.94707871896146,
+        "p50": 0.4475999994610902,
+        "p95": 0.5111999998916872,
+        "release": 136.62439999825438
+      },
+      "resize": {
+        "fps": 59.88041880368546,
+        "p50": 0.45850000242353417,
+        "p95": 0.5416000021796208,
+        "release": 137.69379999939702
+      },
+      "prop": {
+        "fps": 59.99518838592133,
+        "p50": 0.4117999997106381,
+        "p95": 0.5420999987109099,
+        "release": 147.8787000014563
+      },
+      "0": {
+        "ms": 446.23659999706433,
+        "seconds": 0.23479840000072727,
+        "hits": 1,
+        "misses": 22,
+        "cards": 22,
+        "poses": 16
+      },
+      "1": {
+        "ms": 182.64049999925192,
+        "seconds": 8.170000000973232e-05,
+        "hits": 23,
+        "misses": 0,
+        "cards": 22,
+        "poses": 16
+      },
+      "preview": 337.54140000019106,
+      "peakMiB": 174.2109375
+    },
+    {
+      "tag": "Towers12wide",
+      "move": {
+        "fps": 59.96657463115456,
+        "p50": 0.41060000148718245,
+        "p95": 0.47279999853344634,
+        "release": 68.10800000312156
+      },
+      "resize": {
+        "fps": 59.91006301338346,
+        "p50": 0.41570000030333176,
+        "p95": 0.5031000000599306,
+        "release": 72.92980000056559
+      },
+      "prop": {
+        "fps": 59.89848404938318,
+        "p50": 0.3901999989466276,
+        "p95": 0.4048000009788666,
+        "release": 71.66959999813116
+      },
+      "0": {
+        "ms": 374.40589999823715,
+        "seconds": 0.2449032000004081,
+        "hits": 1,
+        "misses": 22,
+        "cards": 22,
+        "poses": 16
+      },
+      "1": {
+        "ms": 123.72970000069472,
+        "seconds": 7.759999789413996e-05,
+        "hits": 23,
+        "misses": 0,
+        "cards": 22,
+        "poses": 16
+      },
+      "preview": 247.95889999950305,
+      "peakMiB": 177.48828125
+    },
+    {
+      "tag": "Lanterns03wide",
+      "move": {
+        "fps": 59.948959455913155,
+        "p50": 0.47190000259433873,
+        "p95": 0.6084000015107449,
+        "release": 134.109399998124
+      },
+      "resize": {
+        "fps": 59.88961146815914,
+        "p50": 0.4215000008116476,
+        "p95": 0.4990999987057876,
+        "release": 131.29169999956503
+      },
+      "0": {
+        "ms": 527.4948999976914,
+        "seconds": 0.34296290000202134,
+        "hits": 1,
+        "misses": 22,
+        "cards": 22,
+        "poses": 16
+      },
+      "1": {
+        "ms": 171.7726999995648,
+        "seconds": 8.140000136336312e-05,
+        "hits": 23,
+        "misses": 0,
+        "cards": 22,
+        "poses": 16
+      },
+      "preview": 376.5815999977349,
+      "peakMiB": 188.2265625
+    },
+    {
+      "tag": "Towers11portrait",
+      "move": {
+        "fps": 59.96457293018687,
+        "p50": 0.425300000642892,
+        "p95": 0.5160000000614673,
+        "release": 135.48969999828842
+      },
+      "resize": {
+        "fps": 59.96442910074452,
+        "p50": 0.43170000208192505,
+        "p95": 0.49450000005890615,
+        "release": 133.07519999943906
+      },
+      "prop": {
+        "fps": 59.891608167535615,
+        "p50": 0.38109999877633527,
+        "p95": 0.4169999992882367,
+        "release": 106.77460000079009
+      },
+      "0": {
+        "ms": 169.484600002761,
+        "seconds": 8.039999738684855e-05,
+        "hits": 23,
+        "misses": 0,
+        "cards": 22,
+        "poses": 16
+      },
+      "1": {
+        "ms": 164.13839999950142,
+        "seconds": 7.79999973019585e-05,
+        "hits": 23,
+        "misses": 0,
+        "cards": 22,
+        "poses": 16
+      },
+      "preview": 126.06339999911143,
+      "peakMiB": 201.3203125
+    },
+    {
+      "tag": "Towers12portrait",
+      "move": {
+        "fps": 59.91863049970074,
+        "p50": 0.4245000018272549,
+        "p95": 0.48749999768915586,
+        "release": 77.29720000133966
+      },
+      "resize": {
+        "fps": 59.982245255067454,
+        "p50": 0.4231999992043711,
+        "p95": 0.4684000014094636,
+        "release": 78.54339999903459
+      },
+      "prop": {
+        "fps": 59.95854466197228,
+        "p50": 0.49059999946621247,
+        "p95": 0.6539000023622066,
+        "release": 72.90849999844795
+      },
+      "0": {
+        "ms": 109.82130000047619,
+        "seconds": 9.620000128052197e-05,
+        "hits": 23,
+        "misses": 0,
+        "cards": 22,
+        "poses": 16
+      },
+      "1": {
+        "ms": 135.14379999833182,
+        "seconds": 8.639999941806309e-05,
+        "hits": 23,
+        "misses": 0,
+        "cards": 22,
+        "poses": 16
+      },
+      "preview": 86.82209999824408,
+      "peakMiB": 201.3203125
+    },
+    {
+      "tag": "Lanterns03portrait",
+      "move": {
+        "fps": 59.974043234115626,
+        "p50": 0.5232000003161374,
+        "p95": 0.9539999991829973,
+        "release": 96.47659999973257
+      },
+      "resize": {
+        "fps": 59.99470846701713,
+        "p50": 0.4279000022506807,
+        "p95": 0.47670000276411884,
+        "release": 102.13809999913792
+      },
+      "0": {
+        "ms": 161.6033000027528,
+        "seconds": 9.330000102636404e-05,
+        "hits": 23,
+        "misses": 0,
+        "cards": 22,
+        "poses": 16
+      },
+      "1": {
+        "ms": 160.8044999993581,
+        "seconds": 8.930000331019983e-05,
+        "hits": 23,
+        "misses": 0,
+        "cards": 22,
+        "poses": 16
+      },
+      "preview": 131.3151000031212,
+      "peakMiB": 203.765625
+    }
+  ],
+  "tests": {
+    "passed": 90,
+    "total": 91,
+    "shutdown_retry": "PASS"
+  },
+  "post_fix_sprite_rgb": 120,
+  "edits": [
+    {
+      "scene": "s03",
+      "orientation": "wide",
+      "seconds": 2.1612199999981385,
+      "before": "1cd3d5aeb3156fa7cc528ea031188f0963356066addde8e0e8071357637c1d08",
+      "after": "599f1fba8108150a520e2985d2cbdb39baa4b3b2d705b407fa8a85c003738a1f"
+    },
+    {
+      "scene": "s03",
+      "orientation": "portrait",
+      "seconds": 1.9718690999980026,
+      "before": "ef0aaf165469bdf3c5e3cb73565dae87672a88932b262469679680913bd966a4",
+      "after": "f79461d2048c7f2fdc9098a130ad2622b1ef30d7fcfb5fac1bde5a1148f4c4b1"
+    },
+    {
+      "scene": "s11",
+      "orientation": "wide",
+      "seconds": 2.257655400000658,
+      "before": "8e5ad37bd480a60851c2f3f937212e38cb99f7b5194758a88107b5b00eb1ec1b",
+      "after": "36cec9e52c8cf84f912d7053e2c527ead07fd41ddde6b4f5b0042c22089c8f12"
+    },
+    {
+      "scene": "s12",
+      "orientation": "wide",
+      "seconds": 2.0309954000003927,
+      "before": "f71c3b70794c6aca573a7974ee04c775d883c2b0ccbd07b27b85ec4a1cbb8abf",
+      "after": "f220213bd1e57abbed5954f7a4b162e9fcc0ed2f556d7fcac3d033a2b0740954"
+    },
+    {
+      "scene": "s11",
+      "orientation": "portrait",
+      "seconds": 2.047026000000187,
+      "before": "fd348351bfb2d5d8c5cc20d1a25eb3a780dcaa5e4a17a4d0a5b9f3ac7bbac683",
+      "after": "6ebe8167dbfd068250ad115e0b3cad7fe30d2be0d34686d7db9137cdb603475c"
+    },
+    {
+      "scene": "s12",
+      "orientation": "portrait",
+      "seconds": 1.9262755000017933,
+      "before": "bb9e4d27df0dd31b5e764f889e0c82501351b480bd3b7f92600380ab1532b1a4",
+      "after": "051d89dc26a622647ec73c1110b2af118fd924310c72060fcfb69025393eb119"
+    }
+  ],
+  "lcm": {
+    "model_loading_seconds": 0.7000969000000623,
+    "runtime_import_seconds": 9.77318269999887,
+    "model_compilation_seconds": 16.429413099998783,
+    "compiled_cache_hits": {
+      "text_encoder": false,
+      "unet": false,
+      "vae_decoder": false
+    },
+    "ai_inference_seconds": 71.35091960000136,
+    "ai_stages": {
+      "wood_b0c9a8454bd4": {
+        "text_encoder": 15.821603000000323,
+        "unet": 23.171179900004063,
+        "vae_decoder": 11.98350610000125,
+        "inference": 71.35091960000136,
+        "png": 0.03834709999864572
+      }
+    },
+    "ai_upscale_seconds": 0.030760800000280142,
+    "ai_threads": 4,
+    "model_fingerprint": "68b6056f46c435a732c23fa73b3a5716fbf2acb442a793953ba46e756d3703b9",
+    "model_fingerprint_seconds": 12.900946199999453,
+    "embedding_cache_hits": 0,
+    "background_cache_hits": 0,
+    "background_cache_requests": 1,
+    "model_bytes": 4171661677,
+    "composition": 0.06056410000019241,
+    "total": 111.48044020000088,
+    "peak": 7736627200
+  },
+  "sdxs": "FAIL"
+}
