@@ -4,6 +4,7 @@ from pathlib import Path
 from uuid import uuid4
 import hashlib
 import io
+from pathlib import PureWindowsPath
 import json
 import shutil
 import subprocess
@@ -420,6 +421,14 @@ def export_plan(p, side, mode, ids):
     return ready,missing,pending
 
 
+def reserved_filename(name):
+    # Tên xuất cần mở được trên Windows kể cả khi kiểm thử trên hệ khác.
+    import ntpath
+    if hasattr(ntpath, "isreserved"):
+        return ntpath.isreserved(name)
+    return PureWindowsPath(name).is_reserved()
+
+
 def export_images(p, side, mode, ids, folder, numbered, allow_partial=False):
     ready,missing,pending = export_plan(p,side,mode,ids)
     if not ready or ((missing or pending) and not allow_partial):
@@ -439,7 +448,7 @@ def export_images(p, side, mode, ids, folder, numbered, allow_partial=False):
             for i,sid in enumerate(ready,1):
                 row = p.data["outputs"][side][sid]
                 dest = stage/(f"{i:03}.png" if numbered else sid+".png")
-                if dest.is_reserved():
+                if reserved_filename(dest.name):
                     raise ValueError("Tên tệp dành riêng cho Windows. Hãy chọn đánh số.")
                 with local(p.root,row["file"]).open("rb") as src, dest.open("xb") as dst:
                     shutil.copyfileobj(src,dst)

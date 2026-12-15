@@ -1,3 +1,23 @@
+# Phase 5.1B.1 · CharacterStudio
+
+VisualEditor mở CharacterStudio với bản nháp hiện tại. Lịch sử QUndoStack dùng LayoutCommand và transformed. Kết quả được gửi về bằng một lệnh, sau đó cửa sổ chính gọi ProjectState.edit. Chỉnh diễn xuất không thay scene.action. Các khóa thuộc visual nằm riêng theo hướng và tham gia scene_key. Không đưa biến đổi diễn xuất vào dấu vân tay nền AI.
+
+character_preview.character_frame chạy qua PreviewController trên executor có sẵn. render_adapter trả lại placement đã biên dịch, audit và lớp RGBA của art.compose. Tách lớp theo role và owner để hiển thị riêng cùng đạo cụ. Pin loại owner nên vật ở lại khi kéo vai trong LiveLayers. Thumbnail dùng sprite_actor và art_finish, cache RAM 512 PNG, loại ảnh trùng theo byte. QPixmap chỉ tạo trên Qt. Xem CHARACTER_STUDIO.md.
+
+# Phase 5.1A · Lớp kéo trực tiếp · 15/12/2026
+
+Mô tả này thay phần kéo khung cũ bên dưới. art.compose có callback capture tùy chọn, phát nền sạch và các lớp trong suốt theo đúng trình tự ghép. apply_contact_shadow cấp mặt nạ thật của bóng. render_adapter chuyển lớp thành byte RGBA trên worker. LiveLayers dựng QGraphicsPixmapItem trên Qt, cắt hiển thị theo khung. Mỗi lớp có khóa và chủ sở hữu để đạo cụ đi cùng vai, hoặc được chỉnh riêng. Trong lúc kéo ẩn ảnh phẳng. Khi thả, tạo một LayoutCommand và giữ proxy đến khi PreviewController trả bản ghép mới. Chỉ bản mới nhất được hiển thị.
+
+VisualEditor.dirty so sánh dữ liệu đang chỉnh với ảnh chụp trạng thái đầu phiên. Giới hạn lịch sử 100 lệnh. Áp dụng mới chuyển sang ProjectState.edit. Camera tạm đi cùng lệnh undo, khi áp dụng được tách về scene.camera dùng chung hai hướng. Không thêm trường vào schema. Xem VISUAL_EDITOR.md.
+
+# Phase 5.1A · Chỉnh bố cục
+
+Chọn cảnh và nhấn **Bố cục** hoặc Ctrl+E. Nếu Inspector đang sửa, các giá trị hợp lệ được áp dụng vào bản làm việc trước khi mở. Hủy trong hộp thoại chỉ bỏ các thao tác trong hộp thoại. Chọn vai hoặc đạo cụ bằng chuột hoặc danh sách. Kéo từ bên trong khung để dịch, kéo góc trên phải để đổi cỡ theo tỷ lệ. Trong lúc kéo chỉ cập nhật khung, thả chuột để ghép lại ảnh. Dùng con lăn để zoom, kéo nền trống để pan, Ctrl+0 để vừa khung, Ctrl+Z/Y để hoàn tác/làm lại. Các phím mũi tên trên canvas dịch 0,1%, giữ Shift dịch 1%. Nút lên đầu/xuống cuối chỉ áp dụng giữa các vai.
+
+VisualEditor dùng lại Canvas và QGraphicsView, không thay Window. Selection chọn theo thứ tự vẽ ngược. coordinates dùng nghịch đảo viewportTransform trên tọa độ logic Qt. Trục giữa và vùng an toàn 5% chỉ để tham khảo. transform_commands tạo bản sao bố cục và undo giữ tối đa 100 thao tác trong phiên chỉnh. PreviewController gửi việc vào executor của JobManager, chỉ nhận ảnh của yêu cầu mới nhất. render_adapter dùng compile_board, prepare_assets và art.compose. Ảnh nháp Sprite không dùng AI và không đại diện chính xác hình dáng của lớp Hybrid GLB.
+
+Inspector chính đọc và ghi độ dịch cùng tỷ lệ riêng theo hướng của từng vai. Inspector trong hộp thoại đồng bộ trực tiếp với đối tượng chọn. Áp dụng gọi ProjectState.edit, sau đó lưu dự án theo quy trình cũ. Cảnh đã khóa không mở trình chỉnh. Godot thuần không áp dụng biến đổi 2D.
+
 # StoryImageStudio 5.0.1 · Kiến trúc desktop
 
 ## Current UX hardening

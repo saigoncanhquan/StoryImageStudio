@@ -10,6 +10,17 @@ from story_engine.registry import Registry
 from studio_gui.services import (open_project, parse_story, save_as, art_status,
                                  export_images, quick_preview, read)
 from story_engine.project import write_json
+
+
+class FilenameTest(unittest.TestCase):
+    def test_reserved_windows_exports(self):
+        import warnings
+        from studio_gui.services import reserved_filename
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", DeprecationWarning)
+            for name in ("CON.png", "lpt1.png", "Aux.png"):
+                self.assertTrue(reserved_filename(name))
+            self.assertFalse(reserved_filename("s001.png"))
 from story_engine.eventlog import log_event
 from studio_gui.services import inspect_background, store_background
 from PIL import Image

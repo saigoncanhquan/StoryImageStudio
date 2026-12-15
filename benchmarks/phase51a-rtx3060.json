@@ -1,0 +1,550 @@
+{
+  "date": "2026-12-15",
+  "base": "f2f8adb",
+  "platform": "Windows, RTX 3060 12 GB, RAM 32 GB, PySide6, Sprite 2D LITE",
+  "tests": {
+    "passed": 84,
+    "seconds": 66.829
+  },
+  "regression": {
+    "count": 120,
+    "matched": 120,
+    "source": "Tower và Lantern, hai hướng Full HD, SHA-256 RGB so với kết quả f2f8adb",
+    "hash_list_sha256": "17d66ca26c9d7fa9f6de8e0aebf287851498b24e4f8d6cf654c406658be804aa"
+  },
+  "batch": [
+    {
+      "seconds": 9.264318799999728,
+      "rendered": 30,
+      "audit": {
+        "orientation": "wide",
+        "passed": true,
+        "errors": [],
+        "warnings": []
+      }
+    },
+    {
+      "seconds": 8.263548000000355,
+      "rendered": 30,
+      "audit": {
+        "orientation": "portrait",
+        "passed": true,
+        "errors": [],
+        "warnings": []
+      }
+    }
+  ],
+  "capabilities": {
+    "Sprite offline": "PASS",
+    "Sprite + SDXS": "PASS s12 wide",
+    "Sprite + Lightning": "PASS s12 wide",
+    "Hybrid GLB": "NOT_TESTED · thiếu library41, ẩn chỉnh trực tiếp",
+    "Godot": "UNSUPPORTED · không dùng bộ ghép lớp 2D",
+    "Auto LITE": "Sprite",
+    "Auto FAST/QUALITY": "Ẩn chỉnh trực tiếp vì có thể chọn Hybrid"
+  },
+  "cuda": {
+    "sdxs-cuda": {
+      "worker": "D:\\StoryImageStudio\\runtime-data\\closure501\\cuda\\Scripts\\python.exe",
+      "ai": "sdxs-cuda",
+      "runs": [
+        {
+          "seconds": 190.77268240000012,
+          "job": "85b31d75d15f4bbeaecf2809669b377c",
+          "dx": 0.02,
+          "feet": [
+            825,
+            957
+          ],
+          "sha": "b3a55cf1ff26f8a91d0a2953b620158e3161fe2f7348aa3e4970004af7a782b8",
+          "model_loading_seconds": 104.01630400000022,
+          "background_cache_hits": 0,
+          "background_cache_requests": 1,
+          "peak_vram_bytes": 1529451520,
+          "ai_inference_seconds": 4.77448000000004,
+          "ai_profile": "sdxs-cuda",
+          "device": {
+            "index": 0,
+            "name": "NVIDIA GeForce RTX 3060",
+            "vram_bytes": 12884377600,
+            "capability": [
+              8,
+              6
+            ],
+            "fp16": true
+          }
+        },
+        {
+          "seconds": 25.687940199999957,
+          "job": "12714924efd54ea6adfda44b242bcfda",
+          "dx": 0.12,
+          "feet": [
+            1017,
+            957
+          ],
+          "sha": "8c69ca9ffa74ffe4e4195d6cdbfdbbc45a0e0ad9d68abe41868b66d505e9bc53",
+          "model_loading_seconds": 0,
+          "background_cache_hits": 1,
+          "background_cache_requests": 1,
+          "peak_vram_bytes": null,
+          "ai_inference_seconds": 0,
+          "ai_profile": "sdxs-cuda",
+          "device": null
+        }
+      ],
+      "cancel": "loading_runtime",
+      "passed": true,
+      "proxy": {
+        "ai": "sdxs-cuda",
+        "cache_and_project": {
+          "project.json": [
+            "94c4953021a10b9b5948391d3c764b6959bde51aa4af6ccd0ee9dabae367d189",
+            1797324712185539100
+          ],
+          "1e1c64600e9fb014e00b253696ee5de7747d688fc73d27d9f4dc2c52d2e2307a.png": [
+            "7630f4f5cbeb91bbcf48fdd628c89c5f45741ffb76c39a350554891ba89ee7b5",
+            1797324684841535000
+          ]
+        },
+        "drag_events": 30,
+        "submits_during_drag": 0,
+        "subprocesses": 0,
+        "torch_imported": false,
+        "undo_to_saved": true
+      }
+    },
+    "lightning4": {
+      "worker": "D:\\StoryImageStudio\\runtime-data\\closure501\\cuda\\Scripts\\python.exe",
+      "ai": "lightning4",
+      "runs": [
+        {
+          "seconds": 160.62315269999954,
+          "job": "e7344263d09f44938c107eefcdb2ea19",
+          "dx": 0.02,
+          "feet": [
+            825,
+            957
+          ],
+          "sha": "12c51e27921708e5ff8f81c0de4357eebcbbb44d54b44c60e9f1b887111b0310",
+          "model_loading_seconds": 113.93315700000039,
+          "background_cache_hits": 0,
+          "background_cache_requests": 1,
+          "peak_vram_bytes": 11236156416,
+          "ai_inference_seconds": 8.454305600000225,
+          "ai_profile": "lightning4",
+          "device": {
+            "index": 0,
+            "name": "NVIDIA GeForce RTX 3060",
+            "vram_bytes": 12884377600,
+            "capability": [
+              8,
+              6
+            ],
+            "fp16": true
+          }
+        },
+        {
+          "seconds": 25.23015149999992,
+          "job": "ef68e00e65124e84b2ee703f23010056",
+          "dx": 0.12,
+          "feet": [
+            1017,
+            957
+          ],
+          "sha": "549ec19319d1e97621c217e7f7fba7f67b5aa86c662977cb342ddf9d3a6d3273",
+          "model_loading_seconds": 0,
+          "background_cache_hits": 1,
+          "background_cache_requests": 1,
+          "peak_vram_bytes": null,
+          "ai_inference_seconds": 0,
+          "ai_profile": "lightning4",
+          "device": null
+        }
+      ],
+      "passed": true,
+      "proxy": {
+        "ai": "lightning4",
+        "cache_and_project": {
+          "project.json": [
+            "c170bf776ea3ca6b42d019e39da9d7bbbab84c46d16cff68d7757290dafd5933",
+            1797324898132802100
+          ],
+          "2d50798cefec6ffaeca04d7cd14fdf5896dca984f3630600b3bd514981d2e84a.png": [
+            "fe883fe9a6df8fcc3747d9f5292469d58dee9edd63c5c86f42b791d27ba10eb5",
+            1797324871384445000
+          ]
+        },
+        "drag_events": 30,
+        "submits_during_drag": 0,
+        "subprocesses": 0,
+        "torch_imported": false,
+        "undo_to_saved": true
+      }
+    }
+  },
+  "drag": {
+    "method": "QTest trên cửa sổ Qt, mục tiêu 60 Hz. Đếm sự kiện có Paint trong viewport, trừ thời gian chụp ảnh. Không đo quét màn hình. Các lượt có thể trùng thời gian nạp CUDA hoặc chạy kiểm thử.",
+    "events": 768,
+    "painted": 768,
+    "runs": [
+      {
+        "scene": "tower-s11-wide",
+        "key": [
+          "actors",
+          "an"
+        ],
+        "resize": false,
+        "dpr": 1.25,
+        "frames": 48,
+        "events": 48,
+        "paint_fps": 59.15092057521628,
+        "interval": 0.8114835666667811,
+        "median_ms": 1.7442000003029534,
+        "p95_ms": 2.034099999946193,
+        "release_ms": 83.58819999921252,
+        "zoom": 0.8125,
+        "scroll": [
+          0,
+          0
+        ],
+        "undo": 1
+      },
+      {
+        "scene": "tower-s11-wide",
+        "key": [
+          "props",
+          "key"
+        ],
+        "resize": false,
+        "dpr": 1.25,
+        "frames": 48,
+        "events": 48,
+        "paint_fps": 59.05910963800807,
+        "interval": 0.8127450666663815,
+        "median_ms": 2.3493999997299397,
+        "p95_ms": 5.815999999867927,
+        "release_ms": 86.75370000037219,
+        "zoom": 0.8125,
+        "scroll": [
+          0,
+          0
+        ],
+        "undo": 1
+      },
+      {
+        "scene": "tower-s12-wide",
+        "key": [
+          "actors",
+          "tien_may"
+        ],
+        "resize": true,
+        "dpr": 1.25,
+        "frames": 48,
+        "events": 48,
+        "paint_fps": 59.03417385835627,
+        "interval": 0.8130883666665493,
+        "median_ms": 1.5189000000646047,
+        "p95_ms": 1.9456999998510582,
+        "release_ms": 49.34809999940626,
+        "zoom": 1.0725,
+        "scroll": [
+          31,
+          84
+        ],
+        "undo": 1
+      },
+      {
+        "scene": "tower-s11-portrait",
+        "key": [
+          "actors",
+          "an"
+        ],
+        "resize": false,
+        "dpr": 1.25,
+        "frames": 48,
+        "events": 48,
+        "paint_fps": 58.84740251446072,
+        "interval": 0.8156689666668778,
+        "median_ms": 1.4398499993149017,
+        "p95_ms": 1.7954999993889942,
+        "release_ms": 79.34470000054716,
+        "zoom": 0.5260416666666666,
+        "scroll": [
+          0,
+          0
+        ],
+        "undo": 1
+      },
+      {
+        "scene": "tower-s11-portrait",
+        "key": [
+          "props",
+          "key"
+        ],
+        "resize": false,
+        "dpr": 1.25,
+        "frames": 48,
+        "events": 48,
+        "paint_fps": 58.86074536838578,
+        "interval": 0.8154840666659463,
+        "median_ms": 1.6056000004027737,
+        "p95_ms": 2.7771000004577218,
+        "release_ms": 75.2543999997215,
+        "zoom": 0.5260416666666666,
+        "scroll": [
+          0,
+          0
+        ],
+        "undo": 1
+      },
+      {
+        "scene": "tower-s12-portrait",
+        "key": [
+          "actors",
+          "tien_may"
+        ],
+        "resize": true,
+        "dpr": 1.25,
+        "frames": 48,
+        "events": 48,
+        "paint_fps": 58.84945153738511,
+        "interval": 0.815640566667086,
+        "median_ms": 1.4702999997098232,
+        "p95_ms": 2.273799999784387,
+        "release_ms": 67.41779999993014,
+        "zoom": 0.694375,
+        "scroll": [
+          0,
+          158
+        ],
+        "undo": 1
+      },
+      {
+        "scene": "lantern-s03-wide",
+        "key": [
+          "actors",
+          "bac"
+        ],
+        "resize": false,
+        "dpr": 1.25,
+        "frames": 48,
+        "events": 48,
+        "paint_fps": 58.8612289710155,
+        "interval": 0.8154773666658609,
+        "median_ms": 1.7811500006246206,
+        "p95_ms": 3.03289999919798,
+        "release_ms": 84.2278999998598,
+        "zoom": 0.8125,
+        "scroll": [
+          0,
+          0
+        ],
+        "undo": 1
+      },
+      {
+        "scene": "lantern-s03-portrait",
+        "key": [
+          "actors",
+          "bac"
+        ],
+        "resize": false,
+        "dpr": 1.25,
+        "frames": 48,
+        "events": 48,
+        "paint_fps": 58.815552792660846,
+        "interval": 0.8161106666668881,
+        "median_ms": 1.4922499999556749,
+        "p95_ms": 2.1002000003136345,
+        "release_ms": 73.36089999989781,
+        "zoom": 0.5260416666666666,
+        "scroll": [
+          0,
+          0
+        ],
+        "undo": 1
+      },
+      {
+        "scene": "tower-s11-wide",
+        "key": [
+          "actors",
+          "an"
+        ],
+        "resize": false,
+        "dpr": 1.5,
+        "frames": 48,
+        "events": 48,
+        "paint_fps": 58.959977926083475,
+        "interval": 0.8141115666660578,
+        "median_ms": 2.120950000062294,
+        "p95_ms": 3.2061000001704087,
+        "release_ms": 86.7686000001413,
+        "zoom": 0.8125,
+        "scroll": [
+          0,
+          0
+        ],
+        "undo": 1
+      },
+      {
+        "scene": "tower-s11-wide",
+        "key": [
+          "props",
+          "key"
+        ],
+        "resize": false,
+        "dpr": 1.5,
+        "frames": 48,
+        "events": 48,
+        "paint_fps": 58.761990149427795,
+        "interval": 0.8168545666669768,
+        "median_ms": 2.0853000000897737,
+        "p95_ms": 3.176100000018778,
+        "release_ms": 99.2143000003125,
+        "zoom": 0.8125,
+        "scroll": [
+          0,
+          0
+        ],
+        "undo": 1
+      },
+      {
+        "scene": "tower-s12-wide",
+        "key": [
+          "actors",
+          "tien_may"
+        ],
+        "resize": true,
+        "dpr": 1.5,
+        "frames": 48,
+        "events": 48,
+        "paint_fps": 59.016528890449706,
+        "interval": 0.8133314666659014,
+        "median_ms": 1.9038499999624037,
+        "p95_ms": 3.1023999999888474,
+        "release_ms": 41.47629999988567,
+        "zoom": 1.0725,
+        "scroll": [
+          31,
+          84
+        ],
+        "undo": 1
+      },
+      {
+        "scene": "tower-s11-portrait",
+        "key": [
+          "actors",
+          "an"
+        ],
+        "resize": false,
+        "dpr": 1.5,
+        "frames": 48,
+        "events": 48,
+        "paint_fps": 58.82108093614258,
+        "interval": 0.8160339666676616,
+        "median_ms": 1.792450000266399,
+        "p95_ms": 2.356800000598014,
+        "release_ms": 71.936000000278,
+        "zoom": 0.5260416666666666,
+        "scroll": [
+          0,
+          0
+        ],
+        "undo": 1
+      },
+      {
+        "scene": "tower-s11-portrait",
+        "key": [
+          "props",
+          "key"
+        ],
+        "resize": false,
+        "dpr": 1.5,
+        "frames": 48,
+        "events": 48,
+        "paint_fps": 58.53111294469327,
+        "interval": 0.8200766666671068,
+        "median_ms": 2.335900000161928,
+        "p95_ms": 3.7348000005295034,
+        "release_ms": 80.73430000058579,
+        "zoom": 0.5260416666666666,
+        "scroll": [
+          0,
+          0
+        ],
+        "undo": 1
+      },
+      {
+        "scene": "tower-s12-portrait",
+        "key": [
+          "actors",
+          "tien_may"
+        ],
+        "resize": true,
+        "dpr": 1.5,
+        "frames": 48,
+        "events": 48,
+        "paint_fps": 58.9093257430923,
+        "interval": 0.8148115666665642,
+        "median_ms": 1.7079000003832334,
+        "p95_ms": 5.7408000002396875,
+        "release_ms": 57.72609999985434,
+        "zoom": 0.694375,
+        "scroll": [
+          0,
+          158
+        ],
+        "undo": 1
+      },
+      {
+        "scene": "lantern-s03-wide",
+        "key": [
+          "actors",
+          "bac"
+        ],
+        "resize": false,
+        "dpr": 1.5,
+        "frames": 48,
+        "events": 48,
+        "paint_fps": 58.978668848967075,
+        "interval": 0.8138535666669365,
+        "median_ms": 2.2843500000817585,
+        "p95_ms": 3.952699999899778,
+        "release_ms": 85.76689999972587,
+        "zoom": 0.8125,
+        "scroll": [
+          0,
+          0
+        ],
+        "undo": 1
+      },
+      {
+        "scene": "lantern-s03-portrait",
+        "key": [
+          "actors",
+          "bac"
+        ],
+        "resize": false,
+        "dpr": 1.5,
+        "frames": 48,
+        "events": 48,
+        "paint_fps": 58.852496475955824,
+        "interval": 0.8155983666658965,
+        "median_ms": 1.7388000001119508,
+        "p95_ms": 2.5144000001091626,
+        "release_ms": 76.12969999991037,
+        "zoom": 0.5260416666666666,
+        "scroll": [
+          0,
+          0
+        ],
+        "undo": 1
+      }
+    ]
+  },
+  "NOT_TESTED": [
+    "Dell 7450 AIO",
+    "Hybrid GLB library41",
+    "DPI hai màn hình vật lý",
+    "Duyệt mỹ thuật"
+  ]
+}

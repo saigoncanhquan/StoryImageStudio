@@ -64,12 +64,20 @@ STATE = record(dict(yaw=number(-360,360),pose=POSES,expression=EMOTIONS,variant=
                     x=number(.08,.92),depth=number(-.4,.7),scale=number(.75,1.2),gaze=choices("left right front"),
                     motion=choices("left right still"),animation=ID,
                     animation_frame={"type":"integer","minimum":0}))
+TRANSFORM = record(dict(dx=number(-1,1),dy=number(-1,1),scale=number(.25,2),
+                        pose=POSES,expression=EMOTIONS,gaze=choices("left right front"),
+                        mirror={"type":"boolean"},order={"type":"integer","minimum":-10,"maximum":10}))
+PROP_TRANSFORM = record(dict(dx=number(-1,1),dy=number(-1,1),scale=number(.25,2),
+                             slot=choices("hand head belt"),
+                             pin=record(dict(x=number(-2,3),y=number(-2,3),size=number(.001,2)),"x y size")))
+LAYOUT = record(dict(actors=catalog(TRANSFORM),props=catalog(PROP_TRANSFORM),grass=number(0,1)))
+VISUAL = record(dict(version={"type":"integer","enum":[1]},wide=LAYOUT,portrait=LAYOUT),"version")
 SCENE = record(dict(id=ID,caption=TEXT,location=ID,actors=sequence(ID,1,3),duration=number(.001,86400),
                     start=number(0,1e7),action=choices("look talk listen face chase give point hug walk sit run hide surprise fear celebrate take carry put kneel"),
                     background_variant=ID,
                     camera=VIEWS,time=choices("dawn day dusk night"),lighting=choices("warm soft cool night"),
                     weather=TEXT,view=ID,state=catalog(STATE),prop=ID,replaces=ID,water_target=ID,
-                    transition={"type":"boolean"}),
+                    visual=VISUAL,transition={"type":"boolean"}),
                "id caption location actors duration action camera")
 SCHEMA = {"$schema":"https://json-schema.org/draft/2020-12/schema",
           **record(dict(version={"type":"integer","enum":[1]},title=TEXT,source=TEXT,style=STYLES,

@@ -67,13 +67,18 @@ def pose_sprite(species, coat, scarf, height, flip, pose, expression):
     return ImageOps.mirror(rotated) if flip else rotated
 
 
-def apply_contact_shadow(image, x, y, width, height):
+def apply_contact_shadow(image, x, y, width, height, capture=None):
     radius_x, radius_y = max(3, int(width*.38)), max(2, int(height*.027))
     padding = radius_y*3
     shadow = Image.new("L", (2*(radius_x+padding), 2*(radius_y+padding)))
     ImageDraw.Draw(shadow).ellipse((padding,padding,padding+2*radius_x,padding+2*radius_y),fill=78)
     shadow = shadow.filter(ImageFilter.GaussianBlur(radius_y*.65))
-    image.paste((22,22,29), (int(x)-radius_x-padding,int(y)-radius_y-padding), shadow)
+    position = (int(x)-radius_x-padding,int(y)-radius_y-padding)
+    image.paste((22,22,29), position, shadow)
+    if capture is not None:
+        layer = Image.new("RGBA",shadow.size,(22,22,29))
+        layer.putalpha(shadow)
+        capture(layer,position)
 
 
 def match_plate_light(display, plate, position):

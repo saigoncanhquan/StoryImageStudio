@@ -1,0 +1,275 @@
+{
+  "status": "PARTIAL",
+  "discovery_seconds": 25.833395499999824,
+  "cuda": {
+    "build": "12.8",
+    "available": true,
+    "devices": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3060",
+        "vram_bytes": 12884377600,
+        "capability": [
+          8,
+          6
+        ],
+        "fp16": true
+      }
+    ]
+  },
+  "runtime": "STORYIMAGESTUDIO_PYTHON / closure501/cuda, Windows 3.13.13",
+  "pip_check": "No broken requirements found.",
+  "NOT_TESTED": [
+    "Hybrid GLB Compatibility, Forward+, SDXS, Lightning (16 lô)",
+    "Animation, rig, capability, attachment, fallback GLB RTX",
+    "DPI vật lý hai màn hình"
+  ],
+  "NOT_MEASURED": [
+    "Thời gian riêng của CreateProcess",
+    "Nguyên nhân chính xác của lượt SDXS cũ 119,27 s"
+  ],
+  "library41": {
+    "Knight.glb": "MISSING",
+    "Mage.glb": "MISSING",
+    "Rogue.glb": "MISSING",
+    "Fox.glb": "MISSING",
+    "Deer.glb": "MISSING",
+    "Husky.glb": "MISSING",
+    "Key1.glb": "MISSING",
+    "Book1_Closed.glb": "MISSING",
+    "Crown.glb": "MISSING",
+    "Chest_Closed.glb": "MISSING"
+  },
+  "runs": {
+    "cuda-wide-first": {
+      "job": "ff12f013d561423ca39bdd6e0ada8f23",
+      "frames": 1,
+      "audit": true,
+      "elapsed_s": 50.126895700000205,
+      "peak_tree_rss": 3726553088,
+      "until_loading_model_s": 28.89340270000048,
+      "ai_profile": "sdxs-cuda",
+      "model_fingerprint": "af4f14bcb67c2dce6d59a75aa32e7b416954db049da89f141ee41e52af6e872e",
+      "model_fingerprint_seconds": 0.0070961999999781256,
+      "model_loading_seconds": 4.021698499999729,
+      "runtime_import_seconds": 11.817106299999978,
+      "first_inference_seconds": 3.5965761999996175,
+      "warm_inference_seconds": 0,
+      "ai_inference_seconds": 3.5965761999996175,
+      "ai_stages": [
+        {
+          "images": 1,
+          "inference_seconds": 3.5965761999996175,
+          "png_seconds": 0.08787399999982881
+        }
+      ],
+      "composition_seconds": 0.08757210000021587,
+      "peak_vram_bytes": 1529451520,
+      "background_cache_hits": 0,
+      "background_cache_requests": 1,
+      "loading_model_qt_ms": {
+        "median": 63.46,
+        "max": 127.95
+      },
+      "generating_background_qt_ms": {
+        "median": 63.48,
+        "max": 126.32
+      }
+    },
+    "cuda-wide-resume": {
+      "job": "591cc9fbab62481b831f7f51be1ea2c1",
+      "frames": 5,
+      "audit": true,
+      "elapsed_s": 42.35777609999968,
+      "peak_tree_rss": 3892846592,
+      "until_loading_model_s": 25.9652786000006,
+      "ai_profile": "sdxs-cuda",
+      "model_fingerprint": "af4f14bcb67c2dce6d59a75aa32e7b416954db049da89f141ee41e52af6e872e",
+      "model_fingerprint_seconds": 0.00668260000020382,
+      "model_loading_seconds": 1.577611099999558,
+      "runtime_import_seconds": 11.234922200000256,
+      "first_inference_seconds": 0.5943391999999221,
+      "warm_inference_seconds": 0,
+      "ai_inference_seconds": 0.5943391999999221,
+      "ai_stages": [
+        {
+          "images": 2,
+          "inference_seconds": 0.5943391999999221,
+          "png_seconds": 0.08497280000028695
+        }
+      ],
+      "composition_seconds": 0.6782155999990209,
+      "peak_vram_bytes": 1531313152,
+      "background_cache_hits": 0,
+      "background_cache_requests": 2,
+      "loading_model_qt_ms": {
+        "median": 62.58,
+        "max": 166.63
+      },
+      "generating_background_qt_ms": {
+        "median": 62.97,
+        "max": 153.6
+      }
+    },
+    "cuda-wide-lightning4": {
+      "job": "423cb270a0ff4417a6c7a7002dcf26f8",
+      "frames": 6,
+      "audit": true,
+      "elapsed_s": 203.949238600002,
+      "peak_tree_rss": 6431436800,
+      "until_loading_model_s": 45.88254769999912,
+      "ai_profile": "lightning4",
+      "model_fingerprint": "8245cec6bca9980cfeab2ad8b45c593c8d234ae2a6ed4ed80a9ac5b58fcf69a8",
+      "model_fingerprint_seconds": 0.011239600000408245,
+      "model_loading_seconds": 113.63527220000105,
+      "runtime_import_seconds": 10.64861579999706,
+      "first_inference_seconds": 14.376845399998274,
+      "warm_inference_seconds": 12.366122599996743,
+      "ai_inference_seconds": 26.742967999995017,
+      "ai_stages": [
+        {
+          "images": 1,
+          "inference_seconds": 14.376845399998274,
+          "png_seconds": 0.12920840000151657
+        },
+        {
+          "images": 1,
+          "inference_seconds": 6.262315199997829,
+          "png_seconds": 0.051531199998862576
+        },
+        {
+          "images": 1,
+          "inference_seconds": 6.103807399998914,
+          "png_seconds": 0.05100020000099903
+        }
+      ],
+      "composition_seconds": 2.953733699996519,
+      "peak_vram_bytes": 11236156416,
+      "background_cache_hits": 0,
+      "background_cache_requests": 3,
+      "loading_model_qt_ms": {
+        "median": 63.35,
+        "max": 111.74
+      },
+      "generating_background_qt_ms": {
+        "median": 63.25,
+        "max": 94.4
+      }
+    },
+    "cuda-wide-sdxs-cuda": {
+      "job": "edb607b6c57942ddbe14ec7a123e2987",
+      "frames": 6,
+      "audit": true,
+      "elapsed_s": 149.15161609999996,
+      "peak_tree_rss": 3986206720,
+      "until_loading_model_s": 24.985598200000823,
+      "ai_profile": "sdxs-cuda",
+      "model_fingerprint": "af4f14bcb67c2dce6d59a75aa32e7b416954db049da89f141ee41e52af6e872e",
+      "model_fingerprint_seconds": 0.006591600002138875,
+      "model_loading_seconds": 107.50413150000168,
+      "runtime_import_seconds": 10.77399829999922,
+      "first_inference_seconds": 1.9738604000012856,
+      "warm_inference_seconds": 0.515676800001529,
+      "ai_inference_seconds": 2.4895372000028146,
+      "ai_stages": [
+        {
+          "images": 2,
+          "inference_seconds": 1.9738604000012856,
+          "png_seconds": 0.11250250000011874
+        },
+        {
+          "images": 1,
+          "inference_seconds": 0.515676800001529,
+          "png_seconds": 0.039828400000260444
+        }
+      ],
+      "composition_seconds": 0.7278940000069269,
+      "peak_vram_bytes": 1531313152,
+      "background_cache_hits": 0,
+      "background_cache_requests": 3,
+      "loading_model_qt_ms": {
+        "median": 63.34,
+        "max": 128.71
+      },
+      "generating_background_qt_ms": {
+        "median": 63.28,
+        "max": 94.69
+      }
+    }
+  },
+  "stops": [
+    {
+      "stage": "loading_model",
+      "close": false,
+      "before_mb": 1284,
+      "pids": [
+        32096,
+        12492,
+        7724
+      ],
+      "during_mb": 1055,
+      "sent": 4922.8139234,
+      "seconds": 0.4687888999997085,
+      "after_mb": 1044,
+      "orphan": [],
+      "closed": false,
+      "preview": "('D:\\\\StoryImageStudio\\\\runtime-data\\\\closure501\\\\sd2\\\\project\\\\outputs\\\\ff12f013d561423ca39bdd6e0ada8f23\\\\sprite-20261215-091223-e7235abf\\\\001.png', '6087e0333169911f939235ef48e3a992523e0b7d32d13647b3d4c734c9245ab0', 'current')",
+      "revision": 7
+    },
+    {
+      "stage": "generating_background",
+      "close": false,
+      "before_mb": 1044,
+      "pids": [
+        5176,
+        32868,
+        28348
+      ],
+      "during_mb": 2541,
+      "sent": 4963.5737983,
+      "seconds": 0.4623308000000179,
+      "after_mb": 1104,
+      "orphan": [],
+      "closed": false,
+      "preview": "('D:\\\\StoryImageStudio\\\\runtime-data\\\\closure501\\\\sd2\\\\project\\\\outputs\\\\ff12f013d561423ca39bdd6e0ada8f23\\\\sprite-20261215-091223-e7235abf\\\\001.png', '6087e0333169911f939235ef48e3a992523e0b7d32d13647b3d4c734c9245ab0', 'current')",
+      "revision": 9
+    },
+    {
+      "stage": "generating_background",
+      "close": true,
+      "before_mb": 808,
+      "pids": [
+        14908,
+        23320,
+        35656
+      ],
+      "during_mb": 8071,
+      "sent": 20594.3858847,
+      "seconds": 0.6828590000004624,
+      "after_mb": 911,
+      "orphan": [],
+      "closed": true,
+      "preview": "('missing', 's01', 'current')",
+      "revision": 3
+    }
+  ],
+  "lock_sha_mtime_preview_unchanged": true,
+  "story": "Tower",
+  "scenes": [
+    "s01",
+    "s10",
+    "s12",
+    "s21",
+    "s26",
+    "s28"
+  ],
+  "engine": "sprite",
+  "orientation": "wide",
+  "profile": "LITE",
+  "notes": "Tower, Sprite LITE 1920×1080. SDXS đầu và tiếp tục ở sd2. Lightning3 và warm3 chạy cùng lúc với một phần kiểm thử. warm3 dùng dự án mới, chung cấu hình cache. Nhịp Qt đặt 50 ms. Thời gian từng lô gồm cả khởi động worker.",
+  "tests": {
+    "passed": 75,
+    "seconds": 71.11,
+    "log": "tests4.txt"
+  }
+}

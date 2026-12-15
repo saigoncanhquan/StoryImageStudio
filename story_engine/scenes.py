@@ -112,6 +112,11 @@ def compile_board(board,portrait=False):
     ground_items = {}
     consumed = set()
     for scene in board["scenes"]:
+        if "visual" in scene:
+            scene = scene.copy()
+            visual = scene.pop("visual").get("portrait" if portrait else "wide")
+            if visual:
+                scene["visual"] = visual
         sid,names,place = scene["id"],scene["actors"],scene["location"]
         action,prop = scene["action"],scene.get("prop")
         def require(condition,message):
@@ -122,6 +127,9 @@ def compile_board(board,portrait=False):
         require(place in board["locations"],f"Chưa khai báo địa điểm {place}.")
         require(set(names)<=cast.keys(),"Nhân vật chưa khai báo.")
         require(set(scene.get("state",{}))<=set(names),"Trạng thái gán cho nhân vật ngoài cảnh.")
+        visual = scene.get("visual",{})
+        require(set(visual.get("actors",{})) <= set(names),"Bố cục chứa nhân vật ngoài cảnh. Hãy đặt lại trước khi đổi vai.")
+        require(set(visual.get("props",{})) <= props.keys(),"Đạo cụ bố cục chưa khai báo.")
         require(not prop or prop in props,"Đạo cụ chưa khai báo.")
         require(prop not in consumed,"Đạo cụ đã chuyển trạng thái.")
         require(len(names)>1 or action not in PAIR and scene["camera"] not in ("two_shot","over_shoulder"),
@@ -211,6 +219,18 @@ def compile_board(board,portrait=False):
                 c["yaw"] = pose_map["turn"]*(-1 if c["gaze"]=="left" else 1)
             if scene["camera"]=="over_shoulder" and not j:
                 c["yaw"] = 142
+            # Áp dụng sau khi tính continuity, không ghi ngược vào states.
+            acting = visual.get("actors",{}).get(name,{})
+            for field in ("pose","expression","gaze"):
+                if field in acting:
+                    require(f"{name}.{field}" not in board.get("locks",[]),f"{name}.{field} đang khóa.")
+                    c[field] = acting[field]
+            if "gaze" in acting:
+                c["yaw"] = {"left":-29,"right":29,"front":0}[c["gaze"]]
+        for item,change in visual.get("props",{}).items():
+            if "slot" in change or "pin" in change:
+                require(not ("slot" in change and "pin" in change),"Chỉ chọn một cách gắn.")
+                require(any(c["held"]==item for c in conf.values()),"Chỉ đổi neo cho vật đang cầm.")
         held = [v["held"] for v in states.values() if v["held"]]
         require(len(held)==len(set(held)) and set(held)<=props.keys(),"Đạo cụ bị trùng hoặc thiếu.")
         if prop and prop not in held:

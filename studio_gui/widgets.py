@@ -3,12 +3,13 @@ from copy import deepcopy
 from PySide6.QtCore import Qt, Signal, QTimer
 from PySide6.QtGui import QPainter
 from PySide6.QtWidgets import (
-    QLabel, QComboBox, QFormLayout, QGraphicsScene, QGraphicsView, QHBoxLayout,
+    QDoubleSpinBox, QLabel, QComboBox, QFormLayout, QGraphicsScene, QGraphicsView, QHBoxLayout,
     QPushButton, QPlainTextEdit, QScrollArea, QWidget, QLineEdit, QVBoxLayout, QGroupBox)
 from story_engine.project import ENGINES, BACKENDS, PROFILES
 from story_engine.director import ITEMS
 from story_engine.schema import SCENE, EMOTIONS, VIEWS
 from .services import poses
+from .render_adapter import supports_visual
 
 STYLES_UI = {"storybook":"Storybook 2D","3d-cartoon":"Cartoon 3D","low-poly":"Nature Low-poly",
              "cartoon":"Cartoon","paper-cut":"Paper-cut"}
@@ -165,6 +166,8 @@ class Inspector(QScrollArea):
         scroll = self.verticalScrollBar().value()
         self.loading = True
         self.scene = deepcopy(scene)
+        self.side = state.side
+        self.locked = scene["id"] in state.project.data["locked"]
         self.board = state.board
         self.config = state.project.data["settings"]
         self.direction = direction
@@ -299,7 +302,28 @@ class Inspector(QScrollArea):
             widget.textChanged.connect(self.change)
             form.addRow(label,widget)
             self.actor_fields[key] = widget
+        self.visual_fields = {}
+        if supports_visual(self.config) and not self.locked:
+            from .render_adapter import read_layout
+            from .transform_commands import DEFAULTS
+            values = DEFAULTS | read_layout(self.scene,self.side).get("actors",{}).get(k,{})
+            form.addRow(note("Bố cục riêng · "+("9:16" if self.side=="portrait" else "16:9")))
+            for field,label in [("dx","Dịch X"),("dy","Dịch Y"),("scale","Tỷ lệ riêng")]:
+                spin = QDoubleSpinBox()
+                spin.setRange(25,200) if field=="scale" else spin.setRange(-100,100)
+                spin.setSuffix(" %")
+                spin.setValue(100*values[field])
+                spin.valueChanged.connect(lambda v,f=field,name=k:self.visual_change(name,f,v))
+                form.addRow(label,spin)
+                self.visual_fields[field] = spin
         self.describe()
+
+    def visual_change(self,name,field,value):
+        from .render_adapter import read_layout, write_layout
+        from .transform_commands import transformed
+        current = read_layout(self.scene,self.side)
+        write_layout(self.scene,self.side,transformed(current,("actors",name),{field:value/100}))
+        self.change()
 
     def describe(self):
         name = self.person_key

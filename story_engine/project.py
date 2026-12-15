@@ -452,6 +452,17 @@ class Project:
         full = override.pop("full_verify",False)
         task.emit("loading_runtime")
         settings = render_settings(job,self.data["settings"]|override,task.check,full)
+        if settings["engine"]!="sprite":
+            for shot in job["shots"]:
+                if selected is not None and shot["id"] not in selected:
+                    continue
+                visual = shot.get("visual",{})
+                if ("grass" in visual or any({"pose","expression","gaze"} & a.keys()
+                        for a in visual.get("actors",{}).values()) or any({"slot","pin"} & p.keys()
+                        for p in visual.get("props",{}).values())):
+                    raise ValueError("Cảnh có chỉnh sửa diễn xuất 2D. Hãy chọn Sprite.")
+        if settings["engine"]=="godot" and any(s.get("visual") for s in job["shots"] if selected is None or s["id"] in selected):
+            raise ValueError("Bố cục trực quan cần Sprite hoặc Hybrid.")
         assets = prepare_assets(self.root,job)
         orientation = "portrait" if portrait else "wide"
         group = self.data["outputs"].setdefault(orientation,{})

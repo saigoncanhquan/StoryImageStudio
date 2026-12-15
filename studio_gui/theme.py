@@ -14,7 +14,7 @@ def stylesheet(dark):
     QMenuBar::item:selected,QMenu::item:selected {{background:{highlight};}}
     QMenu::item {{padding:6px 24px;}}
     QToolBar {{border:0;border-bottom:1px solid {border};spacing:6px;padding:5px;}}
-    QPushButton,QToolButton,QComboBox,QLineEdit,QPlainTextEdit,QTableWidget {{
+    QPushButton,QToolButton,QComboBox,QLineEdit,QDoubleSpinBox,QPlainTextEdit,QTableWidget {{
         background:{field};border:1px solid {border};border-radius:5px;padding:4px 7px;}}
     QPushButton,QToolButton {{padding:5px 9px;font-weight:500;}}
     QPushButton:hover,QToolButton:hover,QComboBox:hover {{border-color:{accent};}}

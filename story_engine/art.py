@@ -157,7 +157,7 @@ def key_light(actor,side,lighting):
     return lit
 
 
-def compose(job,shot,plates,layers):
+def compose(job,shot,plates,layers,objects=None,capture=None):
     w,h = size = tuple(job["size_px"])
     env = job["environments"][shot["setting"]]
     style = shot["direction"]["style"]
@@ -187,12 +187,33 @@ def compose(job,shot,plates,layers):
     if "palette" in env:
         image = Image.blend(image,Image.new("RGB",size,env["palette"]),.09)
     reference = image.copy()
+    # Chỉ xuất lớp khi trình chỉnh yêu cầu, không lưu vào báo cáo hoặc cache.
+    if capture is not None:
+        capture(None, None, reference, (0,0))
+
+    owner = None
+    def shadow(key,*args):
+        callback = None if capture is None else lambda layer,pos: capture(key,owner,layer,pos)
+        production.apply_contact_shadow(image,*args,capture=callback)
+
+    def effect_layer(key):
+        layer = Image.new("RGBA",size)
+        capture(key,owner,layer,(0,0))
+        return layer
     warnings,boxes,feet,sockets,items = [],{},{},{},{}
     warnings.extend(shot.get("rig_warnings",[]))
     actors = shot["actors"]
     placement = shot["placement"]
     light = 1 if env.get("light","left")=="left" else -1
-    def draw_item(item,x,y,length,tilt=0):
+    visual = shot.get("visual",{})
+    transforms = visual.get("actors",{})
+    def prop_position(item,x,y,length):
+        change = visual.get("props",{}).get(item,{})
+        return x+w*change.get("dx",0),y+h*change.get("dy",0),length*change.get("scale",1)
+
+    def draw_item(item,x,y,length,tilt=0,positioned=False):
+        if not positioned:
+            x,y,length = prop_position(item,x,y,length)
         display = token(job["props"][item],max(1,round(length)))
         items[item] = (round(x),round(y))
         if tilt:
@@ -200,6 +221,11 @@ def compose(job,shot,plates,layers):
         px,py = round(x-display.width/2),round(y-display.height/2)
         if px<0 or py<0 or px+display.width>w or py+display.height>h:
             warnings.append(f"{item} vượt khung")
+        if objects is not None:
+            objects["props",item] = (px,py,display.width,display.height)
+        if capture is not None:
+            pinned = "pin" in visual.get("props",{}).get(item,{})
+            capture(("props",item),None if pinned else owner,display,(px,py))
         image.paste(display,(px,py),display)
 
     occupied = [c["x"] for c in placement.values()]
@@ -217,10 +243,14 @@ def compose(job,shot,plates,layers):
         occupied.append(free)
         x,y = w*free, h*(.938+.033*(i//2))
         radius = min(w,h)*.062
-        anchors[item] = (x,y-radius)
-        production.apply_contact_shadow(image,x,y,radius*2,radius*2)
-        draw_item(item,x,y-radius,2*radius)
-    for name in sorted(actors,key=lambda k:-placement[k]["depth"]):
+        x,center,length = prop_position(item,x,y-radius,2*radius)
+        anchors[item] = (x,center)
+        if item in visual.get("props",{}):
+            y = center+length/2
+        shadow(("props",item),x,y,length,length)
+        draw_item(item,x,center,length,positioned=True)
+    for name in sorted(actors,key=lambda k:(transforms.get(k,{}).get("order",0),-placement[k]["depth"])):
+        owner = ("actors",name)
         c = placement[name]
         profile = job["cast"][name]
         variant = profile.get("variants",{}).get(c["variant"],{})
@@ -282,11 +312,26 @@ def compose(job,shot,plates,layers):
                 if ah>h*.95:
                     y = round(ah+max(.035*h,.345*h-dy))
             x = max(aw//2,min(w-(aw+1)//2,x))
+        change = transforms.get(name,{})
+        factor = change.get("scale",1)
+        if factor != 1:
+            width,height = max(1,round(aw*factor)),max(1,round(ah*factor))
+            actor = actor.resize((width,height),Image.Resampling.LANCZOS)
+            rw,rh = rw*width/aw,rh*height/ah
+            aw,ah = width,height
+        if change.get("mirror"):
+            actor = ImageOps.mirror(actor)
+        x += round(w*change.get("dx",0))
+        y += round(h*change.get("dy",0))
         px,py = x-aw//2,y-ah
+        if objects is not None:
+            objects["actors",name] = (px,py,aw,ah)
         box = (px,py,px+aw,min(y,h))
         sockets[name] = {key:(round(px+(aw-rw)/2+(u-bounds[0])*rw/(bounds[2]-bounds[0])),
                               round(py+(ah-rh)/2+(v-bounds[1])*rh/(bounds[3]-bounds[1])))
                          for key,(u,v) in points.items()}
+        if change.get("mirror"):
+            sockets[name] = {k:(2*x-u,v) for k,(u,v) in sockets[name].items()}
         if px<0 or py<0 or px+aw>w or (y>h and not close) or y<h*.665:
             warnings.append(f"{name} vượt khung hoặc lệch sàn")
         def overlap(b):
@@ -300,15 +345,17 @@ def compose(job,shot,plates,layers):
                 warnings.append(f"{name} chạm vật cản")
         boxes[name],feet[name] = box,(x,y)
         if y<=h:
-            production.apply_contact_shadow(image,x+light*aw*.23,y,aw*1.34,ah*1.32)
-            production.apply_contact_shadow(image,x,y,aw,ah)
+            shadow(owner,x+light*aw*.23,y,aw*1.34,ah*1.32)
+            shadow(owner,x,y,aw,ah)
             outsole = actor.getchannel("A").crop((0,max(0,ah-max(5,ah//18)),aw,ah)).getbbox()
             if outsole:
-                production.apply_contact_shadow(image,px+(outsole[0]+outsole[2])//2,y,
+                shadow(owner,px+(outsole[0]+outsole[2])//2,y,
                                                 (outsole[2]-outsole[0])*1.12,ah*.44)
         back_view = abs(c["yaw"])>100
         def render_held_prop():
             direction = 1 if c["gaze"]=="right" else -1
+            if change.get("mirror"):
+                direction *= -1
             prop_x = x+direction*aw*(.36 if back_view else .24)
             prop_y = y-ah*(.40 if back_view else (.49 if c["pose"] in ("reach","cheer") else .34))
             length = min(aw*.52,ah*.245)
@@ -330,16 +377,30 @@ def compose(job,shot,plates,layers):
                 prop_x = min(w-length/2,max(length/2,prop_x))
                 prop_y = min(h-length/2,max(length/2,prop_y))
             water = shot.get("water_target") if name==actors[0] else None
-            draw_item(c["held"],prop_x,prop_y,length,-38 if water else 0)
+            binding = visual.get("props",{}).get(c["held"],{})
+            if "pin" in binding:
+                pin = binding["pin"]
+                prop_x,prop_y,length = w*pin["x"],h*pin["y"],min(w,h)*pin["size"]
+            elif "slot" in binding:
+                slot = binding["slot"]
+                if slot not in sockets[name]:
+                    raise ValueError(f"{name} thiếu điểm neo {slot}.")
+                prop_x,prop_y = sockets[name][slot]
+            prop_x,prop_y,length = prop_position(c["held"],prop_x,prop_y,length)
+            draw_item(c["held"],prop_x,prop_y,length,-38 if water else 0,True)
             if water:
                 tx,ty = anchors[water]
                 spout = prop_x+length*.54
-                draw = ImageDraw.Draw(image)
+                drops = effect_layer(("props",c["held"])) if capture is not None else image
+                draw = ImageDraw.Draw(drops)
                 for k in range(1,13):
                     t = k/13
                     dx = spout+(tx-spout)*t
                     dy = prop_y+(ty-prop_y)*t*t
                     draw.ellipse((dx-6,dy-7,dx+6,dy+7),"#85E9FF","#367FBA",2)
+
+                if capture is not None:
+                    image.paste(drops,(0,0),drops)
 
         if back_view:
             if c["held"]:
@@ -347,6 +408,8 @@ def compose(job,shot,plates,layers):
             for item,slot in profile.get("attachments",{}).items():
                 if slot=="belt":
                     draw_item(item,x,y-ah*.27,ah*.14)
+        if capture is not None:
+            capture(owner,owner,actor,(px,py))
         image.paste(actor,(px,py),actor)
         if name==actors[0] and putting:
             u,v = sockets[name].get("hand",(x+aw*.32,y-ah*.15))
@@ -357,8 +420,9 @@ def compose(job,shot,plates,layers):
                 v = y-length*.32
             else:
                 v = min(y-length/2,max(v,y-length*.66))
-            production.apply_contact_shadow(image,u,y,length,length)
-            draw_item(putting,u,v,length)
+            u,v,length = prop_position(putting,u,v,length)
+            shadow(("props",putting),u,v+length/2 if putting in visual.get("props",{}) else y,length,length)
+            draw_item(putting,u,v,length,positioned=True)
         if not back_view and c["held"]:
             render_held_prop()
         for item,slot in profile.get("attachments",{}).items():
@@ -370,14 +434,20 @@ def compose(job,shot,plates,layers):
                     point = (x+aw*.26,y-ah*.37) if slot=="hand" else (x,y-ah*(.81 if slot=="head" else .27))
                 draw_item(item,*point,ah*.14)
         if shot["action"]=="hide" and name==actors[0]:
-            d = ImageDraw.Draw(image)
+            grass = effect_layer(owner) if capture is not None else image
+            d = ImageDraw.Draw(grass)
             baseline = min(h,y)
-            for j in range(20):
+            height_factor = visual.get("grass",1)
+            for j in range(20 if height_factor else 0):
                 bx = px+j*aw/20
                 blade = aw/15
-                d.polygon([(bx-blade,baseline),(bx-blade,baseline-ah*(.12+.11*math.sin(j)**2)),
+                d.polygon([(bx-blade,baseline),(bx-blade,baseline-ah*(.12+.11*math.sin(j)**2)*height_factor),
                            (bx+blade,baseline)],("#324939","#53744A","#3D633F")[j%3])
+            if capture is not None:
+                image.paste(grass,(0,0),grass)
     if "foreground" in env:
         front = production.foreground_image(env["foreground"],size).resize(size,Image.Resampling.BICUBIC,box=crop)
+        if capture is not None:
+            capture(None,None,front,(0,0))
         image.paste(front,(0,0),front)
     return image,dict(scene=shot["id"],boxes=boxes,feet=feet,sockets=sockets,items=items,warnings=warnings)

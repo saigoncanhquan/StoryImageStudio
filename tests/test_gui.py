@@ -27,6 +27,16 @@ class GuiTest(unittest.TestCase):
         cls.app = QApplication.instance() or QApplication([])
         cls.app.setStyle("Fusion")
 
+    def use_godot_runtime(self, runtime):
+        from dependencies import godot_binary
+        try:
+            binary, _ = godot_binary()
+        except ValueError as error:
+            self.skipTest(str(error))
+        # Giữ đường dẫn Godot khi cô lập dữ liệu của tiến trình con.
+        self.enterContext(patch.dict(os.environ, GODOT_BIN=str(binary),
+                                     STORYIMAGESTUDIO_DATA_DIR=str(runtime)))
+
     def setUp(self):
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)
@@ -50,6 +60,8 @@ class GuiTest(unittest.TestCase):
         self.wait()
         self.w.pending = self.w.state.dirty = False
         self.w.close()
+        # Chỉ fixture chờ đọc thumbnail xong trước khi xóa TemporaryDirectory trên Windows.
+        self.w.reader.shutdown(wait=True, cancel_futures=True)
         self.app.processEvents()
 
     def wait(self,timeout=25):
@@ -275,17 +287,8 @@ class GuiTest(unittest.TestCase):
     @unittest.skipUnless(os.name=="nt","Real Godot process tree requires Windows")
     def test_real_godot_render_cancellation_reaps_process_tree(self):
         import json
-        import os as process_env
         from paths import PathManager
-        from dependencies import godot_binary
-        from story_engine.project import Project
-        if not godot_binary():
-            self.skipTest("Godot binary không có sẵn")
-        runtime=self.base/"runtime"
-        old_runtime=process_env.environ.get("STORYIMAGESTUDIO_DATA_DIR")
-        process_env.environ["STORYIMAGESTUDIO_DATA_DIR"]=str(runtime)
-        self.addCleanup(lambda: process_env.environ.pop("STORYIMAGESTUDIO_DATA_DIR",None)
-                        if old_runtime is None else process_env.environ.__setitem__("STORYIMAGESTUDIO_DATA_DIR",old_runtime))
+        self.use_godot_runtime(self.base/"runtime")
         project=Project.create(self.base/"hybrid",self.board,engine="hybrid",ai="offline",
                                profile="LITE",renderer="gl_compatibility")
         cancel=Event()
@@ -310,16 +313,8 @@ class GuiTest(unittest.TestCase):
     @unittest.skipUnless(os.name=="nt","Real Godot close lifecycle requires Windows")
     def test_close_window_during_real_godot_render_reaps_process_tree(self):
         import json
-        import os as process_env
         from paths import PathManager
-        from dependencies import godot_binary
-        if not godot_binary():
-            self.skipTest("Godot binary không có sẵn")
-        old_runtime=process_env.environ.get("STORYIMAGESTUDIO_DATA_DIR")
-        runtime=self.base/"close-runtime"
-        process_env.environ["STORYIMAGESTUDIO_DATA_DIR"]=str(runtime)
-        self.addCleanup(lambda:process_env.environ.pop("STORYIMAGESTUDIO_DATA_DIR",None)
-                        if old_runtime is None else process_env.environ.__setitem__("STORYIMAGESTUDIO_DATA_DIR",old_runtime))
+        self.use_godot_runtime(self.base/"close-runtime")
         board=deepcopy(self.board)
         board["scenes"]=[dict(board["scenes"][index%len(board["scenes"])] ,id=f"close{index:02}")
                          for index in range(24)]

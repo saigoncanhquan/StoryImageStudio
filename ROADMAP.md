@@ -1,3 +1,14 @@
+# 15/12/2026 · 5.1B.1
+
+Đã triển khai Character & Acting Studio cho Sprite 2D. Các hạng mục sau mới ghi backlog. Chưa mở 5.1B.2 hoặc 5.2.
+
+- Cache-aware Composition Fast Path. Xác minh toàn bộ khóa và dữ liệu nền trước khi khởi động CUDA. Khi tất cả nền hợp lệ, ghép trực tiếp mà không nạp runtime CUDA. Khi thiếu hoặc sai khóa, quay lại quy trình hiện có. Không triển khai persistent GPU worker.
+- Backlog 5.2 gồm chỉnh lớp tiền cảnh tùy ý bằng mặt nạ, xử lý chồng lấn phức tạp và khớp hai tay khi trao vật. Cần kiểm kê riêng bộ ảnh nhập sẵn và backend 3D trước khi mở điều khiển tương ứng.
+
+# Trạng thái 15/12/2026 · 5.1A
+
+Đã triển khai lớp kéo trực tiếp, camera theo góc có sẵn, lịch sử và kiểm tra Sprite offline/CUDA. Phạm vi chưa đo gồm Dell, Hybrid GLB RTX và đổi DPI giữa màn hình vật lý. Giữ 5.0.1 Hybrid GLB PARTIAL. Backlog dự kiến cho 5.1B gồm điểm tập trung tùy ý và framing tự do theo từng hướng. Chưa mở 5.1B hoặc 5.2.
+
 # Lộ trình
 
 Phase 5.0.1 đã hoàn tất hardening/UX trên Dell Windows và toàn bộ unit test. 150%/125% được mô phỏng bằng Qt; chuyển DPI vật lý và màn hình khác DPI chưa kiểm tra. RTX 3060 không có trên Dell, nên CUDA/Lightning/Forward+ của Phase 5.0.1 là NOT_TESTED. Không mở Phase 5.1 trong lượt này.

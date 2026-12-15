@@ -19,6 +19,16 @@ from story_engine.scenes import direct_rigs
 
 
 class CoreTest(unittest.TestCase):
+    def test_slow_child_release_and_timeout(self):
+        from story_engine.jobs import wait_for_tree
+        with patch("story_engine.jobs.process_alive", side_effect=[True, True, False]), \
+             patch("story_engine.jobs.time.monotonic", side_effect=[0, 1, 6]), \
+             patch("story_engine.jobs.time.sleep"):
+            self.assertTrue(wait_for_tree({101}))
+        with patch("story_engine.jobs.process_alive", return_value=True):
+            self.assertFalse(wait_for_tree({101}, timeout=0))
+        self.assertIsNone(wait_for_tree(None))
+
     def setUp(self):
         temporary = TemporaryDirectory()
         self.addCleanup(temporary.cleanup)

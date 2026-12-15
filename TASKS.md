@@ -1,3 +1,52 @@
+# 15/12/2026 · Phase 5.1B.1 · Nhân vật và diễn xuất
+
+Kho riêng runtime-data/rtx501git, nhánh codex/phase51b-character-studio, cha 4888554184393a8a9c23e55c55412502d295c2ba. Dùng git --git-dir=runtime-data/rtx501git --work-tree=. status -sb. Không push, không nhập Dell. Đọc CHARACTER_STUDIO.md trước khi thử. Chạy python -B -X utf8 studio.py gui, chọn cảnh Sprite chưa khóa, Ctrl+E rồi Nhân vật và diễn xuất.
+
+- Đã thêm thư viện tư thế và biểu cảm thật, hướng nhìn, xem vai riêng và tương tác, neo hoặc ghim vật đang cầm và chỉnh độ cao cỏ khi trốn. Chỉ lưu theo cảnh và hướng, giữ nguyên lời dẫn, action, nhân vật và các ví dụ. Undo riêng trong hộp thoại và gộp một lệnh khi về Visual Editor.
+- 7/7 test riêng, toàn bộ 91/91 đạt trong 73,821 giây, compileall đạt. 120/120 ảnh RGB khớp 4888554. Hai lô mới Tower và Lantern, mỗi lô ngang Full HD 30 ảnh Sprite LITE offline 2D trên Windows RTX 3060 12 GB, RAM 32 GB, đạt technical không cảnh báo. Đã kiểm tra s11, s12 Tower và s03 Lantern, dựng lại đúng từng cảnh, ảnh dọc giữ nguyên, nạp lại và khóa đạt. Không thay thế duyệt mỹ thuật.
+- Mở mới 209–356 ms, mở lại 85–119 ms, 69/69 truy vấn mẫu trúng cache khi mở lại ba lần. Trung vị cập nhật 141 ms, RSS cao nhất lấy mẫu 186,93 MiB, khoảng cách timer lớn nhất 55,09 ms. Kéo 384/384 sự kiện Paint ở Qt 125%. Xem benchmarks/phase51b1-rtx3060.json và runtime-data/acting511/measure. Không nạp Torch khi đổi tư thế hoặc cảm xúc.
+- Dell, Hybrid GLB và CUDA với chỉnh diễn xuất NOT_TESTED. Giữ Hybrid 5.0.1 PARTIAL. Không mở 5.1B.2 hoặc 5.2.
+
+# Hoàn thiện Phase 5.1A · 15/12/2026
+
+Kho riêng runtime-data/rtx501git, nhánh codex/phase51a-visual-editor, cha f2f8adb. Không push, không tích hợp Dell. Dùng git --git-dir=runtime-data/rtx501git --work-tree=. status -sb. Bundle Phase51A-Completion.bundle cần f2f8adb. Xem VISUAL_EDITOR.md. Chưa mở 5.1B hoặc 5.2.
+
+- Kéo lớp RGBA, resize, chỉnh đạo cụ, thứ tự, lật, lịch sử và camera dùng chung. Đã thử trên bản sao Tower s11/s12 và Lantern s03. Áp dụng mới cập nhật dự án, lưu theo quy trình hiện hành.
+- RTX 3060 12 GB, RAM 32 GB, Sprite LITE 2D. 84/84 test đạt trong 66,829 giây. Compileall đạt. 120/120 ảnh RGB Full HD khớp checkpoint trước. Tower 30 ngang 9,26 giây và 30 dọc 8,26 giây, cả 60 đạt kỹ thuật, không cảnh báo. Chưa duyệt mỹ thuật.
+- Qt 125% và 150% giả lập, 16 lượt, 768/768 sự kiện có Paint, 58,53–59,15 lần vẽ/giây khi gửi 60 Hz. P95 cao nhất 5,82 ms. Nháp sau thả 41,48–99,21 ms. Giữ nguyên SHA và mtime ảnh khóa khi thử dựng lại.
+- Tower s12 ngang, venv closure501/cuda chọn qua STORYIMAGESTUDIO_PYTHON. SDXS và Lightning sau dịch 192 px đều tái dùng 1/1 nền, không nạp model hay inference. Lượt dùng lại vẫn mất 25,69 và 25,23 giây toàn tác vụ. SDXS hủy ở loading_runtime, mở lại và tiếp tục thành công.
+- Số đo benchmarks/phase51a-rtx3060.json. Bằng chứng runtime-data/finish51a, lô 210447e1, proof125, proof150 và log tests.txt. Gói runtime-data/StoryImageStudio_Review51A. Hybrid GLB, Dell và DPI vật lý hai màn hình NOT_TESTED. Giữ Hybrid GLB 5.0.1 PARTIAL. Godot thuần không hỗ trợ lớp 2D.
+
+# 15/12/2026 · Phase 5.1A · Visual Scene Editor
+
+Ưu tiên phần này thay cho chỉ dẫn chờ 5.1 bên dưới. Nhánh codex/phase51a-visual-editor ở kho riêng runtime-data/rtx501git, gốc 7fb4cc3bac352a9099ac14702afb7347bdd4495b. SHA-256 Final501.bundle và git bundle verify đạt. Không push, không cập nhật master, không nhập Dell. Dùng git --git-dir=runtime-data/rtx501git --work-tree=. status -sb tại gốc dự án.
+
+Chạy python -B -X utf8 studio.py gui, chọn cảnh Sprite, Ctrl+E. Đọc GUI_ARCHITECTURE.md và DECISIONS.md. Đã triển khai sửa theo hướng, undo/redo, đồng bộ Inspector, ghép nháp nền và kiểm tra khóa. Chỉ kiểm tra kỹ thuật, chưa duyệt mỹ thuật.
+
+- Windows RTX 3060 12 GB, RAM 32 GB, Sprite LITE offline, nhân vật 2D, không dùng CUDA. Compileall và 80/80 test đạt (69,648 giây). Thử thêm Qt scale 125% (4 test lúc đầu) và 150% (5/5). GUI thật kiểm tra X từ Inspector 9% sang editor rồi trả về 14%.
+- Bằng chứng dưới runtime-data/visual51a. finaltests.txt, dpi150.txt, 4ed5f202/editor.png và main.png. Tower d2040984 có sửa s01, render mới 30 ngang 1920×1080 trong 8,486 giây và 30 dọc 1080×1920 trong 8,454 giây, nạp lại kiểm tra technical đạt cả hai, không cảnh báo. Đã xem s01 hai hướng. Lô riêng 8d9fc257 thử s01/s10/s12 chỉ dựng lại s01 ở hướng sửa.
+- So sánh trực tiếp art.compose với 7fb4cc3 cho Tower và Lantern chưa sửa cả hai hướng Full HD. 120/120 hash pixel RGB giống nhau, xem baseline.json và latest.json.
+- NOT_TESTED trên Dell, đổi màn hình DPI vật lý, Hybrid GLB và CUDA với bố cục mới. 5.0.1 Hybrid GLB vẫn PARTIAL vì thiếu library41. Tin giao việc dừng ở “Không tự thay đổi”, chưa có nội dung tiếp theo.
+
+# Phase 5.0.1 RTX · 15/12/2026 · PARTIAL
+
+Checkpoint code RTX 4a412a1 trên nhánh rtx501 trong runtime-data/rtx501git, baseline 60bffb7. Không tích hợp Dell, không push. Mở GUI theo CUDA501.md với venv closure501/cuda và biến STORYIMAGESTUDIO_PYTHON. Cấu hình này đã chạy thật, tự dò khi bỏ biến chưa nghiệm thu. Không dùng rtx501h.
+
+- Windows, RTX 3060 12 GB, Python 3.13.13, CUDA 12.8 FP16. 75/75 test đạt trong 71,110 giây (tests4.txt), compileall đạt. Đã sửa hai bài test để truyền đúng Godot 4.8 khi đổi thư mục dữ liệu. Các log tests.txt và tests3.txt là các lần lỗi trước khi sửa.
+- Tower Sprite LITE ngang 1920×1080, nhân vật 2D. Sáu cảnh s01, s10, s12, s21, s26, s28. SDXS dựng một ảnh, khóa, hủy khi nạp và khi sinh nền, tiếp tục năm ảnh. SHA, mtime, preview và khóa giữ nguyên. Lightning dựng sáu ảnh trong 203,95 giây, riêng tải model 113,64 giây. Đóng GUI lúc Lightning sinh nền mất 0,68 giây. Cả ba lần dừng đều không còn PID đã theo dõi.
+- SDXS dự án mới dựng sáu ảnh trong 149.15 giây, dùng lại 0/3 yêu cầu nền. Xem benchmarks/phase501-closure.json và runtime-data/closure501. Có chạy test song song, không dùng số đo này để xếp hạng tốc độ. Chưa xác định nguyên nhân lượt SDXS cũ 119,27 giây.
+- Đã xem bảng ảnh SDXS và Lightning. Cần soát vị trí chìa khóa s26 và tỷ lệ nhân vật s12, chưa duyệt mỹ thuật.
+- NOT_TESTED cho hai màn hình DPI khác nhau và 16 lô Hybrid GLB, gồm rig, clip, gắn đạo cụ và fallback. DNS raw.githubusercontent.com không hoạt động. Thiếu Knight, Mage, Rogue, Fox, Deer, Husky, Key1, Book1_Closed, Crown, Chest_Closed (.glb) và manifest library41. Khôi phục theo CUDA501.md khi có nguồn. Giữ Phase 5.0.1.
+
+# Phase 5.0.1 · RTX 3060 · 15/12/2026
+
+12 lô × 30 cảnh đạt kiểm tra kỹ thuật, 360 ảnh mới và 360 lượt dùng lại kết quả dự án. Sprite offline, Sprite + SDXS và Sprite + Lightning đều chạy hai hướng trên hai truyện. CUDA dùng cấu hình thử riêng. 21 nền mới, 7 lượt tái dùng nền SDXS. Lượt Lantern ngang nạp SDXS 119,27 giây, cần theo dõi khi chuẩn hóa runtime.
+
+- Đã kiểm tra baseline 60bffb7, diff từ f680f11, sửa kiểm tra tên dành riêng Windows và đồng bộ luồng đọc thumbnail khi kết thúc test. 74/74 test đạt, compileall và git diff --check đạt.
+- Đã chạy GUI PySide6 thật bằng Qt, nhập storyboard cũ, chỉnh sửa, duyệt, khóa, xuất, hủy và tiếp tục, đóng lúc Godot đang chạy. Không còn PID con được theo dõi. Xem số đo kèm điều kiện và kết quả từng hướng tại `benchmarks/phase501-rtx3060.json`.
+- Đã đo Sprite offline ngang và dọc cho Lantern và Tower. Đối chiếu ID cảnh, nhân vật và lời dẫn từ job với storyboard. Xem riêng Tower s11, s12 và Lantern s20 trước khi duyệt mỹ thuật.
+- Còn mở trong 5.0.1 gồm runtime CUDA mặc định, bốn cấu hình Hybrid GLB khi có library41, xác nhận fallback thực tế và thử hai màn hình DPI khác nhau. Không nghiệm thu thay bằng số liệu cũ.
+
 # Phase 5.0.1 · GUI Hardening & UX Polish · 14/12/2026
 
 **Trạng thái:** hoàn thành code và kiểm thử cục bộ; nghiệm thu DPI vật lý đa màn hình và GPU RTX không áp dụng trên Dell hiện tại. Không bắt đầu 5.1.

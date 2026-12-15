@@ -1,0 +1,640 @@
+{
+  "date": "2026-12-15",
+  "base": "4888554184393a8a9c23e55c55412502d295c2ba",
+  "tree_base": "c62e8b9805747618e31cbd230d0720841cea4a8f",
+  "platform": "Windows · RTX 3060 12 GB · RAM 32 GB · Sprite LITE offline 2D · Tower và Lantern · worker CPU",
+  "tests": {
+    "total": 91,
+    "passed": 91,
+    "seconds": 73.821,
+    "focused": 7
+  },
+  "regression": {
+    "pixel_identical": 120,
+    "hash_list_sha256": "17d66ca26c9d7fa9f6de8e0aebf287851498b24e4f8d6cf654c406658be804aa",
+    "scope": "2 truyện × 30 × 2 hướng, Full HD RGB"
+  },
+  "method": [
+    "UI 16:9. first và reopen tính từ khi tạo hộp thoại tới khi sẵn sàng. seconds trong ui chỉ tính tạo hoặc lấy mẫu. Cache theo phiên. Mỗi vai có một mẫu trùng giữa pose và expression.",
+    "RSS tiến trình GUI lấy mẫu mỗi 10 ms trong lúc chờ, không phải bộ nhớ riêng của cache. max_tick_ms là khoảng cách timer lớn nhất kể cả thời gian tạo cửa sổ.",
+    "QTest kéo và resize trên cả hai hướng, Qt 125%, 60 Hz, 8 lượt. Đếm sự kiện có Paint, không đo quét vật lý. Có chạy cùng một phần unit test.",
+    "fresh là dựng lại bắt buộc 30 ảnh 1920×1080 mỗi truyện sau khi chỉnh. Portrait chỉ kiểm tra giữ nguyên cảnh đã có. Ảnh đo riêng với bộ hồi quy."
+  ],
+  "preview_median_ms": 141.09659999985524,
+  "peak_sampled_rss_mib": 186.93,
+  "max_tick_ms": 55.08610000015324,
+  "reopen_cache_hits": 69,
+  "reopen_cache_misses": 0,
+  "drag": [
+    {
+      "scene": "tower-s11-wide",
+      "key": [
+        "actors",
+        "an"
+      ],
+      "resize": false,
+      "dpr": 1.25,
+      "frames": 48,
+      "events": 48,
+      "paint_fps": 59.243777860551575,
+      "interval": 0.8102116666662066,
+      "median_ms": 1.8237499998576823,
+      "p95_ms": 3.2710000004954054,
+      "release_ms": 75.41959999980463,
+      "zoom": 0.8125,
+      "scroll": [
+        0,
+        0
+      ],
+      "undo": 1
+    },
+    {
+      "scene": "tower-s11-wide",
+      "key": [
+        "props",
+        "key"
+      ],
+      "resize": false,
+      "dpr": 1.25,
+      "frames": 48,
+      "events": 48,
+      "paint_fps": 58.94142188648031,
+      "interval": 0.8143678666667863,
+      "median_ms": 1.7318000000159373,
+      "p95_ms": 2.10739999965881,
+      "release_ms": 106.34370000025228,
+      "zoom": 0.8125,
+      "scroll": [
+        0,
+        0
+      ],
+      "undo": 1
+    },
+    {
+      "scene": "tower-s12-wide",
+      "key": [
+        "actors",
+        "tien_may"
+      ],
+      "resize": true,
+      "dpr": 1.25,
+      "frames": 48,
+      "events": 48,
+      "paint_fps": 58.858522342077215,
+      "interval": 0.8155148666667326,
+      "median_ms": 1.5438499995070742,
+      "p95_ms": 2.3278999997273786,
+      "release_ms": 45.841800000744115,
+      "zoom": 1.0725,
+      "scroll": [
+        31,
+        84
+      ],
+      "undo": 1
+    },
+    {
+      "scene": "tower-s11-portrait",
+      "key": [
+        "actors",
+        "an"
+      ],
+      "resize": false,
+      "dpr": 1.25,
+      "frames": 48,
+      "events": 48,
+      "paint_fps": 59.20893410182972,
+      "interval": 0.8106884666670037,
+      "median_ms": 1.5454999997928098,
+      "p95_ms": 2.11459999991348,
+      "release_ms": 75.86739999987913,
+      "zoom": 0.5260416666666666,
+      "scroll": [
+        0,
+        0
+      ],
+      "undo": 1
+    },
+    {
+      "scene": "tower-s11-portrait",
+      "key": [
+        "props",
+        "key"
+      ],
+      "resize": false,
+      "dpr": 1.25,
+      "frames": 48,
+      "events": 48,
+      "paint_fps": 59.1880387550456,
+      "interval": 0.8109746666662129,
+      "median_ms": 2.0966499996575294,
+      "p95_ms": 4.4539000000440865,
+      "release_ms": 79.15400000001682,
+      "zoom": 0.5260416666666666,
+      "scroll": [
+        0,
+        0
+      ],
+      "undo": 1
+    },
+    {
+      "scene": "tower-s12-portrait",
+      "key": [
+        "actors",
+        "tien_may"
+      ],
+      "resize": true,
+      "dpr": 1.25,
+      "frames": 48,
+      "events": 48,
+      "paint_fps": 58.969771071541224,
+      "interval": 0.8139763666670358,
+      "median_ms": 1.3846500000909145,
+      "p95_ms": 1.8464999993739184,
+      "release_ms": 68.17929999942862,
+      "zoom": 0.694375,
+      "scroll": [
+        0,
+        158
+      ],
+      "undo": 1
+    },
+    {
+      "scene": "lantern-s03-wide",
+      "key": [
+        "actors",
+        "bac"
+      ],
+      "resize": false,
+      "dpr": 1.25,
+      "frames": 48,
+      "events": 48,
+      "paint_fps": 59.10188286284954,
+      "interval": 0.8121568666667979,
+      "median_ms": 1.670650000050955,
+      "p95_ms": 2.6312999998481246,
+      "release_ms": 88.97000000069966,
+      "zoom": 0.8125,
+      "scroll": [
+        0,
+        0
+      ],
+      "undo": 1
+    },
+    {
+      "scene": "lantern-s03-portrait",
+      "key": [
+        "actors",
+        "bac"
+      ],
+      "resize": false,
+      "dpr": 1.25,
+      "frames": 48,
+      "events": 48,
+      "paint_fps": 59.17154171003497,
+      "interval": 0.8112007666661764,
+      "median_ms": 1.4329999999063148,
+      "p95_ms": 2.233700000033423,
+      "release_ms": 84.77409999977681,
+      "zoom": 0.5260416666666666,
+      "scroll": [
+        0,
+        0
+      ],
+      "undo": 1
+    }
+  ],
+  "verified": {
+    "window_save_reopen": true,
+    "background_inference": false,
+    "locked": true,
+    "undo_redo": true
+  },
+  "NOT_TESTED": [
+    "Dell 7450 AIO",
+    "Hybrid GLB library41",
+    "CUDA sau chỉnh diễn xuất",
+    "Duyệt mỹ thuật"
+  ],
+  "initial_rss_mib": 64.18,
+  "ui": [
+    {
+      "scene": "s11",
+      "label": "first",
+      "ready_ms": 240.68110000007437,
+      "max_tick_ms": 20.652199999858567,
+      "peak_rss_mib": 118.9,
+      "seconds": 0.12456490000022313,
+      "hits": 1,
+      "misses": 22
+    },
+    {
+      "scene": "s11",
+      "label": "reopen",
+      "ready_ms": 112.36370000005991,
+      "max_tick_ms": 18.73390000037034,
+      "peak_rss_mib": 123.51,
+      "seconds": 5.8200000239594374e-05,
+      "hits": 23,
+      "misses": 0
+    },
+    {
+      "scene": "s11",
+      "label": "carry",
+      "ready_ms": 140.91779999944265,
+      "max_tick_ms": 17.96840000042721,
+      "peak_rss_mib": 129.05,
+      "seconds": 0.03075280000030034,
+      "hits": 17,
+      "misses": 6
+    },
+    {
+      "scene": "s11",
+      "label": "determined",
+      "ready_ms": 170.86100000051374,
+      "max_tick_ms": 15.959899999870686,
+      "peak_rss_mib": 128.02,
+      "seconds": 0.0810020999997505,
+      "hits": 9,
+      "misses": 14
+    },
+    {
+      "scene": "s11",
+      "label": "hand",
+      "ready_ms": 110.54590000003373,
+      "max_tick_ms": 17.478599999776634,
+      "peak_rss_mib": 131.96,
+      "seconds": 6.56000001981738e-05,
+      "hits": 23,
+      "misses": 0
+    },
+    {
+      "scene": "s11",
+      "label": "grass",
+      "ready_ms": 108.04230000030657,
+      "max_tick_ms": 22.519300000567455,
+      "peak_rss_mib": 128.93,
+      "seconds": 5.560000045079505e-05,
+      "hits": 23,
+      "misses": 0
+    },
+    {
+      "scene": "s11",
+      "label": "pin",
+      "ready_ms": 85.13109999967128,
+      "max_tick_ms": 18.807200000082958,
+      "peak_rss_mib": 130.61,
+      "seconds": 5.239999973127851e-05,
+      "hits": 23,
+      "misses": 0
+    },
+    {
+      "scene": "s11",
+      "label": "undo_pin",
+      "ready_ms": 111.85800000021118,
+      "max_tick_ms": 18.133700000362296,
+      "peak_rss_mib": 132.57,
+      "seconds": 5.3499999921768904e-05,
+      "hits": 23,
+      "misses": 0
+    },
+    {
+      "scene": "s12",
+      "label": "first",
+      "ready_ms": 209.44869999948423,
+      "max_tick_ms": 18.41789999980392,
+      "peak_rss_mib": 141.77,
+      "seconds": 0.12985290000051464,
+      "hits": 1,
+      "misses": 22
+    },
+    {
+      "scene": "s12",
+      "label": "reopen",
+      "ready_ms": 84.57089999956224,
+      "max_tick_ms": 39.272999999411695,
+      "peak_rss_mib": 148.82,
+      "seconds": 5.379999947763281e-05,
+      "hits": 23,
+      "misses": 0
+    },
+    {
+      "scene": "s12",
+      "label": "happy",
+      "ready_ms": 141.27540000026784,
+      "max_tick_ms": 20.663600000261795,
+      "peak_rss_mib": 151.27,
+      "seconds": 0.09421620000011899,
+      "hits": 8,
+      "misses": 15
+    },
+    {
+      "scene": "s03",
+      "label": "first",
+      "ready_ms": 356.24579999966954,
+      "max_tick_ms": 55.08610000015324,
+      "peak_rss_mib": 174.93,
+      "seconds": 0.1913485999994009,
+      "hits": 1,
+      "misses": 22
+    },
+    {
+      "scene": "s03",
+      "label": "reopen",
+      "ready_ms": 119.08159999984491,
+      "max_tick_ms": 22.436199999901874,
+      "peak_rss_mib": 179.03,
+      "seconds": 6.010000015521655e-05,
+      "hits": 23,
+      "misses": 0
+    },
+    {
+      "scene": "s03",
+      "label": "reach",
+      "ready_ms": 144.81869999963237,
+      "max_tick_ms": 17.4829999996291,
+      "peak_rss_mib": 183.82,
+      "seconds": 0.058561000000736385,
+      "hits": 17,
+      "misses": 6
+    },
+    {
+      "scene": "s03",
+      "label": "happy",
+      "ready_ms": 215.41479999996227,
+      "max_tick_ms": 24.043999999776133,
+      "peak_rss_mib": 185.42,
+      "seconds": 0.11900939999941329,
+      "hits": 9,
+      "misses": 14
+    },
+    {
+      "scene": "s03",
+      "label": "mi",
+      "ready_ms": 268.9286999993783,
+      "max_tick_ms": 39.59850000046572,
+      "peak_rss_mib": 186.93,
+      "seconds": 0.1580695000002379,
+      "hits": 1,
+      "misses": 22
+    },
+    {
+      "scene": "s03",
+      "label": "surprised",
+      "ready_ms": 202.41559999976744,
+      "max_tick_ms": 16.91430000028049,
+      "peak_rss_mib": 186.63,
+      "seconds": 0.11287520000041695,
+      "hits": 8,
+      "misses": 15
+    }
+  ],
+  "render": [
+    {
+      "story": "tower",
+      "portrait": false,
+      "stage": "base",
+      "seconds": 7.891980800000056,
+      "ids": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s05",
+        "s06",
+        "s07",
+        "s08",
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s30"
+      ]
+    },
+    {
+      "story": "tower",
+      "portrait": true,
+      "stage": "base",
+      "seconds": 0.7962064000003011,
+      "ids": [
+        "s11",
+        "s12"
+      ]
+    },
+    {
+      "story": "tower",
+      "portrait": false,
+      "stage": "edit",
+      "seconds": 1.5705789000003278,
+      "ids": [
+        "s11"
+      ]
+    },
+    {
+      "story": "tower",
+      "portrait": true,
+      "stage": "portrait_reuse",
+      "seconds": 0.028637499999604188,
+      "ids": []
+    },
+    {
+      "story": "tower",
+      "portrait": false,
+      "stage": "edit",
+      "seconds": 1.4219352000000072,
+      "ids": [
+        "s12"
+      ]
+    },
+    {
+      "story": "tower",
+      "portrait": true,
+      "stage": "portrait_reuse",
+      "seconds": 0.02950440000040544,
+      "ids": []
+    },
+    {
+      "story": "tower",
+      "portrait": false,
+      "stage": "fresh",
+      "seconds": 8.248801299999286,
+      "ids": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s05",
+        "s06",
+        "s07",
+        "s08",
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s30"
+      ]
+    },
+    {
+      "story": "tower",
+      "portrait": false,
+      "stage": "locked",
+      "seconds": 0.04661099999975704,
+      "ids": []
+    },
+    {
+      "story": "lantern",
+      "portrait": false,
+      "stage": "base",
+      "seconds": 7.0556133000000045,
+      "ids": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s05",
+        "s06",
+        "s07",
+        "s08",
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s30"
+      ]
+    },
+    {
+      "story": "lantern",
+      "portrait": true,
+      "stage": "base",
+      "seconds": 0.6202645000003031,
+      "ids": [
+        "s03"
+      ]
+    },
+    {
+      "story": "lantern",
+      "portrait": false,
+      "stage": "edit",
+      "seconds": 1.4633527000005415,
+      "ids": [
+        "s03"
+      ]
+    },
+    {
+      "story": "lantern",
+      "portrait": true,
+      "stage": "portrait_reuse",
+      "seconds": 0.028533400000014808,
+      "ids": []
+    },
+    {
+      "story": "lantern",
+      "portrait": false,
+      "stage": "fresh",
+      "seconds": 6.965343199999552,
+      "ids": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s05",
+        "s06",
+        "s07",
+        "s08",
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s30"
+      ]
+    },
+    {
+      "story": "lantern",
+      "portrait": false,
+      "stage": "locked",
+      "seconds": 0.1033977999995841,
+      "ids": []
+    }
+  ],
+  "tower": {
+    "locked": true,
+    "unchanged_source": "f3927b44fba9cd694e6ade5c43fa7debfeb2131590a28fac3095d34923b0a66e",
+    "saved": true,
+    "technical": true,
+    "isolated": true
+  },
+  "lantern": {
+    "locked": true,
+    "unchanged_source": "44f7a0db889dc339b748d92b71bcca13075b941ae379784c9284adf9f44c41a2",
+    "saved": true,
+    "technical": true,
+    "isolated": true
+  }
+}

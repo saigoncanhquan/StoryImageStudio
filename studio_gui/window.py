@@ -24,6 +24,7 @@ from .dialogs import (StoryEditor, AssetBrowser, BackgroundLibraryDialog, Projec
 from .theme import stylesheet
 from .widgets import (Canvas, Inspector, header, note, row, button, combo, ACTION_UI, POSE_UI)
 from . import services
+from .render_adapter import supports_visual
 from story_engine.eventlog import log_event
 
 TECH = {"pending":"Chờ dựng","done":"Đã dựng","stale":"Ảnh cũ","failed":"Lỗi","cancelled":"Đã hủy"}
@@ -221,7 +222,9 @@ class Window(QMainWindow):
         self.title.setTextFormat(Qt.TextFormat.PlainText)
         self.title.setSizePolicy(QSizePolicy.Policy.Expanding,QSizePolicy.Policy.Preferred)
         self.compare_button=button("So sánh",self.compare,"So sánh ảnh hiện hành với ảnh trước")
-        c.addLayout(row(self.title,self.compare_button,button("−",lambda:self.canvas.zoom(.8)),
+        self.visual_button = button("Bố cục",lambda:self.safe(self.edit_visual),"Chỉnh trực tiếp · Ctrl+E")
+        self.visual_button.setShortcut("Ctrl+E")
+        c.addLayout(row(self.title,self.visual_button,self.compare_button,button("−",lambda:self.canvas.zoom(.8)),
                         button("Vừa",lambda:self.canvas.fit()),button("+",lambda:self.canvas.zoom(1.25)),
                         button("F11",self.focus,"Toàn màn hình · F11")))
         self.canvas = Canvas()
@@ -311,6 +314,8 @@ class Window(QMainWindow):
             for sid in selected_ids) if project else False
         selected_approved=selected_reviewable and all(
             services.art_status(self.state.project,self.state.side,sid)=="approved" for sid in selected_ids)
+        self.visual_button.setVisible(bool(project and supports_visual(self.state.project.data["settings"])))
+        self.visual_button.setEnabled(has_scene and idle and not locked)
         self.preview_button.setEnabled(has_scene and idle)
         self.approve_button.setEnabled(selected_reviewable and idle and not selected_approved)
         self.reject_action.setEnabled(selected_reviewable and idle)
@@ -663,6 +668,34 @@ class Window(QMainWindow):
         self.title.setToolTip(s["caption"])
         self.draw()
         self.update_controls()
+
+    def edit_visual(self):
+        from .visual_editor import VisualEditor
+        from .render_adapter import apply_draft
+        if self.jobs.busy or not self.sid or self.sid in self.state.project.data["locked"]:
+            return
+        preferred = self.inspector.person_key
+        if not supports_visual(self.state.project.data["settings"]):
+            return
+        if not self.apply():
+            return
+        side, sid = self.state.side, self.sid
+        editor = VisualEditor(self,self.jobs.worker,self.state.project.root,
+                              self.state.board,side,sid,preferred)
+        try:
+            if editor.exec() != QDialog.DialogCode.Accepted:
+                return
+            board = deepcopy(self.state.board)
+            scene = next(s for s in board["scenes"] if s["id"]==sid)
+            apply_draft(scene,side,editor.layout_data)
+            self.state.edit(board)
+            self.refresh()
+            if editor.key[0]=="actors":
+                self.inspector.person.setCurrentIndex(self.inspector.person.findData(editor.key[1]))
+            self.quick = editor.png
+            self.draw()
+        finally:
+            editor.deleteLater()
 
     def draw(self):
         if not self.sid:

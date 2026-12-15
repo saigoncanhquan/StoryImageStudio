@@ -1,3 +1,19 @@
+## 15/12/2026 · 5.1B.1
+
+Dùng visual riêng theo hướng cho pose, expression và gaze. Áp dụng lên placement sau bước continuity vì ghi expression vào state có thể đổi cảnh sau. Tôn trọng khóa trường. Gắn vật qua điểm 2D có sẵn hoặc ghim riêng trên ảnh, giữ nguyên held. Không tạo rig. Cỏ ở hide có hệ số riêng, mặc định 1. Ảnh nhập tự do chưa có bộ tư thế được xác nhận, không tự thay bằng vai khác. Chỉ cho dựng các chỉnh sửa mới trên Sprite. Thông tin kiểm kê và giới hạn ở CHARACTER_STUDIO.md.
+
+## 15/12/2026 · Hoàn thiện 5.1A
+
+Giữ một bộ ghép Sprite cho nháp và ảnh xuất. Proxy chỉ biến đổi lớp Qt sẵn có. Khi thả, ghép nháp bất đồng bộ, giữ ranh giới Áp dụng và Lưu. Đổi góc máy tác động cả hai hướng theo schema hiện hành. Không ghi camera vào visual. Không cho chỉnh qua Hybrid, Godot, Auto FAST hoặc Auto QUALITY. Auto LITE chọn Sprite. Dữ liệu thử trong bản sao riêng, không ghi lên ví dụ gốc. Camera tự do và điều khiển điểm tập trung độc lập cần bổ sung thiết kế.
+
+## 15/12/2026 · Phase 5.1A
+
+Mở nhánh codex/phase51a-visual-editor từ 7fb4cc3 trong kho RTX riêng. Phase 5.0.1 Hybrid GLB vẫn PARTIAL. Không nhập dữ liệu Dell.
+
+Giữ storyboard v1. Mở rộng tùy chọn scenes[].visual có version 1 với wide và portrait độc lập. Các bảng actors và props dùng ID gốc. dx, dy là phần dịch so với bố cục tự động tính theo chiều rộng và chiều cao khung, scale là hệ số đồng nhất. Điểm neo tỷ lệ ở chân vai hoặc tâm đạo cụ. Vai có thêm mirror và order. Không sửa thứ tự actors, hồ sơ, trạng thái cầm đồ hoặc camera để đổi lớp. Biến đổi áp dụng trong art.compose cho Sprite và Hybrid. Đạo cụ cầm tay có thể được dịch khỏi tay, cần duyệt lại.
+
+Migration khi đọc trả về bố cục trống cho cảnh cũ. Không ghi trường khi chỉ mở. Đặt lại hướng cuối cùng loại bỏ visual. Khi biên dịch chỉ đưa biến đổi của hướng hiện tại vào shot để giữ khóa nội dung của hướng còn lại. Bản ứng dụng cũ kiểm schema nghiêm ngặt sẽ không mở được storyboard đã lưu visual. Dùng Lưu thành nếu cần tiếp tục làm việc với phiên bản cũ.
+
 # Quyết định Kiến trúc & Kỹ thuật (DECISIONS.md)
 
 ## Ngày 14/12/2026 · Phase 5.0.1

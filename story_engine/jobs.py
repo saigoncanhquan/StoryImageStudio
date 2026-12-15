@@ -217,17 +217,30 @@ class RenderJob:
                 elif process_ids is not None:
                     process_ids.update(snapshot)
                 stop_worker(worker, tree)
-                deadline=time.monotonic()+5
-                while process_ids is not None and time.monotonic()<deadline and any(process_alive(pid) for pid in process_ids):
-                    time.sleep(.05)
-                alive=[process_alive(pid) for pid in process_ids] if process_ids is not None else []
-                reaped=None if process_ids is None or any(item is None for item in alive) else not any(alive)
+                reaped = wait_for_tree(process_ids)
                 log_event("engine_worker_stopped", worker_pid=worker.pid, project=directory.parent.parent,
                           process_tree=sorted(process_ids) if process_ids is not None else [], returncode=worker.returncode,
                           process_tree_reaped=reaped)
             if worker.returncode:
                 raise RenderError("worker", f"Lỗi dựng. Xem {directory/'worker.log'}",
                                   returncode=worker.returncode)
+
+
+def wait_for_tree(process_ids, timeout=12):
+    """Chờ trên worker vì Windows có thể vẫn đang thu hồi DLL và handle của tiến trình con."""
+    if process_ids is None:
+        return None
+    deadline = time.monotonic() + timeout
+    pending = set(process_ids)
+    while pending:
+        status = {pid: process_alive(pid) for pid in pending}
+        pending = {pid for pid, alive in status.items() if alive is not False}
+        if not any(status.values()):
+            return None if pending else True
+        if time.monotonic() >= deadline:
+            return False
+        time.sleep(.05)
+    return True
 
 
 def process_tree_ids(pid):

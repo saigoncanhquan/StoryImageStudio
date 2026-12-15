@@ -908,6 +908,331 @@
             "type": "string",
             "pattern": "^[a-zA-Z0-9_-]{1,64}$"
           },
+          "visual": {
+            "type": "object",
+            "properties": {
+              "version": {
+                "type": "integer",
+                "enum": [
+                  1
+                ]
+              },
+              "wide": {
+                "type": "object",
+                "properties": {
+                  "actors": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                    },
+                    "additionalProperties": {
+                      "type": "object",
+                      "properties": {
+                        "dx": {
+                          "type": "number",
+                          "minimum": -1,
+                          "maximum": 1
+                        },
+                        "dy": {
+                          "type": "number",
+                          "minimum": -1,
+                          "maximum": 1
+                        },
+                        "scale": {
+                          "type": "number",
+                          "minimum": 0.25,
+                          "maximum": 2
+                        },
+                        "pose": {
+                          "type": "string",
+                          "enum": [
+                            "look",
+                            "step",
+                            "run",
+                            "carry",
+                            "reach",
+                            "point",
+                            "hug",
+                            "sit",
+                            "hide",
+                            "cheer",
+                            "listen",
+                            "kneel",
+                            "talk",
+                            "fear",
+                            "surprise",
+                            "take"
+                          ]
+                        },
+                        "expression": {
+                          "type": "string",
+                          "enum": [
+                            "neutral",
+                            "happy",
+                            "worried",
+                            "afraid",
+                            "surprised",
+                            "sad",
+                            "determined"
+                          ]
+                        },
+                        "gaze": {
+                          "type": "string",
+                          "enum": [
+                            "left",
+                            "right",
+                            "front"
+                          ]
+                        },
+                        "mirror": {
+                          "type": "boolean"
+                        },
+                        "order": {
+                          "type": "integer",
+                          "minimum": -10,
+                          "maximum": 10
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false
+                    },
+                    "minProperties": 0
+                  },
+                  "props": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                    },
+                    "additionalProperties": {
+                      "type": "object",
+                      "properties": {
+                        "dx": {
+                          "type": "number",
+                          "minimum": -1,
+                          "maximum": 1
+                        },
+                        "dy": {
+                          "type": "number",
+                          "minimum": -1,
+                          "maximum": 1
+                        },
+                        "scale": {
+                          "type": "number",
+                          "minimum": 0.25,
+                          "maximum": 2
+                        },
+                        "slot": {
+                          "type": "string",
+                          "enum": [
+                            "hand",
+                            "head",
+                            "belt"
+                          ]
+                        },
+                        "pin": {
+                          "type": "object",
+                          "properties": {
+                            "x": {
+                              "type": "number",
+                              "minimum": -2,
+                              "maximum": 3
+                            },
+                            "y": {
+                              "type": "number",
+                              "minimum": -2,
+                              "maximum": 3
+                            },
+                            "size": {
+                              "type": "number",
+                              "minimum": 0.001,
+                              "maximum": 2
+                            }
+                          },
+                          "required": [
+                            "x",
+                            "y",
+                            "size"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false
+                    },
+                    "minProperties": 0
+                  },
+                  "grass": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              },
+              "portrait": {
+                "type": "object",
+                "properties": {
+                  "actors": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                    },
+                    "additionalProperties": {
+                      "type": "object",
+                      "properties": {
+                        "dx": {
+                          "type": "number",
+                          "minimum": -1,
+                          "maximum": 1
+                        },
+                        "dy": {
+                          "type": "number",
+                          "minimum": -1,
+                          "maximum": 1
+                        },
+                        "scale": {
+                          "type": "number",
+                          "minimum": 0.25,
+                          "maximum": 2
+                        },
+                        "pose": {
+                          "type": "string",
+                          "enum": [
+                            "look",
+                            "step",
+                            "run",
+                            "carry",
+                            "reach",
+                            "point",
+                            "hug",
+                            "sit",
+                            "hide",
+                            "cheer",
+                            "listen",
+                            "kneel",
+                            "talk",
+                            "fear",
+                            "surprise",
+                            "take"
+                          ]
+                        },
+                        "expression": {
+                          "type": "string",
+                          "enum": [
+                            "neutral",
+                            "happy",
+                            "worried",
+                            "afraid",
+                            "surprised",
+                            "sad",
+                            "determined"
+                          ]
+                        },
+                        "gaze": {
+                          "type": "string",
+                          "enum": [
+                            "left",
+                            "right",
+                            "front"
+                          ]
+                        },
+                        "mirror": {
+                          "type": "boolean"
+                        },
+                        "order": {
+                          "type": "integer",
+                          "minimum": -10,
+                          "maximum": 10
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false
+                    },
+                    "minProperties": 0
+                  },
+                  "props": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                    },
+                    "additionalProperties": {
+                      "type": "object",
+                      "properties": {
+                        "dx": {
+                          "type": "number",
+                          "minimum": -1,
+                          "maximum": 1
+                        },
+                        "dy": {
+                          "type": "number",
+                          "minimum": -1,
+                          "maximum": 1
+                        },
+                        "scale": {
+                          "type": "number",
+                          "minimum": 0.25,
+                          "maximum": 2
+                        },
+                        "slot": {
+                          "type": "string",
+                          "enum": [
+                            "hand",
+                            "head",
+                            "belt"
+                          ]
+                        },
+                        "pin": {
+                          "type": "object",
+                          "properties": {
+                            "x": {
+                              "type": "number",
+                              "minimum": -2,
+                              "maximum": 3
+                            },
+                            "y": {
+                              "type": "number",
+                              "minimum": -2,
+                              "maximum": 3
+                            },
+                            "size": {
+                              "type": "number",
+                              "minimum": 0.001,
+                              "maximum": 2
+                            }
+                          },
+                          "required": [
+                            "x",
+                            "y",
+                            "size"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false
+                    },
+                    "minProperties": 0
+                  },
+                  "grass": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "version"
+            ],
+            "additionalProperties": false
+          },
           "transition": {
             "type": "boolean"
           }

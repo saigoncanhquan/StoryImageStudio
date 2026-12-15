@@ -10,7 +10,7 @@ Background Library chỉ đọc thumbnail/reference/variant đang có, không si
 
 JSON `shots` cũ được chuyển qua `adapt_legacy_shots`: văn bản nguồn được giữ nguyên trong `storyboard.source`, trường/action không chuyển được xuất cảnh báo. Adapter không suy đoán thao tác `carry` từ pose; thời gian lùi hoặc cùng đạo cụ xuất hiện ở địa điểm khác được đánh dấu `transition`/tham chiếu riêng và cảnh báo để người biên tập soát lại.
 
-Nhật ký UTF-8 JSONL do `story_engine.eventlog` ghi ở `<runtime>/logs/gui-events.jsonl`; chỉ lưu ID tác vụ, trạng thái, mã lỗi và đường dẫn, không lưu prompt/model content. Khi dừng Godot, event lưu PID/tree, mã thoát và trạng thái thu hồi; Windows chờ tối đa 5 giây để xác nhận worker và con đã thoát.
+Nhật ký UTF-8 JSONL do `story_engine.eventlog` ghi ở `<runtime>/logs/gui-events.jsonl`; chỉ lưu ID tác vụ, trạng thái, mã lỗi và đường dẫn, không lưu prompt/model content. Khi dừng Godot, event lưu PID/tree, mã thoát và trạng thái thu hồi. Sau lệnh dừng, worker kiểm tra các PID đã ghi nhận trong tối đa 12 giây. Nếu thiếu psutil thì trạng thái thu hồi là null.
 
 ## Phase 5.0 · Ứng dụng desktop
 
