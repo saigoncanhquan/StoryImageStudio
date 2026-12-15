@@ -284,11 +284,19 @@ class GuiTest(unittest.TestCase):
         self.assertEqual({row["status"] for row in Project.load(old.root).data["outputs"]["wide"].values()},
                          {"done"})
 
+    def assert_godot_exit(self, record):
+        import psutil
+        audit = record["shutdown"]
+        self.assertTrue(any(name.lower().startswith("godot") for name in audit["names"].values()),audit)
+        self.assertEqual(audit["remaining"], [])
+        self.assertFalse([pid for pid in record["process_tree"] if psutil.pid_exists(pid)])
+
     @unittest.skipUnless(os.name=="nt","Real Godot process tree requires Windows")
     def test_real_godot_render_cancellation_reaps_process_tree(self):
         import json
         from paths import PathManager
         self.use_godot_runtime(self.base/"runtime")
+        self.board["scenes"]=[dict(self.board["scenes"][0],id=f"s{i:03}") for i in range(1,25)]
         project=Project.create(self.base/"hybrid",self.board,engine="hybrid",ai="offline",
                                profile="LITE",renderer="gl_compatibility")
         cancel=Event()
@@ -296,9 +304,13 @@ class GuiTest(unittest.TestCase):
         def progress(event):
             events.append(event)
             if event["stage"]=="rendering_character":
+                deadline=time.monotonic()+30
+                while not any(project.root.glob("outputs/*/*/layers/*/001.png")):
+                    self.assertLess(time.monotonic(),deadline)
+                    time.sleep(.02)
                 cancel.set()
         with self.assertRaises(RenderError) as raised:
-            project.render(selected=["s001"],progress=progress,cancel=cancel,timeout=90)
+            project.render(progress=progress,cancel=cancel,timeout=90)
         self.assertEqual(raised.exception.details["code"],"cancelled")
         path=PathManager().runtime_path("logs")/"gui-events.jsonl"
         records=[json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
@@ -307,8 +319,12 @@ class GuiTest(unittest.TestCase):
         self.assertTrue(workers)
         self.assertTrue(workers[-1]["process_tree_reaped"],workers[-1])
         self.assertGreater(workers[-1]["worker_pid"],0)
+        self.assert_godot_exit(workers[-1])
         self.save_event_evidence(records,"p0-godot-cancel.jsonl",
                                  ("engine_worker_started","engine_worker_stopped"),project.root)
+        reopened=Project.load(project.root)
+        self.assertEqual(reopened.data["outputs"]["wide"]["s001"]["status"],"cancelled")
+        self.assertEqual(reopened.render(selected=["s001"],timeout=90)["rendered"],["s001"])
 
     @unittest.skipUnless(os.name=="nt","Real Godot close lifecycle requires Windows")
     def test_close_window_during_real_godot_render_reaps_process_tree(self):
@@ -334,8 +350,9 @@ class GuiTest(unittest.TestCase):
                     started=[row for row in records if row.get("event")=="engine_worker_started"]
                 except (OSError,ValueError):
                     pass
-            if started:
+            if started and any(project.root.glob("outputs/*/*/layers/*/001.png")):
                 break
+        self.assertTrue(any(project.root.glob("outputs/*/*/layers/*/001.png")))
         self.assertTrue(started,"Godot worker chưa khởi động trong thời hạn.")
         with patch.object(QMessageBox,"question",return_value=QMessageBox.StandardButton.Yes):
             self.assertFalse(self.w.close())
@@ -347,6 +364,7 @@ class GuiTest(unittest.TestCase):
                  and row.get("project")==str(project.root)]
         self.assertTrue(stopped)
         self.assertTrue(stopped[-1]["process_tree_reaped"],stopped[-1])
+        self.assert_godot_exit(stopped[-1])
         self.save_event_evidence(records,"p0-godot-window-close.jsonl",
             ("gui_shutdown_wait","job_cancel_requested","engine_worker_started","engine_worker_stopped",
              "job_failed","gui_shutdown_complete"),project.root)

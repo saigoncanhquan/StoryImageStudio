@@ -1,3 +1,33 @@
+## Chốt Dell 5.1B.1 · 15/12/2026
+
+P0 đạt. Suite 91/91 trong 118,171 giây, compileall đạt. Godot chạy sau khi đã gắn job, 5 lượt hủy và tiếp tục cùng 5 lượt đóng đạt. Character Studio đạt 20 lượt. Đã sửa mapping Deer. CPU AI còn PARTIAL. Xem DELL_ACCEPTANCE_51B1.md và benchmarks/phase51b1-dell.json.
+
+### Phạm vi và bằng chứng
+
+Dell OptiPlex 7450 AIO, i5-7500T, Intel HD 630, Windows 10, RAM 32 GB. Từ d455465 trên codex/dell51b1-acceptance. Hồ sơ gốc 240/240 Full HD và hồi quy Sprite 120/120, Hybrid 120/120 được giữ nguyên. Không đổi renderer. Các số đo mới ở runtime-data/final511.
+
+### Dừng worker Windows
+
+Log gốc không lưu PID tồn tại sau 12 giây. Không thể quy lỗi cũ cho PID cụ thể. Khi tái hiện, worker 3596 là thành viên duy nhất của job trong khi Godot 10080 và console 9764 vẫn chạy. Lần đóng khác báo WinError 32 ở gl_compatibility.log. Launcher venv có thể sinh Python con trước khi gắn job. Kiểm tra PID đơn thuần cũng có thể gặp PID được tái sử dụng, chưa có bằng chứng điều này xảy ra.
+
+Worker Windows được tạo tạm dừng, gắn vào job riêng rồi tiếp tục qua NtResumeProcess. Nếu không gắn được thì dừng worker vừa tạo. Tác vụ nền đợi worker, handle thành viên và danh sách job rỗng, kể cả con xuất hiện sau snapshot. Qt vẫn xử lý sự kiện và giữ cửa sổ mở nếu quá 15 giây. Không đặt giới hạn cưỡng bức cho việc chờ handle thoát, nên driver treo có thể giữ tác vụ ở trạng thái chờ. Thời gian từng bước tính từ lúc bắt đầu dừng, không cộng dồn các mốc.
+
+Đợt trung gian còn thấy PID 1588 sau khi job rỗng. Sau bổ sung chờ handle, 5/5 hủy rồi mở lại và dựng s001, 5/5 đóng sau khi có lớp PNG thật, 124–374 ms để dừng. Hai cặp cuối chạy cùng một tiến trình tải CPU tối đa 60 giây mỗi cặp. Kiểm tra PID độc lập sau dừng đạt. Xem final0–final4 và shutdown.json. Bài kiểm tra dùng Godot Compatibility thật, tự động trả lời hộp thoại xác nhận.
+
+### Character Studio
+
+Giữ nguyên Slot. Tower s11 ngang Sprite, 20 lần mở và đổi vai nhanh, 10 lần đóng khi Future đang chạy. Không callback muộn, không sập. RSS sau dọn từ 73,0 lên 75,6 MiB, đỉnh lấy mẫu 75,8 MiB. Lượt thử đầu hết hạn trong QTest.qWait, đo lại bằng processEvents và nhường CPU cho worker. Xem acting.json.
+
+### Deer và RTX
+
+Đã sao lưu manifest.before.json. Áp dụng patch.json theo RFC 6902 trên bản sao manifest v1 có deer ở vị trí 4, kiểm tra SHA của Deer.glb theo inventory.json trước khi thay manifest rồi nạp lại registry. Giữ khóa cũ cho storyboard, sửa giá trị clip của hide và alias sang AnimalArmature|Idle_Headlow. Fingerprint registry Deer mới 57e1cd54a6f4228783fe270cb82626f79b1f79cffed530d0f59844cee268e95d. Project đã nhập giữ snapshot riêng. Đối chiếu toàn bộ khai báo với GLB và Godot 4.8 đạt cho 6 vai. Probe ban đầu lỗi khi khởi tạo, probe trì hoãn đến khi SceneTree sẵn sàng đạt. Không có lượt dùng clip này trong Tower/Lantern hai hướng, nên không có ảnh trước/sau cần dựng.
+
+### CPU AI · PARTIAL
+
+PYTHONPATH ưu tiên soxr_ext cp310 trong D:/pip_packages. Trace cũ đi từ optimum.intel qua Transformers AutoProcessor, processing_utils, audio_utils đến soxr. Python 3.13.6 với -I nạp đúng soxr 1.1.0 và OVStableDiffusionPipeline. Audio không phải đầu vào của pipeline ảnh. CLI LCM vẫn bị pip check chặn do audioread 3.1.0 thiếu standard-aifc và standard-sunau. Metadata PyPI cho wheel 3.13.0 lần lượt 10.492 và 7.364 byte, standard-chunk 4.944 byte. Không tải wheel. Duyệt tự động từ chối sao chép hàng loạt package sang venv riêng và thử bốn lượt AI. Chưa đo inference SDXS, cache miss/hit hoặc ảnh sau chỉnh qua CLI trong lần chốt này. Số liệu LCM trực tiếp trong benchmark thuộc lần trước.
+
+## Lịch sử trước khi chốt Dell
+
 ## Dell 5.1B.1 · 15/12/2026 · PARTIAL
 
 Nhánh codex/dell51b1-acceptance từ 2cf3194. Đã khai báo slot Qt cho Character Studio để xử lý lỗi sập khi mở lại. Sprite và Hybrid đạt 240/240 ảnh kỹ thuật. Suite 90/91, đóng khi chạy Godot đạt khi thử riêng. Cần kiểm tra lại shutdown dưới tải, SDXS và mapping Deer. Xem [nghiệm thu Dell](DELL_ACCEPTANCE_51B1.md). Giữ phạm vi 5.1B.1.

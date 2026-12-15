@@ -329,9 +329,9 @@
     }
   ],
   "tests": {
-    "passed": 90,
     "total": 91,
-    "shutdown_retry": "PASS"
+    "passed": 91,
+    "seconds": 118.171
   },
   "post_fix_sprite_rgb": 120,
   "edits": [
@@ -409,5 +409,273 @@
     "total": 111.48044020000088,
     "peak": 7736627200
   },
-  "sdxs": "FAIL"
+  "sdxs": "FAIL",
+  "baseline_tests": {
+    "passed": 90,
+    "total": 91,
+    "shutdown_retry": "PASS"
+  },
+  "closure": {
+    "status": "PARTIAL",
+    "baseline": "d4554652b556bb804ec9c6e0c1a77ff0527f0587",
+    "tests": {
+      "total": 91,
+      "passed": 91,
+      "seconds": 118.171
+    },
+    "p0": "PASS",
+    "shutdown": [
+      {
+        "run": 0,
+        "extra_cpu": false,
+        "case": "p0-godot-cancel",
+        "seconds": 0.13090830000146525,
+        "members": {
+          "15436": "python.exe",
+          "6756": "Godot_v4.8-stable_win64_console.exe",
+          "16516": "python.exe",
+          "2424": "Godot_v4.8-stable_win64.exe"
+        }
+      },
+      {
+        "run": 0,
+        "extra_cpu": false,
+        "case": "p0-godot-window-close",
+        "seconds": 0.305792900002416,
+        "members": {
+          "16860": "python.exe",
+          "26364": "Godot_v4.8-stable_win64_console.exe",
+          "23000": "python.exe",
+          "9300": "Godot_v4.8-stable_win64.exe"
+        }
+      },
+      {
+        "run": 1,
+        "extra_cpu": false,
+        "case": "p0-godot-cancel",
+        "seconds": 0.12370430000009947,
+        "members": {
+          "15032": "python.exe",
+          "1336": "Godot_v4.8-stable_win64_console.exe",
+          "18164": "python.exe",
+          "16272": "Godot_v4.8-stable_win64.exe"
+        }
+      },
+      {
+        "run": 1,
+        "extra_cpu": false,
+        "case": "p0-godot-window-close",
+        "seconds": 0.22293290000015986,
+        "members": {
+          "8140": "python.exe",
+          "12844": "Godot_v4.8-stable_win64_console.exe",
+          "22472": "python.exe",
+          "25928": "Godot_v4.8-stable_win64.exe"
+        }
+      },
+      {
+        "run": 2,
+        "extra_cpu": false,
+        "case": "p0-godot-cancel",
+        "seconds": 0.13534079999953974,
+        "members": {
+          "23408": "python.exe",
+          "14744": "Godot_v4.8-stable_win64_console.exe",
+          "1384": "python.exe",
+          "13404": "Godot_v4.8-stable_win64.exe"
+        }
+      },
+      {
+        "run": 2,
+        "extra_cpu": false,
+        "case": "p0-godot-window-close",
+        "seconds": 0.373527899999317,
+        "members": {
+          "7544": "python.exe",
+          "25764": "Godot_v4.8-stable_win64_console.exe",
+          "20892": "python.exe",
+          "8036": "Godot_v4.8-stable_win64.exe"
+        }
+      },
+      {
+        "run": 3,
+        "extra_cpu": true,
+        "case": "p0-godot-cancel",
+        "seconds": 0.18844320000061998,
+        "members": {
+          "23508": "python.exe",
+          "22676": "Godot_v4.8-stable_win64_console.exe",
+          "13192": "python.exe",
+          "8416": "Godot_v4.8-stable_win64.exe"
+        }
+      },
+      {
+        "run": 3,
+        "extra_cpu": true,
+        "case": "p0-godot-window-close",
+        "seconds": 0.2120463999999629,
+        "members": {
+          "2388": "python.exe",
+          "12088": "Godot_v4.8-stable_win64_console.exe",
+          "17468": "python.exe",
+          "17060": "Godot_v4.8-stable_win64.exe"
+        }
+      },
+      {
+        "run": 4,
+        "extra_cpu": true,
+        "case": "p0-godot-cancel",
+        "seconds": 0.1514908999997715,
+        "members": {
+          "14704": "python.exe",
+          "7832": "Godot_v4.8-stable_win64_console.exe",
+          "14724": "python.exe",
+          "1040": "Godot_v4.8-stable_win64.exe"
+        }
+      },
+      {
+        "run": 4,
+        "extra_cpu": true,
+        "case": "p0-godot-window-close",
+        "seconds": 0.20633079999970505,
+        "members": {
+          "10964": "python.exe",
+          "7636": "Godot_v4.8-stable_win64_console.exe",
+          "13020": "python.exe",
+          "22128": "Godot_v4.8-stable_win64.exe"
+        }
+      }
+    ],
+    "character": [
+      {
+        "round": 1,
+        "early": true,
+        "late": 0,
+        "rss": 76595200
+      },
+      {
+        "round": 2,
+        "early": false,
+        "late": 0,
+        "rss": 79093760
+      },
+      {
+        "round": 3,
+        "early": true,
+        "late": 0,
+        "rss": 78299136
+      },
+      {
+        "round": 4,
+        "early": false,
+        "late": 0,
+        "rss": 79110144
+      },
+      {
+        "round": 5,
+        "early": true,
+        "late": 0,
+        "rss": 78925824
+      },
+      {
+        "round": 6,
+        "early": false,
+        "late": 0,
+        "rss": 79032320
+      },
+      {
+        "round": 7,
+        "early": true,
+        "late": 0,
+        "rss": 78405632
+      },
+      {
+        "round": 8,
+        "early": false,
+        "late": 0,
+        "rss": 79396864
+      },
+      {
+        "round": 9,
+        "early": true,
+        "late": 0,
+        "rss": 78880768
+      },
+      {
+        "round": 10,
+        "early": false,
+        "late": 0,
+        "rss": 79130624
+      },
+      {
+        "round": 11,
+        "early": true,
+        "late": 0,
+        "rss": 78426112
+      },
+      {
+        "round": 12,
+        "early": false,
+        "late": 0,
+        "rss": 79454208
+      },
+      {
+        "round": 13,
+        "early": true,
+        "late": 0,
+        "rss": 78483456
+      },
+      {
+        "round": 14,
+        "early": false,
+        "late": 0,
+        "rss": 79003648
+      },
+      {
+        "round": 15,
+        "early": true,
+        "late": 0,
+        "rss": 78888960
+      },
+      {
+        "round": 16,
+        "early": false,
+        "late": 0,
+        "rss": 78602240
+      },
+      {
+        "round": 17,
+        "early": true,
+        "late": 0,
+        "rss": 78667776
+      },
+      {
+        "round": 18,
+        "early": false,
+        "late": 0,
+        "rss": 79355904
+      },
+      {
+        "round": 19,
+        "early": true,
+        "late": 0,
+        "rss": 78651392
+      },
+      {
+        "round": 20,
+        "early": false,
+        "late": 0,
+        "rss": 79306752
+      }
+    ],
+    "deer": {
+      "verified": true,
+      "affected": []
+    },
+    "cpu_ai": {
+      "status": "PARTIAL",
+      "sdxs_import_isolated": true,
+      "lcm_cli": "FAIL pip check"
+    }
+  }
 }

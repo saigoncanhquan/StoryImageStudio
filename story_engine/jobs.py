@@ -110,6 +110,8 @@ def attach_tree(process):
     kernel.CreateJobObjectW.restype = wintypes.HANDLE
     kernel.AssignProcessToJobObject.argtypes = [wintypes.HANDLE, wintypes.HANDLE]
     kernel.TerminateJobObject.argtypes = [wintypes.HANDLE, wintypes.UINT]
+    kernel.QueryInformationJobObject.argtypes = [wintypes.HANDLE, ctypes.c_int,
+        ctypes.c_void_p, wintypes.DWORD, ctypes.c_void_p]
     kernel.CloseHandle.argtypes = [wintypes.HANDLE]
     handle = kernel.CreateJobObjectW(None, None)
     if handle:
@@ -119,14 +121,107 @@ def attach_tree(process):
     return None
 
 
-def stop_worker(process, tree=None):
+def start_tree(worker):
+    if os.name != "nt":
+        return None
+    import ctypes
+    from ctypes import wintypes
+    tree = None
+    try:
+        tree = attach_tree(worker)
+        if not tree:
+            raise RenderError("job_object", "Không thể cô lập worker trong Windows Job Object.")
+        # Popen đóng handle luồng chính. Tiếp tục bằng handle tiến trình
+        # sau khi launcher venv đã thuộc job, trước khi nó sinh python con.
+        resume = ctypes.WinDLL("ntdll").NtResumeProcess
+        resume.argtypes = [wintypes.HANDLE]
+        resume.restype = wintypes.LONG
+        if resume(int(worker._handle)) != 0:
+            raise RenderError("worker_start", "Không thể khởi động worker đã cô lập.")
+        return tree
+    except BaseException:
+        worker.kill()
+        worker.wait()
+        if tree:
+            tree[0].CloseHandle(tree[1])
+        raise
+
+
+def job_members(tree):
+    """Đọc JobObjectBasicProcessIdList, kể cả con ra đời sau snapshot psutil."""
+    import ctypes
+    kernel, handle = tree
+    capacity = 32
+    while True:
+        class Members(ctypes.Structure):
+            _fields_ = [("assigned", ctypes.c_uint32), ("listed", ctypes.c_uint32),
+                        ("ids", ctypes.c_size_t * capacity)]
+        data = Members()
+        if kernel.QueryInformationJobObject(handle, 3, ctypes.byref(data), ctypes.sizeof(data), None):
+            return list(data.ids[:data.listed])
+        error = ctypes.get_last_error()
+        if error != 234:  # ERROR_MORE_DATA
+            raise ctypes.WinError(error)
+        capacity *= 2
+
+
+def stop_worker(process, tree=None, audit=None):
+    if audit is None:
+        audit = {}
     if tree:
         kernel, handle = tree
+        import ctypes
+        from ctypes import wintypes
+        kernel.OpenProcess.restype = wintypes.HANDLE
+        kernel.WaitForSingleObject.argtypes = [wintypes.HANDLE, wintypes.DWORD]
+        handles = {}
         try:
-            if kernel.TerminateJobObject(handle, 1):
-                process.wait(timeout=10)
-                return
+            start = time.monotonic()
+            try:
+                members = job_members(tree)
+            except OSError:
+                members = [process.pid]
+            audit["members"] = members
+            audit["names"] = {}
+            for pid in members:
+                ref = kernel.OpenProcess(0x100000, False, pid)  # SYNCHRONIZE
+                if ref:
+                    handles[pid] = ref
+                try:
+                    import psutil
+                    audit["names"][str(pid)] = psutil.Process(pid).name()
+                except (ImportError, OSError, RuntimeError):
+                    pass
+                except psutil.Error:
+                    pass
+            if not members or kernel.TerminateJobObject(handle, 1):
+                audit["terminate_s"] = time.monotonic()-start
+                process.wait()
+                audit["worker_exit_s"] = time.monotonic()-start
+                audit["exit_s"] = {}
+                for pid, ref in handles.items():
+                    while kernel.WaitForSingleObject(ref, 1000) == 258:
+                        log_event("process_exit_pending", worker_pid=process.pid, pending_pid=pid,
+                                  seconds=time.monotonic()-start)
+                    audit["exit_s"][str(pid)] = time.monotonic()-start
+                next_log = 2
+                while True:
+                    try:
+                        pending = job_members(tree)
+                    except OSError as exc:
+                        audit["query_error"] = str(exc)
+                        return
+                    elapsed = time.monotonic()-start
+                    if not pending:
+                        audit.update(job_empty_s=elapsed, remaining=[])
+                        return True
+                    if elapsed >= next_log:
+                        log_event("job_exit_pending", worker_pid=process.pid, remaining=pending, seconds=elapsed)
+                        next_log += 5
+                    time.sleep(.025)
         finally:
+            for ref in handles.values():
+                kernel.CloseHandle(ref)
             kernel.CloseHandle(handle)
     if process.poll() is not None:
         return
@@ -189,9 +284,10 @@ class RenderJob:
         with (directory/"worker.log").open("wb") as log:
             worker = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT,
                 start_new_session=os.name != "nt",
-                creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if os.name == "nt" else 0,
+                # CREATE_SUSPENDED ngăn launcher chạy trước AssignProcessToJobObject.
+                creationflags=(subprocess.CREATE_NEW_PROCESS_GROUP | 0x4) if os.name == "nt" else 0,
                 env=dict(os.environ, STORYIMAGESTUDIO_PROGRESS=str(events), PYTHONIOENCODING="utf-8", PYTHONDONTWRITEBYTECODE="1"))
-            tree = attach_tree(worker)
+            tree = start_tree(worker)
             process_ids = {worker.pid}
             log_event("engine_worker_started", worker_pid=worker.pid, project=directory.parent.parent,
                       output=directory)
@@ -216,11 +312,15 @@ class RenderJob:
                     process_ids = None
                 elif process_ids is not None:
                     process_ids.update(snapshot)
-                stop_worker(worker, tree)
-                reaped = wait_for_tree(process_ids)
+                audit = {}
+                reaped = stop_worker(worker, tree, audit)
+                if reaped is None:
+                    reaped = wait_for_tree(process_ids)
+                elif process_ids is not None:
+                    process_ids.update(audit["members"])
                 log_event("engine_worker_stopped", worker_pid=worker.pid, project=directory.parent.parent,
                           process_tree=sorted(process_ids) if process_ids is not None else [], returncode=worker.returncode,
-                          process_tree_reaped=reaped)
+                          process_tree_reaped=reaped, shutdown=audit, elapsed_s=time.monotonic()-self.started)
             if worker.returncode:
                 raise RenderError("worker", f"Lỗi dựng. Xem {directory/'worker.log'}",
                                   returncode=worker.returncode)
