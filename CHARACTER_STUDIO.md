@@ -1,3 +1,9 @@
+# Cập nhật 5.1B.2 · Dell · 15/12/2026
+
+Với Hybrid, chọn vai trong Visual Editor rồi mở GLB · Diễn xuất và camera. Chọn clip thật, thả thanh thời gian và dùng trong bố cục. Giới hạn Sprite bên dưới thuộc phiên bản trước. Xem [hướng dẫn Hybrid](HYBRID_STUDIO.md).
+
+---
+
 # Nhân vật và diễn xuất · 5.1B.1
 
 ## Dùng trên dự án Sprite

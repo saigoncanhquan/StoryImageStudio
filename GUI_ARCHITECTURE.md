@@ -1,3 +1,9 @@
+# Cập nhật 5.1B.2 · Dell · 15/12/2026
+
+VisualEditor sở hữu HybridSession. PreviewController gửi việc nền qua render_adapter. Godot nhận job qua file, dừng theo Windows Job Object khi đóng. Ctrl+E chỉnh cảnh, Ctrl+Shift+E xuất. Xem [hướng dẫn Hybrid](HYBRID_STUDIO.md).
+
+---
+
 # Phase 5.1B.1 · CharacterStudio
 
 VisualEditor mở CharacterStudio với bản nháp hiện tại. Lịch sử QUndoStack dùng LayoutCommand và transformed. Kết quả được gửi về bằng một lệnh, sau đó cửa sổ chính gọi ProjectState.edit. Chỉnh diễn xuất không thay scene.action. Các khóa thuộc visual nằm riêng theo hướng và tham gia scene_key. Không đưa biến đổi diễn xuất vào dấu vân tay nền AI.

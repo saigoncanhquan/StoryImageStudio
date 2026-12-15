@@ -1,3 +1,9 @@
+# Cập nhật 5.1B.2 · Dell · 15/12/2026
+
+Hybrid GLB đã có chỉnh clip, góc và neo. Chưa mở 5.2. Đưa hành động cần nhân vật động vật nhân hóa vào backlog 5.2. Xem [hướng dẫn Hybrid](HYBRID_STUDIO.md).
+
+---
+
 ## Chốt Dell 5.1B.1 · 15/12/2026
 
 P0 đạt. Suite 91/91 trong 118,171 giây, compileall đạt. Godot chạy sau khi đã gắn job, 5 lượt hủy và tiếp tục cùng 5 lượt đóng đạt. Character Studio đạt 20 lượt. Đã sửa mapping Deer. CPU AI còn PARTIAL. Xem DELL_ACCEPTANCE_51B1.md và benchmarks/phase51b1-dell.json.

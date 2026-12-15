@@ -1,3 +1,9 @@
+# Cập nhật 5.1B.2 · Dell · 15/12/2026
+
+Ctrl+E mở cả cảnh Hybrid có đủ GLB và chưa khóa. Góc máy chung tác động cả hai hướng. Orbit trong GLB · Diễn xuất và camera chỉ áp dụng hướng hiện tại. Xem [hướng dẫn Hybrid](HYBRID_STUDIO.md).
+
+---
+
 # Chỉnh bố cục trực quan · Phase 5.1A
 
 Mở bản sao dự án bằng `python -B -X utf8 studio.py gui`. Chọn Sprite, chọn hướng và cảnh chưa khóa, nhấn **Ctrl+E**. Nếu Inspector có chỉnh sửa hợp lệ đang chờ, cửa sổ chính áp dụng chúng vào bản làm việc trước khi mở. **Hủy** chỉ bỏ thao tác trong hộp thoại.
