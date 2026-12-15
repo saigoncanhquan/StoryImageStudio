@@ -260,3 +260,162 @@ class CharacterStudio(QDialog):
         elif slot!="auto":
             change["slot"] = slot
         self.commit(transformed(self.data,key,change))
+
+class HybridStudio(QDialog):
+    """Chỉnh lớp GLB của một vai và góc chiếu của cảnh trong cùng phiên."""
+    def __init__(self,parent,worker,root,board,side,sid,role,layout):
+        super().__init__(parent)
+        from .render_adapter import render_draft
+        from PySide6.QtWidgets import QFormLayout, QSlider
+        self.setWindowTitle("Diễn xuất GLB · "+sid+" · "+side)
+        self.session = parent.session
+        self.thumb_times = []
+        self.role = role
+        self.data = layout
+        self.stack = QUndoStack(self)
+        self.info = self.session.inventory[role]
+        self.clips = self.info["clips"]
+        asset = board["characters"][role]
+        main = QVBoxLayout(self)
+        main.addWidget(header(asset["name"]+"  /  "+asset["model"].split("/")[-1]+"  ·  "+asset.get("rig","GLB")))
+        self.solo,self.scene = QLabel(),QLabel()
+        for label,width in [(self.solo,230),(self.scene,480)]:
+            label.setFixedSize(width,270)
+            label.setAlignment(Qt.AlignCenter)
+            label.setStyleSheet("background:#243043")
+        main.addLayout(row(self.solo,self.scene))
+        form = QFormLayout()
+        main.addLayout(form)
+        self.clip = combo(sorted(self.clips),optional=True)
+        self.clip.setMinimumContentsLength(32)
+        self.timeline = QSlider(Qt.Horizontal)
+        self.timeline.setTracking(False)
+        self.clock = QLabel()
+        form.addRow("Clip thật",self.clip)
+        form.addRow("Thời điểm",row(self.timeline,self.clock))
+        self.fields = {}
+        for field,title,low,high in [
+                ("turn","Hướng vai (°)",-180,180),("distance","Độ sâu bố cục",-0.4,.7),
+                ("scale","Tỷ lệ vai",.25,2),("yaw","Orbit (°)",-180,180),
+                ("pitch","Góc cao (°)",-65,65),("rotation","Xoay vật 2D (°)",-180,180)]:
+            spin = QDoubleSpinBox()
+            spin.setToolTip(title)
+            spin.setRange(low,high)
+            spin.setKeyboardTracking(False)
+            spin.setSingleStep(.05 if high<=2 else 5)
+            spin.valueChanged.connect(partial(self.change,field))
+            self.fields[field] = spin
+        form.addRow("Vai",row(*[x for k,t in [('turn','Xoay °'),('distance','Sâu'),('scale','Cỡ')]
+                                 for x in (QLabel(t),self.fields[k])]))
+        form.addRow("Camera · riêng hướng",row(QLabel("Orbit °"),self.fields["yaw"],QLabel("Cao °"),
+                    self.fields["pitch"],button("Theo góc máy",self.reset_camera)))
+        self.bone = combo({k:v for k,v in asset.get("adapter",{}).get("bones",{}).items()
+                           if k in ("hand","left","head") and v in self.info["bones"]},optional=True)
+        self.bone.setMinimumContentsLength(15)
+        self.item = QLabel()
+        form.addRow("Vật đang cầm",row(self.item,self.bone,QLabel("Xoay °"),self.fields["rotation"]))
+        self.held = ""
+        self.bone.setEnabled(False)
+        self.fields["rotation"].setEnabled(False)
+        self.timeline.setEnabled(False)
+        self.status = QLabel()
+        self.status.setWordWrap(True)
+        self.status.setTextFormat(Qt.PlainText)
+        main.addWidget(self.status)
+        self.save = button("Dùng trong bố cục",self.accept,primary=True)
+        main.addLayout(row(button("Hoàn tác",self.stack.undo),button("Làm lại",self.stack.redo),
+                           None,button("Hủy",self.reject),self.save))
+        self.clip.activated.connect(self.pick)
+        for key,fn in [("Ctrl+Z",self.stack.undo),("Ctrl+Y",self.stack.redo)]:
+            QShortcut(QKeySequence(key),self,activated=fn)
+        self.timeline.valueChanged.connect(self.seek)
+        self.bone.activated.connect(self.attach)
+        self.preview = PreviewController(self,worker,partial(render_draft,root,board,side,sid,
+                                            live=True,inspect_actor=True,session=self.session))
+        self.preview.ready.connect(self.loaded)
+        self.preview.failed.connect(self.status.setText)
+        self.finished.connect(self.preview.stop)
+        self.request(layout,None)
+
+    def commit(self,data):
+        if data!=self.data:
+            self.stack.push(LayoutCommand(self.request,self.data,data,("actors",self.role)))
+
+    def request(self,data,key):
+        self.data = data
+        self.save.setEnabled(False)
+        self.status.setText("Đang cập nhật…")
+        self.preview.request(data)
+
+    @Slot(object)
+    def loaded(self,result):
+        data,objects,warnings,layers,cast,shot,audit = result
+        display(self.scene,data)
+        actor = shot["placement"][self.role]
+        self.held = actor["held"]
+        self.item.setText(self.held or "Không có")
+        self.bone.setEnabled(bool(self.held))
+        self.fields["rotation"].setEnabled(bool(self.held))
+        binding = self.data.get("props",{}).get(self.held,{})
+        self.bone.setCurrentIndex(max(0,self.bone.findData(binding.get("bone"))))
+        change = self.data.get("actors",{}).get(self.role,{})
+        self.clip.setCurrentIndex(max(0,self.clip.findData(change.get("clip"))))
+        duration = self.clips.get(change.get("clip"),0)
+        with QSignalBlocker(self.timeline):
+            self.timeline.setEnabled(duration>0)
+            self.timeline.setRange(0,int(duration*1000))
+            self.timeline.setValue(round(change.get("seconds",0)*1000))
+        self.clock.setText(f"{self.timeline.value()/1000:.3f} / {duration:.3f} s")
+        values = dict(turn=actor["yaw"],distance=actor["depth"],scale=change.get("scale",1),
+                      rotation=binding.get("rotation",0),yaw=0,pitch=7)
+        values.update(self.data.get("orbit",{}))
+        for field,spin in self.fields.items():
+            with QSignalBlocker(spin):
+                spin.setValue(values[field])
+        for key,owner,raw,(w,h),pos in layers:
+            if key==("actors",self.role) and objects[key]==(*pos,w,h):
+                from PySide6.QtGui import QImage
+                pix = QPixmap.fromImage(QImage(raw,w,h,w*4,QImage.Format_RGBA8888))
+                self.solo.setPixmap(pix.scaled(self.solo.size(),Qt.KeepAspectRatio,Qt.SmoothTransformation))
+                if change.get("clip"):
+                    cache = self.session.thumbnails
+                    token = (self.session.last_key,self.role)
+                    if token not in cache:
+                        if len(cache)>=48:
+                            cache.pop(next(iter(cache)))
+                        from time import perf_counter
+                        start = perf_counter()
+                        cache[token] = QIcon(pix.scaledToHeight(64))
+                        self.thumb_times.append(perf_counter()-start)
+                    self.clip.setItemIcon(self.clip.currentIndex(),cache[token])
+        self.status.setText(" · ".join(warnings) or "Nháp GLB · Chọn clip để đặt thời điểm. Không có biểu cảm khuôn mặt.")
+        self.save.setEnabled(True)
+
+    def actor(self,**changes):
+        self.commit(transformed(self.data,("actors",self.role),changes))
+
+    @Slot(int)
+    def pick(self,index):
+        clip = self.clip.itemData(index)
+        self.actor(clip=clip,seconds=0 if clip else None)
+
+    @Slot(int)
+    def seek(self,value):
+        if self.clip.currentData():
+            self.actor(clip=self.clip.currentData(),seconds=value/1000)
+
+    @Slot(int)
+    def attach(self,index):
+        self.commit(transformed(self.data,("props",self.held),dict(bone=self.bone.itemData(index))))
+
+    def reset_camera(self):
+        self.commit({k:v for k,v in self.data.items() if k!="orbit"})
+
+    def change(self,field,value):
+        if field in ("yaw","pitch"):
+            orbit = dict(yaw=self.fields["yaw"].value(),pitch=self.fields["pitch"].value())
+            self.commit(self.data | dict(orbit=orbit))
+        elif field=="rotation":
+            self.commit(transformed(self.data,("props",self.held),dict(rotation=value)))
+        else:
+            self.actor(**{field:value})

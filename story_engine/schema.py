@@ -64,13 +64,13 @@ STATE = record(dict(yaw=number(-360,360),pose=POSES,expression=EMOTIONS,variant=
                     x=number(.08,.92),depth=number(-.4,.7),scale=number(.75,1.2),gaze=choices("left right front"),
                     motion=choices("left right still"),animation=ID,
                     animation_frame={"type":"integer","minimum":0}))
-TRANSFORM = record(dict(dx=number(-1,1),dy=number(-1,1),scale=number(.25,2),
+TRANSFORM = record(dict(clip=TEXT,seconds=number(0,3600),turn=number(-180,180),distance=number(-.4,.7),dx=number(-1,1),dy=number(-1,1),scale=number(.25,2),
                         pose=POSES,expression=EMOTIONS,gaze=choices("left right front"),
                         mirror={"type":"boolean"},order={"type":"integer","minimum":-10,"maximum":10}))
 PROP_TRANSFORM = record(dict(dx=number(-1,1),dy=number(-1,1),scale=number(.25,2),
-                             slot=choices("hand head belt"),
+                             bone=choices("hand left head"),rotation=number(-180,180),slot=choices("hand head belt"),
                              pin=record(dict(x=number(-2,3),y=number(-2,3),size=number(.001,2)),"x y size")))
-LAYOUT = record(dict(actors=catalog(TRANSFORM),props=catalog(PROP_TRANSFORM),grass=number(0,1)))
+LAYOUT = record(dict(orbit=record(dict(yaw=number(-180,180),pitch=number(-65,65)),"yaw pitch"),actors=catalog(TRANSFORM),props=catalog(PROP_TRANSFORM),grass=number(0,1)))
 VISUAL = record(dict(version={"type":"integer","enum":[1]},wide=LAYOUT,portrait=LAYOUT),"version")
 SCENE = record(dict(id=ID,caption=TEXT,location=ID,actors=sequence(ID,1,3),duration=number(.001,86400),
                     start=number(0,1e7),action=choices("look talk listen face chase give point hug walk sit run hide surprise fear celebrate take carry put kneel"),

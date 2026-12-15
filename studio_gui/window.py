@@ -136,7 +136,7 @@ class Window(QMainWindow):
         for key,label in (("all","Dựng tất cả"),("selected","Dựng đã chọn"),
                           ("regenerate","Dựng lại"),("resume","Tiếp tục lô dở")):
             self.render_actions.append(self.action(render,label,lambda k=key:self.produce(k)))
-        self.export_action=self.action(render,"Xuất PNG…",self.export,"Ctrl+E")
+        self.export_action=self.action(render,"Xuất PNG…",self.export,"Ctrl+Shift+E")
         self.reject_action=self.action(render,"Từ chối ảnh đã chọn",lambda:self.review("rejected"))
         self.issue_action=self.action(render,"Ghi lỗi ảnh đã chọn",lambda:self.review("issue"))
         self.action(render,"Nhật ký worker",self.logs)
@@ -314,7 +314,7 @@ class Window(QMainWindow):
             for sid in selected_ids) if project else False
         selected_approved=selected_reviewable and all(
             services.art_status(self.state.project,self.state.side,sid)=="approved" for sid in selected_ids)
-        self.visual_button.setVisible(bool(project and supports_visual(self.state.project.data["settings"])))
+        self.visual_button.setVisible(bool(project and supports_visual(self.state.project.data["settings"],self.state.board,self.sid)))
         self.visual_button.setEnabled(has_scene and idle and not locked)
         self.preview_button.setEnabled(has_scene and idle)
         self.approve_button.setEnabled(selected_reviewable and idle and not selected_approved)
@@ -675,15 +675,17 @@ class Window(QMainWindow):
         if self.jobs.busy or not self.sid or self.sid in self.state.project.data["locked"]:
             return
         preferred = self.inspector.person_key
-        if not supports_visual(self.state.project.data["settings"]):
+        if not supports_visual(self.state.project.data["settings"],self.state.board,self.sid):
             return
         if not self.apply():
             return
         side, sid = self.state.side, self.sid
+        project = self.state.project
         editor = VisualEditor(self,self.jobs.worker,self.state.project.root,
-                              self.state.board,side,sid,preferred)
+                              self.state.board,side,sid,preferred,hybrid=self.state.project.data["settings"]["engine"]=="hybrid")
         try:
-            if editor.exec() != QDialog.DialogCode.Accepted:
+            if (editor.exec() != QDialog.DialogCode.Accepted or project is not self.state.project
+                    or self.state.side!=side or self.sid!=sid):
                 return
             board = deepcopy(self.state.board)
             scene = next(s for s in board["scenes"] if s["id"]==sid)

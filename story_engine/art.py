@@ -216,6 +216,7 @@ def compose(job,shot,plates,layers,objects=None,capture=None):
             x,y,length = prop_position(item,x,y,length)
         display = token(job["props"][item],max(1,round(length)))
         items[item] = (round(x),round(y))
+        tilt += visual.get("props",{}).get(item,{}).get("rotation",0)
         if tilt:
             display = display.rotate(tilt,Image.Resampling.BICUBIC,expand=True)
         px,py = round(x-display.width/2),round(y-display.height/2)
@@ -381,8 +382,8 @@ def compose(job,shot,plates,layers,objects=None,capture=None):
             if "pin" in binding:
                 pin = binding["pin"]
                 prop_x,prop_y,length = w*pin["x"],h*pin["y"],min(w,h)*pin["size"]
-            elif "slot" in binding:
-                slot = binding["slot"]
+            elif "slot" in binding or "bone" in binding:
+                slot = binding.get("bone") or binding["slot"]
                 if slot not in sockets[name]:
                     raise ValueError(f"{name} thiếu điểm neo {slot}.")
                 prop_x,prop_y = sockets[name][slot]

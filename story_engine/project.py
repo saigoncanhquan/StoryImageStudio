@@ -452,6 +452,14 @@ class Project:
         full = override.pop("full_verify",False)
         task.emit("loading_runtime")
         settings = render_settings(job,self.data["settings"]|override,task.check,full)
+        if settings["engine"]!="hybrid":
+            for shot in job["shots"]:
+                if selected is not None and shot["id"] not in selected:
+                    continue
+                layout = shot.get("visual",{})
+                if ("orbit" in layout or any({"turn","clip","distance"} & a.keys() for a in layout.get("actors",{}).values())
+                        or any("bone" in p for p in layout.get("props",{}).values())):
+                    raise ValueError("Chỉnh sửa GLB cần Hybrid.")
         if settings["engine"]!="sprite":
             for shot in job["shots"]:
                 if selected is not None and shot["id"] not in selected:

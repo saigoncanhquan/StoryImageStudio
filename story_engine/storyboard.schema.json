@@ -920,6 +920,26 @@
               "wide": {
                 "type": "object",
                 "properties": {
+                  "orbit": {
+                    "type": "object",
+                    "properties": {
+                      "yaw": {
+                        "type": "number",
+                        "minimum": -180,
+                        "maximum": 180
+                      },
+                      "pitch": {
+                        "type": "number",
+                        "minimum": -65,
+                        "maximum": 65
+                      }
+                    },
+                    "required": [
+                      "yaw",
+                      "pitch"
+                    ],
+                    "additionalProperties": false
+                  },
                   "actors": {
                     "type": "object",
                     "propertyNames": {
@@ -929,6 +949,25 @@
                     "additionalProperties": {
                       "type": "object",
                       "properties": {
+                        "clip": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "seconds": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 3600
+                        },
+                        "turn": {
+                          "type": "number",
+                          "minimum": -180,
+                          "maximum": 180
+                        },
+                        "distance": {
+                          "type": "number",
+                          "minimum": -0.4,
+                          "maximum": 0.7
+                        },
                         "dx": {
                           "type": "number",
                           "minimum": -1,
@@ -1022,6 +1061,19 @@
                           "type": "number",
                           "minimum": 0.25,
                           "maximum": 2
+                        },
+                        "bone": {
+                          "type": "string",
+                          "enum": [
+                            "hand",
+                            "left",
+                            "head"
+                          ]
+                        },
+                        "rotation": {
+                          "type": "number",
+                          "minimum": -180,
+                          "maximum": 180
                         },
                         "slot": {
                           "type": "string",
@@ -1075,6 +1127,26 @@
               "portrait": {
                 "type": "object",
                 "properties": {
+                  "orbit": {
+                    "type": "object",
+                    "properties": {
+                      "yaw": {
+                        "type": "number",
+                        "minimum": -180,
+                        "maximum": 180
+                      },
+                      "pitch": {
+                        "type": "number",
+                        "minimum": -65,
+                        "maximum": 65
+                      }
+                    },
+                    "required": [
+                      "yaw",
+                      "pitch"
+                    ],
+                    "additionalProperties": false
+                  },
                   "actors": {
                     "type": "object",
                     "propertyNames": {
@@ -1084,6 +1156,25 @@
                     "additionalProperties": {
                       "type": "object",
                       "properties": {
+                        "clip": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "seconds": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 3600
+                        },
+                        "turn": {
+                          "type": "number",
+                          "minimum": -180,
+                          "maximum": 180
+                        },
+                        "distance": {
+                          "type": "number",
+                          "minimum": -0.4,
+                          "maximum": 0.7
+                        },
                         "dx": {
                           "type": "number",
                           "minimum": -1,
@@ -1177,6 +1268,19 @@
                           "type": "number",
                           "minimum": 0.25,
                           "maximum": 2
+                        },
+                        "bone": {
+                          "type": "string",
+                          "enum": [
+                            "hand",
+                            "left",
+                            "head"
+                          ]
+                        },
+                        "rotation": {
+                          "type": "number",
+                          "minimum": -180,
+                          "maximum": 180
                         },
                         "slot": {
                           "type": "string",
