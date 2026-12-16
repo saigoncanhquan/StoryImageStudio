@@ -1,3 +1,7 @@
+## 5.2A.0 · Thử nghiệm mỹ thuật Sprite · 16/12/2026
+
+Đã dựng 48 PNG từ Project.render với Sprite CPU LITE offline trên i5-12400, RAM 32 GB, RTX 3060 không inference. Tower s07, s11, s12 và Lantern s03, s13, s20, cả ngang và dọc. RGB cũ 60/60, unit test 100/100, Qt kéo An 58,75–58,85 FPS. Paper-cut mất 2,03 lần render gốc. Project cũ mở nguyên trạng, khóa thật s11 giữ nguyên cả hai tệp trên ba style. Xem benchmarks/phase52a0-rtx3060.json. Dell NOT_TESTED.
+
 ## Chốt nghiệm thu RTX ngày 16/12/2026
 
 Đã đối chiếu 180 ảnh có sẵn và dựng 300 ảnh thiếu, tổng 480/480. Đạt hủy và tiếp tục CUDA. Kiểm tra RGB mở rộng còn sai khác Tower s12 ở lớp Mage trên cả hai renderer. Xem RTX_ACCEPTANCE_51B2.md và benchmarks/phase51b2-rtx3060.json. Thiếu elapsed ngoài worker của Forward+ Tower dọc. Không xác nhận Dell Final Closure.

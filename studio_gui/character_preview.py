@@ -22,7 +22,7 @@ def png(image):
 def thumbnail(profile_key, pose, expression, gaze, yaw, mirror, style):
     # Chuỗi JSON chuẩn hóa chứa cả màu, dáng người, biến thể và loài.
     actor = sprite_actor(json.loads(profile_key),dict(
-        pose=pose,expression=expression,gaze=gaze,yaw=yaw))
+        pose=pose,expression=expression,gaze=gaze,yaw=yaw),style,thumbnail=True)
     actor = actor.crop(actor.getchannel("A").getbbox())
     actor.thumbnail((132,146),Image.Resampling.LANCZOS)
     actor = art_finish(actor,style)

@@ -8,10 +8,13 @@ def tint(color, factor):
     return tuple(min(255, int(v*factor)) for v in ImageColor.getrgb(color))
 
 
-def sprite_actor(profile,c):
+def sprite_actor(profile,c,style=None,*,thumbnail=False):
     from production import raster
     pose,mood = c["pose"],c["expression"]
     files = profile.get("sprites",{})
+    if style and style.endswith("-premium") and not files:
+        from .premium import actor
+        return actor(profile,c,style,thumbnail)
     fallback = {"fear":"hide","surprise":"listen","talk":"reach","take":"kneel"}.get(pose,pose)
     for key in (f"{pose}:{mood}",pose,f"{fallback}:{mood}",fallback):
         if key in files:

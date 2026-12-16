@@ -6,6 +6,9 @@ import json
 from .schema import PROPS, check
 
 ART = {"storybook":"watercolor children's picture book, warm gouache textures",
+       "storybook-premium":"warm illustrated woodland, printed gouache",
+       "cartoon-premium":"clean modern cel illustration",
+       "paper-cut-premium":"hand-cut layered paper diorama",
        "cartoon":"cel animation, ink outlines, flat saturated colors",
        "paper-cut":"layered cut paper illustration, full-bleed scenery, crisp paper edges and soft shadows",
        "3d-cartoon":"rounded stylized 3D animation, soft global illumination",

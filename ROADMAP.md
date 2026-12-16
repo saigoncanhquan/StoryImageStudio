@@ -1,3 +1,7 @@
+## 5.2A.0 · Thử nghiệm mỹ thuật Sprite · 16/12/2026
+
+Dừng ở so sánh ba hướng mỹ thuật. Cần người dùng chọn dựa trên sáu cặp bố cục, nhất là cử chỉ s20, s11 và dáng ngồi s12. Chưa duyệt production. Chưa đo Dell. Hạn chế determinism Hybrid cũ vẫn giữ nguyên.
+
 # RTX 3060 / 16-12-2026
 
 Còn mở kiểm tra thứ tự khởi tạo GLB của Mage ở Tower s12. Giữ nguyên hai hash thực đo và kiểm tra ảnh hưởng lên các lớp khác trước khi sửa.

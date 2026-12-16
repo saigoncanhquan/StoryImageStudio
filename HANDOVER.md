@@ -1,3 +1,7 @@
+## 5.2A.0 · Thử nghiệm mỹ thuật Sprite · 16/12/2026
+
+Nhánh codex/phase52a-artistic-prototype dùng Git riêng runtime-data/rtx501git, work tree D:\StoryImageStudio. Gốc 6558c2c. Xem ART_DIRECTION.md và thư mục StoryImageStudio_Review52A0. Dữ liệu đo trong runtime-data/art52a0/review. Dừng ở prototype, chờ người dùng chọn hướng. Không mở sản xuất hay Hybrid Premium.
+
 ## Chốt nghiệm thu RTX ngày 16/12/2026
 
 Đã đối chiếu 180 ảnh có sẵn và dựng 300 ảnh thiếu, tổng 480/480. Đạt hủy và tiếp tục CUDA. Kiểm tra RGB mở rộng còn sai khác Tower s12 ở lớp Mage trên cả hai renderer. Xem RTX_ACCEPTANCE_51B2.md và benchmarks/phase51b2-rtx3060.json. Thiếu elapsed ngoài worker của Forward+ Tower dọc. Không xác nhận Dell Final Closure.

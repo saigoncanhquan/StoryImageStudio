@@ -461,6 +461,8 @@ class Project:
                         or any("bone" in p for p in layout.get("props",{}).values())):
                     raise ValueError("Chỉnh sửa GLB cần Hybrid.")
         if settings["engine"]!="sprite":
+            if any(s["direction"]["style"].endswith("-premium") for s in job["shots"]):
+                raise ValueError("Phong cách Premium thử nghiệm cần chọn Sprite.")
             for shot in job["shots"]:
                 if selected is not None and shot["id"] not in selected:
                     continue

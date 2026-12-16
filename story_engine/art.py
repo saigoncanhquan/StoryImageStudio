@@ -6,9 +6,10 @@ import production
 
 from .landmarks import scenery
 from .lite import INK, sprite_actor
+from . import premium
 
 
-def token(prop,size):
+def token(prop,size,illustrated=False):
     kind = prop["kind"]
     if "image" in prop:
         return production.raster(prop["image"],(size,size))
@@ -66,6 +67,8 @@ def token(prop,size):
         d.polygon([(80,4),(150,51),(80,152),(10,51)],red,INK,5)
         d.line((10,51,150,51),gold,7)
         d.line((80,4,80,152),gold,7)
+    if illustrated:
+        premium.gild(d,kind)
     return im.resize((size,size),Image.Resampling.LANCZOS)
 
 
@@ -162,6 +165,10 @@ def compose(job,shot,plates,layers,objects=None,capture=None):
     env = job["environments"][shot["setting"]]
     style = shot["direction"]["style"]
     plate = plates.get(shot["setting"])
+    illustrated = style in premium.STYLES and not layers
+    painted = illustrated and plate is None and "image" not in env and env["location"] in ("pier","wharf","marsh","wood")
+    if painted:
+        plate = premium.landscape(env["location"],shot["world"]["time"],size,env["seed"],style)
     if plate is None:
         plate = (production.environment_image(env["image"],size) if "image" in env else
                  scenery(env["location"],env["tone"],size,env["seed"]))
@@ -179,8 +186,9 @@ def compose(job,shot,plates,layers,objects=None,capture=None):
         image = image.quantize(48,dither=Image.Dither.NONE).convert("RGB")
     elif style=="low-poly":
         image = ImageOps.posterize(ImageEnhance.Color(image).enhance(1.08),4)
-    ground(image,env,horizon)
-    if shot["world"]["time"]=="night":
+    if not painted:
+        ground(image,env,horizon)
+    if not painted and shot["world"]["time"]=="night":
         image = Image.blend(ImageEnhance.Color(image).enhance(.48),Image.new("RGB",size,"#162557"),.48)
     elif env.get("pin_view") and shot["lighting"]=="warm":
         image = Image.blend(image,Image.new("RGB",size,"#FFBD76"),.13)
@@ -214,7 +222,7 @@ def compose(job,shot,plates,layers,objects=None,capture=None):
     def draw_item(item,x,y,length,tilt=0,positioned=False):
         if not positioned:
             x,y,length = prop_position(item,x,y,length)
-        display = token(job["props"][item],max(1,round(length)))
+        display = token(job["props"][item],max(1,round(length)),illustrated)
         items[item] = (round(x),round(y))
         tilt += visual.get("props",{}).get(item,{}).get("rotation",0)
         if tilt:
@@ -241,6 +249,10 @@ def compose(job,shot,plates,layers,objects=None,capture=None):
             continue
         free = max((.82,.18,.5,.32,.68),key=lambda a:min(abs(a-b) for b in occupied))
         free = env.get("anchors",{}).get(item,free)
+        if (illustrated and len(actors)==1 and not i and not env.get("forbidden_zones")
+                and item not in env.get("anchors",{}) and "ground_y" not in placement[actors[0]]):
+            gap = .348 if h>w else .21
+            free = min(.86,occupied[0]+gap) if occupied[0]<.5 else max(.14,occupied[0]-gap)
         occupied.append(free)
         x,y = w*free, h*(.938+.033*(i//2))
         radius = min(w,h)*.062
@@ -257,7 +269,7 @@ def compose(job,shot,plates,layers,objects=None,capture=None):
         variant = profile.get("variants",{}).get(c["variant"],{})
         actor = layers.get(name)
         if actor is None:
-            actor = sprite_actor(profile|variant,c)
+            actor = sprite_actor(profile|variant,c,style)
         bounds = actor.getchannel("A").getbbox()
         if not bounds:
             raise ValueError(f"{shot['id']} — lớp {name} trống.")
@@ -270,13 +282,30 @@ def compose(job,shot,plates,layers,objects=None,capture=None):
         target = min(y-.035*h,h*shot["direction"]["height"]*c["scale"]*ratio)
         if c.get("kneeling") or c["pose"] in ("sit","kneel","hide","take"):
             target *= .85
+        if (illustrated and len(actors)==1 and shot["camera"]=="establishing"
+                and "ground_y" not in c and "x" not in shot.get("state",{}).get(name,{})
+                and not env.get("forbidden_zones")):
+            target = min(y-.05*h,target*1.52)
         if shot["camera"]=="over_shoulder" and name==actors[0]:
             target = min(y-.035*h,target*1.22)
         limit = min(x,w-x)*1.85
+        automatic = "ground_y" not in c and "x" not in shot.get("state",{}).get(name,{})
+        if illustrated and automatic:
+            target = min(target,y-(.079 if style==premium.CUT else .065)*h)
         if len(actors)==3:
             limit = min(limit,w*.29)
         elif len(actors)==2:
             limit = min(limit,w*(.42 if shot["action"]=="hug" else .37))
+            if illustrated and w<h and automatic and not env.get("forbidden_zones"):
+                limit = min(min(x,w-x)*1.72,w*(.54 if shot["action"]=="hug" else .456))
+                y -= round(h*.07)
+                if profile["species"]=="rabbit":
+                    target = min(target, w*.67*c["scale"]*ratio)
+        if illustrated and automatic:
+            # Chừa cả phần bóng giấy trong lề 5%. Transform thủ công vẫn áp dụng sau.
+            usable = 2*(min(x,w-x)-.052*w)
+            padding = .054*actor.height/actor.width if style==premium.CUT else 0
+            limit = min(limit,usable/(1+padding))
         close = (shot["camera"]=="close_up" and len(actors)==1 and "ground_y" not in c
                  and not shot["ground_props"] and c["pose"] not in ("take","sit","kneel"))
         anchor = points.get("eyes",points.get("head"))
@@ -291,16 +320,22 @@ def compose(job,shot,plates,layers,objects=None,capture=None):
             limit = w*.49
         actor = ImageOps.contain(actor,(max(1,round(limit)),max(1,round(target))),Image.Resampling.LANCZOS)
         rw,rh = actor.size
-        actor = production.match_plate_light(actor,reference,(x,y))
+        if not illustrated:
+            actor = production.match_plate_light(actor,reference,(x,y))
         actor = key_light(actor,light,shot["lighting"])
+        if illustrated:
+            actor = premium.relief(actor,style,light,shot["lighting"]=="night",
+                                   job["props"].get(c["held"],{}).get("kind")=="lantern")
         actor = art_finish(actor,style)
         aw,ah = actor.size
         if close and ah>.95*h:
             y = ah+round(h*.045)
-        auto = "ground_y" not in c and "x" not in shot.get("state",{}).get(name,{})
+        auto = automatic
         if (auto and not env.get("forbidden_zones") and len(actors)==2
                 and shot["action"] in ("give","hug") and shot["camera"]!="over_shoulder"):
             reach = .38 if shot["action"]=="give" else (.30 if name in layers else .225)
+            if illustrated:
+                reach = .405 if shot["action"]=="give" else .222
             x = round(w*.5+(-1 if name==actors[0] else 1)*aw*reach)
         if anchor and auto and (close or nuzzle) and not env.get("forbidden_zones"):
             dx = (anchor[0]-bounds[0])*rw/(bounds[2]-bounds[0])-rw/2
@@ -314,6 +349,8 @@ def compose(job,shot,plates,layers,objects=None,capture=None):
                     y = round(ah+max(.035*h,.345*h-dy))
             x = max(aw//2,min(w-(aw+1)//2,x))
         change = transforms.get(name,{})
+        if illustrated and style==premium.CUT:
+            y += (ah-rh)//2
         factor = change.get("scale",1)
         if factor != 1:
             width,height = max(1,round(aw*factor)),max(1,round(ah*factor))
@@ -439,7 +476,9 @@ def compose(job,shot,plates,layers,objects=None,capture=None):
             d = ImageDraw.Draw(grass)
             baseline = min(h,y)
             height_factor = visual.get("grass",1)
-            for j in range(20 if height_factor else 0):
+            if illustrated and height_factor:
+                premium.bushes(d,px,baseline,aw,ah*height_factor)
+            for j in range(20 if height_factor and not illustrated else 0):
                 bx = px+j*aw/20
                 blade = aw/15
                 d.polygon([(bx-blade,baseline),(bx-blade,baseline-ah*(.12+.11*math.sin(j)**2)*height_factor),

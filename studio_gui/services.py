@@ -536,7 +536,9 @@ def asset_rows(registry,project):
             data = deepcopy(profile)
             if root:
                 data["sprites"] = {n:str(local(root,f)) for n,f in data.get("sprites",{}).items()}
-            image = sprite_actor(data,dict(pose="look",expression="happy",yaw=0,gaze="front"))
+            style = project.data["storyboard"]["style"] if project and root == project.root else None
+            image = sprite_actor(data,dict(pose="look",expression="happy",yaw=0,gaze="front"),
+                                 style,thumbnail=True)
         if image:
             image.thumbnail((96,96))
             image.save(thumb,format="PNG")

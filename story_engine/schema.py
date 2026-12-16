@@ -28,7 +28,7 @@ def sequence(item,minimum=0,maximum=999):
     return {"type":"array","items":item,"minItems":minimum,"maxItems":maximum,"uniqueItems":True}
 
 
-STYLES = choices("storybook cartoon paper-cut 3d-cartoon low-poly")
+STYLES = choices("storybook cartoon paper-cut 3d-cartoon low-poly storybook-premium cartoon-premium paper-cut-premium")
 VIEWS = choices("establishing wide medium close_up over_shoulder low_angle high_angle two_shot group action")
 POSES = choices("look step run carry reach point hug sit hide cheer listen kneel talk fear surprise take")
 EMOTIONS = choices("neutral happy worried afraid surprised sad determined")

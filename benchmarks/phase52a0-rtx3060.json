@@ -1,0 +1,4101 @@
+{
+  "hardware": "i5-12400 / 32GB / RTX 3060 / Windows",
+  "profile": "LITE / offline / Sprite CPU",
+  "Dell": "NOT_TESTED",
+  "summary": {
+    "original": {
+      "render_s": 2.01,
+      "ratio": 1.0,
+      "wall_s": 5.176,
+      "peak_sample_MiB": 92.03,
+      "fps": 58.75,
+      "max_box_px": 6,
+      "max_prop_px": 2,
+      "min_margin_percent": 3.43,
+      "max_preview_ms": 93.92,
+      "actors_ms": 5.17,
+      "background_ms": 6.77,
+      "compose_total_ms": 106.83,
+      "other_composition_ms": 94.9,
+      "preview_ms": 51.84,
+      "gallery_first_ms": 174.32,
+      "gallery_first_hits": 2,
+      "gallery_first_misses": 44,
+      "gallery_cached_ms": 0.06,
+      "gallery_cached_hits": 46,
+      "gallery_cached_misses": 0
+    },
+    "storybook-premium": {
+      "render_s": 3.327,
+      "ratio": 1.66,
+      "wall_s": 7.3,
+      "peak_sample_MiB": 64.4,
+      "fps": 58.75,
+      "max_box_px": 4,
+      "max_prop_px": 3,
+      "min_margin_percent": 5.19,
+      "max_preview_ms": 179.09,
+      "actors_ms": 68.5,
+      "background_ms": 20.29,
+      "compose_total_ms": 176.31,
+      "other_composition_ms": 87.52,
+      "preview_ms": 133.97,
+      "gallery_first_ms": 159.21,
+      "gallery_first_hits": 2,
+      "gallery_first_misses": 44,
+      "gallery_cached_ms": 0.07,
+      "gallery_cached_hits": 46,
+      "gallery_cached_misses": 0
+    },
+    "cartoon-premium": {
+      "render_s": 2.243,
+      "ratio": 1.12,
+      "wall_s": 5.508,
+      "peak_sample_MiB": 60.9,
+      "fps": 58.81,
+      "max_box_px": 4,
+      "max_prop_px": 2,
+      "min_margin_percent": 5.19,
+      "max_preview_ms": 120.62,
+      "actors_ms": 35.29,
+      "background_ms": 11.25,
+      "compose_total_ms": 130.47,
+      "other_composition_ms": 83.93,
+      "preview_ms": 89.29,
+      "gallery_first_ms": 114.37,
+      "gallery_first_hits": 2,
+      "gallery_first_misses": 44,
+      "gallery_cached_ms": 0.09,
+      "gallery_cached_hits": 46,
+      "gallery_cached_misses": 0
+    },
+    "paper-cut-premium": {
+      "render_s": 4.079,
+      "ratio": 2.03,
+      "wall_s": 9.303,
+      "peak_sample_MiB": 64.54,
+      "fps": 58.85,
+      "max_box_px": 4,
+      "max_prop_px": 2,
+      "min_margin_percent": 5.09,
+      "max_preview_ms": 167.57,
+      "actors_ms": 61.93,
+      "background_ms": 20.51,
+      "compose_total_ms": 174.2,
+      "other_composition_ms": 91.76,
+      "preview_ms": 128.68,
+      "gallery_first_ms": 150.03,
+      "gallery_first_hits": 2,
+      "gallery_first_misses": 44,
+      "gallery_cached_ms": 0.06,
+      "gallery_cached_hits": 46,
+      "gallery_cached_misses": 0
+    }
+  },
+  "batches": [
+    {
+      "style": "original",
+      "story": "tower",
+      "side": "wide",
+      "elapsed": 1.3186069000003044,
+      "render_seconds": 0.532,
+      "composition_seconds": 0.4066173000001072,
+      "png_seconds": 0.12336209999921266,
+      "sampled_peak_rss_bytes": 87764992,
+      "layout": [
+        {
+          "scene": "s07",
+          "boxes": {
+            "linh": [
+              420,
+              133,
+              1034,
+              957
+            ],
+            "an": [
+              879,
+              46,
+              1558,
+              957
+            ]
+          },
+          "feet": {
+            "linh": [
+              727,
+              957
+            ],
+            "an": [
+              1218,
+              957
+            ]
+          },
+          "sockets": {
+            "linh": {
+              "eyes": [
+                708,
+                341
+              ],
+              "head": [
+                675,
+                186
+              ],
+              "hand": [
+                977,
+                594
+              ],
+              "belt": [
+                652,
+                736
+              ]
+            },
+            "an": {
+              "eyes": [
+                1240,
+                276
+              ],
+              "head": [
+                1277,
+                104
+              ],
+              "hand": [
+                942,
+                556
+              ],
+              "belt": [
+                1301,
+                712
+              ]
+            }
+          },
+          "items": {
+            "key": [
+              960,
+              575
+            ]
+          },
+          "warnings": []
+        },
+        {
+          "scene": "s11",
+          "boxes": {
+            "an": [
+              345,
+              208,
+              924,
+              957
+            ],
+            "linh": [
+              1031,
+              161,
+              1541,
+              957
+            ]
+          },
+          "feet": {
+            "an": [
+              634,
+              957
+            ],
+            "linh": [
+              1286,
+              957
+            ]
+          },
+          "sockets": {
+            "an": {
+              "eyes": [
+                669,
+                428
+              ],
+              "head": [
+                634,
+                263
+              ],
+              "hand": [
+                709,
+                450
+              ],
+              "belt": [
+                634,
+                845
+              ]
+            },
+            "linh": {
+              "eyes": [
+                1260,
+                362
+              ],
+              "head": [
+                1292,
+                212
+              ],
+              "hand": [
+                1087,
+                382
+              ],
+              "belt": [
+                1320,
+                743
+              ]
+            }
+          },
+          "items": {
+            "key": [
+              709,
+              593
+            ]
+          },
+          "warnings": []
+        },
+        {
+          "scene": "s12",
+          "boxes": {
+            "tien_may": [
+              665,
+              648,
+              910,
+              957
+            ]
+          },
+          "feet": {
+            "tien_may": [
+              787,
+              957
+            ]
+          },
+          "sockets": {
+            "tien_may": {
+              "eyes": [
+                800,
+                767
+              ],
+              "head": [
+                787,
+                706
+              ],
+              "hand": [
+                856,
+                914
+              ],
+              "belt": [
+                787,
+                923
+              ]
+            }
+          },
+          "items": {
+            "star": [
+              1574,
+              946
+            ]
+          },
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "style": "original",
+      "story": "tower",
+      "side": "portrait",
+      "elapsed": 1.1140574000000925,
+      "render_seconds": 0.451,
+      "composition_seconds": 0.3264630000003308,
+      "png_seconds": 0.12218819999998232,
+      "sampled_peak_rss_bytes": 88064000,
+      "layout": [
+        {
+          "scene": "s07",
+          "boxes": {
+            "linh": [
+              177,
+              1149,
+              589,
+              1701
+            ],
+            "an": [
+              491,
+              1149,
+              903,
+              1701
+            ]
+          },
+          "feet": {
+            "linh": [
+              383,
+              1701
+            ],
+            "an": [
+              697,
+              1701
+            ]
+          },
+          "sockets": {
+            "linh": {
+              "eyes": [
+                370,
+                1289
+              ],
+              "head": [
+                348,
+                1185
+              ],
+              "hand": [
+                550,
+                1458
+              ],
+              "belt": [
+                333,
+                1553
+              ]
+            },
+            "an": {
+              "eyes": [
+                710,
+                1289
+              ],
+              "head": [
+                732,
+                1185
+              ],
+              "hand": [
+                530,
+                1458
+              ],
+              "belt": [
+                747,
+                1553
+              ]
+            }
+          },
+          "items": {
+            "key": [
+              540,
+              1458
+            ]
+          },
+          "warnings": []
+        },
+        {
+          "scene": "s11",
+          "boxes": {
+            "an": [
+              76,
+              1170,
+              486,
+              1701
+            ],
+            "linh": [
+              592,
+              1056,
+              1006,
+              1701
+            ]
+          },
+          "feet": {
+            "an": [
+              281,
+              1701
+            ],
+            "linh": [
+              799,
+              1701
+            ]
+          },
+          "sockets": {
+            "an": {
+              "eyes": [
+                305,
+                1326
+              ],
+              "head": [
+                280,
+                1208
+              ],
+              "hand": [
+                334,
+                1341
+              ],
+              "belt": [
+                280,
+                1622
+              ]
+            },
+            "linh": {
+              "eyes": [
+                778,
+                1220
+              ],
+              "head": [
+                804,
+                1098
+              ],
+              "hand": [
+                638,
+                1236
+              ],
+              "belt": [
+                826,
+                1528
+              ]
+            }
+          },
+          "items": {
+            "key": [
+              334,
+              1443
+            ]
+          },
+          "warnings": []
+        },
+        {
+          "scene": "s12",
+          "boxes": {
+            "tien_may": [
+              313,
+              1251,
+              670,
+              1701
+            ]
+          },
+          "feet": {
+            "tien_may": [
+              491,
+              1701
+            ]
+          },
+          "sockets": {
+            "tien_may": {
+              "eyes": [
+                510,
+                1424
+              ],
+              "head": [
+                491,
+                1335
+              ],
+              "hand": [
+                591,
+                1639
+              ],
+              "belt": [
+                491,
+                1651
+              ]
+            }
+          },
+          "items": {
+            "star": [
+              886,
+              1734
+            ]
+          },
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "style": "original",
+      "story": "lantern",
+      "side": "wide",
+      "elapsed": 1.3441881000007925,
+      "render_seconds": 0.571,
+      "composition_seconds": 0.3694434999997611,
+      "png_seconds": 0.19940020000012737,
+      "sampled_peak_rss_bytes": 96354304,
+      "layout": [
+        {
+          "scene": "s03",
+          "boxes": {
+            "bac": [
+              279,
+              63,
+              989,
+              957
+            ],
+            "mi": [
+              1081,
+              158,
+              1492,
+              957
+            ]
+          },
+          "feet": {
+            "bac": [
+              634,
+              957
+            ],
+            "mi": [
+              1286,
+              957
+            ]
+          },
+          "sockets": {
+            "bac": {
+              "eyes": [
+                588,
+                313
+              ],
+              "head": [
+                549,
+                147
+              ],
+              "hand": [
+                927,
+                498
+              ],
+              "belt": [
+                549,
+                731
+              ]
+            },
+            "mi": {
+              "eyes": [
+                1266,
+                435
+              ],
+              "head": [
+                1292,
+                301
+              ],
+              "hand": [
+                1124,
+                453
+              ],
+              "belt": [
+                1314,
+                774
+              ]
+            }
+          },
+          "items": {},
+          "warnings": []
+        },
+        {
+          "scene": "s13",
+          "boxes": {
+            "bac": [
+              375,
+              38,
+              1199,
+              957
+            ]
+          },
+          "feet": {
+            "bac": [
+              787,
+              957
+            ]
+          },
+          "sockets": {
+            "bac": {
+              "eyes": [
+                826,
+                295
+              ],
+              "head": [
+                786,
+                125
+              ],
+              "hand": [
+                1135,
+                435
+              ],
+              "belt": [
+                786,
+                725
+              ]
+            }
+          },
+          "items": {
+            "bell": [
+              1574,
+              946
+            ]
+          },
+          "warnings": []
+        },
+        {
+          "scene": "s20",
+          "boxes": {
+            "nau": [
+              532,
+              98,
+              1123,
+              957
+            ],
+            "mi": [
+              829,
+              158,
+              1306,
+              957
+            ]
+          },
+          "feet": {
+            "nau": [
+              827,
+              957
+            ],
+            "mi": [
+              1067,
+              957
+            ]
+          },
+          "sockets": {
+            "nau": {
+              "eyes": [
+                791,
+                354
+              ],
+              "head": [
+                758,
+                199
+              ],
+              "hand": [
+                1074,
+                616
+              ],
+              "belt": [
+                758,
+                745
+              ]
+            },
+            "mi": {
+              "eyes": [
+                1096,
+                435
+              ],
+              "head": [
+                1123,
+                301
+              ],
+              "hand": [
+                872,
+                662
+              ],
+              "belt": [
+                1123,
+                774
+              ]
+            }
+          },
+          "items": {
+            "lantern": [
+              872,
+              662
+            ]
+          },
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "style": "original",
+      "story": "lantern",
+      "side": "portrait",
+      "elapsed": 1.399276799999825,
+      "render_seconds": 0.456,
+      "composition_seconds": 0.3330877000007604,
+      "png_seconds": 0.1207905999990544,
+      "sampled_peak_rss_bytes": 96497664,
+      "layout": [
+        {
+          "scene": "s03",
+          "boxes": {
+            "bac": [
+              101,
+              1197,
+              501,
+              1701
+            ],
+            "mi": [
+              579,
+              924,
+              979,
+              1701
+            ]
+          },
+          "feet": {
+            "bac": [
+              301,
+              1701
+            ],
+            "mi": [
+              779,
+              1701
+            ]
+          },
+          "sockets": {
+            "bac": {
+              "eyes": [
+                275,
+                1338
+              ],
+              "head": [
+                253,
+                1245
+              ],
+              "hand": [
+                466,
+                1442
+              ],
+              "belt": [
+                253,
+                1574
+              ]
+            },
+            "mi": {
+              "eyes": [
+                759,
+                1194
+              ],
+              "head": [
+                784,
+                1063
+              ],
+              "hand": [
+                621,
+                1211
+              ],
+              "belt": [
+                806,
+                1523
+              ]
+            }
+          },
+          "items": {},
+          "warnings": []
+        },
+        {
+          "scene": "s13",
+          "boxes": {
+            "bac": [
+              37,
+              688,
+              945,
+              1701
+            ]
+          },
+          "feet": {
+            "bac": [
+              491,
+              1701
+            ]
+          },
+          "sockets": {
+            "bac": {
+              "eyes": [
+                534,
+                971
+              ],
+              "head": [
+                490,
+                784
+              ],
+              "hand": [
+                875,
+                1126
+              ],
+              "belt": [
+                490,
+                1445
+              ]
+            }
+          },
+          "items": {
+            "bell": [
+              886,
+              1734
+            ]
+          },
+          "warnings": []
+        },
+        {
+          "scene": "s20",
+          "boxes": {
+            "nau": [
+              211,
+              1041,
+              665,
+              1701
+            ],
+            "mi": [
+              415,
+              940,
+              869,
+              1701
+            ]
+          },
+          "feet": {
+            "nau": [
+              438,
+              1701
+            ],
+            "mi": [
+              642,
+              1701
+            ]
+          },
+          "sockets": {
+            "nau": {
+              "eyes": [
+                410,
+                1238
+              ],
+              "head": [
+                385,
+                1119
+              ],
+              "hand": [
+                627,
+                1439
+              ],
+              "belt": [
+                385,
+                1538
+              ]
+            },
+            "mi": {
+              "eyes": [
+                670,
+                1204
+              ],
+              "head": [
+                695,
+                1077
+              ],
+              "hand": [
+                456,
+                1420
+              ],
+              "belt": [
+                695,
+                1527
+              ]
+            }
+          },
+          "items": {
+            "lantern": [
+              456,
+              1420
+            ]
+          },
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "style": "storybook-premium",
+      "story": "tower",
+      "side": "wide",
+      "elapsed": 1.757677500000682,
+      "render_seconds": 0.761,
+      "composition_seconds": 0.5024968000006993,
+      "png_seconds": 0.25656849999995757,
+      "sampled_peak_rss_bytes": 66637824,
+      "layout": [
+        {
+          "scene": "s07",
+          "boxes": {
+            "linh": [
+              422,
+              149,
+              1017,
+              957
+            ],
+            "an": [
+              898,
+              70,
+              1552,
+              957
+            ]
+          },
+          "feet": {
+            "linh": [
+              719,
+              957
+            ],
+            "an": [
+              1225,
+              957
+            ]
+          },
+          "sockets": {
+            "linh": {
+              "eyes": [
+                718,
+                383
+              ],
+              "head": [
+                687,
+                207
+              ],
+              "hand": [
+                979,
+                586
+              ],
+              "belt": [
+                687,
+                703
+              ]
+            },
+            "an": {
+              "eyes": [
+                1226,
+                327
+              ],
+              "head": [
+                1261,
+                134
+              ],
+              "hand": [
+                940,
+                550
+              ],
+              "belt": [
+                1261,
+                678
+              ]
+            }
+          },
+          "items": {
+            "key": [
+              960,
+              568
+            ]
+          },
+          "warnings": []
+        },
+        {
+          "scene": "s11",
+          "boxes": {
+            "an": [
+              391,
+              224,
+              878,
+              957
+            ],
+            "linh": [
+              1039,
+              177,
+              1533,
+              957
+            ]
+          },
+          "feet": {
+            "an": [
+              634,
+              957
+            ],
+            "linh": [
+              1286,
+              957
+            ]
+          },
+          "sockets": {
+            "an": {
+              "eyes": [
+                665,
+                457
+              ],
+              "head": [
+                633,
+                281
+              ],
+              "hand": [
+                712,
+                648
+              ],
+              "belt": [
+                654,
+                774
+              ]
+            },
+            "linh": {
+              "eyes": [
+                1230,
+                403
+              ],
+              "head": [
+                1260,
+                233
+              ],
+              "hand": [
+                1076,
+                452
+              ],
+              "belt": [
+                1277,
+                712
+              ]
+            }
+          },
+          "items": {
+            "key": [
+              712,
+              648
+            ]
+          },
+          "warnings": []
+        },
+        {
+          "scene": "s12",
+          "boxes": {
+            "tien_may": [
+              603,
+              496,
+              971,
+              957
+            ]
+          },
+          "feet": {
+            "tien_may": [
+              787,
+              957
+            ]
+          },
+          "sockets": {
+            "tien_may": {
+              "eyes": [
+                805,
+                697
+              ],
+              "head": [
+                787,
+                594
+              ],
+              "hand": [
+                821,
+                849
+              ],
+              "belt": [
+                787,
+                885
+              ]
+            }
+          },
+          "items": {
+            "star": [
+              1190,
+              946
+            ]
+          },
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "style": "storybook-premium",
+      "story": "tower",
+      "side": "portrait",
+      "elapsed": 1.698185199999898,
+      "render_seconds": 0.732,
+      "composition_seconds": 0.4822100000001228,
+      "png_seconds": 0.24801579999984824,
+      "sampled_peak_rss_bytes": 67530752,
+      "layout": [
+        {
+          "scene": "s07",
+          "boxes": {
+            "linh": [
+              95,
+              899,
+              587,
+              1567
+            ],
+            "an": [
+              493,
+              899,
+              985,
+              1567
+            ]
+          },
+          "feet": {
+            "linh": [
+              341,
+              1567
+            ],
+            "an": [
+              739,
+              1567
+            ]
+          },
+          "sockets": {
+            "linh": {
+              "eyes": [
+                340,
+                1093
+              ],
+              "head": [
+                314,
+                947
+              ],
+              "hand": [
+                555,
+                1260
+              ],
+              "belt": [
+                314,
+                1357
+              ]
+            },
+            "an": {
+              "eyes": [
+                740,
+                1093
+              ],
+              "head": [
+                766,
+                947
+              ],
+              "hand": [
+                525,
+                1260
+              ],
+              "belt": [
+                766,
+                1357
+              ]
+            }
+          },
+          "items": {
+            "key": [
+              540,
+              1260
+            ]
+          },
+          "warnings": []
+        },
+        {
+          "scene": "s11",
+          "boxes": {
+            "an": [
+              56,
+              890,
+              506,
+              1567
+            ],
+            "linh": [
+              574,
+              856,
+              1024,
+              1567
+            ]
+          },
+          "feet": {
+            "an": [
+              281,
+              1567
+            ],
+            "linh": [
+              799,
+              1567
+            ]
+          },
+          "sockets": {
+            "an": {
+              "eyes": [
+                309,
+                1105
+              ],
+              "head": [
+                280,
+                943
+              ],
+              "hand": [
+                353,
+                1281
+              ],
+              "belt": [
+                299,
+                1398
+              ]
+            },
+            "linh": {
+              "eyes": [
+                748,
+                1062
+              ],
+              "head": [
+                776,
+                907
+              ],
+              "hand": [
+                608,
+                1107
+              ],
+              "belt": [
+                791,
+                1344
+              ]
+            }
+          },
+          "items": {
+            "key": [
+              353,
+              1281
+            ]
+          },
+          "warnings": []
+        },
+        {
+          "scene": "s12",
+          "boxes": {
+            "tien_may": [
+              223,
+              1029,
+              759,
+              1701
+            ]
+          },
+          "feet": {
+            "tien_may": [
+              491,
+              1701
+            ]
+          },
+          "sockets": {
+            "tien_may": {
+              "eyes": [
+                518,
+                1323
+              ],
+              "head": [
+                490,
+                1171
+              ],
+              "hand": [
+                541,
+                1543
+              ],
+              "belt": [
+                490,
+                1596
+              ]
+            }
+          },
+          "items": {
+            "star": [
+              867,
+              1734
+            ]
+          },
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "style": "storybook-premium",
+      "story": "lantern",
+      "side": "wide",
+      "elapsed": 1.9626384999992297,
+      "render_seconds": 0.983,
+      "composition_seconds": 0.6306380000005447,
+      "png_seconds": 0.350247200000922,
+      "sampled_peak_rss_bytes": 67465216,
+      "layout": [
+        {
+          "scene": "s03",
+          "boxes": {
+            "bac": [
+              279,
+              76,
+              989,
+              957
+            ],
+            "mi": [
+              1079,
+              158,
+              1494,
+              957
+            ]
+          },
+          "feet": {
+            "bac": [
+              634,
+              957
+            ],
+            "mi": [
+              1286,
+              957
+            ]
+          },
+          "sockets": {
+            "bac": {
+              "eyes": [
+                657,
+                292
+              ],
+              "head": [
+                617,
+                88
+              ],
+              "hand": [
+                940,
+                462
+              ],
+              "belt": [
+                617,
+                663
+              ]
+            },
+            "mi": {
+              "eyes": [
+                1239,
+                489
+              ],
+              "head": [
+                1265,
+                333
+              ],
+              "hand": [
+                1110,
+                534
+              ],
+              "belt": [
+                1279,
+                733
+              ]
+            }
+          },
+          "items": {},
+          "warnings": []
+        },
+        {
+          "scene": "s13",
+          "boxes": {
+            "bac": [
+              402,
+              70,
+              1172,
+              957
+            ]
+          },
+          "feet": {
+            "bac": [
+              787,
+              957
+            ]
+          },
+          "sockets": {
+            "bac": {
+              "eyes": [
+                827,
+                288
+              ],
+              "head": [
+                786,
+                82
+              ],
+              "hand": [
+                1122,
+                379
+              ],
+              "belt": [
+                786,
+                661
+              ]
+            }
+          },
+          "items": {
+            "bell": [
+              1190,
+              946
+            ]
+          },
+          "warnings": []
+        },
+        {
+          "scene": "s20",
+          "boxes": {
+            "nau": [
+              453,
+              98,
+              1156,
+              957
+            ],
+            "mi": [
+              823,
+              158,
+              1318,
+              957
+            ]
+          },
+          "feet": {
+            "nau": [
+              804,
+              957
+            ],
+            "mi": [
+              1070,
+              957
+            ]
+          },
+          "sockets": {
+            "nau": {
+              "eyes": [
+                845,
+                369
+              ],
+              "head": [
+                813,
+                188
+              ],
+              "hand": [
+                756,
+                679
+              ],
+              "belt": [
+                802,
+                697
+              ]
+            },
+            "mi": {
+              "eyes": [
+                1069,
+                489
+              ],
+              "head": [
+                1095,
+                333
+              ],
+              "hand": [
+                1139,
+                756
+              ],
+              "belt": [
+                1103,
+                733
+              ]
+            }
+          },
+          "items": {
+            "lantern": [
+              1139,
+              756
+            ]
+          },
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "style": "storybook-premium",
+      "story": "lantern",
+      "side": "portrait",
+      "elapsed": 1.8817845999992642,
+      "render_seconds": 0.851,
+      "composition_seconds": 0.5986103000013827,
+      "png_seconds": 0.2501868999997896,
+      "sampled_peak_rss_bytes": 66969600,
+      "layout": [
+        {
+          "scene": "s03",
+          "boxes": {
+            "bac": [
+              56,
+              959,
+              546,
+              1567
+            ],
+            "mi": [
+              604,
+              894,
+              954,
+              1567
+            ]
+          },
+          "feet": {
+            "bac": [
+              301,
+              1567
+            ],
+            "mi": [
+              779,
+              1567
+            ]
+          },
+          "sockets": {
+            "bac": {
+              "eyes": [
+                317,
+                1108
+              ],
+              "head": [
+                289,
+                967
+              ],
+              "hand": [
+                512,
+                1225
+              ],
+              "belt": [
+                289,
+                1364
+              ]
+            },
+            "mi": {
+              "eyes": [
+                739,
+                1173
+              ],
+              "head": [
+                761,
+                1042
+              ],
+              "hand": [
+                630,
+                1211
+              ],
+              "belt": [
+                773,
+                1378
+              ]
+            }
+          },
+          "items": {},
+          "warnings": []
+        },
+        {
+          "scene": "s13",
+          "boxes": {
+            "bac": [
+              56,
+              698,
+              926,
+              1701
+            ]
+          },
+          "feet": {
+            "bac": [
+              491,
+              1701
+            ]
+          },
+          "sockets": {
+            "bac": {
+              "eyes": [
+                536,
+                944
+              ],
+              "head": [
+                490,
+                711
+              ],
+              "hand": [
+                870,
+                1047
+              ],
+              "belt": [
+                490,
+                1366
+              ]
+            }
+          },
+          "items": {
+            "bell": [
+              867,
+              1734
+            ]
+          },
+          "warnings": []
+        },
+        {
+          "scene": "s20",
+          "boxes": {
+            "nau": [
+              120,
+              855,
+              703,
+              1567
+            ],
+            "mi": [
+              425,
+              894,
+              842,
+              1567
+            ]
+          },
+          "feet": {
+            "nau": [
+              411,
+              1567
+            ],
+            "mi": [
+              633,
+              1567
+            ]
+          },
+          "sockets": {
+            "nau": {
+              "eyes": [
+                445,
+                1079
+              ],
+              "head": [
+                418,
+                929
+              ],
+              "hand": [
+                372,
+                1336
+              ],
+              "belt": [
+                410,
+                1351
+              ]
+            },
+            "mi": {
+              "eyes": [
+                632,
+                1173
+              ],
+              "head": [
+                654,
+                1042
+              ],
+              "hand": [
+                692,
+                1398
+              ],
+              "belt": [
+                661,
+                1378
+              ]
+            }
+          },
+          "items": {
+            "lantern": [
+              692,
+              1398
+            ]
+          },
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "style": "cartoon-premium",
+      "story": "tower",
+      "side": "wide",
+      "elapsed": 1.1991291000003912,
+      "render_seconds": 0.475,
+      "composition_seconds": 0.3413796999993792,
+      "png_seconds": 0.13129430000026332,
+      "sampled_peak_rss_bytes": 63856640,
+      "layout": [
+        {
+          "scene": "s07",
+          "boxes": {
+            "linh": [
+              413,
+              149,
+              1018,
+              957
+            ],
+            "an": [
+              897,
+              70,
+              1561,
+              957
+            ]
+          },
+          "feet": {
+            "linh": [
+              715,
+              957
+            ],
+            "an": [
+              1229,
+              957
+            ]
+          },
+          "sockets": {
+            "linh": {
+              "eyes": [
+                714,
+                388
+              ],
+              "head": [
+                682,
+                210
+              ],
+              "hand": [
+                977,
+                592
+              ],
+              "belt": [
+                682,
+                699
+              ]
+            },
+            "an": {
+              "eyes": [
+                1230,
+                332
+              ],
+              "head": [
+                1265,
+                137
+              ],
+              "hand": [
+                942,
+                556
+              ],
+              "belt": [
+                1265,
+                673
+              ]
+            }
+          },
+          "items": {
+            "key": [
+              960,
+              574
+            ]
+          },
+          "warnings": []
+        },
+        {
+          "scene": "s11",
+          "boxes": {
+            "an": [
+              386,
+              224,
+              883,
+              957
+            ],
+            "linh": [
+              1035,
+              177,
+              1537,
+              957
+            ]
+          },
+          "feet": {
+            "an": [
+              634,
+              957
+            ],
+            "linh": [
+              1286,
+              957
+            ]
+          },
+          "sockets": {
+            "an": {
+              "eyes": [
+                665,
+                461
+              ],
+              "head": [
+                633,
+                284
+              ],
+              "hand": [
+                713,
+                654
+              ],
+              "belt": [
+                654,
+                770
+              ]
+            },
+            "linh": {
+              "eyes": [
+                1229,
+                407
+              ],
+              "head": [
+                1260,
+                235
+              ],
+              "hand": [
+                1074,
+                457
+              ],
+              "belt": [
+                1277,
+                708
+              ]
+            }
+          },
+          "items": {
+            "key": [
+              713,
+              654
+            ]
+          },
+          "warnings": []
+        },
+        {
+          "scene": "s12",
+          "boxes": {
+            "tien_may": [
+              600,
+              496,
+              975,
+              957
+            ]
+          },
+          "feet": {
+            "tien_may": [
+              787,
+              957
+            ]
+          },
+          "sockets": {
+            "tien_may": {
+              "eyes": [
+                806,
+                700
+              ],
+              "head": [
+                787,
+                595
+              ],
+              "hand": [
+                822,
+                853
+              ],
+              "belt": [
+                787,
+                883
+              ]
+            }
+          },
+          "items": {
+            "star": [
+              1190,
+              946
+            ]
+          },
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "style": "cartoon-premium",
+      "story": "tower",
+      "side": "portrait",
+      "elapsed": 1.509273700000449,
+      "render_seconds": 0.555,
+      "composition_seconds": 0.32993270000133634,
+      "png_seconds": 0.22276200000123936,
+      "sampled_peak_rss_bytes": 63094784,
+      "layout": [
+        {
+          "scene": "s07",
+          "boxes": {
+            "linh": [
+              95,
+              910,
+              587,
+              1567
+            ],
+            "an": [
+              493,
+              910,
+              985,
+              1567
+            ]
+          },
+          "feet": {
+            "linh": [
+              341,
+              1567
+            ],
+            "an": [
+              739,
+              1567
+            ]
+          },
+          "sockets": {
+            "linh": {
+              "eyes": [
+                340,
+                1104
+              ],
+              "head": [
+                314,
+                959
+              ],
+              "hand": [
+                554,
+                1270
+              ],
+              "belt": [
+                314,
+                1357
+              ]
+            },
+            "an": {
+              "eyes": [
+                740,
+                1104
+              ],
+              "head": [
+                766,
+                959
+              ],
+              "hand": [
+                526,
+                1270
+              ],
+              "belt": [
+                766,
+                1357
+              ]
+            }
+          },
+          "items": {
+            "key": [
+              540,
+              1270
+            ]
+          },
+          "warnings": []
+        },
+        {
+          "scene": "s11",
+          "boxes": {
+            "an": [
+              56,
+              903,
+              506,
+              1567
+            ],
+            "linh": [
+              574,
+              868,
+              1024,
+              1567
+            ]
+          },
+          "feet": {
+            "an": [
+              281,
+              1567
+            ],
+            "linh": [
+              799,
+              1567
+            ]
+          },
+          "sockets": {
+            "an": {
+              "eyes": [
+                309,
+                1118
+              ],
+              "head": [
+                280,
+                958
+              ],
+              "hand": [
+                352,
+                1292
+              ],
+              "belt": [
+                298,
+                1398
+              ]
+            },
+            "linh": {
+              "eyes": [
+                748,
+                1074
+              ],
+              "head": [
+                776,
+                920
+              ],
+              "hand": [
+                609,
+                1119
+              ],
+              "belt": [
+                791,
+                1343
+              ]
+            }
+          },
+          "items": {
+            "key": [
+              352,
+              1292
+            ]
+          },
+          "warnings": []
+        },
+        {
+          "scene": "s12",
+          "boxes": {
+            "tien_may": [
+              218,
+              1029,
+              765,
+              1701
+            ]
+          },
+          "feet": {
+            "tien_may": [
+              491,
+              1701
+            ]
+          },
+          "sockets": {
+            "tien_may": {
+              "eyes": [
+                518,
+                1326
+              ],
+              "head": [
+                491,
+                1173
+              ],
+              "hand": [
+                542,
+                1549
+              ],
+              "belt": [
+                491,
+                1593
+              ]
+            }
+          },
+          "items": {
+            "star": [
+              867,
+              1734
+            ]
+          },
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "style": "cartoon-premium",
+      "story": "lantern",
+      "side": "wide",
+      "elapsed": 1.3843219999998837,
+      "render_seconds": 0.612,
+      "composition_seconds": 0.4742822999996861,
+      "png_seconds": 0.1355278000000908,
+      "sampled_peak_rss_bytes": 63037440,
+      "layout": [
+        {
+          "scene": "s03",
+          "boxes": {
+            "bac": [
+              279,
+              93,
+              989,
+              957
+            ],
+            "mi": [
+              1075,
+              158,
+              1498,
+              957
+            ]
+          },
+          "feet": {
+            "bac": [
+              634,
+              957
+            ],
+            "mi": [
+              1286,
+              957
+            ]
+          },
+          "sockets": {
+            "bac": {
+              "eyes": [
+                657,
+                308
+              ],
+              "head": [
+                617,
+                105
+              ],
+              "hand": [
+                937,
+                476
+              ],
+              "belt": [
+                617,
+                662
+              ]
+            },
+            "mi": {
+              "eyes": [
+                1239,
+                494
+              ],
+              "head": [
+                1265,
+                337
+              ],
+              "hand": [
+                1109,
+                539
+              ],
+              "belt": [
+                1279,
+                729
+              ]
+            }
+          },
+          "items": {},
+          "warnings": []
+        },
+        {
+          "scene": "s13",
+          "boxes": {
+            "bac": [
+              395,
+              70,
+              1179,
+              957
+            ]
+          },
+          "feet": {
+            "bac": [
+              787,
+              957
+            ]
+          },
+          "sockets": {
+            "bac": {
+              "eyes": [
+                827,
+                290
+              ],
+              "head": [
+                786,
+                82
+              ],
+              "hand": [
+                1126,
+                383
+              ],
+              "belt": [
+                786,
+                654
+              ]
+            }
+          },
+          "items": {
+            "bell": [
+              1190,
+              946
+            ]
+          },
+          "warnings": []
+        },
+        {
+          "scene": "s20",
+          "boxes": {
+            "nau": [
+              444,
+              98,
+              1158,
+              957
+            ],
+            "mi": [
+              821,
+              158,
+              1324,
+              957
+            ]
+          },
+          "feet": {
+            "nau": [
+              801,
+              957
+            ],
+            "mi": [
+              1072,
+              957
+            ]
+          },
+          "sockets": {
+            "nau": {
+              "eyes": [
+                842,
+                373
+              ],
+              "head": [
+                809,
+                191
+              ],
+              "hand": [
+                752,
+                686
+              ],
+              "belt": [
+                799,
+                692
+              ]
+            },
+            "mi": {
+              "eyes": [
+                1071,
+                494
+              ],
+              "head": [
+                1097,
+                337
+              ],
+              "hand": [
+                1142,
+                763
+              ],
+              "belt": [
+                1105,
+                729
+              ]
+            }
+          },
+          "items": {
+            "lantern": [
+              1142,
+              763
+            ]
+          },
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "style": "cartoon-premium",
+      "story": "lantern",
+      "side": "portrait",
+      "elapsed": 1.4156530999998722,
+      "render_seconds": 0.601,
+      "composition_seconds": 0.45479099999920436,
+      "png_seconds": 0.14419840000027762,
+      "sampled_peak_rss_bytes": 63434752,
+      "layout": [
+        {
+          "scene": "s03",
+          "boxes": {
+            "bac": [
+              56,
+              971,
+              546,
+              1567
+            ],
+            "mi": [
+              601,
+              894,
+              957,
+              1567
+            ]
+          },
+          "feet": {
+            "bac": [
+              301,
+              1567
+            ],
+            "mi": [
+              779,
+              1567
+            ]
+          },
+          "sockets": {
+            "bac": {
+              "eyes": [
+                317,
+                1119
+              ],
+              "head": [
+                289,
+                979
+              ],
+              "hand": [
+                510,
+                1235
+              ],
+              "belt": [
+                289,
+                1364
+              ]
+            },
+            "mi": {
+              "eyes": [
+                739,
+                1177
+              ],
+              "head": [
+                761,
+                1045
+              ],
+              "hand": [
+                629,
+                1215
+              ],
+              "belt": [
+                773,
+                1375
+              ]
+            }
+          },
+          "items": {},
+          "warnings": []
+        },
+        {
+          "scene": "s13",
+          "boxes": {
+            "bac": [
+              56,
+              717,
+              926,
+              1701
+            ]
+          },
+          "feet": {
+            "bac": [
+              491,
+              1701
+            ]
+          },
+          "sockets": {
+            "bac": {
+              "eyes": [
+                536,
+                962
+              ],
+              "head": [
+                490,
+                730
+              ],
+              "hand": [
+                867,
+                1064
+              ],
+              "belt": [
+                490,
+                1365
+              ]
+            }
+          },
+          "items": {
+            "bell": [
+              867,
+              1734
+            ]
+          },
+          "warnings": []
+        },
+        {
+          "scene": "s20",
+          "boxes": {
+            "nau": [
+              120,
+              865,
+              703,
+              1567
+            ],
+            "mi": [
+              422,
+              894,
+              846,
+              1567
+            ]
+          },
+          "feet": {
+            "nau": [
+              411,
+              1567
+            ],
+            "mi": [
+              634,
+              1567
+            ]
+          },
+          "sockets": {
+            "nau": {
+              "eyes": [
+                445,
+                1090
+              ],
+              "head": [
+                418,
+                941
+              ],
+              "hand": [
+                372,
+                1346
+              ],
+              "belt": [
+                410,
+                1351
+              ]
+            },
+            "mi": {
+              "eyes": [
+                633,
+                1177
+              ],
+              "head": [
+                655,
+                1045
+              ],
+              "hand": [
+                693,
+                1403
+              ],
+              "belt": [
+                662,
+                1375
+              ]
+            }
+          },
+          "items": {
+            "lantern": [
+              693,
+              1403
+            ]
+          },
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "style": "paper-cut-premium",
+      "story": "tower",
+      "side": "wide",
+      "elapsed": 2.4637026999998852,
+      "render_seconds": 1.152,
+      "composition_seconds": 0.5566533000001073,
+      "png_seconds": 0.5927388999998584,
+      "sampled_peak_rss_bytes": 67670016,
+      "layout": [
+        {
+          "scene": "s07",
+          "boxes": {
+            "linh": [
+              388,
+              128,
+              1020,
+              978
+            ],
+            "an": [
+              895,
+              61,
+              1580,
+              981
+            ]
+          },
+          "feet": {
+            "linh": [
+              704,
+              978
+            ],
+            "an": [
+              1237,
+              981
+            ]
+          },
+          "sockets": {
+            "linh": {
+              "eyes": [
+                699,
+                378
+              ],
+              "head": [
+                668,
+                205
+              ],
+              "hand": [
+                955,
+                577
+              ],
+              "belt": [
+                668,
+                692
+              ]
+            },
+            "an": {
+              "eyes": [
+                1242,
+                333
+              ],
+              "head": [
+                1276,
+                146
+              ],
+              "hand": [
+                967,
+                547
+              ],
+              "belt": [
+                1276,
+                671
+              ]
+            }
+          },
+          "items": {
+            "key": [
+              961,
+              562
+            ]
+          },
+          "warnings": []
+        },
+        {
+          "scene": "s11",
+          "boxes": {
+            "an": [
+              372,
+              203,
+              897,
+              978
+            ],
+            "linh": [
+              1020,
+              156,
+              1552,
+              978
+            ]
+          },
+          "feet": {
+            "an": [
+              634,
+              978
+            ],
+            "linh": [
+              1286,
+              978
+            ]
+          },
+          "sockets": {
+            "an": {
+              "eyes": [
+                661,
+                451
+              ],
+              "head": [
+                630,
+                280
+              ],
+              "hand": [
+                707,
+                638
+              ],
+              "belt": [
+                650,
+                762
+              ]
+            },
+            "linh": {
+              "eyes": [
+                1234,
+                398
+              ],
+              "head": [
+                1264,
+                231
+              ],
+              "hand": [
+                1083,
+                446
+              ],
+              "belt": [
+                1281,
+                701
+              ]
+            }
+          },
+          "items": {
+            "key": [
+              707,
+              638
+            ]
+          },
+          "warnings": []
+        },
+        {
+          "scene": "s12",
+          "boxes": {
+            "tien_may": [
+              593,
+              484,
+              981,
+              969
+            ]
+          },
+          "feet": {
+            "tien_may": [
+              787,
+              969
+            ]
+          },
+          "sockets": {
+            "tien_may": {
+              "eyes": [
+                803,
+                693
+              ],
+              "head": [
+                785,
+                592
+              ],
+              "hand": [
+                819,
+                842
+              ],
+              "belt": [
+                785,
+                877
+              ]
+            }
+          },
+          "items": {
+            "star": [
+              1190,
+              946
+            ]
+          },
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "style": "paper-cut-premium",
+      "story": "tower",
+      "side": "portrait",
+      "elapsed": 1.8701145000004544,
+      "render_seconds": 0.804,
+      "composition_seconds": 0.5064072999994096,
+      "png_seconds": 0.29564829999981157,
+      "sampled_peak_rss_bytes": 67678208,
+      "layout": [
+        {
+          "scene": "s07",
+          "boxes": {
+            "linh": [
+              62,
+              875,
+              590,
+              1585
+            ],
+            "an": [
+              490,
+              875,
+              1018,
+              1585
+            ]
+          },
+          "feet": {
+            "linh": [
+              326,
+              1585
+            ],
+            "an": [
+              754,
+              1585
+            ]
+          },
+          "sockets": {
+            "linh": {
+              "eyes": [
+                322,
+                1084
+              ],
+              "head": [
+                296,
+                940
+              ],
+              "hand": [
+                535,
+                1250
+              ],
+              "belt": [
+                296,
+                1346
+              ]
+            },
+            "an": {
+              "eyes": [
+                758,
+                1084
+              ],
+              "head": [
+                784,
+                940
+              ],
+              "hand": [
+                545,
+                1250
+              ],
+              "belt": [
+                784,
+                1346
+              ]
+            }
+          },
+          "items": {
+            "key": [
+              540,
+              1250
+            ]
+          },
+          "warnings": []
+        },
+        {
+          "scene": "s11",
+          "boxes": {
+            "an": [
+              55,
+              918,
+              507,
+              1585
+            ],
+            "linh": [
+              574,
+              890,
+              1024,
+              1585
+            ]
+          },
+          "feet": {
+            "an": [
+              281,
+              1585
+            ],
+            "linh": [
+              799,
+              1585
+            ]
+          },
+          "sockets": {
+            "an": {
+              "eyes": [
+                304,
+                1132
+              ],
+              "head": [
+                277,
+                984
+              ],
+              "hand": [
+                344,
+                1293
+              ],
+              "belt": [
+                294,
+                1399
+              ]
+            },
+            "linh": {
+              "eyes": [
+                755,
+                1095
+              ],
+              "head": [
+                781,
+                954
+              ],
+              "hand": [
+                628,
+                1136
+              ],
+              "belt": [
+                795,
+                1351
+              ]
+            }
+          },
+          "items": {
+            "key": [
+              344,
+              1293
+            ]
+          },
+          "warnings": []
+        },
+        {
+          "scene": "s12",
+          "boxes": {
+            "tien_may": [
+              208,
+              1011,
+              775,
+              1719
+            ]
+          },
+          "feet": {
+            "tien_may": [
+              491,
+              1719
+            ]
+          },
+          "sockets": {
+            "tien_may": {
+              "eyes": [
+                515,
+                1317
+              ],
+              "head": [
+                488,
+                1169
+              ],
+              "hand": [
+                538,
+                1533
+              ],
+              "belt": [
+                488,
+                1585
+              ]
+            }
+          },
+          "items": {
+            "star": [
+              867,
+              1734
+            ]
+          },
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "style": "paper-cut-premium",
+      "story": "lantern",
+      "side": "wide",
+      "elapsed": 2.7325533000002906,
+      "render_seconds": 1.111,
+      "composition_seconds": 0.7825286000006599,
+      "png_seconds": 0.32620329999917885,
+      "sampled_peak_rss_bytes": 65912832,
+      "layout": [
+        {
+          "scene": "s03",
+          "boxes": {
+            "bac": [
+              262,
+              61,
+              1006,
+              981
+            ],
+            "mi": [
+              1058,
+              137,
+              1514,
+              978
+            ]
+          },
+          "feet": {
+            "bac": [
+              634,
+              981
+            ],
+            "mi": [
+              1286,
+              978
+            ]
+          },
+          "sockets": {
+            "bac": {
+              "eyes": [
+                652,
+                295
+              ],
+              "head": [
+                613,
+                96
+              ],
+              "hand": [
+                926,
+                459
+              ],
+              "belt": [
+                613,
+                654
+              ]
+            },
+            "mi": {
+              "eyes": [
+                1243,
+                483
+              ],
+              "head": [
+                1268,
+                330
+              ],
+              "hand": [
+                1115,
+                527
+              ],
+              "belt": [
+                1282,
+                723
+              ]
+            }
+          },
+          "items": {},
+          "warnings": []
+        },
+        {
+          "scene": "s13",
+          "boxes": {
+            "bac": [
+              389,
+              61,
+              1185,
+              981
+            ]
+          },
+          "feet": {
+            "bac": [
+              787,
+              981
+            ]
+          },
+          "sockets": {
+            "bac": {
+              "eyes": [
+                821,
+                295
+              ],
+              "head": [
+                782,
+                96
+              ],
+              "hand": [
+                1105,
+                382
+              ],
+              "belt": [
+                782,
+                654
+              ]
+            }
+          },
+          "items": {
+            "bell": [
+              1190,
+              946
+            ]
+          },
+          "warnings": []
+        },
+        {
+          "scene": "s20",
+          "boxes": {
+            "nau": [
+              423,
+              74,
+              1168,
+              981
+            ],
+            "mi": [
+              812,
+              137,
+              1346,
+              978
+            ]
+          },
+          "feet": {
+            "nau": [
+              795,
+              981
+            ],
+            "mi": [
+              1079,
+              978
+            ]
+          },
+          "sockets": {
+            "nau": {
+              "eyes": [
+                832,
+                363
+              ],
+              "head": [
+                800,
+                185
+              ],
+              "hand": [
+                744,
+                668
+              ],
+              "belt": [
+                790,
+                685
+              ]
+            },
+            "mi": {
+              "eyes": [
+                1081,
+                483
+              ],
+              "head": [
+                1106,
+                330
+              ],
+              "hand": [
+                1150,
+                745
+              ],
+              "belt": [
+                1114,
+                723
+              ]
+            }
+          },
+          "items": {
+            "lantern": [
+              1150,
+              745
+            ]
+          },
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "style": "paper-cut-premium",
+      "story": "lantern",
+      "side": "portrait",
+      "elapsed": 2.2367766999996093,
+      "render_seconds": 1.012,
+      "composition_seconds": 0.7203716999993048,
+      "png_seconds": 0.28914979999899515,
+      "sampled_peak_rss_bytes": 66920448,
+      "layout": [
+        {
+          "scene": "s03",
+          "boxes": {
+            "bac": [
+              57,
+              977,
+              546,
+              1582
+            ],
+            "mi": [
+              587,
+              876,
+              971,
+              1585
+            ]
+          },
+          "feet": {
+            "bac": [
+              301,
+              1582
+            ],
+            "mi": [
+              779,
+              1585
+            ]
+          },
+          "sockets": {
+            "bac": {
+              "eyes": [
+                314,
+                1130
+              ],
+              "head": [
+                288,
+                1000
+              ],
+              "hand": [
+                494,
+                1239
+              ],
+              "belt": [
+                288,
+                1367
+              ]
+            },
+            "mi": {
+              "eyes": [
+                743,
+                1168
+              ],
+              "head": [
+                764,
+                1039
+              ],
+              "hand": [
+                636,
+                1205
+              ],
+              "belt": [
+                776,
+                1370
+              ]
+            }
+          },
+          "items": {},
+          "warnings": []
+        },
+        {
+          "scene": "s13",
+          "boxes": {
+            "bac": [
+              55,
+              721,
+              927,
+              1728
+            ]
+          },
+          "feet": {
+            "bac": [
+              491,
+              1728
+            ]
+          },
+          "sockets": {
+            "bac": {
+              "eyes": [
+                528,
+                977
+              ],
+              "head": [
+                485,
+                760
+              ],
+              "hand": [
+                839,
+                1073
+              ],
+              "belt": [
+                485,
+                1370
+              ]
+            }
+          },
+          "items": {
+            "bell": [
+              867,
+              1734
+            ]
+          },
+          "warnings": []
+        },
+        {
+          "scene": "s20",
+          "boxes": {
+            "nau": [
+              94,
+              830,
+              713,
+              1585
+            ],
+            "mi": [
+              415,
+              876,
+              865,
+              1585
+            ]
+          },
+          "feet": {
+            "nau": [
+              403,
+              1585
+            ],
+            "mi": [
+              640,
+              1585
+            ]
+          },
+          "sockets": {
+            "nau": {
+              "eyes": [
+                434,
+                1070
+              ],
+              "head": [
+                407,
+                921
+              ],
+              "hand": [
+                361,
+                1325
+              ],
+              "belt": [
+                399,
+                1340
+              ]
+            },
+            "mi": {
+              "eyes": [
+                641,
+                1168
+              ],
+              "head": [
+                663,
+                1039
+              ],
+              "hand": [
+                700,
+                1389
+              ],
+              "belt": [
+                670,
+                1370
+              ]
+            }
+          },
+          "items": {
+            "lantern": [
+              700,
+              1389
+            ]
+          },
+          "warnings": []
+        }
+      ]
+    }
+  ],
+  "details": [
+    {
+      "actors_ms": 3.558100000191189,
+      "background_ms": 7.93229999999312,
+      "style": "original",
+      "story": "tower",
+      "side": "wide",
+      "scene": "s07",
+      "compose_total_ms": 188.30499999967287,
+      "other_composition_ms": 176.81459999948856,
+      "preview_ms": 93.92360000038025,
+      "max_box_delta_px": 4,
+      "max_prop_delta_px": 2,
+      "margin": 0.04259259259259259
+    },
+    {
+      "actors_ms": 3.4999999988940544,
+      "background_ms": 10.315000000446162,
+      "style": "original",
+      "story": "tower",
+      "side": "wide",
+      "scene": "s11",
+      "compose_total_ms": 154.3811999999889,
+      "other_composition_ms": 140.56620000064868,
+      "preview_ms": 65.03419999990001,
+      "max_box_delta_px": 1,
+      "max_prop_delta_px": 1,
+      "margin": 0.11388888888888893,
+      "gallery_first": {
+        "seconds": 0.13185059999977966,
+        "hits": 1,
+        "misses": 22
+      },
+      "gallery_cached": {
+        "seconds": 5.559999954130035e-05,
+        "hits": 23,
+        "misses": 0
+      }
+    },
+    {
+      "actors_ms": 1.3910999996369355,
+      "background_ms": 0.0018999999156221747,
+      "style": "original",
+      "story": "tower",
+      "side": "wide",
+      "scene": "s12",
+      "compose_total_ms": 37.06690000035451,
+      "other_composition_ms": 35.67390000080195,
+      "preview_ms": 24.8436000001675,
+      "max_box_delta_px": 6,
+      "max_prop_delta_px": 0,
+      "margin": 0.11388888888888893
+    },
+    {
+      "actors_ms": 2.8904000000693486,
+      "background_ms": 8.084199999757402,
+      "style": "original",
+      "story": "tower",
+      "side": "portrait",
+      "scene": "s07",
+      "compose_total_ms": 110.48209999989922,
+      "other_composition_ms": 99.50750000007247,
+      "preview_ms": 53.87319999954343,
+      "max_box_delta_px": 1,
+      "max_prop_delta_px": 0,
+      "margin": 0.11406249999999996
+    },
+    {
+      "actors_ms": 2.862099999219936,
+      "background_ms": 22.10789999935514,
+      "style": "original",
+      "story": "tower",
+      "side": "portrait",
+      "scene": "s11",
+      "compose_total_ms": 126.60059999961959,
+      "other_composition_ms": 101.63060000104451,
+      "preview_ms": 56.80380000012519,
+      "max_box_delta_px": 2,
+      "max_prop_delta_px": 1,
+      "margin": 0.06851851851851853
+    },
+    {
+      "actors_ms": 1.2660000002142624,
+      "background_ms": 0.001600000359758269,
+      "style": "original",
+      "story": "tower",
+      "side": "portrait",
+      "scene": "s12",
+      "compose_total_ms": 46.82959999990999,
+      "other_composition_ms": 45.56199999933597,
+      "preview_ms": 27.104700000563753,
+      "max_box_delta_px": 3,
+      "max_prop_delta_px": 0,
+      "margin": 0.11406249999999996
+    },
+    {
+      "actors_ms": 10.092599999552476,
+      "background_ms": 5.19940000049246,
+      "style": "original",
+      "story": "lantern",
+      "side": "wide",
+      "scene": "s03",
+      "compose_total_ms": 93.64470000036818,
+      "other_composition_ms": 78.35270000032324,
+      "preview_ms": 52.576500000213855,
+      "max_box_delta_px": 1,
+      "max_prop_delta_px": 0,
+      "margin": 0.058333333333333334,
+      "gallery_first": {
+        "seconds": 0.21679579999999987,
+        "hits": 1,
+        "misses": 22
+      },
+      "gallery_cached": {
+        "seconds": 5.819999933009967e-05,
+        "hits": 23,
+        "misses": 0
+      }
+    },
+    {
+      "actors_ms": 5.701199999748496,
+      "background_ms": 10.652399999344198,
+      "style": "original",
+      "story": "lantern",
+      "side": "wide",
+      "scene": "s13",
+      "compose_total_ms": 110.69380000026285,
+      "other_composition_ms": 94.34020000117016,
+      "preview_ms": 49.44009999962873,
+      "max_box_delta_px": 3,
+      "max_prop_delta_px": 0,
+      "margin": 0.03518518518518519
+    },
+    {
+      "actors_ms": 7.8276000003825175,
+      "background_ms": 0.004300000000512227,
+      "style": "original",
+      "story": "lantern",
+      "side": "wide",
+      "scene": "s20",
+      "compose_total_ms": 116.90249999992375,
+      "other_composition_ms": 109.07059999954072,
+      "preview_ms": 52.72880000029545,
+      "max_box_delta_px": 2,
+      "max_prop_delta_px": 0,
+      "margin": 0.09074074074074075
+    },
+    {
+      "actors_ms": 10.857000000214612,
+      "background_ms": 4.795900000317488,
+      "style": "original",
+      "story": "lantern",
+      "side": "portrait",
+      "scene": "s03",
+      "compose_total_ms": 81.29770000050485,
+      "other_composition_ms": 65.64479999997275,
+      "preview_ms": 43.9712999996118,
+      "max_box_delta_px": 1,
+      "max_prop_delta_px": 0,
+      "margin": 0.09351851851851851
+    },
+    {
+      "actors_ms": 5.352199999833829,
+      "background_ms": 12.084300000424264,
+      "style": "original",
+      "story": "lantern",
+      "side": "portrait",
+      "scene": "s13",
+      "compose_total_ms": 116.33720000008907,
+      "other_composition_ms": 98.90069999983098,
+      "preview_ms": 52.397699999346514,
+      "max_box_delta_px": 3,
+      "max_prop_delta_px": 0,
+      "margin": 0.03425925925925926
+    },
+    {
+      "actors_ms": 6.7195000001447625,
+      "background_ms": 0.0018000000636675395,
+      "style": "original",
+      "story": "lantern",
+      "side": "portrait",
+      "scene": "s20",
+      "compose_total_ms": 99.42120000050636,
+      "other_composition_ms": 92.69990000029793,
+      "preview_ms": 49.35490000025311,
+      "max_box_delta_px": 1,
+      "max_prop_delta_px": 0,
+      "margin": 0.11406249999999996
+    },
+    {
+      "actors_ms": 73.20139999956154,
+      "background_ms": 31.450100000256498,
+      "style": "storybook-premium",
+      "story": "tower",
+      "side": "wide",
+      "scene": "s07",
+      "compose_total_ms": 222.36920000068494,
+      "other_composition_ms": 117.7177000008669,
+      "preview_ms": 152.08560000064608,
+      "max_box_delta_px": 2,
+      "max_prop_delta_px": 0,
+      "margin": 0.06481481481481481
+    },
+    {
+      "actors_ms": 71.3809000008041,
+      "background_ms": 34.76860000046145,
+      "style": "storybook-premium",
+      "story": "tower",
+      "side": "wide",
+      "scene": "s11",
+      "compose_total_ms": 203.87179999943328,
+      "other_composition_ms": 97.72229999816773,
+      "preview_ms": 147.72850000008475,
+      "max_box_delta_px": 1,
+      "max_prop_delta_px": 2,
+      "margin": 0.11388888888888893,
+      "gallery_first": {
+        "seconds": 0.1533558000000994,
+        "hits": 1,
+        "misses": 22
+      },
+      "gallery_cached": {
+        "seconds": 8.320000051753595e-05,
+        "hits": 23,
+        "misses": 0
+      }
+    },
+    {
+      "actors_ms": 36.11689999979717,
+      "background_ms": 0.0033000005714711733,
+      "style": "storybook-premium",
+      "story": "tower",
+      "side": "wide",
+      "scene": "s12",
+      "compose_total_ms": 68.14829999984795,
+      "other_composition_ms": 32.02809999947931,
+      "preview_ms": 71.15470000007917,
+      "max_box_delta_px": 1,
+      "max_prop_delta_px": 0,
+      "margin": 0.11388888888888893
+    },
+    {
+      "actors_ms": 68.21010000112437,
+      "background_ms": 32.07300000030955,
+      "style": "storybook-premium",
+      "story": "tower",
+      "side": "portrait",
+      "scene": "s07",
+      "compose_total_ms": 196.9879000007495,
+      "other_composition_ms": 96.70479999931558,
+      "preview_ms": 138.04890000028536,
+      "max_box_delta_px": 1,
+      "max_prop_delta_px": 2,
+      "margin": 0.08796296296296291
+    },
+    {
+      "actors_ms": 67.0642000004591,
+      "background_ms": 33.199899999999616,
+      "style": "storybook-premium",
+      "story": "tower",
+      "side": "portrait",
+      "scene": "s11",
+      "compose_total_ms": 185.86880000020756,
+      "other_composition_ms": 85.60469999974885,
+      "preview_ms": 146.57120000083523,
+      "max_box_delta_px": 4,
+      "max_prop_delta_px": 3,
+      "margin": 0.051851851851851816
+    },
+    {
+      "actors_ms": 35.2415999996083,
+      "background_ms": 0.00199999976757681,
+      "style": "storybook-premium",
+      "story": "tower",
+      "side": "portrait",
+      "scene": "s12",
+      "compose_total_ms": 77.9806999998982,
+      "other_composition_ms": 42.73710000052233,
+      "preview_ms": 77.31719999992492,
+      "max_box_delta_px": 1,
+      "max_prop_delta_px": 1,
+      "margin": 0.11406249999999996
+    },
+    {
+      "actors_ms": 103.20519999913813,
+      "background_ms": 25.308100000074774,
+      "style": "storybook-premium",
+      "story": "lantern",
+      "side": "wide",
+      "scene": "s03",
+      "compose_total_ms": 240.5495000002702,
+      "other_composition_ms": 112.0362000010573,
+      "preview_ms": 179.08520000037242,
+      "max_box_delta_px": 2,
+      "max_prop_delta_px": 0,
+      "margin": 0.07037037037037037,
+      "gallery_first": {
+        "seconds": 0.1650669000000562,
+        "hits": 1,
+        "misses": 22
+      },
+      "gallery_cached": {
+        "seconds": 5.48999996681232e-05,
+        "hits": 23,
+        "misses": 0
+      }
+    },
+    {
+      "actors_ms": 48.540499999944586,
+      "background_ms": 29.65889999995852,
+      "style": "storybook-premium",
+      "story": "lantern",
+      "side": "wide",
+      "scene": "s13",
+      "compose_total_ms": 156.54559999984485,
+      "other_composition_ms": 78.34619999994175,
+      "preview_ms": 107.95989999951416,
+      "max_box_delta_px": 2,
+      "max_prop_delta_px": 0,
+      "margin": 0.06481481481481481
+    },
+    {
+      "actors_ms": 82.343299999593,
+      "background_ms": 0.0018000000636675395,
+      "style": "storybook-premium",
+      "story": "lantern",
+      "side": "wide",
+      "scene": "s20",
+      "compose_total_ms": 199.14479999988544,
+      "other_composition_ms": 116.79970000022877,
+      "preview_ms": 150.89139999963663,
+      "max_box_delta_px": 1,
+      "max_prop_delta_px": 1,
+      "margin": 0.09074074074074075
+    },
+    {
+      "actors_ms": 102.096800000254,
+      "background_ms": 25.926999999683176,
+      "style": "storybook-premium",
+      "story": "lantern",
+      "side": "portrait",
+      "scene": "s03",
+      "compose_total_ms": 209.36020000044664,
+      "other_composition_ms": 81.33640000050946,
+      "preview_ms": 174.58450000049197,
+      "max_box_delta_px": 2,
+      "max_prop_delta_px": 0,
+      "margin": 0.05185185185185185
+    },
+    {
+      "actors_ms": 50.72779999954946,
+      "background_ms": 31.080699999620265,
+      "style": "storybook-premium",
+      "story": "lantern",
+      "side": "portrait",
+      "scene": "s13",
+      "compose_total_ms": 171.99259999961214,
+      "other_composition_ms": 90.18410000044241,
+      "preview_ms": 115.45290000049135,
+      "max_box_delta_px": 2,
+      "max_prop_delta_px": 1,
+      "margin": 0.05185185185185185
+    },
+    {
+      "actors_ms": 83.86549999977433,
+      "background_ms": 0.001499999598308932,
+      "style": "storybook-premium",
+      "story": "lantern",
+      "side": "portrait",
+      "scene": "s20",
+      "compose_total_ms": 182.91840000074444,
+      "other_composition_ms": 99.0514000013718,
+      "preview_ms": 146.80219999991095,
+      "max_box_delta_px": 2,
+      "max_prop_delta_px": 0,
+      "margin": 0.1111111111111111
+    },
+    {
+      "actors_ms": 28.74989999963873,
+      "background_ms": 12.82679999985703,
+      "style": "cartoon-premium",
+      "story": "tower",
+      "side": "wide",
+      "scene": "s07",
+      "compose_total_ms": 140.74669999990874,
+      "other_composition_ms": 99.17000000041298,
+      "preview_ms": 90.32650000062858,
+      "max_box_delta_px": 1,
+      "max_prop_delta_px": 0,
+      "margin": 0.06481481481481481
+    },
+    {
+      "actors_ms": 28.741400000399153,
+      "background_ms": 19.526000000041677,
+      "style": "cartoon-premium",
+      "story": "tower",
+      "side": "wide",
+      "scene": "s11",
+      "compose_total_ms": 129.59090000003926,
+      "other_composition_ms": 81.32349999959843,
+      "preview_ms": 97.37930000028427,
+      "max_box_delta_px": 1,
+      "max_prop_delta_px": 1,
+      "margin": 0.11388888888888893,
+      "gallery_first": {
+        "seconds": 0.10036020000006829,
+        "hits": 1,
+        "misses": 22
+      },
+      "gallery_cached": {
+        "seconds": 9.039999986271141e-05,
+        "hits": 23,
+        "misses": 0
+      }
+    },
+    {
+      "actors_ms": 15.616399999998976,
+      "background_ms": 0.0029000002541579306,
+      "style": "cartoon-premium",
+      "story": "tower",
+      "side": "wide",
+      "scene": "s12",
+      "compose_total_ms": 42.59890000048472,
+      "other_composition_ms": 26.979600000231585,
+      "preview_ms": 43.85649999949237,
+      "max_box_delta_px": 2,
+      "max_prop_delta_px": 0,
+      "margin": 0.11388888888888893
+    },
+    {
+      "actors_ms": 29.684699999961595,
+      "background_ms": 14.255800000682939,
+      "style": "cartoon-premium",
+      "story": "tower",
+      "side": "portrait",
+      "scene": "s07",
+      "compose_total_ms": 126.76589999955468,
+      "other_composition_ms": 82.82539999891014,
+      "preview_ms": 86.12780000021303,
+      "max_box_delta_px": 2,
+      "max_prop_delta_px": 2,
+      "margin": 0.08796296296296291
+    },
+    {
+      "actors_ms": 28.72320000005857,
+      "background_ms": 23.514800000157265,
+      "style": "cartoon-premium",
+      "story": "tower",
+      "side": "portrait",
+      "scene": "s11",
+      "compose_total_ms": 126.54329999986658,
+      "other_composition_ms": 74.30529999965074,
+      "preview_ms": 89.40940000047704,
+      "max_box_delta_px": 4,
+      "max_prop_delta_px": 2,
+      "margin": 0.051851851851851816
+    },
+    {
+      "actors_ms": 15.744899999845074,
+      "background_ms": 0.0027999994927085936,
+      "style": "cartoon-premium",
+      "story": "tower",
+      "side": "portrait",
+      "scene": "s12",
+      "compose_total_ms": 50.708599999779835,
+      "other_composition_ms": 34.96090000044205,
+      "preview_ms": 47.612600000320526,
+      "max_box_delta_px": 2,
+      "max_prop_delta_px": 1,
+      "margin": 0.11406249999999996
+    },
+    {
+      "actors_ms": 62.07879999965371,
+      "background_ms": 13.099900000270281,
+      "style": "cartoon-premium",
+      "story": "lantern",
+      "side": "wide",
+      "scene": "s03",
+      "compose_total_ms": 167.99300000002404,
+      "other_composition_ms": 92.81430000010005,
+      "preview_ms": 120.61819999962609,
+      "max_box_delta_px": 1,
+      "max_prop_delta_px": 0,
+      "margin": 0.08611111111111111,
+      "gallery_first": {
+        "seconds": 0.12837089999993623,
+        "hits": 1,
+        "misses": 22
+      },
+      "gallery_cached": {
+        "seconds": 8.109999998850981e-05,
+        "hits": 23,
+        "misses": 0
+      }
+    },
+    {
+      "actors_ms": 30.291399999441637,
+      "background_ms": 20.079599999917264,
+      "style": "cartoon-premium",
+      "story": "lantern",
+      "side": "wide",
+      "scene": "s13",
+      "compose_total_ms": 133.09250000020256,
+      "other_composition_ms": 82.72150000084366,
+      "preview_ms": 81.69110000017099,
+      "max_box_delta_px": 1,
+      "max_prop_delta_px": 0,
+      "margin": 0.06481481481481481
+    },
+    {
+      "actors_ms": 44.52160000073491,
+      "background_ms": 0.0034000004234258085,
+      "style": "cartoon-premium",
+      "story": "lantern",
+      "side": "wide",
+      "scene": "s20",
+      "compose_total_ms": 165.1227000002109,
+      "other_composition_ms": 120.59769999905257,
+      "preview_ms": 107.54939999969793,
+      "max_box_delta_px": 2,
+      "max_prop_delta_px": 1,
+      "margin": 0.09074074074074075
+    },
+    {
+      "actors_ms": 62.82019999889599,
+      "background_ms": 13.482299999850511,
+      "style": "cartoon-premium",
+      "story": "lantern",
+      "side": "portrait",
+      "scene": "s03",
+      "compose_total_ms": 151.50939999966795,
+      "other_composition_ms": 75.20690000092145,
+      "preview_ms": 114.34889999964071,
+      "max_box_delta_px": 2,
+      "max_prop_delta_px": 0,
+      "margin": 0.05185185185185185
+    },
+    {
+      "actors_ms": 31.53440000005503,
+      "background_ms": 18.24159999978292,
+      "style": "cartoon-premium",
+      "story": "lantern",
+      "side": "portrait",
+      "scene": "s13",
+      "compose_total_ms": 180.40800000017043,
+      "other_composition_ms": 130.63200000033248,
+      "preview_ms": 85.8007999995607,
+      "max_box_delta_px": 2,
+      "max_prop_delta_px": 1,
+      "margin": 0.05185185185185185
+    },
+    {
+      "actors_ms": 44.9704999991809,
+      "background_ms": 0.003000000106112566,
+      "style": "cartoon-premium",
+      "story": "lantern",
+      "side": "portrait",
+      "scene": "s20",
+      "compose_total_ms": 150.61310000055528,
+      "other_composition_ms": 105.63960000126826,
+      "preview_ms": 106.78660000030504,
+      "max_box_delta_px": 2,
+      "max_prop_delta_px": 1,
+      "margin": 0.1111111111111111
+    },
+    {
+      "actors_ms": 67.20720000066649,
+      "background_ms": 37.17190000043047,
+      "style": "paper-cut-premium",
+      "story": "tower",
+      "side": "wide",
+      "scene": "s07",
+      "compose_total_ms": 223.41229999983625,
+      "other_composition_ms": 119.03319999873929,
+      "preview_ms": 141.626599999654,
+      "max_box_delta_px": 4,
+      "max_prop_delta_px": 1,
+      "margin": 0.05648148148148148
+    },
+    {
+      "actors_ms": 59.96260000028997,
+      "background_ms": 29.83909999966272,
+      "style": "paper-cut-premium",
+      "story": "tower",
+      "side": "wide",
+      "scene": "s11",
+      "compose_total_ms": 185.73079999987385,
+      "other_composition_ms": 95.92909999992116,
+      "preview_ms": 133.8484999996581,
+      "max_box_delta_px": 4,
+      "max_prop_delta_px": 1,
+      "margin": 0.09444444444444444,
+      "gallery_first": {
+        "seconds": 0.14147260000027018,
+        "hits": 1,
+        "misses": 22
+      },
+      "gallery_cached": {
+        "seconds": 6.089999988034833e-05,
+        "hits": 23,
+        "misses": 0
+      }
+    },
+    {
+      "actors_ms": 31.25629999976809,
+      "background_ms": 0.001600000359758269,
+      "style": "paper-cut-premium",
+      "story": "tower",
+      "side": "wide",
+      "scene": "s12",
+      "compose_total_ms": 58.458499999687774,
+      "other_composition_ms": 27.200599999559927,
+      "preview_ms": 66.34519999988697,
+      "max_box_delta_px": 1,
+      "max_prop_delta_px": 0,
+      "margin": 0.10277777777777775
+    },
+    {
+      "actors_ms": 60.80959999962943,
+      "background_ms": 34.196800000245275,
+      "style": "paper-cut-premium",
+      "story": "tower",
+      "side": "portrait",
+      "scene": "s07",
+      "compose_total_ms": 199.50500000049942,
+      "other_composition_ms": 104.49860000062472,
+      "preview_ms": 134.76770000033866,
+      "max_box_delta_px": 1,
+      "max_prop_delta_px": 2,
+      "margin": 0.05740740740740741
+    },
+    {
+      "actors_ms": 61.638399999537796,
+      "background_ms": 32.35879999920144,
+      "style": "paper-cut-premium",
+      "story": "tower",
+      "side": "portrait",
+      "scene": "s11",
+      "compose_total_ms": 177.13629999980185,
+      "other_composition_ms": 83.13910000106262,
+      "preview_ms": 134.041199999956,
+      "max_box_delta_px": 4,
+      "max_prop_delta_px": 1,
+      "margin": 0.05092592592592592
+    },
+    {
+      "actors_ms": 30.516100000568258,
+      "background_ms": 0.0015999994502635673,
+      "style": "paper-cut-premium",
+      "story": "tower",
+      "side": "portrait",
+      "scene": "s12",
+      "compose_total_ms": 72.3695000006046,
+      "other_composition_ms": 41.85180000058608,
+      "preview_ms": 69.66680000004999,
+      "max_box_delta_px": 2,
+      "max_prop_delta_px": 1,
+      "margin": 0.10468750000000004
+    },
+    {
+      "actors_ms": 94.0269000002445,
+      "background_ms": 26.375299999926938,
+      "style": "paper-cut-premium",
+      "story": "lantern",
+      "side": "wide",
+      "scene": "s03",
+      "compose_total_ms": 229.11420000036742,
+      "other_composition_ms": 108.71200000019599,
+      "preview_ms": 167.5708000002487,
+      "max_box_delta_px": 4,
+      "max_prop_delta_px": 0,
+      "margin": 0.05648148148148148,
+      "gallery_first": {
+        "seconds": 0.15858250000019325,
+        "hits": 1,
+        "misses": 22
+      },
+      "gallery_cached": {
+        "seconds": 5.109999983687885e-05,
+        "hits": 23,
+        "misses": 0
+      }
+    },
+    {
+      "actors_ms": 45.971300000019255,
+      "background_ms": 29.443399999763642,
+      "style": "paper-cut-premium",
+      "story": "lantern",
+      "side": "wide",
+      "scene": "s13",
+      "compose_total_ms": 164.43640000034065,
+      "other_composition_ms": 89.02170000055776,
+      "preview_ms": 109.98420000032638,
+      "max_box_delta_px": 3,
+      "max_prop_delta_px": 0,
+      "margin": 0.05648148148148148
+    },
+    {
+      "actors_ms": 75.8614000005764,
+      "background_ms": 0.0018999999156221747,
+      "style": "paper-cut-premium",
+      "story": "lantern",
+      "side": "wide",
+      "scene": "s20",
+      "compose_total_ms": 212.61180000055901,
+      "other_composition_ms": 136.748500000067,
+      "preview_ms": 154.9937999998292,
+      "max_box_delta_px": 4,
+      "max_prop_delta_px": 1,
+      "margin": 0.06851851851851852
+    },
+    {
+      "actors_ms": 93.74789999947097,
+      "background_ms": 26.497599999856902,
+      "style": "paper-cut-premium",
+      "story": "lantern",
+      "side": "portrait",
+      "scene": "s03",
+      "compose_total_ms": 202.17610000054265,
+      "other_composition_ms": 81.93060000121477,
+      "preview_ms": 164.71950000050128,
+      "max_box_delta_px": 4,
+      "max_prop_delta_px": 0,
+      "margin": 0.05277777777777778
+    },
+    {
+      "actors_ms": 45.601300000271294,
+      "background_ms": 30.228100000385894,
+      "style": "paper-cut-premium",
+      "story": "lantern",
+      "side": "portrait",
+      "scene": "s13",
+      "compose_total_ms": 176.00260000017443,
+      "other_composition_ms": 100.17319999951724,
+      "preview_ms": 119.65650000001915,
+      "max_box_delta_px": 3,
+      "max_prop_delta_px": 1,
+      "margin": 0.05092592592592592
+    },
+    {
+      "actors_ms": 76.54919999913545,
+      "background_ms": 0.0034000004234258085,
+      "style": "paper-cut-premium",
+      "story": "lantern",
+      "side": "portrait",
+      "scene": "s20",
+      "compose_total_ms": 189.39640000007785,
+      "other_composition_ms": 112.84380000051897,
+      "preview_ms": 146.99259999997594,
+      "max_box_delta_px": 2,
+      "max_prop_delta_px": 1,
+      "margin": 0.08703703703703704
+    }
+  ],
+  "live": [
+    {
+      "scene": "original",
+      "key": [
+        "actors",
+        "an"
+      ],
+      "resize": false,
+      "dpr": 1.0,
+      "frames": 48,
+      "events": 48,
+      "paint_fps": 58.74547807698442,
+      "interval": 0.8170841666672156,
+      "median_ms": 1.4123499995548627,
+      "p95_ms": 1.943100000062259,
+      "release_ms": 84.10529999946448,
+      "zoom": 0.8125,
+      "scroll": [
+        0,
+        0
+      ],
+      "undo": 1
+    },
+    {
+      "scene": "storybook-premium",
+      "key": [
+        "actors",
+        "an"
+      ],
+      "resize": false,
+      "dpr": 1.0,
+      "frames": 48,
+      "events": 48,
+      "paint_fps": 58.74982094564635,
+      "interval": 0.817023766666595,
+      "median_ms": 1.443449999896984,
+      "p95_ms": 1.8684999995457474,
+      "release_ms": 168.44660000060685,
+      "zoom": 0.8125,
+      "scroll": [
+        0,
+        0
+      ],
+      "undo": 1
+    },
+    {
+      "scene": "cartoon-premium",
+      "key": [
+        "actors",
+        "an"
+      ],
+      "resize": false,
+      "dpr": 1.0,
+      "frames": 48,
+      "events": 48,
+      "paint_fps": 58.81131549316938,
+      "interval": 0.8161694666662395,
+      "median_ms": 1.4202500001374574,
+      "p95_ms": 2.2383000004992937,
+      "release_ms": 105.15619999932824,
+      "zoom": 0.8125,
+      "scroll": [
+        0,
+        0
+      ],
+      "undo": 1
+    },
+    {
+      "scene": "paper-cut-premium",
+      "key": [
+        "actors",
+        "an"
+      ],
+      "resize": false,
+      "dpr": 1.0,
+      "frames": 48,
+      "events": 48,
+      "paint_fps": 58.85345620192478,
+      "interval": 0.8155850666664871,
+      "median_ms": 1.8760500001917535,
+      "p95_ms": 4.565300000649586,
+      "release_ms": 177.7272000008452,
+      "zoom": 0.8125,
+      "scroll": [
+        0,
+        0
+      ],
+      "undo": 1
+    }
+  ]
+}

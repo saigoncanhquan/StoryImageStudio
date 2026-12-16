@@ -23,7 +23,10 @@
         "cartoon",
         "paper-cut",
         "3d-cartoon",
-        "low-poly"
+        "low-poly",
+        "storybook-premium",
+        "cartoon-premium",
+        "paper-cut-premium"
       ]
     },
     "characters": {

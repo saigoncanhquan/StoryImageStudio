@@ -1,3 +1,7 @@
+## 5.2A.0 · Thử nghiệm mỹ thuật Sprite · 16/12/2026
+
+Thêm ba giá trị style tự chọn vào schema v1, không migration. Dùng chung lite.sprite_actor, art.compose, dữ liệu neo, cache thumbnail và Project. Chặn kết xuất Premium khi chọn engine khác Sprite. Không thay đổi GLB và quy tắc khóa. Giữ toàn bộ cảnh so sánh ban đầu dù còn điểm yếu.
+
 # RTX 3060 / 16-12-2026
 
 Không tích hợp thử nghiệm nạp trước toàn bộ cast. Cách này đổi nhiều lớp RGBA đã nghiệm thu. Đối chứng và giới hạn nằm trong RTX_ACCEPTANCE_51B2.md.
