@@ -1,3 +1,9 @@
+# RTX 3060 / 16-12-2026
+
+Nhánh nghiệm thu `codex/rtx-hybrid-acceptance` dùng kho riêng `runtime-data/rtx501git`, work tree ở gốc dự án. Dùng `git --git-dir=runtime-data/rtx501git --work-tree=. status`. Kho .git vẫn trỏ master 2cf3194, dùng chung cây tệp nên hiện khác biệt. Không checkout master đè lên đây. Xem RTX_ACCEPTANCE_51B2.md để đối chiếu kết quả.
+
+Nguồn Dell đã kiểm chứng đến 2455df0. Chưa xác nhận Final Closure mới hơn vì không phân giải được github.com. Registry theo phiên ở runtime-data/library41/manifest.json. Đặt STORYIMAGESTUDIO_PYTHON trỏ đến runtime-data/closure501/cuda/Scripts/python.exe và STORYIMAGESTUDIO_CACHE_DIR trỏ đến runtime-data/phase50-cache bằng đường dẫn tuyệt đối cho phiên RTX. Không thay đổi Python hệ thống.
+
 # Cập nhật 5.1B.2 · Dell · 15/12/2026
 
 Dell đã đóng mốc triển khai 4de9007 trên codex/phase51b2-hybrid-studio. Đọc HYBRID_STUDIO.md trước khi tiếp tục. RTX chưa thử. Giữ nguyên gói chuyển máy cũ. Xem [hướng dẫn Hybrid](HYBRID_STUDIO.md).

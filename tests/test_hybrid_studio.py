@@ -12,6 +12,35 @@ from studio_gui.services import save_as
 
 
 class HybridTest(unittest.TestCase):
+    def test_glb_batch_order_does_not_change_lighting(self):
+        """Cùng cảnh s11 phải có cùng RGB cả khi đứng sau s07."""
+        from PIL import Image
+        from dependencies import godot_binary
+        from story_engine.registry import Registry
+
+        manifest = Path(__file__).resolve().parents[1]/"runtime-data/library41/manifest.json"
+        if not manifest.is_file():
+            self.skipTest("Cần library41 để kiểm tra ánh sáng trên GLB thật.")
+        try:
+            godot_binary()
+        except ValueError as error:
+            self.skipTest(str(error))
+        board = read(manifest.parents[2]/"examples/stories/tower.json")
+        bindings = {"characters.an":"knight", "characters.linh":"rogue",
+                    "characters.tien_may":"mage", "props.key":"key1"}
+        with TemporaryDirectory() as root:
+            project = Registry(manifest).create(Path(root)/"story", board, bindings,
+                                                engine="hybrid", ai="offline",
+                                                renderer="gl_compatibility", profile="LITE")
+            def pixels(selected):
+                result = project.render(selected=selected, regenerate=True)
+                self.assertEqual(result["rendered"], selected)
+                row = project.data["outputs"]["wide"]["s11"]
+                with Image.open(project.root/row["file"]) as image:
+                    return image.convert("RGB").tobytes()
+
+            self.assertTrue(pixels(["s11"]) == pixels(["s07", "s11"]))
+
     def setUp(self):
         self.board = read(Path(__file__).resolve().parents[1]/"examples/stories/tower.json")
         for name,key in zip(("an","linh","tien_may"),("knight","rogue","mage")):

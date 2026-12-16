@@ -378,7 +378,9 @@ func draw_job(job: Dictionary, aspect: float, light: DirectionalLight3D) -> void
 				# Giữ đuôi dài và phụ kiện đầu trong lớp RGBA trước khi cắt alpha.
 				if lead.get("rig") == "quaternius-v1" or lead.get("adapter", {}).has("attachments"):
 					camera.size = maxf(3.9, 4.2 / aspect)
-			light.rotation_degrees.y = 32 if job.environments[shot.setting].get("light","left")=="right" else -32
+			# Gán đủ ba góc để tránh sai số phân rã Euler tích lũy theo thứ tự lô.
+			var light_yaw := 32 if job.environments[shot.setting].get("light","left")=="right" else -32
+			light.rotation_degrees = Vector3(-52, light_yaw, 0)
 		var orbit: Dictionary = shot.get("visual", {}).get("orbit", {})
 		if not orbit.is_empty():
 			var center := Vector3(0,1.12,0)
@@ -441,7 +443,11 @@ func draw_job(job: Dictionary, aspect: float, light: DirectionalLight3D) -> void
 		world.remove_child(stage)
 		stage.free()
 	var metrics := FileAccess.open(str(job.output).path_join("worker.json"), FileAccess.WRITE)
+	var glb_load_ms := 0.0
+	for entry in inventory.values():
+		glb_load_ms += float(entry.load_ms)
 	metrics.store_string(JSON.stringify({"draw_seconds": draw_usec/1000000.0, "png_seconds": png_usec/1000000.0,
+		"glb_load_ms": glb_load_ms,
 		"renderer": RenderingServer.get_current_rendering_method(), "adapter": RenderingServer.get_video_adapter_name()}))
 	metrics.close()
 	if job.has("session"):

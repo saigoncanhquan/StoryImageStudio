@@ -1,3 +1,7 @@
+# RTX 3060 / 16-12-2026
+
+Đối chiếu SHA và báo cáo Dell Final Closure khi có kết nối. Giữ Cache-aware Composition Fast Path trong backlog. Chưa triển khai worker AI thường trú, chưa mở 5.2. Nghiệm thu kỹ thuật không thay cho duyệt mỹ thuật các cảnh Lantern có cảnh báo diễn xuất.
+
 # Cập nhật 5.1B.2 · Dell · 15/12/2026
 
 Hybrid GLB đã có chỉnh clip, góc và neo. Chưa mở 5.2. Đưa hành động cần nhân vật động vật nhân hóa vào backlog 5.2. Xem [hướng dẫn Hybrid](HYBRID_STUDIO.md).

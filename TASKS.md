@@ -1,3 +1,7 @@
+# RTX 3060 / 16-12-2026
+
+Đã phục hồi 10 GLB, xác minh mapping Deer, nạp Registry qua Qt và thử diễn xuất, camera, khóa phiên bản bố cục theo hướng. Đã tái hiện và sửa sai lệch RGB theo thứ tự lô. Chạy 5 bài Hybrid, 17 GUI và toàn bộ 96 bài đều đạt. Compileall đạt trên 65 tệp. Điều kiện đo i5-12400, RAM 32 GB, RTX 3060 12 GiB, Godot 4.8, nhân vật GLB thật, LITE chỉ định Hybrid, MSAA 2×. Xem RTX_ACCEPTANCE_51B2.md và hai benchmark RTX để biết số ảnh từng hướng, nền và giới hạn. Không suy rộng sang duyệt mỹ thuật hoặc Dell Final Closure.
+
 # Cập nhật 5.1B.2 · Dell · 15/12/2026
 
 Đã đo 5 phiên, 95 test, 24 ảnh Full HD, 24 đối chiếu RGB cùng lô. Còn điều tra lệch với lô cũ, đo chuyển project giữa phiên, duyệt che khuất và tiếp đất. Xem [hướng dẫn Hybrid](HYBRID_STUDIO.md).

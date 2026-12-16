@@ -1,3 +1,9 @@
+# RTX 3060 / 16-12-2026
+
+Giữ lịch sử RTX dcedba6 riêng dù trùng tree 2cf3194. Chọn 2455df0 vì có tổ tiên 02b9cf9 và đúng tree Dell đã công bố. Không merge. Giữ phiên bản cache của dự án cũ, không tự dựng lại ảnh đã khóa. Dự án nghiệm thu được tạo mới.
+
+Thử A/B với cùng khung lặp trong một worker đã cô lập sai lệch ở thao tác gán một thành phần Euler của đèn. Đặt đầy đủ góc (-52, ±32, 0) theo từng khung có chỉ đạo. Ghi thời gian nhập GLB từ inventory vào worker.json, nằm trong thời gian vẽ. Không thay đổi pipeline AI.
+
 # Cập nhật 5.1B.2 · Dell · 15/12/2026
 
 Dùng Godot theo phiên trong editor và lớp RGBA khi kéo. Orbit theo hướng ảnh. Độ sâu bố cục không ghi tọa độ thế giới. Không thay action gốc. Xem [hướng dẫn Hybrid](HYBRID_STUDIO.md).
