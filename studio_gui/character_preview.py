@@ -22,7 +22,7 @@ def png(image):
 def thumbnail(profile_key, pose, expression, gaze, yaw, mirror, style):
     # Chuỗi JSON chuẩn hóa chứa cả màu, dáng người, biến thể và loài.
     actor = sprite_actor(json.loads(profile_key),dict(
-        pose=pose,expression=expression,gaze=gaze,yaw=yaw))
+        pose=pose,expression=expression,gaze=gaze,yaw=yaw),style,thumbnail=True)
     actor = actor.crop(actor.getchannel("A").getbbox())
     actor.thumbnail((132,146),Image.Resampling.LANCZOS)
     actor = art_finish(actor,style)
@@ -36,6 +36,8 @@ def gallery(profile,placement,mirror,style):
     values = {k:placement[k] for k in ("pose","expression","gaze","yaw")}
     output = {}
     for field,options in (("pose",POSES["enum"]),("expression",EMOTIONS["enum"])):
+        if field=="expression" and style=="storybook-premium" and abs(values["yaw"])>100:
+            continue
         seen = set()
         for value in dict.fromkeys([values[field],*options]):
             config = values | {field:value}

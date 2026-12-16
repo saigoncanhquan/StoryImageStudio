@@ -1,3 +1,7 @@
+## 5.2A · Storybook Premium · 16/12/2026
+
+art.compose tiếp tục điều phối. premium.actor dùng book_acting cho hình thể, lớp chi và điểm grip. premium.landscape dùng book_places, book_light đi theo tọa độ thực của vật. Không có worker mới. Xem STORYBOOK_PRODUCTION.md để phân biệt khóa render với khóa nội dung.
+
 # Kiến trúc StoryImageStudio
 
 ## Phase 5.0.1 · Gia cố GUI

@@ -7,7 +7,11 @@ from story_engine.project import prepare_assets
 from story_engine.scenes import compile_board
 
 
-def supports_visual(settings):
+def supports_visual(settings, board=None, sid=None):
+    if settings["engine"]=="hybrid" and board and sid:
+        scene = next((s for s in board["scenes"] if s["id"]==sid),None)
+        return bool(scene and all(board["characters"][k].get("model","").lower().endswith(".glb")
+                                  for k in scene["actors"]))
     # Auto trên FAST/QUALITY có thể chọn Hybrid khi khởi chạy.
     return settings["engine"] == "sprite" or (
         settings["engine"] == "auto" and settings["profile"] == "LITE")
@@ -34,11 +38,11 @@ def apply_draft(scene, side, layout):
     write_layout(scene,side,changes)
 
 
-def render_draft(root, board, side, sid, layout, *, live=False, inspect_actor=False):
+def render_draft(root, board, side, sid, layout, *, live=False, inspect_actor=False, session=None):
     source = deepcopy(board)
     apply_draft(next(s for s in source["scenes"] if s["id"] == sid), side, layout)
     job = compile_board(source, side == "portrait")
-    prepare_assets(root, job)
+    assets = prepare_assets(root, job)
     job["size_px"] = (540, 960) if side == "portrait" else (960, 540)
     shot = next(s for s in job["shots"] if s["id"] == sid)
     objects = {}
@@ -46,7 +50,8 @@ def render_draft(root, board, side, sid, layout, *, live=False, inspect_actor=Fa
     def capture(key, owner, layer, pos):
         layers.append((key,owner,layer,pos))
 
-    image, audit = compose(job, shot, {}, {}, objects,capture if live else None)
+    models = session.layers(job,shot,assets) if session else {}
+    image, audit = compose(job, shot, {}, models, objects,capture if live else None)
     buffer = BytesIO()
     image.save(buffer, "PNG", compress_level=1)
     result = buffer.getvalue(), objects, audit["warnings"]

@@ -146,8 +146,18 @@ class SceneView(Canvas):
 
 
 class VisualEditor(QDialog):
-    def __init__(self,parent,worker,root,board,side,sid,preferred=None):
+    def __init__(self,parent,worker,root,board,side,sid,preferred=None,hybrid=False):
         super().__init__(parent)
+        self.session = None
+        if hybrid:
+            from .hybrid import HybridSession
+            self.session = HybridSession()
+            session = self.session
+            def shutdown():
+                from threading import Thread
+                session.closed.set()
+                Thread(target=session.close,name="close-glb",daemon=False).start()
+            self.finished.connect(shutdown)
         self.setWindowTitle("Bố cục[*] · "+sid+(" · 9:16" if side=="portrait" else " · 16:9"))
         self.resize(1080,680)
         self.names = {"actors":board["characters"],"props":board["props"]}
@@ -175,7 +185,7 @@ class VisualEditor(QDialog):
         cameras = {k:v for k,v in CAMERA_UI.items() if len(scene["actors"])>=minimum.get(k,1)}
         self.character_context = (worker,root,board,side,sid)
         self.editable_roles = [k for k in scene["actors"] if not board["characters"][k].get("sprites")]
-        self.studio_button = button("Nhân vật và diễn xuất…",self.open_studio,primary=True)
+        self.studio_button = button("GLB · Diễn xuất và camera…" if hybrid else "Nhân vật và diễn xuất…",self.open_studio,primary=True)
         self.studio_button.setVisible(bool(self.editable_roles))
         self.camera = combo(cameras,self.base_camera)
         self.camera.setMinimumContentsLength(18)
@@ -220,12 +230,12 @@ class VisualEditor(QDialog):
         self.status.setTextFormat(Qt.TextFormat.PlainText)
         main.addWidget(self.status)
         self.save = button("Áp dụng bố cục",self.accept,primary=True)
-        main.addLayout(row(QLabel("Nháp Sprite · Lớp tạm khi kéo · Chưa xuất ảnh"),None,button("Hủy",self.reject),self.save))
+        main.addLayout(row(QLabel("GLB · Kéo lớp 2D theo màn hình, không đổi mặt đất 3D · Thả để ghép nháp" if hybrid else "Nháp Sprite · Lớp tạm khi kéo · Chưa xuất ảnh"),None,button("Hủy",self.reject),self.save))
         for btn in self.findChildren(QPushButton):
             btn.setAutoDefault(False)
         for seq,fn in [("Ctrl+Z",self.stack.undo),("Ctrl+Y",self.stack.redo),("Ctrl+0",self.view.fit)]:
             QShortcut(QKeySequence(seq),self,activated=fn)
-        self.preview = PreviewController(self,worker,partial(render_draft,root,board,side,sid,live=True))
+        self.preview = PreviewController(self,worker,partial(render_draft,root,board,side,sid,live=True,session=self.session))
         self.preview.ready.connect(self.loaded)
         self.preview.failed.connect(self.status.setText)
         self.finished.connect(self.preview.stop)
@@ -238,7 +248,11 @@ class VisualEditor(QDialog):
         if not self.view.available or not self.editable_roles:
             return
         role = self.key[1] if self.key[0]=="actors" and self.key[1] in self.editable_roles else self.editable_roles[0]
-        dialog = CharacterStudio(self,*self.character_context,role,self.layout_data)
+        if self.session:
+            from .character_studio import HybridStudio
+            dialog = HybridStudio(self,*self.character_context,role,self.layout_data)
+        else:
+            dialog = CharacterStudio(self,*self.character_context,role,self.layout_data)
         try:
             if dialog.exec()==QDialog.DialogCode.Accepted:
                 self.select(("actors",dialog.role))
@@ -335,7 +349,7 @@ class VisualEditor(QDialog):
         self.view.available = False
         self.studio_button.setEnabled(False)
         self.save.setEnabled(False)
-        self.status.setText("Đang ghép ảnh nháp…")
+        self.status.setText("Đang dựng GLB · Compatibility…" if self.session else "Đang ghép ảnh nháp…")
         self.listing.setEnabled(False)
         if key in self.keys:
             self.select(key)

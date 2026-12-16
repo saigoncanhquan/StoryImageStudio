@@ -1,3 +1,34 @@
+## 5.2A · Storybook Premium · 16/12/2026
+
+Đã gửi 5.2A để xem tranh. Chờ xét mỹ thuật và thử máy Dell. Còn giới hạn vòng tay, ngón, góc nghiêng, vật nằm trên sàn và điểm neo trong kiến trúc cảnh. Không mở giai đoạn mới.
+
+## 5.2A.0 · Thử nghiệm mỹ thuật Sprite · 16/12/2026
+
+Dừng ở so sánh ba hướng mỹ thuật. Cần người dùng chọn dựa trên sáu cặp bố cục, nhất là cử chỉ s20, s11 và dáng ngồi s12. Chưa duyệt production. Chưa đo Dell. Hạn chế determinism Hybrid cũ vẫn giữ nguyên.
+
+# RTX 3060 / 16-12-2026
+
+Còn mở kiểm tra thứ tự khởi tạo GLB của Mage ở Tower s12. Giữ nguyên hai hash thực đo và kiểm tra ảnh hưởng lên các lớp khác trước khi sửa.
+
+Đối chiếu SHA và báo cáo Dell Final Closure khi có kết nối. Giữ Cache-aware Composition Fast Path trong backlog. Chưa triển khai worker AI thường trú, chưa mở 5.2. Nghiệm thu kỹ thuật không thay cho duyệt mỹ thuật các cảnh Lantern có cảnh báo diễn xuất.
+
+# Cập nhật 5.1B.2 · Dell · 15/12/2026
+
+Hybrid GLB đã có chỉnh clip, góc và neo. Chưa mở 5.2. Đưa hành động cần nhân vật động vật nhân hóa vào backlog 5.2. Xem [hướng dẫn Hybrid](HYBRID_STUDIO.md).
+
+---
+
+## Chốt Dell 5.1B.1 · 15/12/2026
+
+P0 đạt. Suite 91/91 trong 118,171 giây, compileall đạt. Godot chạy sau khi đã gắn job, 5 lượt hủy và tiếp tục cùng 5 lượt đóng đạt. Character Studio đạt 20 lượt. Đã sửa mapping Deer. CPU AI còn PARTIAL. Xem DELL_ACCEPTANCE_51B1.md và benchmarks/phase51b1-dell.json.
+
+
+## Lịch sử trước khi chốt Dell
+
+## Dell 5.1B.1 · 15/12/2026 · PARTIAL
+
+Nhánh codex/dell51b1-acceptance từ 2cf3194. Đã khai báo slot Qt cho Character Studio để xử lý lỗi sập khi mở lại. Sprite và Hybrid đạt 240/240 ảnh kỹ thuật. Suite 90/91, đóng khi chạy Godot đạt khi thử riêng. Cần kiểm tra lại shutdown dưới tải, SDXS và mapping Deer. Xem [nghiệm thu Dell](DELL_ACCEPTANCE_51B1.md). Giữ phạm vi 5.1B.1.
+
 # 15/12/2026 · 5.1B.1
 
 Đã triển khai Character & Acting Studio cho Sprite 2D. Các hạng mục sau mới ghi backlog. Chưa mở 5.1B.2 hoặc 5.2.

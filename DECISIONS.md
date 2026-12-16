@@ -1,3 +1,36 @@
+## 5.2A · Storybook Premium · 16/12/2026
+
+Chỉ nâng Storybook Premium theo lựa chọn C. Phiên bản nét vẽ đi vào khóa render có settings, giữ nguyên khóa nội dung và ảnh đã khóa. Chỉ giải tương tác tự động khi đủ dữ liệu. Không lấy lời dẫn làm lệnh sửa cảnh. Hai style thử nghiệm còn lại giữ ID và RGB.
+
+## 5.2A.0 · Thử nghiệm mỹ thuật Sprite · 16/12/2026
+
+Thêm ba giá trị style tự chọn vào schema v1, không migration. Dùng chung lite.sprite_actor, art.compose, dữ liệu neo, cache thumbnail và Project. Chặn kết xuất Premium khi chọn engine khác Sprite. Không thay đổi GLB và quy tắc khóa. Giữ toàn bộ cảnh so sánh ban đầu dù còn điểm yếu.
+
+# RTX 3060 / 16-12-2026
+
+Không tích hợp thử nghiệm nạp trước toàn bộ cast. Cách này đổi nhiều lớp RGBA đã nghiệm thu. Đối chứng và giới hạn nằm trong RTX_ACCEPTANCE_51B2.md.
+
+Giữ lịch sử RTX dcedba6 riêng dù trùng tree 2cf3194. Chọn 2455df0 vì có tổ tiên 02b9cf9 và đúng tree Dell đã công bố. Không merge. Giữ phiên bản cache của dự án cũ, không tự dựng lại ảnh đã khóa. Dự án nghiệm thu được tạo mới.
+
+Thử A/B với cùng khung lặp trong một worker đã cô lập sai lệch ở thao tác gán một thành phần Euler của đèn. Đặt đầy đủ góc (-52, ±32, 0) theo từng khung có chỉ đạo. Ghi thời gian nhập GLB từ inventory vào worker.json, nằm trong thời gian vẽ. Không thay đổi pipeline AI.
+
+# Cập nhật 5.1B.2 · Dell · 15/12/2026
+
+Dùng Godot theo phiên trong editor và lớp RGBA khi kéo. Orbit theo hướng ảnh. Độ sâu bố cục không ghi tọa độ thế giới. Không thay action gốc. Xem [hướng dẫn Hybrid](HYBRID_STUDIO.md).
+
+---
+
+## Chốt Dell 5.1B.1 · 15/12/2026
+
+P0 đạt. Suite 91/91 trong 118,171 giây, compileall đạt. Godot chạy sau khi đã gắn job, 5 lượt hủy và tiếp tục cùng 5 lượt đóng đạt. Character Studio đạt 20 lượt. Đã sửa mapping Deer. CPU AI còn PARTIAL. Xem DELL_ACCEPTANCE_51B1.md và benchmarks/phase51b1-dell.json.
+
+
+## Lịch sử trước khi chốt Dell
+
+## Dell 5.1B.1 · 15/12/2026 · PARTIAL
+
+Nhánh codex/dell51b1-acceptance từ 2cf3194. Đã khai báo slot Qt cho Character Studio để xử lý lỗi sập khi mở lại. Sprite và Hybrid đạt 240/240 ảnh kỹ thuật. Suite 90/91, đóng khi chạy Godot đạt khi thử riêng. Cần kiểm tra lại shutdown dưới tải, SDXS và mapping Deer. Xem [nghiệm thu Dell](DELL_ACCEPTANCE_51B1.md). Giữ phạm vi 5.1B.1.
+
 ## 15/12/2026 · 5.1B.1
 
 Dùng visual riêng theo hướng cho pose, expression và gaze. Áp dụng lên placement sau bước continuity vì ghi expression vào state có thể đổi cảnh sau. Tôn trọng khóa trường. Gắn vật qua điểm 2D có sẵn hoặc ghim riêng trên ảnh, giữ nguyên held. Không tạo rig. Cỏ ở hide có hệ số riêng, mặc định 1. Ảnh nhập tự do chưa có bộ tư thế được xác nhận, không tự thay bằng vai khác. Chỉ cho dựng các chỉnh sửa mới trên Sprite. Thông tin kiểm kê và giới hạn ở CHARACTER_STUDIO.md.

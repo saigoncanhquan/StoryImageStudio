@@ -6,6 +6,9 @@ import json
 from .schema import PROPS, check
 
 ART = {"storybook":"watercolor children's picture book, warm gouache textures",
+       "storybook-premium":"warm illustrated woodland, printed gouache",
+       "cartoon-premium":"clean modern cel illustration",
+       "paper-cut-premium":"hand-cut layered paper diorama",
        "cartoon":"cel animation, ink outlines, flat saturated colors",
        "paper-cut":"layered cut paper illustration, full-bleed scenery, crisp paper edges and soft shadows",
        "3d-cartoon":"rounded stylized 3D animation, soft global illumination",
@@ -221,6 +224,15 @@ def compile_board(board,portrait=False):
                 c["yaw"] = 142
             # Áp dụng sau khi tính continuity, không ghi ngược vào states.
             acting = visual.get("actors",{}).get(name,{})
+            if "clip" in acting or "seconds" in acting:
+                require("clip" in acting and "seconds" in acting and "model" in identity,"Clip GLB cần thời điểm và model.")
+                require(f"{name}.pose" not in board.get("locks",[]),"Tư thế đang khóa.")
+                c.update(animation=acting["clip"],seek_seconds=acting["seconds"])
+            if "turn" in acting:
+                c["yaw"] = acting["turn"]
+            if "distance" in acting:
+                require("ground_y" not in c,"Đã cố định neo chân, không thể đổi độ sâu.")
+                c["depth"] = acting["distance"]
             for field in ("pose","expression","gaze"):
                 if field in acting:
                     require(f"{name}.{field}" not in board.get("locks",[]),f"{name}.{field} đang khóa.")
@@ -228,6 +240,10 @@ def compile_board(board,portrait=False):
             if "gaze" in acting:
                 c["yaw"] = {"left":-29,"right":29,"front":0}[c["gaze"]]
         for item,change in visual.get("props",{}).items():
+            if "bone" in change:
+                require(not ({"slot","pin"} & change.keys()) and any(
+                    c["held"]==item and change["bone"] in board["characters"][role].get("adapter",{}).get("bones",{})
+                    for role,c in conf.items()),"Vật không có neo GLB tương ứng.")
             if "slot" in change or "pin" in change:
                 require(not ("slot" in change and "pin" in change),"Chỉ chọn một cách gắn.")
                 require(any(c["held"]==item for c in conf.values()),"Chỉ đổi neo cho vật đang cầm.")
@@ -272,6 +288,8 @@ def direct_rigs(shot, cast):
         natural = "quadruped" in capabilities or profile.get("rig")=="quaternius-v1"
         state["anatomy"] = "quadruped" if natural else "humanoid"
         explicit = shot.get("state",{}).get(name,{})
+        if "turn" in shot.get("visual",{}).get("actors",{}).get(name,{}):
+            explicit = dict(explicit,yaw=state["yaw"])
         side = -1 if state["gaze"]=="left" else 1
         if natural and pose=="hug" and "hug" not in capabilities and "head" in profile["adapter"]["bones"]:
             state.update(pose="look",nuzzle=True)

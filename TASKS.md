@@ -1,3 +1,36 @@
+## 5.2A · Storybook Premium · 16/12/2026
+
+i5-12400, 32 GB, RTX 3060, Windows. Sprite CPU LITE offline, người, tiên và thú nhân hóa. 120 PNG mới, 30 mỗi hướng mỗi truyện, không cảnh báo kỹ thuật. 109/109 test, compileall 71 file, 84/84 RGB ngoài phạm vi. Kéo An 58,72 FPS. Mẫu 50 ảnh ngang 28,78 giây ngoài worker trên máy này, thông báo adapter lưu riêng. Xem benchmarks/phase52a-rtx3060.json. Chưa đo Dell hoặc duyệt thương mại.
+
+## 5.2A.0 · Thử nghiệm mỹ thuật Sprite · 16/12/2026
+
+Đã dựng 48 PNG từ Project.render với Sprite CPU LITE offline trên i5-12400, RAM 32 GB, RTX 3060 không inference. Tower s07, s11, s12 và Lantern s03, s13, s20, cả ngang và dọc. RGB cũ 60/60, unit test 100/100, Qt kéo An 58,75–58,85 FPS. Paper-cut mất 2,03 lần render gốc. Project cũ mở nguyên trạng, khóa thật s11 giữ nguyên cả hai tệp trên ba style. Xem benchmarks/phase52a0-rtx3060.json. Dell NOT_TESTED.
+
+## Chốt nghiệm thu RTX ngày 16/12/2026
+
+Đã đối chiếu 180 ảnh có sẵn và dựng 300 ảnh thiếu, tổng 480/480. Đạt hủy và tiếp tục CUDA. Kiểm tra RGB mở rộng còn sai khác Tower s12 ở lớp Mage trên cả hai renderer. Xem RTX_ACCEPTANCE_51B2.md và benchmarks/phase51b2-rtx3060.json. Thiếu elapsed ngoài worker của Forward+ Tower dọc. Không xác nhận Dell Final Closure.
+
+# RTX 3060 / 16-12-2026
+
+Đã phục hồi 10 GLB, xác minh mapping Deer, nạp Registry qua Qt và thử diễn xuất, camera, khóa phiên bản bố cục theo hướng. Đã tái hiện và sửa sai lệch RGB theo thứ tự lô. Chạy 5 bài Hybrid, 17 GUI và toàn bộ 96 bài đều đạt. Compileall đạt trên 65 tệp. Điều kiện đo i5-12400, RAM 32 GB, RTX 3060 12 GiB, Godot 4.8, nhân vật GLB thật, LITE chỉ định Hybrid, MSAA 2×. Xem RTX_ACCEPTANCE_51B2.md và hai benchmark RTX để biết số ảnh từng hướng, nền và giới hạn. Không suy rộng sang duyệt mỹ thuật hoặc Dell Final Closure.
+
+# Cập nhật 5.1B.2 · Dell · 15/12/2026
+
+Đã đo 5 phiên, 95 test, 24 ảnh Full HD, 24 đối chiếu RGB cùng lô. Còn điều tra lệch với lô cũ, đo chuyển project giữa phiên, duyệt che khuất và tiếp đất. Xem [hướng dẫn Hybrid](HYBRID_STUDIO.md).
+
+---
+
+## Chốt Dell 5.1B.1 · 15/12/2026
+
+P0 đạt. Suite 91/91 trong 118,171 giây, compileall đạt. Godot chạy sau khi đã gắn job, 5 lượt hủy và tiếp tục cùng 5 lượt đóng đạt. Character Studio đạt 20 lượt. Đã sửa mapping Deer. CPU AI còn PARTIAL. Xem DELL_ACCEPTANCE_51B1.md và benchmarks/phase51b1-dell.json.
+
+
+## Lịch sử trước khi chốt Dell
+
+## Dell 5.1B.1 · 15/12/2026 · PARTIAL
+
+Nhánh codex/dell51b1-acceptance từ 2cf3194. Đã khai báo slot Qt cho Character Studio để xử lý lỗi sập khi mở lại. Sprite và Hybrid đạt 240/240 ảnh kỹ thuật. Suite 90/91, đóng khi chạy Godot đạt khi thử riêng. Cần kiểm tra lại shutdown dưới tải, SDXS và mapping Deer. Xem [nghiệm thu Dell](DELL_ACCEPTANCE_51B1.md). Giữ phạm vi 5.1B.1.
+
 # 15/12/2026 · Phase 5.1B.1 · Nhân vật và diễn xuất
 
 Kho riêng runtime-data/rtx501git, nhánh codex/phase51b-character-studio, cha 4888554184393a8a9c23e55c55412502d295c2ba. Dùng git --git-dir=runtime-data/rtx501git --work-tree=. status -sb. Không push, không nhập Dell. Đọc CHARACTER_STUDIO.md trước khi thử. Chạy python -B -X utf8 studio.py gui, chọn cảnh Sprite chưa khóa, Ctrl+E rồi Nhân vật và diễn xuất.

@@ -12,7 +12,10 @@ from .services import poses
 from .render_adapter import supports_visual
 
 STYLES_UI = {"storybook":"Storybook 2D","3d-cartoon":"Cartoon 3D","low-poly":"Nature Low-poly",
-             "cartoon":"Cartoon","paper-cut":"Paper-cut"}
+             "cartoon":"Cartoon","paper-cut":"Paper-cut",
+             "storybook-premium":"Storybook Premium · Sprite",
+             "cartoon-premium":"Cartoon Premium · Sprite",
+             "paper-cut-premium":"Paper-cut Premium · Sprite"}
 ACTION_UI = {"look":"Nhìn","talk":"Nói chuyện","listen":"Lắng nghe","face":"Đối mặt",
              "chase":"Đuổi theo","give":"Trao","point":"Chỉ","hug":"Ôm","walk":"Đi bộ",
              "sit":"Ngồi","run":"Chạy","hide":"Nấp","surprise":"Ngạc nhiên","fear":"Sợ hãi",

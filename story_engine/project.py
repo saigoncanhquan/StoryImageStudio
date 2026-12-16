@@ -171,6 +171,9 @@ def scene_key(job,shot,settings,assets=None):
         for obj in [*snapshot[0].values(),*snapshot[1].values(),snapshot[2]]:
             for parent,key in asset_fields(obj):
                 parent[key] = assets[parent[key]]
+    # Phiên bản nét vẽ chỉ đổi khóa render. Khóa nội dung ảnh đã duyệt vẫn ổn định.
+    if settings and shot["direction"]["style"]=="storybook-premium":
+        settings = dict(settings, storybook_revision=3)
     return fingerprint([1,shot,snapshot,settings])
 
 
@@ -452,7 +455,17 @@ class Project:
         full = override.pop("full_verify",False)
         task.emit("loading_runtime")
         settings = render_settings(job,self.data["settings"]|override,task.check,full)
+        if settings["engine"]!="hybrid":
+            for shot in job["shots"]:
+                if selected is not None and shot["id"] not in selected:
+                    continue
+                layout = shot.get("visual",{})
+                if ("orbit" in layout or any({"turn","clip","distance"} & a.keys() for a in layout.get("actors",{}).values())
+                        or any("bone" in p for p in layout.get("props",{}).values())):
+                    raise ValueError("Chỉnh sửa GLB cần Hybrid.")
         if settings["engine"]!="sprite":
+            if any(s["direction"]["style"].endswith("-premium") for s in job["shots"]):
+                raise ValueError("Phong cách Premium thử nghiệm cần chọn Sprite.")
             for shot in job["shots"]:
                 if selected is not None and shot["id"] not in selected:
                     continue

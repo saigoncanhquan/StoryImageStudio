@@ -48,7 +48,7 @@ def profile_for(key, file):
     return dict(name=name, species=key if beast else kind, appearance=name, coat=coat, scarf="#e6b347",
                 outfit="Nguyên bản", scale=1, build=1, rig="quaternius-v1" if beast else "kaykit-v1",
                 model=file, model_scale=scale, model_yaw=yaw, adapter=dict(poses=poses, bones=bones),
-                animations={clip:prefix+clip for clip,_ in actions.values()})
+                animations={clip:poses[action]["clip"] for action,(clip,_) in actions.items()})
 
 
 def build(source, dest):

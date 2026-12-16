@@ -1,0 +1,276 @@
+{
+  "date": "2026-12-15",
+  "baseline": "2cf31942d1d595030a33ea68e25fdf8617e7bbc0",
+  "hardware": {
+    "machine": "OptiPlex 7450 AIO",
+    "cpu": "Intel(R) Core(TM) i5-7500T CPU @ 2.70GHz",
+    "graphics": [
+      "Intel(R) HD Graphics 630"
+    ],
+    "logical_cpus": 4,
+    "ram_bytes": 34036035584
+  },
+  "profile": "LITE offline Full HD",
+  "status": "PARTIAL",
+  "renderer": "gl_compatibility",
+  "runs": [
+    {
+      "project": "Tower-Hybrid",
+      "orientation": "wide",
+      "seconds": 35.466981500001566,
+      "images": 30,
+      "pixel_identical": 30,
+      "status": "PASS",
+      "adapter": "ANGLE (Intel, Intel(R) HD Graphics 630 (0x00005912) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.2114)",
+      "warnings": 0
+    },
+    {
+      "project": "Tower-Hybrid",
+      "orientation": "portrait",
+      "seconds": 45.85169160000078,
+      "images": 30,
+      "pixel_identical": 30,
+      "status": "PASS",
+      "adapter": "ANGLE (Intel, Intel(R) HD Graphics 630 (0x00005912) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.2114)",
+      "warnings": 0
+    },
+    {
+      "project": "Lantern-Hybrid",
+      "orientation": "wide",
+      "seconds": 34.34978179999962,
+      "images": 30,
+      "pixel_identical": 30,
+      "status": "PASS",
+      "adapter": "ANGLE (Intel, Intel(R) HD Graphics 630 (0x00005912) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.2114)",
+      "warnings": 18
+    },
+    {
+      "project": "Lantern-Hybrid",
+      "orientation": "portrait",
+      "seconds": 30.532379899999796,
+      "images": 30,
+      "pixel_identical": 30,
+      "status": "PASS",
+      "adapter": "ANGLE (Intel, Intel(R) HD Graphics 630 (0x00005912) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.2114)",
+      "warnings": 18
+    }
+  ],
+  "fallback": [
+    {
+      "orientation": "wide",
+      "scene": "s02",
+      "message": "mi thiếu dáng point, dùng look.",
+      "classification": "Giới hạn rig, cần duyệt ý nghĩa"
+    },
+    {
+      "orientation": "wide",
+      "scene": "s03",
+      "message": "bac thiếu dáng talk, dùng look.",
+      "classification": "Giới hạn rig, cần duyệt ý nghĩa"
+    },
+    {
+      "orientation": "wide",
+      "scene": "s06",
+      "message": "bac thiếu dáng take, dùng look.",
+      "classification": "Giới hạn rig, cần duyệt ý nghĩa"
+    },
+    {
+      "orientation": "wide",
+      "scene": "s07",
+      "message": "bac thiếu dáng reach, dùng look.",
+      "classification": "Giới hạn rig, cần duyệt ý nghĩa"
+    },
+    {
+      "orientation": "wide",
+      "scene": "s07",
+      "message": "mi thiếu dáng reach, dùng look.",
+      "classification": "Giới hạn rig, cần duyệt ý nghĩa"
+    },
+    {
+      "orientation": "wide",
+      "scene": "s08",
+      "message": "mi thiếu dáng carry, dùng look.",
+      "classification": "Giới hạn rig, cần duyệt ý nghĩa"
+    },
+    {
+      "orientation": "wide",
+      "scene": "s10",
+      "message": "nau thiếu dáng sit, dùng look.",
+      "classification": "Giới hạn rig, cần duyệt ý nghĩa"
+    },
+    {
+      "orientation": "wide",
+      "scene": "s14",
+      "message": "bac thiếu dáng take, dùng look.",
+      "classification": "Giới hạn rig, cần duyệt ý nghĩa"
+    },
+    {
+      "orientation": "wide",
+      "scene": "s17",
+      "message": "nau thiếu dáng point, dùng look.",
+      "classification": "Giới hạn rig, cần duyệt ý nghĩa"
+    },
+    {
+      "orientation": "wide",
+      "scene": "s20",
+      "message": "nau dùng cử chỉ áp đầu thay ôm vì rig bốn chân thiếu hug.",
+      "classification": "Áp đầu theo capability"
+    },
+    {
+      "orientation": "wide",
+      "scene": "s20",
+      "message": "mi dùng cử chỉ áp đầu thay ôm vì rig bốn chân thiếu hug.",
+      "classification": "Áp đầu theo capability"
+    },
+    {
+      "orientation": "wide",
+      "scene": "s22",
+      "message": "bac thiếu dáng point, dùng look.",
+      "classification": "Giới hạn rig, cần duyệt ý nghĩa"
+    },
+    {
+      "orientation": "wide",
+      "scene": "s25",
+      "message": "mi thiếu dáng take, dùng look.",
+      "classification": "Giới hạn rig, cần duyệt ý nghĩa"
+    },
+    {
+      "orientation": "wide",
+      "scene": "s26",
+      "message": "bac thiếu dáng take, dùng look.",
+      "classification": "Giới hạn rig, cần duyệt ý nghĩa"
+    },
+    {
+      "orientation": "wide",
+      "scene": "s27",
+      "message": "nau thiếu dáng talk, dùng look.",
+      "classification": "Giới hạn rig, cần duyệt ý nghĩa"
+    },
+    {
+      "orientation": "wide",
+      "scene": "s28",
+      "message": "nau dùng cử chỉ áp đầu thay ôm vì rig bốn chân thiếu hug.",
+      "classification": "Áp đầu theo capability"
+    },
+    {
+      "orientation": "wide",
+      "scene": "s28",
+      "message": "bac dùng cử chỉ áp đầu thay ôm vì rig bốn chân thiếu hug.",
+      "classification": "Áp đầu theo capability"
+    },
+    {
+      "orientation": "wide",
+      "scene": "s29",
+      "message": "mi thiếu dáng sit, dùng look.",
+      "classification": "Giới hạn rig, cần duyệt ý nghĩa"
+    },
+    {
+      "orientation": "portrait",
+      "scene": "s02",
+      "message": "mi thiếu dáng point, dùng look.",
+      "classification": "Giới hạn rig, cần duyệt ý nghĩa"
+    },
+    {
+      "orientation": "portrait",
+      "scene": "s03",
+      "message": "bac thiếu dáng talk, dùng look.",
+      "classification": "Giới hạn rig, cần duyệt ý nghĩa"
+    },
+    {
+      "orientation": "portrait",
+      "scene": "s06",
+      "message": "bac thiếu dáng take, dùng look.",
+      "classification": "Giới hạn rig, cần duyệt ý nghĩa"
+    },
+    {
+      "orientation": "portrait",
+      "scene": "s07",
+      "message": "bac thiếu dáng reach, dùng look.",
+      "classification": "Giới hạn rig, cần duyệt ý nghĩa"
+    },
+    {
+      "orientation": "portrait",
+      "scene": "s07",
+      "message": "mi thiếu dáng reach, dùng look.",
+      "classification": "Giới hạn rig, cần duyệt ý nghĩa"
+    },
+    {
+      "orientation": "portrait",
+      "scene": "s08",
+      "message": "mi thiếu dáng carry, dùng look.",
+      "classification": "Giới hạn rig, cần duyệt ý nghĩa"
+    },
+    {
+      "orientation": "portrait",
+      "scene": "s10",
+      "message": "nau thiếu dáng sit, dùng look.",
+      "classification": "Giới hạn rig, cần duyệt ý nghĩa"
+    },
+    {
+      "orientation": "portrait",
+      "scene": "s14",
+      "message": "bac thiếu dáng take, dùng look.",
+      "classification": "Giới hạn rig, cần duyệt ý nghĩa"
+    },
+    {
+      "orientation": "portrait",
+      "scene": "s17",
+      "message": "nau thiếu dáng point, dùng look.",
+      "classification": "Giới hạn rig, cần duyệt ý nghĩa"
+    },
+    {
+      "orientation": "portrait",
+      "scene": "s20",
+      "message": "nau dùng cử chỉ áp đầu thay ôm vì rig bốn chân thiếu hug.",
+      "classification": "Áp đầu theo capability"
+    },
+    {
+      "orientation": "portrait",
+      "scene": "s20",
+      "message": "mi dùng cử chỉ áp đầu thay ôm vì rig bốn chân thiếu hug.",
+      "classification": "Áp đầu theo capability"
+    },
+    {
+      "orientation": "portrait",
+      "scene": "s22",
+      "message": "bac thiếu dáng point, dùng look.",
+      "classification": "Giới hạn rig, cần duyệt ý nghĩa"
+    },
+    {
+      "orientation": "portrait",
+      "scene": "s25",
+      "message": "mi thiếu dáng take, dùng look.",
+      "classification": "Giới hạn rig, cần duyệt ý nghĩa"
+    },
+    {
+      "orientation": "portrait",
+      "scene": "s26",
+      "message": "bac thiếu dáng take, dùng look.",
+      "classification": "Giới hạn rig, cần duyệt ý nghĩa"
+    },
+    {
+      "orientation": "portrait",
+      "scene": "s27",
+      "message": "nau thiếu dáng talk, dùng look.",
+      "classification": "Giới hạn rig, cần duyệt ý nghĩa"
+    },
+    {
+      "orientation": "portrait",
+      "scene": "s28",
+      "message": "nau dùng cử chỉ áp đầu thay ôm vì rig bốn chân thiếu hug.",
+      "classification": "Áp đầu theo capability"
+    },
+    {
+      "orientation": "portrait",
+      "scene": "s28",
+      "message": "bac dùng cử chỉ áp đầu thay ôm vì rig bốn chân thiếu hug.",
+      "classification": "Áp đầu theo capability"
+    },
+    {
+      "orientation": "portrait",
+      "scene": "s29",
+      "message": "mi thiếu dáng sit, dùng look.",
+      "classification": "Giới hạn rig, cần duyệt ý nghĩa"
+    }
+  ]
+}

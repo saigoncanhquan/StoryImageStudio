@@ -3,6 +3,7 @@ extends Node
 var viewport := SubViewport.new()
 var world := Node3D.new()
 var stage: Node3D
+var inventory := {}
 var camera := Camera3D.new()
 var materials := {}
 var models := {}
@@ -42,7 +43,7 @@ func apply_rig(model: Node3D, data: Dictionary, pose: Dictionary) -> bool:
 			if player.has_animation(clip):
 				player.play(clip)
 				player.pause()
-				player.seek(frame / 30.0, true)
+				player.seek(float(pose.get("seek_seconds", frame / 30.0)), true)
 				applied = true
 				break
 		if not applied:
@@ -100,6 +101,7 @@ func model_prefix(data: Dictionary) -> String:
 
 func imported(path: String) -> Node3D:
 	if not models.has(path):
+		var started := Time.get_ticks_usec()
 		var document := GLTFDocument.new()
 		var state := GLTFState.new()
 		if document.append_from_file(path, state) != OK:
@@ -108,6 +110,15 @@ func imported(path: String) -> Node3D:
 		if not node is Node3D:
 			return null
 		models[path] = node
+		var clips := {}
+		var bones := []
+		for player in node.find_children("*","AnimationPlayer",true,false):
+			for clip in player.get_animation_list():
+				clips[clip] = player.get_animation(clip).length
+		for skeleton in node.find_children("*","Skeleton3D",true,false):
+			for index in range(skeleton.get_bone_count()):
+				bones.append(skeleton.get_bone_name(index))
+		inventory[path] = {"clips":clips,"bones":bones,"load_ms":(Time.get_ticks_usec()-started)/1000.0}
 	return models[path].duplicate()
 
 func place_actor(data: Dictionary, position: Vector3, turn: float, pose: Dictionary, expressive: bool) -> bool:
@@ -322,6 +333,23 @@ func _ready() -> void:
 	world.add_child(light)
 	light.rotation_degrees = Vector3(-52,-28,0)
 	light.shadow_enabled = not viewport.transparent_bg
+	while true:
+		await draw_job(job,aspect,light)
+		if not job.has("session"):
+			break
+		var request := str(job.session).path_join("next.json")
+		while not FileAccess.file_exists(request):
+			await get_tree().create_timer(0.025).timeout
+		job = JSON.parse_string(FileAccess.get_file_as_string(request))
+		DirAccess.remove_absolute(request)
+		if job.has("stop"):
+			break
+	for model in models.values():
+		model.free()
+	get_tree().quit()
+
+func draw_job(job: Dictionary, aspect: float, light: DirectionalLight3D) -> void:
+	var env := camera.environment
 	var draw_usec := 0
 	var png_usec := 0
 	var expressive: bool = job.get("match_light", false)
@@ -350,7 +378,15 @@ func _ready() -> void:
 				# Giữ đuôi dài và phụ kiện đầu trong lớp RGBA trước khi cắt alpha.
 				if lead.get("rig") == "quaternius-v1" or lead.get("adapter", {}).has("attachments"):
 					camera.size = maxf(3.9, 4.2 / aspect)
-			light.rotation_degrees.y = 32 if job.environments[shot.setting].get("light","left")=="right" else -32
+			# Gán đủ ba góc để tránh sai số phân rã Euler tích lũy theo thứ tự lô.
+			var light_yaw := 32 if job.environments[shot.setting].get("light","left")=="right" else -32
+			light.rotation_degrees = Vector3(-52, light_yaw, 0)
+		var orbit: Dictionary = shot.get("visual", {}).get("orbit", {})
+		if not orbit.is_empty():
+			var center := Vector3(0,1.12,0)
+			var offset := Vector3(0,0,7).rotated(Vector3.RIGHT,-deg_to_rad(float(orbit.pitch)))
+			camera.position = center + offset.rotated(Vector3.UP,deg_to_rad(float(orbit.yaw)))
+			camera.look_at(center)
 		light.light_energy = 0.42 if night else 1.0
 		if expressive:
 			env.ambient_light_color = Color("#c4d3f7") if night else Color("#fff1de")
@@ -406,10 +442,17 @@ func _ready() -> void:
 		png_usec += Time.get_ticks_usec()-tick
 		world.remove_child(stage)
 		stage.free()
-	for model in models.values():
-		model.free()
 	var metrics := FileAccess.open(str(job.output).path_join("worker.json"), FileAccess.WRITE)
+	var glb_load_ms := 0.0
+	for entry in inventory.values():
+		glb_load_ms += float(entry.load_ms)
 	metrics.store_string(JSON.stringify({"draw_seconds": draw_usec/1000000.0, "png_seconds": png_usec/1000000.0,
+		"glb_load_ms": glb_load_ms,
 		"renderer": RenderingServer.get_current_rendering_method(), "adapter": RenderingServer.get_video_adapter_name()}))
 	metrics.close()
-	get_tree().quit()
+	if job.has("session"):
+		var info := FileAccess.open(str(job.output).path_join("inventory.json"),FileAccess.WRITE)
+		info.store_string(JSON.stringify(inventory))
+		info.close()
+		var done := FileAccess.open(str(job.output).path_join("done"),FileAccess.WRITE)
+		done.close()
