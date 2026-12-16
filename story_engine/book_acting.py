@@ -83,7 +83,7 @@ def arms(state, top, hip, lean):
         lead = s > 0
         x = 300+lean//2
         joint, wrist = (x+s*119,top+105), (300+s*133,hip-3)
-        behind = lead and pose in ("look","step","run","sit","hug","point")
+        behind = lead and pose in ("look","step","run","hug","point")
         if pose in ("step","run"):
             joint = (x+s*120,top+95)
             wrist = (x+s*182,top+(20 if lead else 129))
@@ -105,13 +105,13 @@ def arms(state, top, hip, lean):
                 "hug":((453,top+47),(496,top+10))
             }[pose]
         if pose=="hug" and not lead:
-            joint,wrist = (229,top+110),(346,top+96)
+            joint,wrist = (247,top+103),(316,top+110)
         if held and (lead == (pose not in ("point","hug"))):
             behind = False
             if pose not in ("cheer","reach","take","kneel","hide"):
                 joint = (x+s*115,top+100)
                 wrist = (x+s*(67 if pose=="carry" else 140),top+(57 if pose=="carry" else 79))
-        result.append((behind,s,(x+s*76,top+47),joint,wrist))
+        result.append((behind,s,(x+s*76,top+59),joint,wrist))
     return result
 
 
@@ -131,7 +131,12 @@ def paw(b, wrist, s, skin, pointing=False):
 def sleeve(b, arm, coat, scarf, skin, human, point):
     behind,s,start,joint,wrist = arm
     color = mix(coat,"#34213f",.21) if behind else coat
-    b.limb(start,joint,wrist,(31,20),color)
+    # Vòng khớp vai hòa với thân, tránh cạnh cắt ngang ở đầu ống tay.
+    b.limb(start,joint,wrist,(29,20),color)
+    b.oval(*start,30,30,color)
+    if not behind:
+        b.line([(start[0]-21,start[1]-12),(start[0]-12,start[1]-23),
+                (start[0]+7,start[1]-25)],mix(color,"#ffdaa2",.3),3)
     x,y = wrist
     dx,dy = x-joint[0],y-joint[1]
     norm = max(1,hypot(dx,dy))
@@ -187,3 +192,98 @@ def expression(b, dot, mark, mood, pose, front, side, off, skin, human, species)
     else:
         bend = -10 if mood in ("sad","worried") else -2 if pose=="hide" else 1 if mood=="determined" else 8
         mark([(x-18,56),(x,56+bend),(x+18,55)],ink,5)
+
+def pair_mode(shot, env, cast):
+    """Chỉ giải cặp có hướng đối diện và điểm đặt tự động."""
+    mode = shot["action"]
+    names = shot["actors"]
+    if mode not in ("hug","give") or len(names)!=2 or env.get("forbidden_zones"):
+        return None
+    for i,name in enumerate(names):
+        state = shot["placement"][name]
+        if (cast[name].get("sprites") or "ground_y" in state
+                or {"x","depth"} & shot.get("state",{}).get(name,{}).keys()
+                or state["pose"] != ("hug" if mode=="hug" else "reach")
+                or not 0 < state["yaw"]*(1-2*i) < 90):
+            return None
+    return mode
+
+
+def align(mode, index, width, height, x, y, aw, ah, points, bounds):
+    if not mode:
+        return x,y
+    l,t,r,b = bounds
+    u,v = points["grip" if mode=="give" else "eyes"]
+    side = 2*index-1
+    gap = min(aw*.08, min(width,height)*.034) if mode=="give" else aw*.204
+    x = round(width*.5+side*gap+aw*(.5-(u-l)/(r-l)))
+    x = max(round(aw*.5+.05*width),min(round(width*.95-aw*.5),x))
+    if mode=="give":
+        hand_y = height*(.653 if height>width else .559)
+        y = round(max(ah+.052*height,min(height*.92,hand_y+ah*(1-(v-t)/(b-t)))))
+    return x,y
+
+
+def embrace(shot, cast, boxes, sockets):
+    a,b = shot["actors"]
+    x,y = sockets[a]["chest"]
+    u,v = sockets[b]["chest"]
+    width = boxes[a][2]-boxes[a][0]
+    if not .1*width < u-x < .91*width or abs(v-y) > width*.42:
+        return None
+    profile = cast[a]
+    profile = profile | profile.get("variants",{}).get(shot["placement"][a]["variant"],{})
+    human = profile["species"] in ("human","fantasy")
+    scale = width/490
+    px,py = round(x-width*.13),round(min(y,v)-width*.14)
+    layer = Image.new("RGBA",(round(u-px+width*.16),round(max(v,y)-py+width*.32)))
+    brush = Brush(layer,BOOK,scale)
+    start = ((x-px)/scale-20,(y-py)/scale+36)
+    end = ((u-px)/scale-14,(v-py)/scale+3)
+    elbow = ((start[0]+end[0])*.5,max(start[1],end[1])+4)
+    sleeve(brush,(False,1,start,elbow,end),profile["coat"],profile["scarf"],
+           "#ffcea1" if human else profile["coat"],human,False)
+    return layer,(px,py)
+
+
+def grasp(kind, grip, length, direction, partner=None):
+    x,y = grip
+    if partner and hypot(partner[0]-x,partner[1]-y)<length*1.12:
+        x,y = (partner[0]+x)/2,(partner[1]+y)/2
+    else:
+        x += direction*length*{"key":.18,"star":.21,"lantern":.09}.get(kind,.08)
+    return x,y+length*{"key":.23,"lantern":.423,"bell":.37,"star":.04,"basket":.38}.get(kind,.1)
+
+
+def fingers(color, length, direction):
+    r = max(3,round(length*.073))
+    im = Image.new("RGBA",(4*r,4*r))
+    b = Brush(im,BOOK,r/12)
+    for j in range(3):
+        x,y = 24+direction*(3-j),16+j*7
+        b.oval(x,y,10-j,5,mix(color,"#773736",.6))
+        b.oval(x,y-1,9-j,4,mix(color,"#fff0a6",.1))
+    return im
+
+
+def thicket(draw,x,y,w,h,night):
+    from .premium import leaf
+    import math
+    colors = ("#153553","#1d535a","#437674","#689477") if night else (
+        "#133e43","#1f604d","#56904f","#a5ba52")
+    for i in range(21):
+        u = x+w*(i/20*1.03-.016)
+        r = w*(.089+.026*math.sin(i*2.1))
+        v = y-h*(.075+.033*abs(i/10-1)+.017*math.sin(i*2))
+        draw.ellipse((u-r,v-r,u+r,v+r),colors[0])
+    for i in range(49):
+        t = i/48
+        u = x+w*(t*1.1-.05)
+        height = h*(.12+.14*abs(2*t-1)+.04*math.sin(i*.8))
+        r = w*.077
+
+        for j in range(4):
+            leaf(draw,u,y-height*(.24+.53*(i%3)/2),-2.65+j*.69+.17*math.sin(i),h*(.135+.052*math.cos(i)),colors[(i+j)%4])
+        if i%4==0:
+            draw.ellipse((u-r*.18,y-height*.8,u+r*.18,y-height*.8+r*.36),"#f39b62")
+
