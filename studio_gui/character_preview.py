@@ -36,6 +36,8 @@ def gallery(profile,placement,mirror,style):
     values = {k:placement[k] for k in ("pose","expression","gaze","yaw")}
     output = {}
     for field,options in (("pose",POSES["enum"]),("expression",EMOTIONS["enum"])):
+        if field=="expression" and style=="storybook-premium" and abs(values["yaw"])>100:
+            continue
         seen = set()
         for value in dict.fromkeys([values[field],*options]):
             config = values | {field:value}

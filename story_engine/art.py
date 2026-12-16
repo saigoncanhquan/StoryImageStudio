@@ -171,12 +171,14 @@ def compose(job,shot,plates,layers,objects=None,capture=None):
     illustrated = style in premium.STYLES and not layers
     book = illustrated and style==premium.BOOK
     if book:
-        from . import book_acting, book_light
+        from . import book_acting, book_light, book_places
         pair = book_acting.pair_mode(shot,env,job["cast"])
         lights = []
-    painted = illustrated and plate is None and "image" not in env and env["location"] in ("pier","wharf","marsh","wood")
+    places = book_places.LOCATIONS if book else ("pier","wharf","marsh","wood")
+    painted = illustrated and plate is None and "image" not in env and env["location"] in places
     if painted:
-        plate = premium.landscape(env["location"],shot["world"]["time"],size,env["seed"],style)
+        extra = (shot["world"]["weather"],shot["lighting"],env.get("light","left")) if book else ()
+        plate = premium.landscape(env["location"],shot["world"]["time"],size,env["seed"],style,*extra)
     if plate is None:
         plate = (production.environment_image(env["image"],size) if "image" in env else
                  scenery(env["location"],env["tone"],size,env["seed"]))
@@ -263,6 +265,10 @@ def compose(job,shot,plates,layers,objects=None,capture=None):
                 and item not in env.get("anchors",{}) and "ground_y" not in placement[actors[0]]):
             gap = .348 if h>w else .21
             free = min(.86,occupied[0]+gap) if occupied[0]<.5 else max(.14,occupied[0]-gap)
+        if (book and putting and item!=putting and item not in env.get("anchors",{})
+                and not env.get("forbidden_zones") and len(actors)==1):
+            # Chừa khoảng cho vật vừa hạ ở bên tay thuận.
+            free = .19 if placement[actors[0]]["yaw"]>=0 else .81
         occupied.append(free)
         x,y = w*free, h*(.938+.033*(i//2))
         radius = min(w,h)*(.081 if book and len(actors)==1 and not i else .062)
@@ -330,11 +336,15 @@ def compose(job,shot,plates,layers,objects=None,capture=None):
             # Tỷ lệ từ chân đến đầu chung cho hai con vật, kể cả khung dọc.
             target = min(h*.53,w*.32)/max(.45,1-(anchor[1]-bounds[1])/actor.height)
             limit = w*.49
+        if book and close and automatic and h>w:
+            target = min(target,y-.055*h)
         actor = ImageOps.contain(actor,(max(1,round(limit)),max(1,round(target))),Image.Resampling.LANCZOS)
         rw,rh = actor.size
         if not illustrated:
             actor = production.match_plate_light(actor,reference,(x,y))
         actor = key_light(actor,light,shot["lighting"])
+        if book and shot["world"]["time"]=="night" and shot["lighting"]=="warm":
+            actor = Image.blend(actor,key_light(actor,light,"night"),.48)
         if illustrated:
             actor = premium.relief(actor,style,light,shot["lighting"]=="night",
                                    not book and job["props"].get(c["held"],{}).get("kind")=="lantern")
@@ -360,6 +370,10 @@ def compose(job,shot,plates,layers,objects=None,capture=None):
                 if ah>h*.95:
                     y = round(ah+max(.035*h,.345*h-dy))
             x = max(aw//2,min(w-(aw+1)//2,x))
+        if book and close and automatic and not env.get("forbidden_zones"):
+            margin = round(.052*w)
+            x = max(aw//2+margin,min(w-(aw+1)//2-margin,x))
+            y = max(y,ah+round(.052*h))
         if book and pair:
             x,y = book_acting.align(pair,actors.index(name),w,h,x,y,aw,ah,points,bounds)
         change = transforms.get(name,{})
@@ -517,7 +531,7 @@ def compose(job,shot,plates,layers,objects=None,capture=None):
             baseline = min(h,y)
             height_factor = visual.get("grass",1)
             if book and height_factor:
-                book_acting.thicket(d,px,baseline,aw,ah*height_factor,shot["world"]["time"]=="night")
+                book_acting.thicket(d,px,baseline,aw,min(ah,(baseline-py)*.86 if close else ah)*height_factor,shot["world"]["time"]=="night")
             elif illustrated and height_factor:
                 premium.bushes(d,px,baseline,aw,ah*height_factor)
             for j in range(20 if height_factor and not illustrated else 0):

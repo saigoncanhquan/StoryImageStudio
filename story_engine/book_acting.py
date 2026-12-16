@@ -1,6 +1,6 @@
 """Diễn xuất Storybook trong hệ 600 × 720 của premium.actor."""
 from math import hypot
-from PIL import Image, ImageDraw
+from PIL import Image
 
 from .premium import Brush, BOOK, mix
 
@@ -228,6 +228,7 @@ def embrace(shot, cast, boxes, sockets):
     a,b = shot["actors"]
     x,y = sockets[a]["chest"]
     u,v = sockets[b]["chest"]
+    v = max(v,y-0.045*(boxes[a][3]-boxes[a][1]))
     width = boxes[a][2]-boxes[a][0]
     if not .1*width < u-x < .91*width or abs(v-y) > width*.42:
         return None

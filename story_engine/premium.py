@@ -382,13 +382,17 @@ def leaf(draw,x,y,angle,length,color):
 
 
 @lru_cache(5)
-def landscape(location, time, size, seed, style):
+def landscape(location, time, size, seed, style, weather="clear", lighting="soft", light="left"):
+    if style==BOOK:
+        from . import book_places
+        location = book_places.ALIASES.get(location,location)
     w,h = size
     u = min(w,h)
     rng = Random(seed)
     night = time=="night"
     sea = location in ("pier","wharf")
     forest = location=="wood"
+    land = location in book_places.LAND if style==BOOK else forest
     cut = style==CUT
     sun = "#fff5bc"
     if night:
@@ -421,6 +425,10 @@ def landscape(location, time, size, seed, style):
         b.oval(x,y,r,r,color)
 
     sx,sy = w*(.76 if forest or night else .5),h*(.27 if forest else .21)
+    if style==BOOK:
+        sx = w*(.24 if light=="left" else .76)
+        if location in ("tower","gate","pier"):
+            sx = w*(.38 if light=="left" else .62)
     if night:
         for _ in range(78):
             x,y=rng.random()*w,rng.random()*h*.45
@@ -447,7 +455,7 @@ def landscape(location, time, size, seed, style):
             color=mix(hill,low,.45)
         pts=[(i*w/14,h*(.395+j*.058+rng.uniform(-.061,.045)-.16*abs(i/14-.5))) for i in range(15)]
         band(pts,color)
-    if not forest:
+    if not land:
         band([(0,.535*h),(.5*w,.534*h),(w,.535*h)],water)
         for _ in range(130):
             y=rng.uniform(.54,.78)*h
@@ -528,6 +536,9 @@ def landscape(location, time, size, seed, style):
                 xx=x+s*rng.uniform(.03,.36)*w
                 yy=rng.uniform(.4,.9)*h
                 disc(xx,yy,rng.uniform(1.7,4.1),sun)
+    if style==BOOK:
+        book_places.landmarks(im,location,time,seed,tree,floor,sky)
+        book_places.atmosphere(im,time,weather,lighting,light)
     details(im,style,location,seed,night)
     return texture(im,style)
 
