@@ -1,3 +1,7 @@
+## 5.2A · Storybook Premium · 16/12/2026
+
+i5-12400, 32 GB, RTX 3060, Windows. Sprite CPU LITE offline, người, tiên và thú nhân hóa. 120 PNG mới, 30 mỗi hướng mỗi truyện, không cảnh báo kỹ thuật. 109/109 test, compileall 71 file, 84/84 RGB ngoài phạm vi. Kéo An 58,72 FPS. Mẫu 50 ảnh ngang 28,78 giây ngoài worker trên máy này, thông báo adapter lưu riêng. Xem benchmarks/phase52a-rtx3060.json. Chưa đo Dell hoặc duyệt thương mại.
+
 ## 5.2A.0 · Thử nghiệm mỹ thuật Sprite · 16/12/2026
 
 Đã dựng 48 PNG từ Project.render với Sprite CPU LITE offline trên i5-12400, RAM 32 GB, RTX 3060 không inference. Tower s07, s11, s12 và Lantern s03, s13, s20, cả ngang và dọc. RGB cũ 60/60, unit test 100/100, Qt kéo An 58,75–58,85 FPS. Paper-cut mất 2,03 lần render gốc. Project cũ mở nguyên trạng, khóa thật s11 giữ nguyên cả hai tệp trên ba style. Xem benchmarks/phase52a0-rtx3060.json. Dell NOT_TESTED.

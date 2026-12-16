@@ -1,3 +1,7 @@
+## 5.2A · Storybook Premium · 16/12/2026
+
+Chọn Storybook Premium. Nét cong nhẹ, màu giấy, lớp xa lạnh, ánh ấm theo nguồn. Xem STORYBOOK_ART_REVIEW.md và STORYBOOK_CHARACTER_GUIDE.md. Điểm chủ quan 85/100. Dữ liệu prototype bên dưới giữ làm đối chiếu.
+
 # Hướng mỹ thuật 5.2A.0 · prototype Sprite CPU
 
 ## Khảo sát trước khi sửa

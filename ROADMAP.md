@@ -1,3 +1,7 @@
+## 5.2A · Storybook Premium · 16/12/2026
+
+Đã gửi 5.2A để xem tranh. Chờ xét mỹ thuật và thử máy Dell. Còn giới hạn vòng tay, ngón, góc nghiêng, vật nằm trên sàn và điểm neo trong kiến trúc cảnh. Không mở giai đoạn mới.
+
 ## 5.2A.0 · Thử nghiệm mỹ thuật Sprite · 16/12/2026
 
 Dừng ở so sánh ba hướng mỹ thuật. Cần người dùng chọn dựa trên sáu cặp bố cục, nhất là cử chỉ s20, s11 và dáng ngồi s12. Chưa duyệt production. Chưa đo Dell. Hạn chế determinism Hybrid cũ vẫn giữ nguyên.

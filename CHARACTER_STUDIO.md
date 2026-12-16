@@ -1,3 +1,7 @@
+## 5.2A · Storybook Premium · 16/12/2026
+
+Storybook dùng cùng sprite_actor cho thẻ và lớp cảnh, 16 dáng, bảy cảm xúc. Không gửi thẻ cảm xúc khi quay lưng. Kiểm tra tay nối với bạn và ánh đèn trong khung chung. Hình riêng trên nền trung tính không có đủ lớp tương tác. Xem STORYBOOK_INTERACTION_MATRIX.md.
+
 # Cập nhật 5.1B.2 · Dell · 15/12/2026
 
 Với Hybrid, chọn vai trong Visual Editor rồi mở GLB · Diễn xuất và camera. Chọn clip thật, thả thanh thời gian và dùng trong bố cục. Giới hạn Sprite bên dưới thuộc phiên bản trước. Xem [hướng dẫn Hybrid](HYBRID_STUDIO.md).

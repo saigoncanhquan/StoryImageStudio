@@ -1,3 +1,7 @@
+## 5.2A · Storybook Premium · 16/12/2026
+
+Nhánh codex/phase52a-storybook-production từ bec9289, Git riêng runtime-data/rtx501git. Dữ liệu cuối ở runtime-data/book52/production3. Thư mục StoryImageStudio_Review52A trong project vì ACL ổ D. Đọc STORYBOOK_PRODUCTION.md và STORYBOOK_ART_REVIEW.md. Đã bàn giao để xem tranh, chưa duyệt mỹ thuật. Dừng chờ phản hồi. DELL_NOT_TESTED.
+
 ## 5.2A.0 · Thử nghiệm mỹ thuật Sprite · 16/12/2026
 
 Nhánh codex/phase52a-artistic-prototype dùng Git riêng runtime-data/rtx501git, work tree D:\StoryImageStudio. Gốc 6558c2c. Xem ART_DIRECTION.md và thư mục StoryImageStudio_Review52A0. Dữ liệu đo trong runtime-data/art52a0/review. Dừng ở prototype, chờ người dùng chọn hướng. Không mở sản xuất hay Hybrid Premium.
