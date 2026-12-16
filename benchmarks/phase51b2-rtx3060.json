@@ -1,0 +1,5954 @@
+{
+  "studio": {
+    "startup": 1.4978971000000456,
+    "registry": [
+      "knight",
+      "mage",
+      "rogue",
+      "fox",
+      "deer",
+      "husky",
+      "key1",
+      "book1_closed",
+      "crown",
+      "chest_closed"
+    ],
+    "first": 4.559144599999854,
+    "pid": 14956,
+    "gui": 166580224,
+    "tree": 454463488,
+    "vram": "4801 MiB",
+    "warm": 0.09683689999997114,
+    "clip": 0.2614837000000989,
+    "seek": 0.29619339999999283,
+    "yaw": 0.38354640000011386,
+    "turn": 0.324625400000059,
+    "distance": 0.29795320000016545,
+    "scale": 0.10706889999983105,
+    "bone": 0.10050230000001648,
+    "undo": 0.10843210000007275,
+    "redo": 0.10946199999989403,
+    "history": [
+      {
+        "seconds": 3.7103082999999515,
+        "adapter": "NVIDIA GeForce RTX 3060",
+        "draw_seconds": 1.164956,
+        "glb_load_ms": 347.381,
+        "png_seconds": 0.057809,
+        "renderer": "gl_compatibility"
+      },
+      {
+        "seconds": 0.16206510000006347,
+        "adapter": "NVIDIA GeForce RTX 3060",
+        "draw_seconds": 0.010607,
+        "glb_load_ms": 347.381,
+        "png_seconds": 0.065408,
+        "renderer": "gl_compatibility"
+      },
+      {
+        "seconds": 0.17547309999986282,
+        "adapter": "NVIDIA GeForce RTX 3060",
+        "draw_seconds": 0.009893,
+        "glb_load_ms": 347.381,
+        "png_seconds": 0.056781,
+        "renderer": "gl_compatibility"
+      },
+      {
+        "seconds": 0.26862980000009884,
+        "adapter": "NVIDIA GeForce RTX 3060",
+        "draw_seconds": 0.049478,
+        "glb_load_ms": 347.381,
+        "png_seconds": 0.057926,
+        "renderer": "gl_compatibility"
+      },
+      {
+        "seconds": 0.20969319999994696,
+        "adapter": "NVIDIA GeForce RTX 3060",
+        "draw_seconds": 0.012489,
+        "glb_load_ms": 347.381,
+        "png_seconds": 0.063595,
+        "renderer": "gl_compatibility"
+      },
+      {
+        "seconds": 0.2002664999999979,
+        "adapter": "NVIDIA GeForce RTX 3060",
+        "draw_seconds": 0.010328,
+        "glb_load_ms": 347.381,
+        "png_seconds": 0.057484,
+        "renderer": "gl_compatibility"
+      }
+    ],
+    "hits": 9,
+    "icons": [
+      0.0002686999998786632,
+      2.610000001368462e-05,
+      2.6199999865639256e-05,
+      3.460000016275444e-05,
+      3.1600000056641875e-05
+    ],
+    "layout": {
+      "actors": {
+        "an": {
+          "dx": 0.062366,
+          "dy": -0.034409,
+          "clip": "Walking_A",
+          "seconds": 0.23,
+          "turn": 32.0,
+          "distance": 0.11,
+          "scale": 0.83
+        }
+      },
+      "orbit": {
+        "yaw": 18.0,
+        "pitch": 7.0
+      },
+      "props": {
+        "key": {
+          "bone": "left"
+        }
+      }
+    },
+    "inventory": {
+      "an": {
+        "bones": [
+          "root",
+          "hips",
+          "spine",
+          "chest",
+          "upperarm.l",
+          "lowerarm.l",
+          "wrist.l",
+          "hand.l",
+          "handslot.l",
+          "upperarm.r",
+          "lowerarm.r",
+          "wrist.r",
+          "hand.r",
+          "handslot.r",
+          "head",
+          "upperleg.l",
+          "lowerleg.l",
+          "foot.l",
+          "toes.l",
+          "upperleg.r",
+          "lowerleg.r",
+          "foot.r",
+          "toes.r",
+          "kneeIK.l",
+          "control-toe-roll.l",
+          "control-heel-roll.l",
+          "control-foot-roll.l",
+          "heelIK.l",
+          "IK-foot.l",
+          "IK-toe.l",
+          "kneeIK.r",
+          "control-toe-roll.r",
+          "control-heel-roll.r",
+          "control-foot-roll.r",
+          "heelIK.r",
+          "IK-foot.r",
+          "IK-toe.r",
+          "elbowIK.l",
+          "handIK.l",
+          "elbowIK.r",
+          "handIK.r"
+        ],
+        "clips": {
+          "1H_Melee_Attack_Chop": 1.06666672229767,
+          "1H_Melee_Attack_Slice_Diagonal": 1.0,
+          "1H_Melee_Attack_Slice_Horizontal": 1.06666672229767,
+          "1H_Melee_Attack_Stab": 1.60000002384186,
+          "1H_Ranged_Aiming": 1.06666672229767,
+          "1H_Ranged_Reload": 1.16666662693024,
+          "1H_Ranged_Shoot": 1.06666672229767,
+          "1H_Ranged_Shooting": 1.60000002384186,
+          "2H_Melee_Attack_Chop": 1.63333332538605,
+          "2H_Melee_Attack_Slice": 1.10000002384186,
+          "2H_Melee_Attack_Spin": 2.40000009536743,
+          "2H_Melee_Attack_Spinning": 0.666666686534882,
+          "2H_Melee_Attack_Stab": 1.60000002384186,
+          "2H_Melee_Idle": 1.06666672229767,
+          "2H_Ranged_Aiming": 1.60000002384186,
+          "2H_Ranged_Reload": 1.60000002384186,
+          "2H_Ranged_Shoot": 1.06666672229767,
+          "2H_Ranged_Shooting": 1.06666672229767,
+          "Block": 1.06666672229767,
+          "Block_Attack": 1.06666672229767,
+          "Block_Hit": 1.06666672229767,
+          "Blocking": 1.06666672229767,
+          "Cheer": 1.66666662693024,
+          "Death_A": 0.800000011920929,
+          "Death_A_Pose": 0.001,
+          "Death_B": 2.63333344459534,
+          "Death_B_Pose": 0.001,
+          "Dodge_Backward": 0.400000005960464,
+          "Dodge_Forward": 0.400000005960464,
+          "Dodge_Left": 0.400000005960464,
+          "Dodge_Right": 0.400000005960464,
+          "Dualwield_Melee_Attack_Chop": 1.26666665077209,
+          "Dualwield_Melee_Attack_Slice": 1.16666662693024,
+          "Dualwield_Melee_Attack_Stab": 1.60000002384186,
+          "Hit_A": 0.666666686534882,
+          "Hit_B": 0.866666674613953,
+          "Idle": 1.06666672229767,
+          "Interact": 1.29999995231628,
+          "Jump_Full_Long": 2.33333325386047,
+          "Jump_Full_Short": 1.16666662693024,
+          "Jump_Idle": 1.06666672229767,
+          "Jump_Land": 0.666666686534882,
+          "Jump_Start": 0.600000023841858,
+          "Lie_Down": 3.0,
+          "Lie_Idle": 2.66666674613953,
+          "Lie_Pose": 0.001,
+          "Lie_StandUp": 2.33333325386047,
+          "PickUp": 1.29999995231628,
+          "Running_A": 0.800000011920929,
+          "Running_B": 1.06666672229767,
+          "Running_Strafe_Left": 0.800000011920929,
+          "Running_Strafe_Right": 0.800000011920929,
+          "Sit_Chair_Down": 0.800000011920929,
+          "Sit_Chair_Idle": 3.59999990463257,
+          "Sit_Chair_Pose": 0.001,
+          "Sit_Chair_StandUp": 0.800000011920929,
+          "Sit_Floor_Down": 1.0,
+          "Sit_Floor_Idle": 4.0,
+          "Sit_Floor_Pose": 0.001,
+          "Sit_Floor_StandUp": 1.13333332538605,
+          "Spellcast_Long": 2.53333330154419,
+          "Spellcast_Raise": 2.09999990463257,
+          "Spellcast_Shoot": 0.933333337306976,
+          "Spellcasting": 0.666666686534882,
+          "T-Pose": 0.001,
+          "Throw": 1.36666667461395,
+          "Unarmed_Idle": 1.06666672229767,
+          "Unarmed_Melee_Attack_Kick": 0.933333337306976,
+          "Unarmed_Melee_Attack_Punch_A": 1.46666669845581,
+          "Unarmed_Melee_Attack_Punch_B": 1.66666662693024,
+          "Unarmed_Pose": 0.001,
+          "Use_Item": 1.60000002384186,
+          "Walking_A": 1.06666672229767,
+          "Walking_B": 1.06666672229767,
+          "Walking_Backwards": 1.06666672229767,
+          "Walking_C": 1.60000002384186
+        },
+        "load_ms": 197.829
+      },
+      "linh": {
+        "bones": [
+          "root",
+          "hips",
+          "spine",
+          "chest",
+          "upperarm.l",
+          "lowerarm.l",
+          "wrist.l",
+          "hand.l",
+          "handslot.l",
+          "upperarm.r",
+          "lowerarm.r",
+          "wrist.r",
+          "hand.r",
+          "handslot.r",
+          "head",
+          "upperleg.l",
+          "lowerleg.l",
+          "foot.l",
+          "toes.l",
+          "upperleg.r",
+          "lowerleg.r",
+          "foot.r",
+          "toes.r",
+          "kneeIK.l",
+          "control-toe-roll.l",
+          "control-heel-roll.l",
+          "control-foot-roll.l",
+          "heelIK.l",
+          "IK-foot.l",
+          "IK-toe.l",
+          "kneeIK.r",
+          "control-toe-roll.r",
+          "control-heel-roll.r",
+          "control-foot-roll.r",
+          "heelIK.r",
+          "IK-foot.r",
+          "IK-toe.r",
+          "elbowIK.l",
+          "handIK.l",
+          "elbowIK.r",
+          "handIK.r"
+        ],
+        "clips": {
+          "1H_Melee_Attack_Chop": 1.06666672229767,
+          "1H_Melee_Attack_Slice_Diagonal": 1.0,
+          "1H_Melee_Attack_Slice_Horizontal": 1.06666672229767,
+          "1H_Melee_Attack_Stab": 1.60000002384186,
+          "1H_Ranged_Aiming": 1.06666672229767,
+          "1H_Ranged_Reload": 1.16666662693024,
+          "1H_Ranged_Shoot": 1.06666672229767,
+          "1H_Ranged_Shooting": 1.60000002384186,
+          "2H_Melee_Attack_Chop": 1.63333332538605,
+          "2H_Melee_Attack_Slice": 1.10000002384186,
+          "2H_Melee_Attack_Spin": 2.40000009536743,
+          "2H_Melee_Attack_Spinning": 0.666666686534882,
+          "2H_Melee_Attack_Stab": 1.60000002384186,
+          "2H_Melee_Idle": 1.06666672229767,
+          "2H_Ranged_Aiming": 1.60000002384186,
+          "2H_Ranged_Reload": 1.60000002384186,
+          "2H_Ranged_Shoot": 1.06666672229767,
+          "2H_Ranged_Shooting": 1.06666672229767,
+          "Block": 1.06666672229767,
+          "Block_Attack": 1.06666672229767,
+          "Block_Hit": 1.06666672229767,
+          "Blocking": 1.06666672229767,
+          "Cheer": 1.66666662693024,
+          "Death_A": 0.800000011920929,
+          "Death_A_Pose": 0.001,
+          "Death_B": 2.63333344459534,
+          "Death_B_Pose": 0.001,
+          "Dodge_Backward": 0.400000005960464,
+          "Dodge_Forward": 0.400000005960464,
+          "Dodge_Left": 0.400000005960464,
+          "Dodge_Right": 0.400000005960464,
+          "Dualwield_Melee_Attack_Chop": 1.26666665077209,
+          "Dualwield_Melee_Attack_Slice": 1.16666662693024,
+          "Dualwield_Melee_Attack_Stab": 1.60000002384186,
+          "Hit_A": 0.666666686534882,
+          "Hit_B": 0.866666674613953,
+          "Idle": 1.06666672229767,
+          "Interact": 1.29999995231628,
+          "Jump_Full_Long": 2.33333325386047,
+          "Jump_Full_Short": 1.16666662693024,
+          "Jump_Idle": 1.06666672229767,
+          "Jump_Land": 0.666666686534882,
+          "Jump_Start": 0.600000023841858,
+          "Lie_Down": 3.0,
+          "Lie_Idle": 2.66666674613953,
+          "Lie_Pose": 0.001,
+          "Lie_StandUp": 2.33333325386047,
+          "PickUp": 1.29999995231628,
+          "Running_A": 0.800000011920929,
+          "Running_B": 1.06666672229767,
+          "Running_Strafe_Left": 0.800000011920929,
+          "Running_Strafe_Right": 0.800000011920929,
+          "Sit_Chair_Down": 0.800000011920929,
+          "Sit_Chair_Idle": 3.59999990463257,
+          "Sit_Chair_Pose": 0.001,
+          "Sit_Chair_StandUp": 0.800000011920929,
+          "Sit_Floor_Down": 1.0,
+          "Sit_Floor_Idle": 4.0,
+          "Sit_Floor_Pose": 0.001,
+          "Sit_Floor_StandUp": 1.13333332538605,
+          "Spellcast_Long": 2.53333330154419,
+          "Spellcast_Raise": 2.09999990463257,
+          "Spellcast_Shoot": 0.933333337306976,
+          "Spellcasting": 0.666666686534882,
+          "T-Pose": 0.001,
+          "Throw": 1.36666667461395,
+          "Unarmed_Idle": 1.06666672229767,
+          "Unarmed_Melee_Attack_Kick": 0.933333337306976,
+          "Unarmed_Melee_Attack_Punch_A": 1.46666669845581,
+          "Unarmed_Melee_Attack_Punch_B": 1.66666662693024,
+          "Unarmed_Pose": 0.001,
+          "Use_Item": 1.60000002384186,
+          "Walking_A": 1.06666672229767,
+          "Walking_B": 1.06666672229767,
+          "Walking_Backwards": 1.06666672229767,
+          "Walking_C": 1.60000002384186
+        },
+        "load_ms": 149.552
+      }
+    },
+    "shutdown": 0.049903099999937695,
+    "audit": {
+      "members": [
+        14956,
+        19036
+      ],
+      "names": {
+        "14956": "Godot_v4.8-stable_win64_console.exe",
+        "19036": "Godot_v4.8-stable_win64.exe"
+      },
+      "terminate_s": 0.0004342999998243613,
+      "worker_exit_s": 0.0029339999998683197,
+      "exit_s": {
+        "14956": 0.002945899999986068,
+        "19036": 0.04434169999990445
+      },
+      "job_empty_s": 0.04443859999992128,
+      "remaining": []
+    }
+  },
+  "live": [
+    {
+      "scene": "s11",
+      "key": [
+        "actors",
+        "an"
+      ],
+      "resize": false,
+      "dpr": 1.0,
+      "frames": 48,
+      "events": 48,
+      "paint_fps": 58.90041996407839,
+      "interval": 0.8149347666667534,
+      "median_ms": 1.6569999999092033,
+      "p95_ms": 2.096000000165077,
+      "release_ms": 117.23879999999554,
+      "zoom": 0.96875,
+      "scroll": [
+        0,
+        0
+      ],
+      "undo": 1
+    }
+  ],
+  "compare": {
+    "preview": {
+      "scene": "s11",
+      "boxes": {
+        "an": [
+          300,
+          165,
+          454,
+          451
+        ],
+        "linh": [
+          528,
+          56,
+          758,
+          478
+        ]
+      },
+      "feet": {
+        "an": [
+          377,
+          451
+        ],
+        "linh": [
+          643,
+          478
+        ]
+      },
+      "sockets": {
+        "an": {
+          "hand": [
+            323,
+            355
+          ],
+          "head": [
+            374,
+            308
+          ],
+          "left": [
+            433,
+            354
+          ]
+        },
+        "linh": {
+          "hand": [
+            562,
+            340
+          ],
+          "head": [
+            640,
+            238
+          ],
+          "left": [
+            708,
+            355
+          ]
+        }
+      },
+      "items": {
+        "key": [
+          433,
+          354
+        ]
+      },
+      "warnings": []
+    },
+    "final": {
+      "scene": "s11",
+      "boxes": {
+        "an": [
+          599,
+          329,
+          909,
+          904
+        ],
+        "linh": [
+          1054,
+          109,
+          1518,
+          957
+        ]
+      },
+      "feet": {
+        "an": [
+          754,
+          904
+        ],
+        "linh": [
+          1286,
+          957
+        ]
+      },
+      "sockets": {
+        "an": {
+          "hand": [
+            646,
+            710
+          ],
+          "head": [
+            749,
+            616
+          ],
+          "left": [
+            866,
+            710
+          ]
+        },
+        "linh": {
+          "hand": [
+            1123,
+            679
+          ],
+          "head": [
+            1280,
+            474
+          ],
+          "left": [
+            1417,
+            711
+          ]
+        }
+      },
+      "items": {
+        "key": [
+          866,
+          710
+        ]
+      },
+      "warnings": []
+    },
+    "visual": {
+      "actors": {
+        "an": {
+          "dx": 0.062366,
+          "dy": -0.034409,
+          "clip": "Walking_A",
+          "seconds": 0.23,
+          "turn": 32.0,
+          "distance": 0.11,
+          "scale": 0.83
+        }
+      },
+      "orbit": {
+        "yaw": 18.0,
+        "pitch": 7.0
+      },
+      "props": {
+        "key": {
+          "bone": "left"
+        }
+      }
+    },
+    "actor": {
+      "x": 0.32999999999999996,
+      "depth": 0.11,
+      "gaze": "right",
+      "motion": "still",
+      "pose": "hide",
+      "held": "key",
+      "variant": "base",
+      "expression": "neutral",
+      "yaw": 32.0,
+      "scale": 1,
+      "animation": "Walking_A",
+      "seek_seconds": 0.23
+    },
+    "delta_px": {
+      "an": 2,
+      "linh": 3
+    }
+  },
+  "cache": {
+    "edit": {
+      "actors": {
+        "an": {
+          "dx": 0.062366,
+          "dy": -0.034409,
+          "clip": "Walking_A",
+          "seconds": 0.23,
+          "turn": 32.0,
+          "distance": 0.11,
+          "scale": 0.83
+        }
+      },
+      "orbit": {
+        "yaw": 18.0,
+        "pitch": 7.0
+      },
+      "props": {
+        "key": {
+          "bone": "left"
+        }
+      }
+    },
+    "locked": true,
+    "other_unchanged": true,
+    "portrait_unchanged": true,
+    "elapsed": 33.06139510000003,
+    "reuse_seconds": 0.07747530000006009,
+    "before": "3c631fd53f6797a32e72bed46f49befa99a68797ad09b4d1565fb855c7d3124e",
+    "after": "a6797b1505eefddd3de37b9b9a29054ae22bde0f20ac3bc8d78fb02f494e0c79",
+    "metrics": {
+      "engine": "hybrid",
+      "render_seconds": 3.878,
+      "seconds_per_frame": 3.8779,
+      "unique_images": 1,
+      "cached": false,
+      "plates": null,
+      "wall_seconds": 17.74056459999997,
+      "failure_rate": 0,
+      "sampled_peak_rss_bytes": 389730304,
+      "peak_vram_bytes": null,
+      "godot_version": "4.8.stable.official.6b1d9928d",
+      "runtime_bytes": 159915520,
+      "renderer": "gl_compatibility",
+      "adapter": "NVIDIA GeForce RTX 3060",
+      "worker_msaa": 2,
+      "worker_wall_seconds": 3.564120100000082,
+      "worker_draw_seconds": 1.284074,
+      "worker_png_seconds": 0.211027,
+      "model_loading_seconds": 0,
+      "runtime_import_seconds": 0,
+      "ai_profile": "sdxs-cuda",
+      "model_fingerprint": "af4f14bcb67c2dce6d59a75aa32e7b416954db049da89f141ee41e52af6e872e",
+      "model_fingerprint_seconds": 0.008718900000076246,
+      "ai_upscale_seconds": 0.02126700000007986,
+      "background_cache_hits": 1,
+      "background_cache_requests": 1,
+      "ai_inference_seconds": 0,
+      "first_inference_seconds": null,
+      "warm_inference_seconds": 0,
+      "to_checkpoint_seconds": {
+        "1": 0.04119110000010551
+      },
+      "composition_seconds": 0.1746874000000389,
+      "png_seconds": 0.07402060000003985,
+      "sprite_cache_hits": 0,
+      "sprite_cache_requests": 0
+    }
+  },
+  "safety": {
+    "godcancel": {
+      "stage": "rendering_character",
+      "close": false,
+      "before_mb": 1772,
+      "before_pid": [],
+      "pids": [
+        [
+          15264,
+          "python.exe"
+        ],
+        [
+          31304,
+          "python.exe"
+        ],
+        [
+          20080,
+          "python.exe"
+        ],
+        [
+          7588,
+          "Godot_v4.8-stable_win64_console.exe"
+        ],
+        [
+          28636,
+          "Godot_v4.8-stable_win64.exe"
+        ]
+      ],
+      "during_mb": 1446,
+      "sent": 1054.7795421,
+      "seconds": 0.4768314999998893,
+      "after_mb": 1533,
+      "orphan": [],
+      "closed": false,
+      "after_pid": []
+    },
+    "godclose": {
+      "stage": "rendering_character",
+      "close": true,
+      "before_mb": 1898,
+      "before_pid": [],
+      "pids": [
+        [
+          11476,
+          "python.exe"
+        ],
+        [
+          26224,
+          "python.exe"
+        ],
+        [
+          6096,
+          "python.exe"
+        ],
+        [
+          6040,
+          "Godot_v4.8-stable_win64_console.exe"
+        ],
+        [
+          5860,
+          "Godot_v4.8-stable_win64.exe"
+        ]
+      ],
+      "during_mb": 1658,
+      "sent": 1069.7100525,
+      "seconds": 1.37624239999991,
+      "after_mb": 1802,
+      "orphan": [],
+      "closed": true,
+      "after_pid": []
+    },
+    "sdcancel": {
+      "stage": "loading_model",
+      "close": false,
+      "before_mb": 912,
+      "before_pid": [],
+      "pids": [
+        [
+          6972,
+          "python.exe"
+        ],
+        [
+          5476,
+          "python.exe"
+        ],
+        [
+          27048,
+          "python.exe"
+        ]
+      ],
+      "during_mb": 914,
+      "sent": 4649.0768226,
+      "seconds": 0.3285364000003028,
+      "samples": [
+        [
+          4619.0105179,
+          "",
+          912
+        ],
+        [
+          4619.2519901,
+          "validating",
+          912
+        ],
+        [
+          4619.5099486,
+          "validating",
+          912
+        ],
+        [
+          4619.7612198,
+          "validating",
+          912
+        ],
+        [
+          4620.0357301,
+          "validating",
+          912
+        ],
+        [
+          4620.2850457,
+          "validating",
+          912
+        ],
+        [
+          4620.5921889,
+          "validating",
+          912
+        ],
+        [
+          4620.8511861,
+          "validating",
+          912
+        ],
+        [
+          4621.1437378,
+          "validating",
+          912
+        ],
+        [
+          4621.3927455,
+          "validating",
+          912
+        ],
+        [
+          4621.7020986,
+          "validating",
+          912
+        ],
+        [
+          4621.9679107,
+          "validating",
+          912
+        ],
+        [
+          4622.2642257,
+          "validating",
+          912
+        ],
+        [
+          4622.5263513,
+          "validating",
+          912
+        ],
+        [
+          4622.8077063,
+          "validating",
+          912
+        ],
+        [
+          4623.0591511,
+          "validating",
+          912
+        ],
+        [
+          4623.3666141,
+          "validating",
+          912
+        ],
+        [
+          4623.6171259,
+          "validating",
+          1058
+        ],
+        [
+          4623.933503,
+          "validating",
+          1058
+        ],
+        [
+          4624.1938573,
+          "validating",
+          1058
+        ],
+        [
+          4624.4768776,
+          "validating",
+          1058
+        ],
+        [
+          4624.7165771,
+          "validating",
+          1058
+        ],
+        [
+          4625.0420129,
+          "validating",
+          1058
+        ],
+        [
+          4625.2934465,
+          "validating",
+          1058
+        ],
+        [
+          4625.600993,
+          "validating",
+          1058
+        ],
+        [
+          4625.8678859,
+          "validating",
+          1058
+        ],
+        [
+          4626.1186997,
+          "validating",
+          1058
+        ],
+        [
+          4626.3713383,
+          "validating",
+          1058
+        ],
+        [
+          4626.6847356,
+          "validating",
+          1058
+        ],
+        [
+          4626.9432272,
+          "validating",
+          1058
+        ],
+        [
+          4627.1997097,
+          "validating",
+          1058
+        ],
+        [
+          4627.4506666,
+          "validating",
+          1058
+        ],
+        [
+          4627.7997657,
+          "validating",
+          1058
+        ],
+        [
+          4628.0493462,
+          "validating",
+          1058
+        ],
+        [
+          4628.3349729,
+          "validating",
+          1058
+        ],
+        [
+          4628.5737646,
+          "validating",
+          1058
+        ],
+        [
+          4628.835327,
+          "validating",
+          1058
+        ],
+        [
+          4629.0768401,
+          "validating",
+          1058
+        ],
+        [
+          4629.4172977,
+          "validating",
+          1058
+        ],
+        [
+          4629.667107,
+          "validating",
+          1058
+        ],
+        [
+          4629.9334485,
+          "validating",
+          1058
+        ],
+        [
+          4630.1849524,
+          "validating",
+          1058
+        ],
+        [
+          4630.4758368,
+          "validating",
+          1058
+        ],
+        [
+          4630.7349708,
+          "validating",
+          1058
+        ],
+        [
+          4631.0340979,
+          "validating",
+          1058
+        ],
+        [
+          4631.3012679,
+          "validating",
+          1058
+        ],
+        [
+          4631.5922617,
+          "validating",
+          1058
+        ],
+        [
+          4631.851016,
+          "validating",
+          1058
+        ],
+        [
+          4632.1931787,
+          "validating",
+          912
+        ],
+        [
+          4632.4591938,
+          "validating",
+          912
+        ],
+        [
+          4632.7100465,
+          "validating",
+          912
+        ],
+        [
+          4632.9682463,
+          "validating",
+          912
+        ],
+        [
+          4633.2589595,
+          "validating",
+          912
+        ],
+        [
+          4633.5099016,
+          "validating",
+          912
+        ],
+        [
+          4633.8018702,
+          "validating",
+          912
+        ],
+        [
+          4634.0502924,
+          "validating",
+          912
+        ],
+        [
+          4634.3922338,
+          "validating",
+          912
+        ],
+        [
+          4634.6505444,
+          "validating",
+          912
+        ],
+        [
+          4634.9433661,
+          "validating",
+          912
+        ],
+        [
+          4635.2005373,
+          "validating",
+          912
+        ],
+        [
+          4635.4680144,
+          "validating",
+          912
+        ],
+        [
+          4635.7248202,
+          "validating",
+          912
+        ],
+        [
+          4636.0333204,
+          "validating",
+          912
+        ],
+        [
+          4636.2766214,
+          "validating",
+          912
+        ],
+        [
+          4636.6088078,
+          "validating",
+          1058
+        ],
+        [
+          4636.8674514,
+          "validating",
+          1058
+        ],
+        [
+          4637.1586799,
+          "validating",
+          1059
+        ],
+        [
+          4637.4080665,
+          "validating",
+          1059
+        ],
+        [
+          4637.6757882,
+          "validating",
+          1059
+        ],
+        [
+          4637.9254483,
+          "validating",
+          1059
+        ],
+        [
+          4638.2595604,
+          "validating",
+          1059
+        ],
+        [
+          4638.4994859,
+          "validating",
+          1059
+        ],
+        [
+          4638.7669874,
+          "validating",
+          1059
+        ],
+        [
+          4639.0167194,
+          "validating",
+          1059
+        ],
+        [
+          4639.2928952,
+          "validating",
+          1059
+        ],
+        [
+          4639.5344933,
+          "validating",
+          1059
+        ],
+        [
+          4639.7842613,
+          "validating",
+          1059
+        ],
+        [
+          4640.0223155,
+          "validating",
+          1059
+        ],
+        [
+          4640.2677363,
+          "validating",
+          1059
+        ],
+        [
+          4640.5076558,
+          "validating",
+          1059
+        ],
+        [
+          4640.7588473,
+          "validating",
+          1059
+        ],
+        [
+          4641.0160286,
+          "validating",
+          1059
+        ],
+        [
+          4641.2749541,
+          "validating",
+          1059
+        ],
+        [
+          4641.5254237,
+          "validating",
+          1059
+        ],
+        [
+          4641.7752372,
+          "validating",
+          1059
+        ],
+        [
+          4642.0569451,
+          "validating",
+          1059
+        ],
+        [
+          4642.3070393,
+          "validating",
+          1059
+        ],
+        [
+          4642.6011352,
+          "validating",
+          1059
+        ],
+        [
+          4642.8409723,
+          "validating",
+          1059
+        ],
+        [
+          4643.1402602,
+          "validating",
+          1059
+        ],
+        [
+          4643.3929032,
+          "validating",
+          1064
+        ],
+        [
+          4643.6804362,
+          "validating",
+          1064
+        ],
+        [
+          4643.9334588,
+          "validating",
+          1063
+        ],
+        [
+          4644.2497498,
+          "validating",
+          1063
+        ],
+        [
+          4644.5092695,
+          "validating",
+          1063
+        ],
+        [
+          4644.8093693,
+          "validating",
+          917
+        ],
+        [
+          4645.0442778,
+          "validating",
+          917
+        ],
+        [
+          4645.347364,
+          "validating",
+          917
+        ],
+        [
+          4645.6139566,
+          "rendering_character",
+          920
+        ],
+        [
+          4645.9242011,
+          "rendering_character",
+          926
+        ],
+        [
+          4646.1873334,
+          "rendering_character",
+          991
+        ],
+        [
+          4646.4688178,
+          "rendering_character",
+          997
+        ],
+        [
+          4646.7331491,
+          "rendering_character",
+          1001
+        ],
+        [
+          4647.0575628,
+          "rendering_character",
+          1001
+        ],
+        [
+          4647.3215736,
+          "rendering_character",
+          1001
+        ],
+        [
+          4647.5716462,
+          "rendering_character",
+          1001
+        ],
+        [
+          4647.8202047,
+          "rendering_character",
+          1001
+        ],
+        [
+          4648.1178734,
+          "rendering_character",
+          1001
+        ],
+        [
+          4648.3816723,
+          "rendering_character",
+          1001
+        ],
+        [
+          4648.6845137,
+          "rendering_character",
+          940
+        ],
+        [
+          4648.9413528,
+          "rendering_character",
+          914
+        ],
+        [
+          4649.196713,
+          "loading_model",
+          914
+        ],
+        [
+          4649.4427229,
+          "cancelled",
+          914
+        ],
+        [
+          4649.776979,
+          "cancelled",
+          914
+        ],
+        [
+          4650.0325423,
+          "cancelled",
+          881
+        ],
+        [
+          4650.3517559,
+          "cancelled",
+          881
+        ],
+        [
+          4650.605595,
+          "cancelled",
+          881
+        ],
+        [
+          4650.8732039,
+          "cancelled",
+          920
+        ],
+        [
+          4651.1251774,
+          "cancelled",
+          920
+        ],
+        [
+          4651.4077197,
+          "cancelled",
+          920
+        ]
+      ],
+      "workers": [
+        [
+          3780,
+          "python.exe"
+        ],
+        [
+          5020,
+          "python.exe"
+        ],
+        [
+          5476,
+          "python.exe"
+        ],
+        [
+          6972,
+          "python.exe"
+        ],
+        [
+          9040,
+          "python.exe"
+        ],
+        [
+          10188,
+          "Godot_v4.8-stable_win64_console.exe"
+        ],
+        [
+          12964,
+          "python.exe"
+        ],
+        [
+          14896,
+          "python.exe"
+        ],
+        [
+          15200,
+          "Godot_v4.8-stable_win64.exe"
+        ],
+        [
+          16312,
+          "cmd.exe"
+        ],
+        [
+          20840,
+          "Godot_v4.8-stable_win64_console.exe"
+        ],
+        [
+          27048,
+          "python.exe"
+        ],
+        [
+          30660,
+          "python.exe"
+        ],
+        [
+          30904,
+          "python.exe"
+        ],
+        [
+          31032,
+          "python.exe"
+        ]
+      ],
+      "peak_mb": 1064,
+      "locked_before": [
+        "68da9c3109d14cb5935df1f9f935d249c1c65aaac10352f9515961887189701a",
+        1797383929174952600
+      ],
+      "locked_after": [
+        "68da9c3109d14cb5935df1f9f935d249c1c65aaac10352f9515961887189701a",
+        1797383929174952600
+      ],
+      "remaining": [],
+      "after_mb": 920,
+      "orphan": [],
+      "closed": false,
+      "after_pid": [],
+      "resumed": [
+        "s11",
+        "s12"
+      ],
+      "resume_after_mb": 975,
+      "resume_remaining": []
+    },
+    "sdclose": {
+      "stage": "loading_model",
+      "close": true,
+      "before_mb": 1773,
+      "before_pid": [],
+      "pids": [
+        [
+          10096,
+          "python.exe"
+        ],
+        [
+          11044,
+          "python.exe"
+        ],
+        [
+          5416,
+          "python.exe"
+        ]
+      ],
+      "during_mb": 1789,
+      "sent": 1998.4630867,
+      "seconds": 0.6755862999998499,
+      "after_mb": 1791,
+      "orphan": [],
+      "closed": true,
+      "after_pid": []
+    },
+    "xlcancel": {
+      "stage": "generating_background",
+      "close": false,
+      "before_mb": 1015,
+      "before_pid": [],
+      "pids": [
+        [
+          5732,
+          "python.exe"
+        ],
+        [
+          5868,
+          "python.exe"
+        ],
+        [
+          27820,
+          "python.exe"
+        ]
+      ],
+      "during_mb": 7982,
+      "sent": 4559.6032304,
+      "seconds": 0.6870244000001549,
+      "samples": [
+        [
+          4512.840552,
+          "",
+          1015
+        ],
+        [
+          4513.0879052,
+          "validating",
+          1015
+        ],
+        [
+          4513.3355435,
+          "validating",
+          1016
+        ],
+        [
+          4513.5987196,
+          "validating",
+          1016
+        ],
+        [
+          4513.8486292,
+          "validating",
+          1016
+        ],
+        [
+          4514.1071119,
+          "validating",
+          1016
+        ],
+        [
+          4514.3486713,
+          "validating",
+          1016
+        ],
+        [
+          4514.5991302,
+          "validating",
+          1016
+        ],
+        [
+          4514.8994225,
+          "validating",
+          1016
+        ],
+        [
+          4515.1649821,
+          "validating",
+          1016
+        ],
+        [
+          4515.440849,
+          "validating",
+          1016
+        ],
+        [
+          4515.7061801,
+          "validating",
+          1016
+        ],
+        [
+          4515.9906688,
+          "validating",
+          1016
+        ],
+        [
+          4516.2558646,
+          "validating",
+          1016
+        ],
+        [
+          4516.5486722,
+          "validating",
+          1016
+        ],
+        [
+          4516.8059862,
+          "validating",
+          1024
+        ],
+        [
+          4517.0976968,
+          "validating",
+          1024
+        ],
+        [
+          4517.3576229,
+          "validating",
+          1023
+        ],
+        [
+          4517.6816263,
+          "validating",
+          1165
+        ],
+        [
+          4517.9369778,
+          "validating",
+          1169
+        ],
+        [
+          4518.2565913,
+          "validating",
+          1169
+        ],
+        [
+          4518.5073588,
+          "validating",
+          1169
+        ],
+        [
+          4518.7564441,
+          "validating",
+          1168
+        ],
+        [
+          4519.0207255,
+          "validating",
+          1168
+        ],
+        [
+          4519.306773,
+          "validating",
+          1168
+        ],
+        [
+          4519.5656213,
+          "validating",
+          1168
+        ],
+        [
+          4519.89755,
+          "validating",
+          1168
+        ],
+        [
+          4520.1475989,
+          "validating",
+          1168
+        ],
+        [
+          4520.4596596,
+          "validating",
+          1168
+        ],
+        [
+          4520.7203707,
+          "validating",
+          1168
+        ],
+        [
+          4520.9738619,
+          "validating",
+          1168
+        ],
+        [
+          4521.223152,
+          "validating",
+          1168
+        ],
+        [
+          4521.5478521,
+          "validating",
+          1168
+        ],
+        [
+          4521.8065585,
+          "validating",
+          1168
+        ],
+        [
+          4522.0737588,
+          "validating",
+          1168
+        ],
+        [
+          4522.3158915,
+          "validating",
+          1168
+        ],
+        [
+          4522.590646,
+          "validating",
+          1168
+        ],
+        [
+          4522.8408104,
+          "validating",
+          1168
+        ],
+        [
+          4523.1496145,
+          "validating",
+          1168
+        ],
+        [
+          4523.3990831,
+          "validating",
+          1168
+        ],
+        [
+          4523.7158787,
+          "validating",
+          1168
+        ],
+        [
+          4523.965769,
+          "validating",
+          1168
+        ],
+        [
+          4524.2658412,
+          "validating",
+          1168
+        ],
+        [
+          4524.5157863,
+          "validating",
+          1169
+        ],
+        [
+          4524.8239844,
+          "validating",
+          1169
+        ],
+        [
+          4525.0823852,
+          "validating",
+          1169
+        ],
+        [
+          4525.3406848,
+          "validating",
+          1157
+        ],
+        [
+          4525.5988394,
+          "validating",
+          1171
+        ],
+        [
+          4525.9396365,
+          "validating",
+          1171
+        ],
+        [
+          4526.2037394,
+          "validating",
+          1171
+        ],
+        [
+          4526.4648471,
+          "validating",
+          1171
+        ],
+        [
+          4526.731488,
+          "validating",
+          1025
+        ],
+        [
+          4527.0226608,
+          "validating",
+          1024
+        ],
+        [
+          4527.2765005,
+          "validating",
+          1024
+        ],
+        [
+          4527.5812347,
+          "validating",
+          1024
+        ],
+        [
+          4527.840767,
+          "validating",
+          1024
+        ],
+        [
+          4528.1312467,
+          "validating",
+          1024
+        ],
+        [
+          4528.3820161,
+          "validating",
+          1024
+        ],
+        [
+          4528.6642709,
+          "validating",
+          1024
+        ],
+        [
+          4528.9211701,
+          "validating",
+          1024
+        ],
+        [
+          4529.2153158,
+          "validating",
+          1024
+        ],
+        [
+          4529.4642357,
+          "validating",
+          1024
+        ],
+        [
+          4529.7650996,
+          "validating",
+          1024
+        ],
+        [
+          4530.0229719,
+          "validating",
+          1024
+        ],
+        [
+          4530.3155856,
+          "validating",
+          1024
+        ],
+        [
+          4530.5713891,
+          "validating",
+          1024
+        ],
+        [
+          4530.8887066,
+          "validating",
+          1024
+        ],
+        [
+          4531.1557814,
+          "validating",
+          1026
+        ],
+        [
+          4531.448231,
+          "validating",
+          1044
+        ],
+        [
+          4531.7143584,
+          "validating",
+          1182
+        ],
+        [
+          4531.9878048,
+          "validating",
+          1182
+        ],
+        [
+          4532.2394026,
+          "validating",
+          1182
+        ],
+        [
+          4532.587636,
+          "validating",
+          1182
+        ],
+        [
+          4532.8463431,
+          "validating",
+          1182
+        ],
+        [
+          4533.1148378,
+          "validating",
+          1182
+        ],
+        [
+          4533.3628516,
+          "validating",
+          1187
+        ],
+        [
+          4533.6317573,
+          "validating",
+          1187
+        ],
+        [
+          4533.8888345,
+          "validating",
+          1187
+        ],
+        [
+          4534.1798205,
+          "validating",
+          1187
+        ],
+        [
+          4534.4468563,
+          "validating",
+          1168
+        ],
+        [
+          4534.7383473,
+          "validating",
+          1168
+        ],
+        [
+          4534.9810488,
+          "validating",
+          1168
+        ],
+        [
+          4535.2744457,
+          "validating",
+          1163
+        ],
+        [
+          4535.548161,
+          "validating",
+          1163
+        ],
+        [
+          4535.8722568,
+          "validating",
+          1163
+        ],
+        [
+          4536.1129678,
+          "validating",
+          1163
+        ],
+        [
+          4536.407344,
+          "validating",
+          1154
+        ],
+        [
+          4536.6622826,
+          "validating",
+          1155
+        ],
+        [
+          4536.9231801,
+          "validating",
+          1155
+        ],
+        [
+          4537.1719342,
+          "validating",
+          1155
+        ],
+        [
+          4537.4725397,
+          "validating",
+          1154
+        ],
+        [
+          4537.7303297,
+          "validating",
+          1154
+        ],
+        [
+          4537.9981093,
+          "validating",
+          1154
+        ],
+        [
+          4538.2483193,
+          "validating",
+          1135
+        ],
+        [
+          4538.597786,
+          "validating",
+          1135
+        ],
+        [
+          4538.8564034,
+          "validating",
+          1135
+        ],
+        [
+          4539.1157137,
+          "validating",
+          1138
+        ],
+        [
+          4539.3652333,
+          "validating",
+          1135
+        ],
+        [
+          4539.66358,
+          "validating",
+          1135
+        ],
+        [
+          4539.9146951,
+          "validating",
+          1135
+        ],
+        [
+          4540.2222247,
+          "validating",
+          1135
+        ],
+        [
+          4540.4800409,
+          "validating",
+          986
+        ],
+        [
+          4540.7971346,
+          "validating",
+          985
+        ],
+        [
+          4541.0570562,
+          "rendering_character",
+          985
+        ],
+        [
+          4541.3840966,
+          "rendering_character",
+          988
+        ],
+        [
+          4541.6502564,
+          "rendering_character",
+          992
+        ],
+        [
+          4541.9315389,
+          "rendering_character",
+          1025
+        ],
+        [
+          4542.1947441,
+          "rendering_character",
+          1063
+        ],
+        [
+          4542.4608907,
+          "rendering_character",
+          1069
+        ],
+        [
+          4542.723952,
+          "rendering_character",
+          1081
+        ],
+        [
+          4542.9775244,
+          "rendering_character",
+          994
+        ],
+        [
+          4543.2332993,
+          "loading_model",
+          994
+        ],
+        [
+          4543.5576023,
+          "loading_model",
+          992
+        ],
+        [
+          4543.8102674,
+          "loading_model",
+          992
+        ],
+        [
+          4544.0760873,
+          "loading_model",
+          997
+        ],
+        [
+          4544.3253099,
+          "loading_model",
+          997
+        ],
+        [
+          4544.6229341,
+          "loading_model",
+          997
+        ],
+        [
+          4544.8744073,
+          "loading_model",
+          997
+        ],
+        [
+          4545.2150382,
+          "loading_model",
+          997
+        ],
+        [
+          4545.4650195,
+          "loading_model",
+          997
+        ],
+        [
+          4545.7768363,
+          "loading_model",
+          997
+        ],
+        [
+          4546.0242688,
+          "loading_model",
+          995
+        ],
+        [
+          4546.3017801,
+          "loading_model",
+          993
+        ],
+        [
+          4546.5452569,
+          "loading_model",
+          993
+        ],
+        [
+          4546.8315775,
+          "loading_model",
+          993
+        ],
+        [
+          4547.0787015,
+          "loading_model",
+          993
+        ],
+        [
+          4547.4104851,
+          "loading_model",
+          993
+        ],
+        [
+          4547.6611267,
+          "loading_model",
+          993
+        ],
+        [
+          4547.9607587,
+          "loading_model",
+          993
+        ],
+        [
+          4548.2094879,
+          "loading_model",
+          993
+        ],
+        [
+          4548.471868,
+          "loading_model",
+          993
+        ],
+        [
+          4548.7233637,
+          "loading_model",
+          993
+        ],
+        [
+          4549.0195363,
+          "loading_model",
+          993
+        ],
+        [
+          4549.2704331,
+          "loading_model",
+          993
+        ],
+        [
+          4549.6126601,
+          "loading_model",
+          993
+        ],
+        [
+          4549.8607533,
+          "loading_model",
+          993
+        ],
+        [
+          4550.1139949,
+          "loading_model",
+          993
+        ],
+        [
+          4550.3630153,
+          "loading_model",
+          993
+        ],
+        [
+          4550.6600218,
+          "loading_model",
+          993
+        ],
+        [
+          4550.9080788,
+          "loading_model",
+          993
+        ],
+        [
+          4551.2126004,
+          "loading_model",
+          993
+        ],
+        [
+          4551.4682076,
+          "loading_model",
+          993
+        ],
+        [
+          4551.7763013,
+          "loading_model",
+          993
+        ],
+        [
+          4552.0261364,
+          "loading_model",
+          993
+        ],
+        [
+          4552.3270879,
+          "loading_model",
+          993
+        ],
+        [
+          4552.5852203,
+          "loading_model",
+          993
+        ],
+        [
+          4552.8880127,
+          "loading_model",
+          993
+        ],
+        [
+          4553.1306572,
+          "loading_model",
+          993
+        ],
+        [
+          4553.3699995,
+          "loading_model",
+          993
+        ],
+        [
+          4553.622333,
+          "loading_model",
+          993
+        ],
+        [
+          4553.8744875,
+          "loading_model",
+          993
+        ],
+        [
+          4554.1206366,
+          "loading_model",
+          993
+        ],
+        [
+          4554.3768326,
+          "loading_model",
+          993
+        ],
+        [
+          4554.6274176,
+          "loading_model",
+          1088
+        ],
+        [
+          4554.8749482,
+          "loading_model",
+          1140
+        ],
+        [
+          4555.1304938,
+          "loading_model",
+          1140
+        ],
+        [
+          4555.3889279,
+          "loading_model",
+          1274
+        ],
+        [
+          4555.6783069,
+          "loading_model",
+          1824
+        ],
+        [
+          4555.9461455,
+          "loading_model",
+          2446
+        ],
+        [
+          4556.2302341,
+          "loading_model",
+          2808
+        ],
+        [
+          4556.4807642,
+          "loading_model",
+          3126
+        ],
+        [
+          4556.7534819,
+          "loading_model",
+          3686
+        ],
+        [
+          4557.0131553,
+          "loading_model",
+          4246
+        ],
+        [
+          4557.2961134,
+          "loading_model",
+          4904
+        ],
+        [
+          4557.5553855,
+          "loading_model",
+          5558
+        ],
+        [
+          4557.8376053,
+          "loading_model",
+          6158
+        ],
+        [
+          4558.0802321,
+          "loading_model",
+          6784
+        ],
+        [
+          4558.3380222,
+          "loading_model",
+          7188
+        ],
+        [
+          4558.6043979,
+          "loading_model",
+          7722
+        ],
+        [
+          4558.8625967,
+          "loading_model",
+          7962
+        ],
+        [
+          4559.1218934,
+          "loading_model",
+          7962
+        ],
+        [
+          4559.3797217,
+          "loading_model",
+          7982
+        ],
+        [
+          4559.6293477,
+          "generating_background",
+          8130
+        ],
+        [
+          4559.8958389,
+          "generating_background",
+          8130
+        ],
+        [
+          4560.2135054,
+          "cancelled",
+          993
+        ],
+        [
+          4560.4719361,
+          "cancelled",
+          993
+        ],
+        [
+          4560.7267945,
+          "cancelled",
+          993
+        ],
+        [
+          4560.9623394,
+          "cancelled",
+          993
+        ],
+        [
+          4561.1979524,
+          "cancelled",
+          993
+        ],
+        [
+          4561.4517076,
+          "cancelled",
+          993
+        ],
+        [
+          4561.729938,
+          "cancelled",
+          993
+        ],
+        [
+          4561.9883918,
+          "cancelled",
+          993
+        ],
+        [
+          4562.2643422,
+          "cancelled",
+          993
+        ]
+      ],
+      "workers": [
+        [
+          2724,
+          "Godot_v4.8-stable_win64.exe"
+        ],
+        [
+          5504,
+          "python.exe"
+        ],
+        [
+          5732,
+          "python.exe"
+        ],
+        [
+          5868,
+          "python.exe"
+        ],
+        [
+          6972,
+          "Godot_v4.8-stable_win64.exe"
+        ],
+        [
+          8640,
+          "python.exe"
+        ],
+        [
+          15596,
+          "cmd.exe"
+        ],
+        [
+          19528,
+          "python.exe"
+        ],
+        [
+          20084,
+          "Godot_v4.8-stable_win64_console.exe"
+        ],
+        [
+          21888,
+          "python.exe"
+        ],
+        [
+          25776,
+          "python.exe"
+        ],
+        [
+          27388,
+          "python.exe"
+        ],
+        [
+          27820,
+          "python.exe"
+        ],
+        [
+          29168,
+          "Godot_v4.8-stable_win64_console.exe"
+        ],
+        [
+          31160,
+          "python.exe"
+        ],
+        [
+          32252,
+          "python.exe"
+        ]
+      ],
+      "peak_mb": 8130,
+      "locked_before": [
+        "198b90ad2234a9be6e7dc5d03eb10ed5a0cd53279678ac36463b5efaae1e20ec",
+        1797384038943902200
+      ],
+      "locked_after": [
+        "198b90ad2234a9be6e7dc5d03eb10ed5a0cd53279678ac36463b5efaae1e20ec",
+        1797384038943902200
+      ],
+      "remaining": [],
+      "after_mb": 993,
+      "orphan": [],
+      "closed": false,
+      "after_pid": [],
+      "resumed": [
+        "s11",
+        "s12"
+      ],
+      "resume_after_mb": 912,
+      "resume_remaining": []
+    },
+    "xlclose": {
+      "stage": "generating_background",
+      "close": true,
+      "before_mb": 917,
+      "before_pid": [],
+      "pids": [
+        [
+          27820,
+          "python.exe"
+        ],
+        [
+          14376,
+          "nvidia-smi.exe"
+        ],
+        [
+          26000,
+          "python.exe"
+        ],
+        [
+          10508,
+          "python.exe"
+        ]
+      ],
+      "during_mb": 8148,
+      "sent": 4507.0743993,
+      "seconds": 0.8206353000005038,
+      "samples": [
+        [
+          4460.3106999,
+          "",
+          917
+        ],
+        [
+          4460.5598061,
+          "validating",
+          917
+        ],
+        [
+          4461.1082151,
+          "validating",
+          921
+        ],
+        [
+          4461.3512039,
+          "validating",
+          921
+        ],
+        [
+          4461.6021671,
+          "validating",
+          921
+        ],
+        [
+          4461.8515259,
+          "validating",
+          921
+        ],
+        [
+          4462.0995635,
+          "validating",
+          921
+        ],
+        [
+          4462.348242,
+          "validating",
+          921
+        ],
+        [
+          4462.5997244,
+          "validating",
+          921
+        ],
+        [
+          4462.8522003,
+          "validating",
+          921
+        ],
+        [
+          4463.1004434,
+          "validating",
+          921
+        ],
+        [
+          4463.3502044,
+          "validating",
+          921
+        ],
+        [
+          4463.6456196,
+          "validating",
+          921
+        ],
+        [
+          4463.9102909,
+          "validating",
+          921
+        ],
+        [
+          4464.204432,
+          "validating",
+          921
+        ],
+        [
+          4464.4541894,
+          "validating",
+          921
+        ],
+        [
+          4464.8034799,
+          "validating",
+          921
+        ],
+        [
+          4465.0583974,
+          "validating",
+          1062
+        ],
+        [
+          4465.3076204,
+          "validating",
+          1068
+        ],
+        [
+          4465.5558863,
+          "validating",
+          1068
+        ],
+        [
+          4465.8533164,
+          "validating",
+          1066
+        ],
+        [
+          4466.100605,
+          "validating",
+          1057
+        ],
+        [
+          4466.4318207,
+          "validating",
+          1057
+        ],
+        [
+          4466.6809968,
+          "validating",
+          1052
+        ],
+        [
+          4466.9818982,
+          "validating",
+          1048
+        ],
+        [
+          4467.2319199,
+          "validating",
+          1049
+        ],
+        [
+          4467.4978256,
+          "validating",
+          1049
+        ],
+        [
+          4467.7507606,
+          "validating",
+          1049
+        ],
+        [
+          4468.0336186,
+          "validating",
+          1049
+        ],
+        [
+          4468.2864882,
+          "validating",
+          1049
+        ],
+        [
+          4468.5960834,
+          "validating",
+          1057
+        ],
+        [
+          4468.8450839,
+          "validating",
+          1057
+        ],
+        [
+          4469.1404674,
+          "validating",
+          1057
+        ],
+        [
+          4469.3873461,
+          "validating",
+          1057
+        ],
+        [
+          4469.6748997,
+          "validating",
+          1057
+        ],
+        [
+          4469.9262814,
+          "validating",
+          1057
+        ],
+        [
+          4470.2209502,
+          "validating",
+          1057
+        ],
+        [
+          4470.4665377,
+          "validating",
+          1048
+        ],
+        [
+          4470.7625737,
+          "validating",
+          1048
+        ],
+        [
+          4471.0198739,
+          "validating",
+          1074
+        ],
+        [
+          4471.3092843,
+          "validating",
+          1074
+        ],
+        [
+          4471.568717,
+          "validating",
+          1074
+        ],
+        [
+          4471.8965457,
+          "validating",
+          1074
+        ],
+        [
+          4472.1537259,
+          "validating",
+          1074
+        ],
+        [
+          4472.4174601,
+          "validating",
+          1074
+        ],
+        [
+          4472.6701188,
+          "validating",
+          1074
+        ],
+        [
+          4472.9691435,
+          "validating",
+          1074
+        ],
+        [
+          4473.2209426,
+          "validating",
+          1048
+        ],
+        [
+          4473.5300401,
+          "validating",
+          1065
+        ],
+        [
+          4473.7792163,
+          "validating",
+          1065
+        ],
+        [
+          4474.0772356,
+          "validating",
+          918
+        ],
+        [
+          4474.3275382,
+          "validating",
+          918
+        ],
+        [
+          4474.6213721,
+          "validating",
+          918
+        ],
+        [
+          4474.8721843,
+          "validating",
+          918
+        ],
+        [
+          4475.1719859,
+          "validating",
+          918
+        ],
+        [
+          4475.4192362,
+          "validating",
+          901
+        ],
+        [
+          4475.7239003,
+          "validating",
+          901
+        ],
+        [
+          4475.9848022,
+          "validating",
+          901
+        ],
+        [
+          4476.2816262,
+          "validating",
+          900
+        ],
+        [
+          4476.5261842,
+          "validating",
+          900
+        ],
+        [
+          4476.8326283,
+          "validating",
+          900
+        ],
+        [
+          4477.0926344,
+          "validating",
+          900
+        ],
+        [
+          4477.3907251,
+          "validating",
+          900
+        ],
+        [
+          4477.632282,
+          "validating",
+          900
+        ],
+        [
+          4477.8823873,
+          "validating",
+          910
+        ],
+        [
+          4478.1322234,
+          "validating",
+          910
+        ],
+        [
+          4478.381054,
+          "validating",
+          910
+        ],
+        [
+          4478.6284323,
+          "validating",
+          1051
+        ],
+        [
+          4478.8808519,
+          "validating",
+          1057
+        ],
+        [
+          4479.1289086,
+          "validating",
+          1057
+        ],
+        [
+          4479.3769051,
+          "validating",
+          1057
+        ],
+        [
+          4479.6267597,
+          "validating",
+          1057
+        ],
+        [
+          4479.8775542,
+          "validating",
+          1057
+        ],
+        [
+          4480.2059753,
+          "validating",
+          1057
+        ],
+        [
+          4480.4547774,
+          "validating",
+          1057
+        ],
+        [
+          4480.7056168,
+          "validating",
+          1057
+        ],
+        [
+          4480.9531023,
+          "validating",
+          1046
+        ],
+        [
+          4481.2691144,
+          "validating",
+          1046
+        ],
+        [
+          4481.5208485,
+          "validating",
+          1046
+        ],
+        [
+          4481.8484482,
+          "validating",
+          1046
+        ],
+        [
+          4482.0947149,
+          "validating",
+          1046
+        ],
+        [
+          4482.3948633,
+          "validating",
+          1047
+        ],
+        [
+          4482.6428066,
+          "validating",
+          1047
+        ],
+        [
+          4482.9383237,
+          "validating",
+          1047
+        ],
+        [
+          4483.1960583,
+          "validating",
+          1047
+        ],
+        [
+          4483.4902528,
+          "validating",
+          1050
+        ],
+        [
+          4483.7398607,
+          "validating",
+          1050
+        ],
+        [
+          4483.9883367,
+          "validating",
+          1050
+        ],
+        [
+          4484.2379634,
+          "validating",
+          1050
+        ],
+        [
+          4484.5269857,
+          "validating",
+          1050
+        ],
+        [
+          4484.7807379,
+          "validating",
+          1050
+        ],
+        [
+          4485.1077046,
+          "validating",
+          1050
+        ],
+        [
+          4485.3622823,
+          "validating",
+          1050
+        ],
+        [
+          4485.6293361,
+          "validating",
+          1050
+        ],
+        [
+          4485.8747892,
+          "validating",
+          1050
+        ],
+        [
+          4486.1758972,
+          "validating",
+          1050
+        ],
+        [
+          4486.4401956,
+          "validating",
+          1050
+        ],
+        [
+          4486.7381181,
+          "validating",
+          1050
+        ],
+        [
+          4486.9901885,
+          "validating",
+          1050
+        ],
+        [
+          4487.3015362,
+          "validating",
+          903
+        ],
+        [
+          4487.5515059,
+          "validating",
+          903
+        ],
+        [
+          4487.8777735,
+          "rendering_character",
+          906
+        ],
+        [
+          4488.1447221,
+          "rendering_character",
+          910
+        ],
+        [
+          4488.4402862,
+          "rendering_character",
+          916
+        ],
+        [
+          4488.6878326,
+          "rendering_character",
+          981
+        ],
+        [
+          4488.9536527,
+          "rendering_character",
+          1010
+        ],
+        [
+          4489.2034824,
+          "rendering_character",
+          1016
+        ],
+        [
+          4489.5329713,
+          "rendering_character",
+          929
+        ],
+        [
+          4489.7888348,
+          "rendering_character",
+          929
+        ],
+        [
+          4490.0389388,
+          "loading_model",
+          929
+        ],
+        [
+          4490.294085,
+          "loading_model",
+          929
+        ],
+        [
+          4490.6317016,
+          "loading_model",
+          929
+        ],
+        [
+          4490.882299,
+          "loading_model",
+          925
+        ],
+        [
+          4491.1481106,
+          "loading_model",
+          907
+        ],
+        [
+          4491.4184572,
+          "loading_model",
+          907
+        ],
+        [
+          4491.724386,
+          "loading_model",
+          907
+        ],
+        [
+          4491.9896577,
+          "loading_model",
+          907
+        ],
+        [
+          4492.2380738,
+          "loading_model",
+          907
+        ],
+        [
+          4492.4881924,
+          "loading_model",
+          907
+        ],
+        [
+          4492.7836355,
+          "loading_model",
+          907
+        ],
+        [
+          4493.0335315,
+          "loading_model",
+          907
+        ],
+        [
+          4493.3669091,
+          "loading_model",
+          907
+        ],
+        [
+          4493.6156714,
+          "loading_model",
+          907
+        ],
+        [
+          4493.8799363,
+          "loading_model",
+          907
+        ],
+        [
+          4494.1299143,
+          "loading_model",
+          907
+        ],
+        [
+          4494.4316709,
+          "loading_model",
+          913
+        ],
+        [
+          4494.700302,
+          "loading_model",
+          932
+        ],
+        [
+          4494.9837953,
+          "loading_model",
+          932
+        ],
+        [
+          4495.2420708,
+          "loading_model",
+          932
+        ],
+        [
+          4495.5587624,
+          "loading_model",
+          932
+        ],
+        [
+          4495.8084964,
+          "loading_model",
+          937
+        ],
+        [
+          4496.1336318,
+          "loading_model",
+          938
+        ],
+        [
+          4496.3918297,
+          "loading_model",
+          938
+        ],
+        [
+          4496.6920781,
+          "loading_model",
+          938
+        ],
+        [
+          4496.9334635,
+          "loading_model",
+          938
+        ],
+        [
+          4497.2084745,
+          "loading_model",
+          938
+        ],
+        [
+          4497.4669726,
+          "loading_model",
+          938
+        ],
+        [
+          4497.775203,
+          "loading_model",
+          938
+        ],
+        [
+          4498.0088081,
+          "loading_model",
+          938
+        ],
+        [
+          4498.3169381,
+          "loading_model",
+          906
+        ],
+        [
+          4498.5669311,
+          "loading_model",
+          906
+        ],
+        [
+          4498.8895463,
+          "loading_model",
+          929
+        ],
+        [
+          4499.1357725,
+          "loading_model",
+          1000
+        ],
+        [
+          4499.4684096,
+          "loading_model",
+          1000
+        ],
+        [
+          4499.7256278,
+          "loading_model",
+          1000
+        ],
+        [
+          4499.9990805,
+          "loading_model",
+          1000
+        ],
+        [
+          4500.2574911,
+          "loading_model",
+          1000
+        ],
+        [
+          4500.5500828,
+          "loading_model",
+          1000
+        ],
+        [
+          4500.7915396,
+          "loading_model",
+          1000
+        ],
+        [
+          4501.0945868,
+          "loading_model",
+          1000
+        ],
+        [
+          4501.3482454,
+          "loading_model",
+          1017
+        ],
+        [
+          4501.6575985,
+          "loading_model",
+          1017
+        ],
+        [
+          4501.8988558,
+          "loading_model",
+          1112
+        ],
+        [
+          4502.1980852,
+          "loading_model",
+          1164
+        ],
+        [
+          4502.4731977,
+          "loading_model",
+          1164
+        ],
+        [
+          4502.7412004,
+          "loading_model",
+          1164
+        ],
+        [
+          4502.9990918,
+          "loading_model",
+          1520
+        ],
+        [
+          4503.3077458,
+          "loading_model",
+          2046
+        ],
+        [
+          4503.5689846,
+          "loading_model",
+          2634
+        ],
+        [
+          4503.8497592,
+          "loading_model",
+          2832
+        ],
+        [
+          4504.0890751,
+          "loading_model",
+          3410
+        ],
+        [
+          4504.3831674,
+          "loading_model",
+          4210
+        ],
+        [
+          4504.6332038,
+          "loading_model",
+          4902
+        ],
+        [
+          4504.9331939,
+          "loading_model",
+          5482
+        ],
+        [
+          4505.1831689,
+          "loading_model",
+          6042
+        ],
+        [
+          4505.4811978,
+          "loading_model",
+          6720
+        ],
+        [
+          4505.7418784,
+          "loading_model",
+          7186
+        ],
+        [
+          4506.0249682,
+          "loading_model",
+          7744
+        ],
+        [
+          4506.2746545,
+          "loading_model",
+          7984
+        ],
+        [
+          4506.5663522,
+          "loading_model",
+          7984
+        ],
+        [
+          4506.8046615,
+          "loading_model",
+          8148
+        ],
+        [
+          4507.0497189,
+          "loading_model",
+          8152
+        ],
+        [
+          4507.3318396,
+          "generating_background",
+          8152
+        ],
+        [
+          4507.5818645,
+          "generating_background",
+          1015
+        ],
+        [
+          4507.8419711,
+          "cancelled",
+          1015
+        ],
+        [
+          4508.1436188,
+          "cancelled",
+          1015
+        ],
+        [
+          4508.3995202,
+          "cancelled",
+          1011
+        ],
+        [
+          4508.6580679,
+          "cancelled",
+          1011
+        ],
+        [
+          4508.9166371,
+          "cancelled",
+          1011
+        ],
+        [
+          4509.1577869,
+          "cancelled",
+          1011
+        ],
+        [
+          4509.4060293,
+          "cancelled",
+          1011
+        ],
+        [
+          4509.6563103,
+          "cancelled",
+          1011
+        ],
+        [
+          4509.9003777,
+          "cancelled",
+          1011
+        ]
+      ],
+      "workers": [
+        [
+          3856,
+          "python.exe"
+        ],
+        [
+          8756,
+          "Godot_v4.8-stable_win64_console.exe"
+        ],
+        [
+          10508,
+          "python.exe"
+        ],
+        [
+          11940,
+          "python.exe"
+        ],
+        [
+          24456,
+          "python.exe"
+        ],
+        [
+          25164,
+          "python.exe"
+        ],
+        [
+          25640,
+          "cmd.exe"
+        ],
+        [
+          26000,
+          "python.exe"
+        ],
+        [
+          27820,
+          "python.exe"
+        ],
+        [
+          28156,
+          "python.exe"
+        ],
+        [
+          32184,
+          "cmd.exe"
+        ],
+        [
+          32204,
+          "Godot_v4.8-stable_win64.exe"
+        ],
+        [
+          32640,
+          "python.exe"
+        ]
+      ],
+      "peak_mb": 8152,
+      "locked_before": [
+        "198b90ad2234a9be6e7dc5d03eb10ed5a0cd53279678ac36463b5efaae1e20ec",
+        1797384038943902200
+      ],
+      "locked_after": [
+        "198b90ad2234a9be6e7dc5d03eb10ed5a0cd53279678ac36463b5efaae1e20ec",
+        1797384038943902200
+      ],
+      "remaining": [],
+      "after_mb": 1011,
+      "orphan": [],
+      "closed": true,
+      "after_pid": []
+    },
+    "sdinfer": {
+      "stage": "generating_background",
+      "close": false,
+      "before_mb": 975,
+      "before_pid": [],
+      "pids": [
+        [
+          24528,
+          "python.exe"
+        ],
+        [
+          18740,
+          "nvidia-smi.exe"
+        ],
+        [
+          32460,
+          "python.exe"
+        ],
+        [
+          5880,
+          "python.exe"
+        ]
+      ],
+      "during_mb": 1231,
+      "sent": 4844.1183664,
+      "seconds": 0.5824629999997342,
+      "samples": [
+        [
+          4803.6746891,
+          "",
+          975
+        ],
+        [
+          4803.9655956,
+          "validating",
+          975
+        ],
+        [
+          4804.2078824,
+          "validating",
+          975
+        ],
+        [
+          4804.4593725,
+          "validating",
+          975
+        ],
+        [
+          4804.7091438,
+          "validating",
+          975
+        ],
+        [
+          4804.9560144,
+          "validating",
+          975
+        ],
+        [
+          4805.2012277,
+          "validating",
+          975
+        ],
+        [
+          4805.5165194,
+          "validating",
+          975
+        ],
+        [
+          4805.7668536,
+          "validating",
+          975
+        ],
+        [
+          4806.0657989,
+          "validating",
+          975
+        ],
+        [
+          4806.3295487,
+          "validating",
+          975
+        ],
+        [
+          4806.6161374,
+          "validating",
+          975
+        ],
+        [
+          4806.8647651,
+          "validating",
+          977
+        ],
+        [
+          4807.175146,
+          "validating",
+          977
+        ],
+        [
+          4807.4332071,
+          "validating",
+          976
+        ],
+        [
+          4807.7341675,
+          "validating",
+          976
+        ],
+        [
+          4807.9832506,
+          "validating",
+          976
+        ],
+        [
+          4808.3164257,
+          "validating",
+          1117
+        ],
+        [
+          4808.5749969,
+          "validating",
+          1123
+        ],
+        [
+          4808.8333906,
+          "validating",
+          1123
+        ],
+        [
+          4809.0741677,
+          "validating",
+          1123
+        ],
+        [
+          4809.4170167,
+          "validating",
+          1123
+        ],
+        [
+          4809.666736,
+          "validating",
+          1123
+        ],
+        [
+          4809.9236485,
+          "validating",
+          1123
+        ],
+        [
+          4810.1736901,
+          "validating",
+          1123
+        ],
+        [
+          4810.4581048,
+          "validating",
+          1123
+        ],
+        [
+          4810.6923503,
+          "validating",
+          1124
+        ],
+        [
+          4810.9341526,
+          "validating",
+          1124
+        ],
+        [
+          4811.1842116,
+          "validating",
+          1124
+        ],
+        [
+          4811.4343315,
+          "validating",
+          1124
+        ],
+        [
+          4811.6840016,
+          "validating",
+          1124
+        ],
+        [
+          4811.9258091,
+          "validating",
+          1124
+        ],
+        [
+          4812.167316,
+          "validating",
+          1124
+        ],
+        [
+          4812.408921,
+          "validating",
+          1124
+        ],
+        [
+          4812.6589867,
+          "validating",
+          1124
+        ],
+        [
+          4812.9128499,
+          "validating",
+          1123
+        ],
+        [
+          4813.2090073,
+          "validating",
+          1123
+        ],
+        [
+          4813.4422599,
+          "validating",
+          1123
+        ],
+        [
+          4813.6839732,
+          "validating",
+          1123
+        ],
+        [
+          4813.9255783,
+          "validating",
+          1123
+        ],
+        [
+          4814.1672754,
+          "validating",
+          1123
+        ],
+        [
+          4814.4173792,
+          "validating",
+          1123
+        ],
+        [
+          4814.66729,
+          "validating",
+          1123
+        ],
+        [
+          4814.9087734,
+          "validating",
+          1121
+        ],
+        [
+          4815.158752,
+          "validating",
+          1121
+        ],
+        [
+          4815.4088491,
+          "validating",
+          1121
+        ],
+        [
+          4815.6505359,
+          "validating",
+          1121
+        ],
+        [
+          4815.9507199,
+          "validating",
+          1121
+        ],
+        [
+          4816.209001,
+          "validating",
+          1121
+        ],
+        [
+          4816.5086627,
+          "validating",
+          975
+        ],
+        [
+          4816.7670741,
+          "validating",
+          975
+        ],
+        [
+          4817.0589103,
+          "validating",
+          975
+        ],
+        [
+          4817.300575,
+          "validating",
+          975
+        ],
+        [
+          4817.5420625,
+          "validating",
+          975
+        ],
+        [
+          4817.7837744,
+          "validating",
+          975
+        ],
+        [
+          4818.0256079,
+          "validating",
+          975
+        ],
+        [
+          4818.2753492,
+          "validating",
+          975
+        ],
+        [
+          4818.5332809,
+          "validating",
+          975
+        ],
+        [
+          4818.7836969,
+          "validating",
+          975
+        ],
+        [
+          4819.0335938,
+          "validating",
+          975
+        ],
+        [
+          4819.316937,
+          "validating",
+          975
+        ],
+        [
+          4819.5658675,
+          "validating",
+          975
+        ],
+        [
+          4819.8171115,
+          "validating",
+          975
+        ],
+        [
+          4820.0587246,
+          "validating",
+          975
+        ],
+        [
+          4820.3585758,
+          "validating",
+          975
+        ],
+        [
+          4820.6003952,
+          "validating",
+          996
+        ],
+        [
+          4820.8588287,
+          "validating",
+          1122
+        ],
+        [
+          4821.1086782,
+          "validating",
+          1122
+        ],
+        [
+          4821.3500224,
+          "validating",
+          1122
+        ],
+        [
+          4821.5919974,
+          "validating",
+          1122
+        ],
+        [
+          4821.8334286,
+          "validating",
+          1122
+        ],
+        [
+          4822.0751542,
+          "validating",
+          1122
+        ],
+        [
+          4822.3242965,
+          "validating",
+          1122
+        ],
+        [
+          4822.5667573,
+          "validating",
+          1122
+        ],
+        [
+          4822.808336,
+          "validating",
+          1122
+        ],
+        [
+          4823.0917849,
+          "validating",
+          1122
+        ],
+        [
+          4823.3335198,
+          "validating",
+          1122
+        ],
+        [
+          4823.5834836,
+          "validating",
+          1122
+        ],
+        [
+          4823.8253531,
+          "validating",
+          1122
+        ],
+        [
+          4824.0668152,
+          "validating",
+          1122
+        ],
+        [
+          4824.3166862,
+          "validating",
+          1122
+        ],
+        [
+          4824.5669404,
+          "validating",
+          1122
+        ],
+        [
+          4824.8083951,
+          "validating",
+          1122
+        ],
+        [
+          4825.0500736,
+          "validating",
+          1122
+        ],
+        [
+          4825.3165658,
+          "validating",
+          1122
+        ],
+        [
+          4825.5584117,
+          "validating",
+          1122
+        ],
+        [
+          4825.8749244,
+          "validating",
+          1122
+        ],
+        [
+          4826.1089349,
+          "validating",
+          1122
+        ],
+        [
+          4826.4331564,
+          "validating",
+          1122
+        ],
+        [
+          4826.6914664,
+          "validating",
+          1122
+        ],
+        [
+          4826.9718221,
+          "validating",
+          1122
+        ],
+        [
+          4827.224867,
+          "validating",
+          1122
+        ],
+        [
+          4827.4831282,
+          "validating",
+          1122
+        ],
+        [
+          4827.7319781,
+          "validating",
+          1122
+        ],
+        [
+          4828.0324868,
+          "validating",
+          1122
+        ],
+        [
+          4828.2740761,
+          "validating",
+          1122
+        ],
+        [
+          4828.5232466,
+          "validating",
+          1122
+        ],
+        [
+          4828.7749706,
+          "validating",
+          974
+        ],
+        [
+          4829.0238961,
+          "validating",
+          974
+        ],
+        [
+          4829.2839794,
+          "rendering_character",
+          977
+        ],
+        [
+          4829.5483873,
+          "rendering_character",
+          982
+        ],
+        [
+          4829.8131805,
+          "rendering_character",
+          982
+        ],
+        [
+          4830.0772548,
+          "rendering_character",
+          983
+        ],
+        [
+          4830.3420769,
+          "rendering_character",
+          1019
+        ],
+        [
+          4830.6073555,
+          "rendering_character",
+          1054
+        ],
+        [
+          4830.8701427,
+          "rendering_character",
+          1060
+        ],
+        [
+          4831.134889,
+          "rendering_character",
+          1003
+        ],
+        [
+          4831.3828437,
+          "rendering_character",
+          977
+        ],
+        [
+          4831.6325273,
+          "loading_model",
+          977
+        ],
+        [
+          4831.9487681,
+          "loading_model",
+          977
+        ],
+        [
+          4832.1893091,
+          "loading_model",
+          977
+        ],
+        [
+          4832.4487223,
+          "loading_model",
+          978
+        ],
+        [
+          4832.7071317,
+          "loading_model",
+          979
+        ],
+        [
+          4832.9913466,
+          "loading_model",
+          979
+        ],
+        [
+          4833.2570729,
+          "loading_model",
+          979
+        ],
+        [
+          4833.5535703,
+          "loading_model",
+          977
+        ],
+        [
+          4833.7993622,
+          "loading_model",
+          977
+        ],
+        [
+          4834.0906203,
+          "loading_model",
+          977
+        ],
+        [
+          4834.3479301,
+          "loading_model",
+          977
+        ],
+        [
+          4834.6401357,
+          "loading_model",
+          977
+        ],
+        [
+          4834.8982772,
+          "loading_model",
+          977
+        ],
+        [
+          4835.1827226,
+          "loading_model",
+          977
+        ],
+        [
+          4835.4327018,
+          "loading_model",
+          977
+        ],
+        [
+          4835.6895435,
+          "loading_model",
+          977
+        ],
+        [
+          4835.9326498,
+          "loading_model",
+          977
+        ],
+        [
+          4836.1745932,
+          "loading_model",
+          977
+        ],
+        [
+          4836.4159984,
+          "loading_model",
+          977
+        ],
+        [
+          4836.6661834,
+          "loading_model",
+          977
+        ],
+        [
+          4836.9160131,
+          "loading_model",
+          977
+        ],
+        [
+          4837.157718,
+          "loading_model",
+          977
+        ],
+        [
+          4837.4575765,
+          "loading_model",
+          977
+        ],
+        [
+          4837.6994163,
+          "loading_model",
+          980
+        ],
+        [
+          4837.9828087,
+          "loading_model",
+          979
+        ],
+        [
+          4838.241126,
+          "loading_model",
+          980
+        ],
+        [
+          4838.5825007,
+          "loading_model",
+          980
+        ],
+        [
+          4838.8324518,
+          "loading_model",
+          981
+        ],
+        [
+          4839.0993909,
+          "loading_model",
+          981
+        ],
+        [
+          4839.3492223,
+          "loading_model",
+          981
+        ],
+        [
+          4839.6489518,
+          "loading_model",
+          981
+        ],
+        [
+          4839.8909588,
+          "loading_model",
+          981
+        ],
+        [
+          4840.1898458,
+          "loading_model",
+          981
+        ],
+        [
+          4840.4494443,
+          "loading_model",
+          987
+        ],
+        [
+          4840.7490887,
+          "loading_model",
+          987
+        ],
+        [
+          4840.9909009,
+          "loading_model",
+          987
+        ],
+        [
+          4841.2416435,
+          "loading_model",
+          987
+        ],
+        [
+          4841.4909424,
+          "loading_model",
+          987
+        ],
+        [
+          4841.7324086,
+          "loading_model",
+          987
+        ],
+        [
+          4841.9823866,
+          "loading_model",
+          987
+        ],
+        [
+          4842.2324377,
+          "loading_model",
+          987
+        ],
+        [
+          4842.4824244,
+          "loading_model",
+          1097
+        ],
+        [
+          4842.7323548,
+          "loading_model",
+          1133
+        ],
+        [
+          4842.9827647,
+          "loading_model",
+          1133
+        ],
+        [
+          4843.2490243,
+          "loading_model",
+          1133
+        ],
+        [
+          4843.524052,
+          "loading_model",
+          1133
+        ],
+        [
+          4843.782207,
+          "loading_model",
+          1231
+        ],
+        [
+          4844.0657327,
+          "loading_model",
+          2419
+        ],
+        [
+          4844.3322984,
+          "generating_background",
+          986
+        ],
+        [
+          4844.6246089,
+          "cancelled",
+          986
+        ],
+        [
+          4844.8741518,
+          "cancelled",
+          987
+        ],
+        [
+          4845.1574448,
+          "cancelled",
+          987
+        ],
+        [
+          4845.3991092,
+          "cancelled",
+          987
+        ],
+        [
+          4845.6989881,
+          "cancelled",
+          987
+        ],
+        [
+          4845.9325861,
+          "cancelled",
+          987
+        ],
+        [
+          4846.1739915,
+          "cancelled",
+          987
+        ],
+        [
+          4846.4162221,
+          "cancelled",
+          987
+        ],
+        [
+          4846.6654387,
+          "cancelled",
+          987
+        ],
+        [
+          4846.9081157,
+          "cancelled",
+          987
+        ]
+      ],
+      "workers": [
+        [
+          5468,
+          "Godot_v4.8-stable_win64.exe"
+        ],
+        [
+          5880,
+          "python.exe"
+        ],
+        [
+          8640,
+          "python.exe"
+        ],
+        [
+          11100,
+          "python.exe"
+        ],
+        [
+          18524,
+          "python.exe"
+        ],
+        [
+          19724,
+          "Godot_v4.8-stable_win64_console.exe"
+        ],
+        [
+          24528,
+          "python.exe"
+        ],
+        [
+          29052,
+          "python.exe"
+        ],
+        [
+          29884,
+          "python.exe"
+        ],
+        [
+          30204,
+          "python.exe"
+        ],
+        [
+          30816,
+          "python.exe"
+        ],
+        [
+          31372,
+          "python.exe"
+        ],
+        [
+          32460,
+          "python.exe"
+        ]
+      ],
+      "peak_mb": 2419,
+      "locked_before": [
+        "68da9c3109d14cb5935df1f9f935d249c1c65aaac10352f9515961887189701a",
+        1797383929174952600
+      ],
+      "locked_after": [
+        "68da9c3109d14cb5935df1f9f935d249c1c65aaac10352f9515961887189701a",
+        1797383929174952600
+      ],
+      "remaining": [],
+      "after_mb": 987,
+      "orphan": [],
+      "closed": false,
+      "after_pid": [],
+      "resumed": [
+        "s11",
+        "s12"
+      ],
+      "resume_after_mb": 1003,
+      "resume_remaining": []
+    }
+  },
+  "determinism": {
+    "before": {
+      "gl_compatibility": {
+        "batch": {
+          "rgb": "1d7fe04cdde0b9985b6f0444218dde746b669ba63df300106cde65680606e0be",
+          "an": [
+            "7e217565f57ed6595332c23920cd3c11477bdf71beea837375e1a2d1a7ce5f10",
+            {
+              "hand": [
+                808.518676757813,
+                847.564331054688
+              ],
+              "head": [
+                950.734924316406,
+                598.750244140625
+              ],
+              "left": [
+                1087.66076660156,
+                820.176818847656
+              ]
+            }
+          ],
+          "linh": [
+            "0bbc4b9175659f8df5ae6444fce374744ec92146e5cb5c038f56119252cf6584",
+            {
+              "hand": [
+                786.786560058594,
+                673.078552246094
+              ],
+              "head": [
+                960.0,
+                473.336700439453
+              ],
+              "left": [
+                1122.75915527344,
+                691.51220703125
+              ]
+            }
+          ]
+        },
+        "solo": {
+          "rgb": "de5f4308a734699fa84284511bed7414bea66cbe82f8305cdf94827b37edc302",
+          "an": [
+            "1931878b089ab787a8e53bb4e258fbc4cf7fa24b6cb568b5127012e3a40b9e24",
+            {
+              "hand": [
+                808.518676757813,
+                847.564331054688
+              ],
+              "head": [
+                950.734924316406,
+                598.750244140625
+              ],
+              "left": [
+                1087.66076660156,
+                820.176818847656
+              ]
+            }
+          ],
+          "linh": [
+            "fe036cde89a5a2c4103f0f89b54bfd3c3b63fb637ed320aeeeca952f3752813b",
+            {
+              "hand": [
+                786.786560058594,
+                673.078552246094
+              ],
+              "head": [
+                960.0,
+                473.336700439453
+              ],
+              "left": [
+                1122.75915527344,
+                691.51220703125
+              ]
+            }
+          ]
+        },
+        "reverse": {
+          "rgb": "8268c862b329311435d0c484dd7744132e836a589385cb154577edc9a4419906",
+          "an": [
+            "8759d3a0d6f0a46e69da7c3dac085cd5decc5d552a9732e0a2d19d8faa7756cd",
+            {
+              "hand": [
+                808.518676757813,
+                847.564331054688
+              ],
+              "head": [
+                950.734924316406,
+                598.750244140625
+              ],
+              "left": [
+                1087.66076660156,
+                820.176818847656
+              ]
+            }
+          ],
+          "linh": [
+            "fe036cde89a5a2c4103f0f89b54bfd3c3b63fb637ed320aeeeca952f3752813b",
+            {
+              "hand": [
+                786.786560058594,
+                673.078552246094
+              ],
+              "head": [
+                960.0,
+                473.336700439453
+              ],
+              "left": [
+                1122.75915527344,
+                691.51220703125
+              ]
+            }
+          ]
+        },
+        "resume": {
+          "rgb": "1d7fe04cdde0b9985b6f0444218dde746b669ba63df300106cde65680606e0be",
+          "an": [
+            "7e217565f57ed6595332c23920cd3c11477bdf71beea837375e1a2d1a7ce5f10",
+            {
+              "hand": [
+                808.518676757813,
+                847.564331054688
+              ],
+              "head": [
+                950.734924316406,
+                598.750244140625
+              ],
+              "left": [
+                1087.66076660156,
+                820.176818847656
+              ]
+            }
+          ],
+          "linh": [
+            "0bbc4b9175659f8df5ae6444fce374744ec92146e5cb5c038f56119252cf6584",
+            {
+              "hand": [
+                786.786560058594,
+                673.078552246094
+              ],
+              "head": [
+                960.0,
+                473.336700439453
+              ],
+              "left": [
+                1122.75915527344,
+                691.51220703125
+              ]
+            }
+          ]
+        }
+      },
+      "forward_plus": {
+        "batch": {
+          "rgb": "83c2e64033b455b2e8cf7a2f8229bae8a5315bd8c0d23ec4dac30c57eefa3d8b",
+          "an": [
+            "ef4dd403c1f3d1ff9db07af615253c21bd650ca1ef92c8d5ce1ab81e677d50dc",
+            {
+              "hand": [
+                808.518676757813,
+                847.564331054688
+              ],
+              "head": [
+                950.734924316406,
+                598.750244140625
+              ],
+              "left": [
+                1087.66076660156,
+                820.176818847656
+              ]
+            }
+          ],
+          "linh": [
+            "fd8bb44e15ba6f3a348406559c4c7fc1d3182af96d427d6b15112ce70daa01ff",
+            {
+              "hand": [
+                786.786560058594,
+                673.078552246094
+              ],
+              "head": [
+                960.0,
+                473.336700439453
+              ],
+              "left": [
+                1122.75915527344,
+                691.51220703125
+              ]
+            }
+          ]
+        },
+        "solo": {
+          "rgb": "995264c82d54611d5bbce8cdca5a3e8d5287ec3198eb8cbfa6cf9e9cab44cbbc",
+          "an": [
+            "e90a094705f597bbe920d7bdfbd34a3fce50789b0b76d6f4a381bbedb0965aa7",
+            {
+              "hand": [
+                808.518676757813,
+                847.564331054688
+              ],
+              "head": [
+                950.734924316406,
+                598.750244140625
+              ],
+              "left": [
+                1087.66076660156,
+                820.176818847656
+              ]
+            }
+          ],
+          "linh": [
+            "fd8bb44e15ba6f3a348406559c4c7fc1d3182af96d427d6b15112ce70daa01ff",
+            {
+              "hand": [
+                786.786560058594,
+                673.078552246094
+              ],
+              "head": [
+                960.0,
+                473.336700439453
+              ],
+              "left": [
+                1122.75915527344,
+                691.51220703125
+              ]
+            }
+          ]
+        },
+        "reverse": {
+          "rgb": "83c2e64033b455b2e8cf7a2f8229bae8a5315bd8c0d23ec4dac30c57eefa3d8b",
+          "an": [
+            "ef4dd403c1f3d1ff9db07af615253c21bd650ca1ef92c8d5ce1ab81e677d50dc",
+            {
+              "hand": [
+                808.518676757813,
+                847.564331054688
+              ],
+              "head": [
+                950.734924316406,
+                598.750244140625
+              ],
+              "left": [
+                1087.66076660156,
+                820.176818847656
+              ]
+            }
+          ],
+          "linh": [
+            "fd8bb44e15ba6f3a348406559c4c7fc1d3182af96d427d6b15112ce70daa01ff",
+            {
+              "hand": [
+                786.786560058594,
+                673.078552246094
+              ],
+              "head": [
+                960.0,
+                473.336700439453
+              ],
+              "left": [
+                1122.75915527344,
+                691.51220703125
+              ]
+            }
+          ]
+        },
+        "resume": {
+          "rgb": "83c2e64033b455b2e8cf7a2f8229bae8a5315bd8c0d23ec4dac30c57eefa3d8b",
+          "an": [
+            "ef4dd403c1f3d1ff9db07af615253c21bd650ca1ef92c8d5ce1ab81e677d50dc",
+            {
+              "hand": [
+                808.518676757813,
+                847.564331054688
+              ],
+              "head": [
+                950.734924316406,
+                598.750244140625
+              ],
+              "left": [
+                1087.66076660156,
+                820.176818847656
+              ]
+            }
+          ],
+          "linh": [
+            "fd8bb44e15ba6f3a348406559c4c7fc1d3182af96d427d6b15112ce70daa01ff",
+            {
+              "hand": [
+                786.786560058594,
+                673.078552246094
+              ],
+              "head": [
+                960.0,
+                473.336700439453
+              ],
+              "left": [
+                1122.75915527344,
+                691.51220703125
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "after": {
+      "gl_compatibility": {
+        "batch": {
+          "rgb": "b19abde725b17e232849f516151fffb6600d919121bf932fab2f65d238ddcffa",
+          "an": [
+            "437b5358181c601461bad340e99538392b286132cc7c579202625c48ae6b99fc",
+            {
+              "hand": [
+                808.518676757813,
+                847.564331054688
+              ],
+              "head": [
+                950.734924316406,
+                598.750244140625
+              ],
+              "left": [
+                1087.66076660156,
+                820.176818847656
+              ]
+            }
+          ],
+          "linh": [
+            "fe036cde89a5a2c4103f0f89b54bfd3c3b63fb637ed320aeeeca952f3752813b",
+            {
+              "hand": [
+                786.786560058594,
+                673.078552246094
+              ],
+              "head": [
+                960.0,
+                473.336700439453
+              ],
+              "left": [
+                1122.75915527344,
+                691.51220703125
+              ]
+            }
+          ]
+        },
+        "solo": {
+          "rgb": "b19abde725b17e232849f516151fffb6600d919121bf932fab2f65d238ddcffa",
+          "an": [
+            "437b5358181c601461bad340e99538392b286132cc7c579202625c48ae6b99fc",
+            {
+              "hand": [
+                808.518676757813,
+                847.564331054688
+              ],
+              "head": [
+                950.734924316406,
+                598.750244140625
+              ],
+              "left": [
+                1087.66076660156,
+                820.176818847656
+              ]
+            }
+          ],
+          "linh": [
+            "fe036cde89a5a2c4103f0f89b54bfd3c3b63fb637ed320aeeeca952f3752813b",
+            {
+              "hand": [
+                786.786560058594,
+                673.078552246094
+              ],
+              "head": [
+                960.0,
+                473.336700439453
+              ],
+              "left": [
+                1122.75915527344,
+                691.51220703125
+              ]
+            }
+          ]
+        },
+        "reverse": {
+          "rgb": "b19abde725b17e232849f516151fffb6600d919121bf932fab2f65d238ddcffa",
+          "an": [
+            "437b5358181c601461bad340e99538392b286132cc7c579202625c48ae6b99fc",
+            {
+              "hand": [
+                808.518676757813,
+                847.564331054688
+              ],
+              "head": [
+                950.734924316406,
+                598.750244140625
+              ],
+              "left": [
+                1087.66076660156,
+                820.176818847656
+              ]
+            }
+          ],
+          "linh": [
+            "fe036cde89a5a2c4103f0f89b54bfd3c3b63fb637ed320aeeeca952f3752813b",
+            {
+              "hand": [
+                786.786560058594,
+                673.078552246094
+              ],
+              "head": [
+                960.0,
+                473.336700439453
+              ],
+              "left": [
+                1122.75915527344,
+                691.51220703125
+              ]
+            }
+          ]
+        },
+        "resume": {
+          "rgb": "b19abde725b17e232849f516151fffb6600d919121bf932fab2f65d238ddcffa",
+          "an": [
+            "437b5358181c601461bad340e99538392b286132cc7c579202625c48ae6b99fc",
+            {
+              "hand": [
+                808.518676757813,
+                847.564331054688
+              ],
+              "head": [
+                950.734924316406,
+                598.750244140625
+              ],
+              "left": [
+                1087.66076660156,
+                820.176818847656
+              ]
+            }
+          ],
+          "linh": [
+            "fe036cde89a5a2c4103f0f89b54bfd3c3b63fb637ed320aeeeca952f3752813b",
+            {
+              "hand": [
+                786.786560058594,
+                673.078552246094
+              ],
+              "head": [
+                960.0,
+                473.336700439453
+              ],
+              "left": [
+                1122.75915527344,
+                691.51220703125
+              ]
+            }
+          ]
+        }
+      },
+      "forward_plus": {
+        "batch": {
+          "rgb": "5bf54f5c40432d00a875418d0f8847c6fe49306ade60180b6f91c767d4de7184",
+          "an": [
+            "7a1f177f05f127da5225f11ef1895d4343016175d50944912e438422e6dcd520",
+            {
+              "hand": [
+                808.518676757813,
+                847.564331054688
+              ],
+              "head": [
+                950.734924316406,
+                598.750244140625
+              ],
+              "left": [
+                1087.66076660156,
+                820.176818847656
+              ]
+            }
+          ],
+          "linh": [
+            "fd8bb44e15ba6f3a348406559c4c7fc1d3182af96d427d6b15112ce70daa01ff",
+            {
+              "hand": [
+                786.786560058594,
+                673.078552246094
+              ],
+              "head": [
+                960.0,
+                473.336700439453
+              ],
+              "left": [
+                1122.75915527344,
+                691.51220703125
+              ]
+            }
+          ]
+        },
+        "solo": {
+          "rgb": "5bf54f5c40432d00a875418d0f8847c6fe49306ade60180b6f91c767d4de7184",
+          "an": [
+            "7a1f177f05f127da5225f11ef1895d4343016175d50944912e438422e6dcd520",
+            {
+              "hand": [
+                808.518676757813,
+                847.564331054688
+              ],
+              "head": [
+                950.734924316406,
+                598.750244140625
+              ],
+              "left": [
+                1087.66076660156,
+                820.176818847656
+              ]
+            }
+          ],
+          "linh": [
+            "fd8bb44e15ba6f3a348406559c4c7fc1d3182af96d427d6b15112ce70daa01ff",
+            {
+              "hand": [
+                786.786560058594,
+                673.078552246094
+              ],
+              "head": [
+                960.0,
+                473.336700439453
+              ],
+              "left": [
+                1122.75915527344,
+                691.51220703125
+              ]
+            }
+          ]
+        },
+        "reverse": {
+          "rgb": "5bf54f5c40432d00a875418d0f8847c6fe49306ade60180b6f91c767d4de7184",
+          "an": [
+            "7a1f177f05f127da5225f11ef1895d4343016175d50944912e438422e6dcd520",
+            {
+              "hand": [
+                808.518676757813,
+                847.564331054688
+              ],
+              "head": [
+                950.734924316406,
+                598.750244140625
+              ],
+              "left": [
+                1087.66076660156,
+                820.176818847656
+              ]
+            }
+          ],
+          "linh": [
+            "fd8bb44e15ba6f3a348406559c4c7fc1d3182af96d427d6b15112ce70daa01ff",
+            {
+              "hand": [
+                786.786560058594,
+                673.078552246094
+              ],
+              "head": [
+                960.0,
+                473.336700439453
+              ],
+              "left": [
+                1122.75915527344,
+                691.51220703125
+              ]
+            }
+          ]
+        },
+        "resume": {
+          "rgb": "5bf54f5c40432d00a875418d0f8847c6fe49306ade60180b6f91c767d4de7184",
+          "an": [
+            "7a1f177f05f127da5225f11ef1895d4343016175d50944912e438422e6dcd520",
+            {
+              "hand": [
+                808.518676757813,
+                847.564331054688
+              ],
+              "head": [
+                950.734924316406,
+                598.750244140625
+              ],
+              "left": [
+                1087.66076660156,
+                820.176818847656
+              ]
+            }
+          ],
+          "linh": [
+            "fd8bb44e15ba6f3a348406559c4c7fc1d3182af96d427d6b15112ce70daa01ff",
+            {
+              "hand": [
+                786.786560058594,
+                673.078552246094
+              ],
+              "head": [
+                960.0,
+                473.336700439453
+              ],
+              "left": [
+                1122.75915527344,
+                691.51220703125
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "extended": {
+    "gl_compatibility-tower-s07": {
+      "batch": {
+        "s07": {
+          "rgb": "911f4203c521110381bc6a129bdbf4584a40f16a4f009e409bd50b9bbfcdd392",
+          "linh": "7bac35f52372b5908ff561dc5352e4cd53ae761beff52541584fb072109a63de",
+          "an": "36a5ee14be156e606f374d9eb762f37471fe8033fe1f8d68826d9ff959093819"
+        },
+        "s12": {
+          "rgb": "9a16e87237262a4b52a05e96a2d5bacd920a1b91c5a377ad9ddc1a1445e11887",
+          "tien_may": "12141c1dfd83a004eff54b85556e640b32e9086eb2165220127a887c1405554d"
+        }
+      },
+      "result": {
+        "s07": {
+          "rgb": "911f4203c521110381bc6a129bdbf4584a40f16a4f009e409bd50b9bbfcdd392",
+          "linh": "7bac35f52372b5908ff561dc5352e4cd53ae761beff52541584fb072109a63de",
+          "an": "36a5ee14be156e606f374d9eb762f37471fe8033fe1f8d68826d9ff959093819"
+        }
+      },
+      "match": true
+    },
+    "gl_compatibility-tower-s12": {
+      "batch": {
+        "s07": {
+          "rgb": "911f4203c521110381bc6a129bdbf4584a40f16a4f009e409bd50b9bbfcdd392",
+          "linh": "7bac35f52372b5908ff561dc5352e4cd53ae761beff52541584fb072109a63de",
+          "an": "36a5ee14be156e606f374d9eb762f37471fe8033fe1f8d68826d9ff959093819"
+        },
+        "s12": {
+          "rgb": "9a16e87237262a4b52a05e96a2d5bacd920a1b91c5a377ad9ddc1a1445e11887",
+          "tien_may": "12141c1dfd83a004eff54b85556e640b32e9086eb2165220127a887c1405554d"
+        }
+      },
+      "result": {
+        "s12": {
+          "rgb": "bcc63a154e84bb0585e904a9b68dda9aa40326225773c66c36001d2b8b9ebd9f",
+          "tien_may": "a230f35b3bbcab7bc24fbca9c1930f5b3323e5b1513a3362d67de4fe0f8fa58a"
+        }
+      },
+      "match": false
+    },
+    "gl_compatibility-tower-s12-s07": {
+      "batch": {
+        "s07": {
+          "rgb": "911f4203c521110381bc6a129bdbf4584a40f16a4f009e409bd50b9bbfcdd392",
+          "linh": "7bac35f52372b5908ff561dc5352e4cd53ae761beff52541584fb072109a63de",
+          "an": "36a5ee14be156e606f374d9eb762f37471fe8033fe1f8d68826d9ff959093819"
+        },
+        "s12": {
+          "rgb": "9a16e87237262a4b52a05e96a2d5bacd920a1b91c5a377ad9ddc1a1445e11887",
+          "tien_may": "12141c1dfd83a004eff54b85556e640b32e9086eb2165220127a887c1405554d"
+        }
+      },
+      "result": {
+        "s12": {
+          "rgb": "bcc63a154e84bb0585e904a9b68dda9aa40326225773c66c36001d2b8b9ebd9f",
+          "tien_may": "a230f35b3bbcab7bc24fbca9c1930f5b3323e5b1513a3362d67de4fe0f8fa58a"
+        },
+        "s07": {
+          "rgb": "911f4203c521110381bc6a129bdbf4584a40f16a4f009e409bd50b9bbfcdd392",
+          "linh": "7bac35f52372b5908ff561dc5352e4cd53ae761beff52541584fb072109a63de",
+          "an": "36a5ee14be156e606f374d9eb762f37471fe8033fe1f8d68826d9ff959093819"
+        }
+      },
+      "match": false
+    },
+    "gl_compatibility-lantern-s03": {
+      "batch": {
+        "s03": {
+          "rgb": "543ec30881c6282bdf48a1476cee3da09aa8ca49c48ea6e17136a06f72d95378",
+          "bac": "7acd93285f44f03eac6b21d2cb22c154c22e4b91412520f54197ce45912ce709",
+          "mi": "18325f4183bb747121315134bd45673b55cd03bb87c7cbd1420ae1d0f9d926e5"
+        },
+        "s13": {
+          "rgb": "3dea058ef5394ea915483cd3646d06cb1597859b17c3daa7768d13f014832e1b",
+          "bac": "4cb0ce3ab6e6de7a1c4ce1648b9f1c95c7d2b9648371c31a148f46f707f00a91"
+        }
+      },
+      "result": {
+        "s03": {
+          "rgb": "543ec30881c6282bdf48a1476cee3da09aa8ca49c48ea6e17136a06f72d95378",
+          "bac": "7acd93285f44f03eac6b21d2cb22c154c22e4b91412520f54197ce45912ce709",
+          "mi": "18325f4183bb747121315134bd45673b55cd03bb87c7cbd1420ae1d0f9d926e5"
+        }
+      },
+      "match": true
+    },
+    "gl_compatibility-lantern-s13": {
+      "batch": {
+        "s03": {
+          "rgb": "543ec30881c6282bdf48a1476cee3da09aa8ca49c48ea6e17136a06f72d95378",
+          "bac": "7acd93285f44f03eac6b21d2cb22c154c22e4b91412520f54197ce45912ce709",
+          "mi": "18325f4183bb747121315134bd45673b55cd03bb87c7cbd1420ae1d0f9d926e5"
+        },
+        "s13": {
+          "rgb": "3dea058ef5394ea915483cd3646d06cb1597859b17c3daa7768d13f014832e1b",
+          "bac": "4cb0ce3ab6e6de7a1c4ce1648b9f1c95c7d2b9648371c31a148f46f707f00a91"
+        }
+      },
+      "result": {
+        "s13": {
+          "rgb": "3dea058ef5394ea915483cd3646d06cb1597859b17c3daa7768d13f014832e1b",
+          "bac": "4cb0ce3ab6e6de7a1c4ce1648b9f1c95c7d2b9648371c31a148f46f707f00a91"
+        }
+      },
+      "match": true
+    },
+    "gl_compatibility-lantern-s13-s03": {
+      "batch": {
+        "s03": {
+          "rgb": "543ec30881c6282bdf48a1476cee3da09aa8ca49c48ea6e17136a06f72d95378",
+          "bac": "7acd93285f44f03eac6b21d2cb22c154c22e4b91412520f54197ce45912ce709",
+          "mi": "18325f4183bb747121315134bd45673b55cd03bb87c7cbd1420ae1d0f9d926e5"
+        },
+        "s13": {
+          "rgb": "3dea058ef5394ea915483cd3646d06cb1597859b17c3daa7768d13f014832e1b",
+          "bac": "4cb0ce3ab6e6de7a1c4ce1648b9f1c95c7d2b9648371c31a148f46f707f00a91"
+        }
+      },
+      "result": {
+        "s13": {
+          "rgb": "3dea058ef5394ea915483cd3646d06cb1597859b17c3daa7768d13f014832e1b",
+          "bac": "4cb0ce3ab6e6de7a1c4ce1648b9f1c95c7d2b9648371c31a148f46f707f00a91"
+        },
+        "s03": {
+          "rgb": "543ec30881c6282bdf48a1476cee3da09aa8ca49c48ea6e17136a06f72d95378",
+          "bac": "7acd93285f44f03eac6b21d2cb22c154c22e4b91412520f54197ce45912ce709",
+          "mi": "18325f4183bb747121315134bd45673b55cd03bb87c7cbd1420ae1d0f9d926e5"
+        }
+      },
+      "match": true
+    },
+    "forward_plus-tower-s07": {
+      "batch": {
+        "s07": {
+          "rgb": "11036230ea0e4da724ae550bd86f81464f4014847d49bb9f28ac896dc2935d4e",
+          "linh": "2a8c2141b0f6b5a6369fc5d8a4e3a2db7023351d330301f241b2aaa62e5c7991",
+          "an": "9adb3de066ca3a0f06d9a99c474219f8d932381efb0818b71f38305e2d75cc77"
+        },
+        "s12": {
+          "rgb": "079f549516af25a91c495d8f1e42d1121a01ca1af5b0bb83f9a3d573319454f2",
+          "tien_may": "917a6bba8b3828517a73a987fd2b36e6f85ead3be3a1fcf6c2af3c11c499eb14"
+        }
+      },
+      "result": {
+        "s07": {
+          "rgb": "11036230ea0e4da724ae550bd86f81464f4014847d49bb9f28ac896dc2935d4e",
+          "linh": "2a8c2141b0f6b5a6369fc5d8a4e3a2db7023351d330301f241b2aaa62e5c7991",
+          "an": "9adb3de066ca3a0f06d9a99c474219f8d932381efb0818b71f38305e2d75cc77"
+        }
+      },
+      "match": true
+    },
+    "forward_plus-tower-s12": {
+      "batch": {
+        "s07": {
+          "rgb": "11036230ea0e4da724ae550bd86f81464f4014847d49bb9f28ac896dc2935d4e",
+          "linh": "2a8c2141b0f6b5a6369fc5d8a4e3a2db7023351d330301f241b2aaa62e5c7991",
+          "an": "9adb3de066ca3a0f06d9a99c474219f8d932381efb0818b71f38305e2d75cc77"
+        },
+        "s12": {
+          "rgb": "079f549516af25a91c495d8f1e42d1121a01ca1af5b0bb83f9a3d573319454f2",
+          "tien_may": "917a6bba8b3828517a73a987fd2b36e6f85ead3be3a1fcf6c2af3c11c499eb14"
+        }
+      },
+      "result": {
+        "s12": {
+          "rgb": "0356a531da46c4d660b710edff54d656108f7155fa342e7959ef2a4b47ae7128",
+          "tien_may": "3f7014e31435f87a90e587dd2ec47bad37761d9ac6d31f388d5d28d626626018"
+        }
+      },
+      "match": false
+    },
+    "forward_plus-tower-s12-s07": {
+      "batch": {
+        "s07": {
+          "rgb": "11036230ea0e4da724ae550bd86f81464f4014847d49bb9f28ac896dc2935d4e",
+          "linh": "2a8c2141b0f6b5a6369fc5d8a4e3a2db7023351d330301f241b2aaa62e5c7991",
+          "an": "9adb3de066ca3a0f06d9a99c474219f8d932381efb0818b71f38305e2d75cc77"
+        },
+        "s12": {
+          "rgb": "079f549516af25a91c495d8f1e42d1121a01ca1af5b0bb83f9a3d573319454f2",
+          "tien_may": "917a6bba8b3828517a73a987fd2b36e6f85ead3be3a1fcf6c2af3c11c499eb14"
+        }
+      },
+      "result": {
+        "s12": {
+          "rgb": "0356a531da46c4d660b710edff54d656108f7155fa342e7959ef2a4b47ae7128",
+          "tien_may": "3f7014e31435f87a90e587dd2ec47bad37761d9ac6d31f388d5d28d626626018"
+        },
+        "s07": {
+          "rgb": "11036230ea0e4da724ae550bd86f81464f4014847d49bb9f28ac896dc2935d4e",
+          "linh": "2a8c2141b0f6b5a6369fc5d8a4e3a2db7023351d330301f241b2aaa62e5c7991",
+          "an": "9adb3de066ca3a0f06d9a99c474219f8d932381efb0818b71f38305e2d75cc77"
+        }
+      },
+      "match": false
+    },
+    "forward_plus-lantern-s03": {
+      "batch": {
+        "s03": {
+          "rgb": "fc54b5070c42132ac2f8461db96b070973ad991c84ef398de7030174df55f1e3",
+          "bac": "56cb991523a353b328e26f5198145ff1450558651ae8039d86c0b7343ddcf106",
+          "mi": "db5141accc8e9c15ce30d9c3d1da0fe9db51388e36f793d4307b1f14ad90d5df"
+        },
+        "s13": {
+          "rgb": "6f0c312d09cc1093c0fca77a81f45b26de32c2e9a1d288ba05a6361426eb5438",
+          "bac": "db79f6e5840a2eb7fc248d23f009e3bb86c96ec63f7f1f40bfecc367cbf8a03d"
+        }
+      },
+      "result": {
+        "s03": {
+          "rgb": "fc54b5070c42132ac2f8461db96b070973ad991c84ef398de7030174df55f1e3",
+          "bac": "56cb991523a353b328e26f5198145ff1450558651ae8039d86c0b7343ddcf106",
+          "mi": "db5141accc8e9c15ce30d9c3d1da0fe9db51388e36f793d4307b1f14ad90d5df"
+        }
+      },
+      "match": true
+    },
+    "forward_plus-lantern-s13": {
+      "batch": {
+        "s03": {
+          "rgb": "fc54b5070c42132ac2f8461db96b070973ad991c84ef398de7030174df55f1e3",
+          "bac": "56cb991523a353b328e26f5198145ff1450558651ae8039d86c0b7343ddcf106",
+          "mi": "db5141accc8e9c15ce30d9c3d1da0fe9db51388e36f793d4307b1f14ad90d5df"
+        },
+        "s13": {
+          "rgb": "6f0c312d09cc1093c0fca77a81f45b26de32c2e9a1d288ba05a6361426eb5438",
+          "bac": "db79f6e5840a2eb7fc248d23f009e3bb86c96ec63f7f1f40bfecc367cbf8a03d"
+        }
+      },
+      "result": {
+        "s13": {
+          "rgb": "6f0c312d09cc1093c0fca77a81f45b26de32c2e9a1d288ba05a6361426eb5438",
+          "bac": "db79f6e5840a2eb7fc248d23f009e3bb86c96ec63f7f1f40bfecc367cbf8a03d"
+        }
+      },
+      "match": true
+    },
+    "forward_plus-lantern-s13-s03": {
+      "batch": {
+        "s03": {
+          "rgb": "fc54b5070c42132ac2f8461db96b070973ad991c84ef398de7030174df55f1e3",
+          "bac": "56cb991523a353b328e26f5198145ff1450558651ae8039d86c0b7343ddcf106",
+          "mi": "db5141accc8e9c15ce30d9c3d1da0fe9db51388e36f793d4307b1f14ad90d5df"
+        },
+        "s13": {
+          "rgb": "6f0c312d09cc1093c0fca77a81f45b26de32c2e9a1d288ba05a6361426eb5438",
+          "bac": "db79f6e5840a2eb7fc248d23f009e3bb86c96ec63f7f1f40bfecc367cbf8a03d"
+        }
+      },
+      "result": {
+        "s13": {
+          "rgb": "6f0c312d09cc1093c0fca77a81f45b26de32c2e9a1d288ba05a6361426eb5438",
+          "bac": "db79f6e5840a2eb7fc248d23f009e3bb86c96ec63f7f1f40bfecc367cbf8a03d"
+        },
+        "s03": {
+          "rgb": "fc54b5070c42132ac2f8461db96b070973ad991c84ef398de7030174df55f1e3",
+          "bac": "56cb991523a353b328e26f5198145ff1450558651ae8039d86c0b7343ddcf106",
+          "mi": "db5141accc8e9c15ce30d9c3d1da0fe9db51388e36f793d4307b1f14ad90d5df"
+        }
+      },
+      "match": true
+    }
+  },
+  "profiling": {
+    "t_start": 5060.9491867,
+    "t_end": 5087.8881565,
+    "standalone_discovery_seconds": 11.915614399999868,
+    "studio_s": 14.872448600000098,
+    "functions": [
+      [
+        "threading.py",
+        641,
+        "wait",
+        6,
+        1.94e-05,
+        0.0001343
+      ],
+      [
+        "subprocess.py",
+        1275,
+        "wait",
+        9,
+        2.79e-05,
+        0.0014177
+      ],
+      [
+        "<frozen importlib._bootstrap>",
+        1349,
+        "_find_and_load",
+        96,
+        0.0005393,
+        0.1710818
+      ],
+      [
+        "<frozen os>",
+        751,
+        "copy",
+        1,
+        3.93e-05,
+        0.00018700000000000002
+      ],
+      [
+        "threading.py",
+        327,
+        "wait",
+        6,
+        1.7500000000000002e-05,
+        0.00010960000000000001
+      ],
+      [
+        "python_runtime.py",
+        138,
+        "ensure_runtime",
+        1,
+        1.46e-05,
+        12.3522032
+      ],
+      [
+        "subprocess.py",
+        1452,
+        "_execute_child",
+        5,
+        0.0001066,
+        0.013633500000000002
+      ],
+      [
+        "Image.py",
+        970,
+        "load",
+        181,
+        0.00020370000000000002,
+        0.00045420000000000004
+      ],
+      [
+        "python_runtime.py",
+        71,
+        "check_python",
+        2,
+        4.85e-05,
+        12.317492600000001
+      ],
+      [
+        "python_runtime.py",
+        117,
+        "select_runtime",
+        1,
+        5.9600000000000005e-05,
+        12.352137800000001
+      ],
+      [
+        "studio.py",
+        19,
+        "launch_worker",
+        1,
+        0.0001833,
+        1.8206122
+      ],
+      [
+        "_local.py",
+        529,
+        "open",
+        14,
+        1.5300000000000003e-05,
+        0.0023814
+      ],
+      [
+        "Image.py",
+        2593,
+        "save",
+        2,
+        7.950000000000001e-05,
+        0.07579330000000001
+      ],
+      [
+        "Image.py",
+        3600,
+        "open",
+        8,
+        0.00011070000000000001,
+        0.0432907
+      ],
+      [
+        "gpu_ai.py",
+        153,
+        "generate",
+        1,
+        0.00016680000000000002,
+        0.0699565
+      ],
+      [
+        "ImageFile.py",
+        296,
+        "load",
+        14,
+        0.0004825,
+        0.10985740000000001
+      ],
+      [
+        "model_cache.py",
+        30,
+        "model_fingerprint",
+        1,
+        7.99e-05,
+        0.0094681
+      ],
+      [
+        "art.py",
+        160,
+        "compose",
+        1,
+        0.0028547000000000004,
+        0.1693337
+      ],
+      [
+        "Image.py",
+        1355,
+        "copy",
+        8,
+        3.97e-05,
+        0.0149505
+      ]
+    ],
+    "lookup": [
+      [
+        "Image.py",
+        "open",
+        [
+          1,
+          1,
+          1.25e-05,
+          0.0003309
+        ]
+      ],
+      [
+        "Image.py",
+        "copy",
+        [
+          1,
+          1,
+          1.02e-05,
+          0.007213000000000001
+        ]
+      ],
+      [
+        "ImageFile.py",
+        "__exit__",
+        [
+          1,
+          1,
+          2.8000000000000003e-06,
+          1.1900000000000001e-05
+        ]
+      ]
+    ],
+    "popen_s": 0.004465699999855133,
+    "python_entry_s": 0.04787919999944279,
+    "exit_s": 0.0229749999998603,
+    "total_s": 27.009823999999753,
+    "worker": {
+      "adapter": "NVIDIA GeForce RTX 3060",
+      "draw_seconds": 0.668034,
+      "glb_load_ms": 586.101,
+      "png_seconds": 0.206502,
+      "renderer": "gl_compatibility"
+    }
+  },
+  "individual": [
+    {
+      "name": "move",
+      "edit": {
+        "actors": {
+          "an": {
+            "dx": 0.062366,
+            "dy": -0.034409
+          }
+        }
+      },
+      "changed": true,
+      "before": "3c631fd53f6797a32e72bed46f49befa99a68797ad09b4d1565fb855c7d3124e",
+      "after": "80380c62e06b1800107fc4317f206bca2bede4455449ad059fbfb17b4c79af75",
+      "elapsed": 31.925621899999896,
+      "events": [
+        [
+          "preparing",
+          0.003078899999991336
+        ],
+        [
+          "validating",
+          0.006452499999795691
+        ],
+        [
+          "loading_runtime",
+          0.0064562000000023545
+        ],
+        [
+          "validating",
+          0.061561600000004546
+        ],
+        [
+          "rendering_character",
+          27.595708999999943
+        ],
+        [
+          "composing",
+          31.249837899999875
+        ],
+        [
+          "verifying",
+          31.600683899999922
+        ],
+        [
+          "saving",
+          31.669918599999846
+        ],
+        [
+          "done",
+          31.92525959999989
+        ]
+      ],
+      "metrics": {
+        "engine": "hybrid",
+        "render_seconds": 3.968,
+        "seconds_per_frame": 3.9682,
+        "unique_images": 1,
+        "cached": false,
+        "plates": null,
+        "wall_seconds": 17.591780599999993,
+        "failure_rate": 0,
+        "sampled_peak_rss_bytes": 387694592,
+        "peak_vram_bytes": null,
+        "godot_version": "4.8.stable.official.6b1d9928d",
+        "runtime_bytes": 159915520,
+        "renderer": "gl_compatibility",
+        "adapter": "NVIDIA GeForce RTX 3060",
+        "worker_msaa": 2,
+        "worker_wall_seconds": 3.6631161000000247,
+        "worker_draw_seconds": 1.202335,
+        "worker_png_seconds": 0.206764,
+        "model_loading_seconds": 0,
+        "runtime_import_seconds": 0,
+        "ai_profile": "sdxs-cuda",
+        "model_fingerprint": "af4f14bcb67c2dce6d59a75aa32e7b416954db049da89f141ee41e52af6e872e",
+        "model_fingerprint_seconds": 0.007877000000007683,
+        "ai_upscale_seconds": 0.023432199999888326,
+        "background_cache_hits": 1,
+        "background_cache_requests": 1,
+        "ai_inference_seconds": 0,
+        "first_inference_seconds": null,
+        "warm_inference_seconds": 0,
+        "to_checkpoint_seconds": {
+          "1": 0.04200289999994311
+        },
+        "composition_seconds": 0.16799420000006648,
+        "png_seconds": 0.06921950000014476,
+        "sprite_cache_hits": 0,
+        "sprite_cache_requests": 0
+      }
+    },
+    {
+      "name": "scale",
+      "edit": {
+        "actors": {
+          "an": {
+            "scale": 0.83
+          }
+        }
+      },
+      "changed": true,
+      "before": "3c631fd53f6797a32e72bed46f49befa99a68797ad09b4d1565fb855c7d3124e",
+      "after": "a2891a95e479ebb24d5a979e0af6a1ff3a0fa8dfa71f8fdfa4c7094d5227f001",
+      "elapsed": 29.682447500000308,
+      "events": [
+        [
+          "preparing",
+          0.001989299999877403
+        ],
+        [
+          "validating",
+          0.004880499999671883
+        ],
+        [
+          "loading_runtime",
+          0.004883499999777996
+        ],
+        [
+          "validating",
+          0.05316060000041034
+        ],
+        [
+          "rendering_character",
+          27.180478700000094
+        ],
+        [
+          "composing",
+          29.042889999999716
+        ],
+        [
+          "verifying",
+          29.364250800000264
+        ],
+        [
+          "saving",
+          29.437313999999787
+        ],
+        [
+          "done",
+          29.682202900000448
+        ]
+      ],
+      "metrics": {
+        "engine": "hybrid",
+        "render_seconds": 2.138,
+        "seconds_per_frame": 2.1376,
+        "unique_images": 1,
+        "cached": false,
+        "plates": null,
+        "wall_seconds": 15.621206499999971,
+        "failure_rate": 0,
+        "sampled_peak_rss_bytes": 298840064,
+        "peak_vram_bytes": null,
+        "godot_version": "4.8.stable.official.6b1d9928d",
+        "runtime_bytes": 159915520,
+        "renderer": "gl_compatibility",
+        "adapter": "NVIDIA GeForce RTX 3060",
+        "worker_msaa": 2,
+        "worker_wall_seconds": 1.8478107999999338,
+        "worker_draw_seconds": 0.426027,
+        "worker_png_seconds": 0.204475,
+        "model_loading_seconds": 0,
+        "runtime_import_seconds": 0,
+        "ai_profile": "sdxs-cuda",
+        "model_fingerprint": "af4f14bcb67c2dce6d59a75aa32e7b416954db049da89f141ee41e52af6e872e",
+        "model_fingerprint_seconds": 0.00698019999981625,
+        "ai_upscale_seconds": 0.01892150000003312,
+        "background_cache_hits": 1,
+        "background_cache_requests": 1,
+        "ai_inference_seconds": 0,
+        "first_inference_seconds": null,
+        "warm_inference_seconds": 0,
+        "to_checkpoint_seconds": {
+          "1": 0.036262300000089454
+        },
+        "composition_seconds": 0.16059560000030615,
+        "png_seconds": 0.07113029999982245,
+        "sprite_cache_hits": 0,
+        "sprite_cache_requests": 0
+      }
+    },
+    {
+      "name": "animation",
+      "edit": {
+        "actors": {
+          "an": {
+            "clip": "Walking_A",
+            "seconds": 0.23
+          }
+        }
+      },
+      "changed": true,
+      "before": "3c631fd53f6797a32e72bed46f49befa99a68797ad09b4d1565fb855c7d3124e",
+      "after": "c63f2b31137402dd627535f90319d90f86ac8e9fbcad5cff6d53f2eb2c5f8cee",
+      "elapsed": 27.72209389999989,
+      "events": [
+        [
+          "preparing",
+          0.0025562999999237945
+        ],
+        [
+          "validating",
+          0.006271500000366359
+        ],
+        [
+          "loading_runtime",
+          0.006273200000578072
+        ],
+        [
+          "validating",
+          0.05550570000013977
+        ],
+        [
+          "rendering_character",
+          25.222458199999892
+        ],
+        [
+          "composing",
+          27.257361099999798
+        ],
+        [
+          "verifying",
+          27.488228500000332
+        ],
+        [
+          "saving",
+          27.528573100000358
+        ],
+        [
+          "done",
+          27.721922200000336
+        ]
+      ],
+      "metrics": {
+        "engine": "hybrid",
+        "render_seconds": 2.13,
+        "seconds_per_frame": 2.1296,
+        "unique_images": 1,
+        "cached": false,
+        "plates": null,
+        "wall_seconds": 14.279095599999891,
+        "failure_rate": 0,
+        "sampled_peak_rss_bytes": 321298432,
+        "peak_vram_bytes": null,
+        "godot_version": "4.8.stable.official.6b1d9928d",
+        "runtime_bytes": 159915520,
+        "renderer": "gl_compatibility",
+        "adapter": "NVIDIA GeForce RTX 3060",
+        "worker_msaa": 2,
+        "worker_wall_seconds": 1.852401699999973,
+        "worker_draw_seconds": 0.406273,
+        "worker_png_seconds": 0.199486,
+        "model_loading_seconds": 0,
+        "runtime_import_seconds": 0,
+        "ai_profile": "sdxs-cuda",
+        "model_fingerprint": "af4f14bcb67c2dce6d59a75aa32e7b416954db049da89f141ee41e52af6e872e",
+        "model_fingerprint_seconds": 0.0066686999998637475,
+        "ai_upscale_seconds": 0.021106199999849196,
+        "background_cache_hits": 1,
+        "background_cache_requests": 1,
+        "ai_inference_seconds": 0,
+        "first_inference_seconds": null,
+        "warm_inference_seconds": 0,
+        "to_checkpoint_seconds": {
+          "1": 0.03599099999973987
+        },
+        "composition_seconds": 0.15017830000033427,
+        "png_seconds": 0.06715999999960331,
+        "sprite_cache_hits": 0,
+        "sprite_cache_requests": 0
+      }
+    },
+    {
+      "name": "camera",
+      "edit": {
+        "orbit": {
+          "yaw": 18.0,
+          "pitch": 7.0
+        }
+      },
+      "changed": true,
+      "before": "3c631fd53f6797a32e72bed46f49befa99a68797ad09b4d1565fb855c7d3124e",
+      "after": "bb4ad0b7e570ef7c3eacd802489b25fbeaf2ee4cdf576bff010099ac1e747c43",
+      "elapsed": 27.849635700000363,
+      "events": [
+        [
+          "preparing",
+          0.0019223999997848296
+        ],
+        [
+          "validating",
+          0.005897900000491063
+        ],
+        [
+          "loading_runtime",
+          0.005899700000554731
+        ],
+        [
+          "validating",
+          0.04842999999982567
+        ],
+        [
+          "rendering_character",
+          25.45163820000016
+        ],
+        [
+          "composing",
+          27.27923749999991
+        ],
+        [
+          "verifying",
+          27.573285600000418
+        ],
+        [
+          "saving",
+          27.61551750000035
+        ],
+        [
+          "done",
+          27.849460800000088
+        ]
+      ],
+      "metrics": {
+        "engine": "hybrid",
+        "render_seconds": 2.022,
+        "seconds_per_frame": 2.0218,
+        "unique_images": 1,
+        "cached": false,
+        "plates": null,
+        "wall_seconds": 14.452638499999921,
+        "failure_rate": 0,
+        "sampled_peak_rss_bytes": 317280256,
+        "peak_vram_bytes": null,
+        "godot_version": "4.8.stable.official.6b1d9928d",
+        "runtime_bytes": 159915520,
+        "renderer": "gl_compatibility",
+        "adapter": "NVIDIA GeForce RTX 3060",
+        "worker_msaa": 2,
+        "worker_wall_seconds": 1.7495863000003737,
+        "worker_draw_seconds": 0.390694,
+        "worker_png_seconds": 0.194178,
+        "model_loading_seconds": 0,
+        "runtime_import_seconds": 0,
+        "ai_profile": "sdxs-cuda",
+        "model_fingerprint": "af4f14bcb67c2dce6d59a75aa32e7b416954db049da89f141ee41e52af6e872e",
+        "model_fingerprint_seconds": 0.007037400000626803,
+        "ai_upscale_seconds": 0.019752100000005157,
+        "background_cache_hits": 1,
+        "background_cache_requests": 1,
+        "ai_inference_seconds": 0,
+        "first_inference_seconds": null,
+        "warm_inference_seconds": 0,
+        "to_checkpoint_seconds": {
+          "1": 0.037245700000312354
+        },
+        "composition_seconds": 0.1465424999996685,
+        "png_seconds": 0.06610899999941466,
+        "sprite_cache_hits": 0,
+        "sprite_cache_requests": 0
+      }
+    },
+    {
+      "name": "attachment",
+      "edit": {
+        "props": {
+          "key": {
+            "bone": "left"
+          }
+        }
+      },
+      "changed": true,
+      "before": "3c631fd53f6797a32e72bed46f49befa99a68797ad09b4d1565fb855c7d3124e",
+      "after": "83e9124fe4a6d59198662b50385aa65c5fd2c0503b74418c91943351da6bd43e",
+      "elapsed": 28.44004649999988,
+      "events": [
+        [
+          "preparing",
+          0.0014485000001513981
+        ],
+        [
+          "validating",
+          0.004550599999674887
+        ],
+        [
+          "loading_runtime",
+          0.004552200000034645
+        ],
+        [
+          "validating",
+          0.046855300000061106
+        ],
+        [
+          "rendering_character",
+          25.933458800000153
+        ],
+        [
+          "composing",
+          27.987671099999716
+        ],
+        [
+          "verifying",
+          28.205139300000155
+        ],
+        [
+          "saving",
+          28.245396000000255
+        ],
+        [
+          "done",
+          28.43979219999983
+        ]
+      ],
+      "metrics": {
+        "engine": "hybrid",
+        "render_seconds": 2.269,
+        "seconds_per_frame": 2.2694,
+        "unique_images": 1,
+        "cached": false,
+        "plates": null,
+        "wall_seconds": 14.889734399999725,
+        "failure_rate": 0,
+        "sampled_peak_rss_bytes": 316121088,
+        "peak_vram_bytes": null,
+        "godot_version": "4.8.stable.official.6b1d9928d",
+        "runtime_bytes": 159915520,
+        "renderer": "gl_compatibility",
+        "adapter": "NVIDIA GeForce RTX 3060",
+        "worker_msaa": 2,
+        "worker_wall_seconds": 1.9508930000001783,
+        "worker_draw_seconds": 0.415237,
+        "worker_png_seconds": 0.211006,
+        "model_loading_seconds": 0,
+        "runtime_import_seconds": 0,
+        "ai_profile": "sdxs-cuda",
+        "model_fingerprint": "af4f14bcb67c2dce6d59a75aa32e7b416954db049da89f141ee41e52af6e872e",
+        "model_fingerprint_seconds": 0.006827900000644149,
+        "ai_upscale_seconds": 0.023085900000296533,
+        "background_cache_hits": 1,
+        "background_cache_requests": 1,
+        "ai_inference_seconds": 0,
+        "first_inference_seconds": null,
+        "warm_inference_seconds": 0,
+        "to_checkpoint_seconds": {
+          "1": 0.0363244999998642
+        },
+        "composition_seconds": 0.17452880000018922,
+        "png_seconds": 0.0816514999996798,
+        "sprite_cache_hits": 0,
+        "sprite_cache_requests": 0
+      }
+    }
+  ]
+}

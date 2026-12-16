@@ -1,3 +1,7 @@
+## Chốt nghiệm thu RTX ngày 16/12/2026
+
+Đã đối chiếu 180 ảnh có sẵn và dựng 300 ảnh thiếu, tổng 480/480. Đạt hủy và tiếp tục CUDA. Kiểm tra RGB mở rộng còn sai khác Tower s12 ở lớp Mage trên cả hai renderer. Xem RTX_ACCEPTANCE_51B2.md và benchmarks/phase51b2-rtx3060.json. Thiếu elapsed ngoài worker của Forward+ Tower dọc. Không xác nhận Dell Final Closure.
+
 # RTX 3060 / 16-12-2026
 
 Nhánh nghiệm thu `codex/rtx-hybrid-acceptance` dùng kho riêng `runtime-data/rtx501git`, work tree ở gốc dự án. Dùng `git --git-dir=runtime-data/rtx501git --work-tree=. status`. Kho .git vẫn trỏ master 2cf3194, dùng chung cây tệp nên hiện khác biệt. Không checkout master đè lên đây. Xem RTX_ACCEPTANCE_51B2.md để đối chiếu kết quả.

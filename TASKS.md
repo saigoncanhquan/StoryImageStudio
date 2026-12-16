@@ -1,3 +1,7 @@
+## Chốt nghiệm thu RTX ngày 16/12/2026
+
+Đã đối chiếu 180 ảnh có sẵn và dựng 300 ảnh thiếu, tổng 480/480. Đạt hủy và tiếp tục CUDA. Kiểm tra RGB mở rộng còn sai khác Tower s12 ở lớp Mage trên cả hai renderer. Xem RTX_ACCEPTANCE_51B2.md và benchmarks/phase51b2-rtx3060.json. Thiếu elapsed ngoài worker của Forward+ Tower dọc. Không xác nhận Dell Final Closure.
+
 # RTX 3060 / 16-12-2026
 
 Đã phục hồi 10 GLB, xác minh mapping Deer, nạp Registry qua Qt và thử diễn xuất, camera, khóa phiên bản bố cục theo hướng. Đã tái hiện và sửa sai lệch RGB theo thứ tự lô. Chạy 5 bài Hybrid, 17 GUI và toàn bộ 96 bài đều đạt. Compileall đạt trên 65 tệp. Điều kiện đo i5-12400, RAM 32 GB, RTX 3060 12 GiB, Godot 4.8, nhân vật GLB thật, LITE chỉ định Hybrid, MSAA 2×. Xem RTX_ACCEPTANCE_51B2.md và hai benchmark RTX để biết số ảnh từng hướng, nền và giới hạn. Không suy rộng sang duyệt mỹ thuật hoặc Dell Final Closure.

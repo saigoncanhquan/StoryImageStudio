@@ -1,5 +1,7 @@
 # RTX 3060 / 16-12-2026
 
+Không tích hợp thử nghiệm nạp trước toàn bộ cast. Cách này đổi nhiều lớp RGBA đã nghiệm thu. Đối chứng và giới hạn nằm trong RTX_ACCEPTANCE_51B2.md.
+
 Giữ lịch sử RTX dcedba6 riêng dù trùng tree 2cf3194. Chọn 2455df0 vì có tổ tiên 02b9cf9 và đúng tree Dell đã công bố. Không merge. Giữ phiên bản cache của dự án cũ, không tự dựng lại ảnh đã khóa. Dự án nghiệm thu được tạo mới.
 
 Thử A/B với cùng khung lặp trong một worker đã cô lập sai lệch ở thao tác gán một thành phần Euler của đèn. Đặt đầy đủ góc (-52, ±32, 0) theo từng khung có chỉ đạo. Ghi thời gian nhập GLB từ inventory vào worker.json, nằm trong thời gian vẽ. Không thay đổi pipeline AI.

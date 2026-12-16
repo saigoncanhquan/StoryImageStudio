@@ -1,5 +1,7 @@
 # RTX 3060 / 16-12-2026
 
+Tower s12 có thể lệch màu tại một số pixel giữa lượt riêng và production trên cả hai renderer. Dữ liệu khung và neo không đổi. Xem RTX_ACCEPTANCE_51B2.md.
+
 Nạp registry theo phiên bằng manifest.json trong runtime-data/library41. Phép thử Tower s11 dùng An, Walking_A ở 0,23 giây, vai 32°, độ sâu 0,11, tỷ lệ 0,83, camera 18°/7°, key gắn left. Đạo cụ key dùng ảnh key1.png của gói asset neo vào xương GLB. Không dựng mesh chìa khóa 3D trong lượt ghép này. Ở cả nháp và bản cuối, tâm key trùng socket left. Chênh lệch biên sau nhân đôi tọa độ nháp tối đa 2 px cho An và 3 px cho Linh. Lớp nháp vẫn kéo trong mặt phẳng ảnh. Phiên Godot kết thúc không còn PID con. Xem RTX_ACCEPTANCE_51B2.md.
 
 # Hybrid Character & Camera Studio trên Dell
