@@ -104,6 +104,9 @@ def arms(state, top, hip, lean):
                 "kneel":((446,top+83),(452,hip-12)),
                 "hug":((453,top+47),(496,top+10))
             }[pose]
+        if pose=="hug" and lead and state.get("embraced"):
+            # Cánh tay xa luồn sau lưng bạn, chỉ thấy phần vai và khuỷu.
+            joint,wrist = (412,top+78),(362,top+81)
         if pose=="hug" and not lead:
             joint,wrist = (247,top+103),(316,top+110)
         if held and (lead == (pose not in ("point","hug"))):

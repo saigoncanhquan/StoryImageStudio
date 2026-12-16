@@ -285,7 +285,8 @@ def compose(job,shot,plates,layers,objects=None,capture=None):
         variant = profile.get("variants",{}).get(c["variant"],{})
         actor = layers.get(name)
         if actor is None:
-            actor = sprite_actor(profile|variant,c,style)
+            tucked = book and pair=="hug" and name==actors[1] and not transforms
+            actor = sprite_actor(profile|variant,dict(c,embraced=True) if tucked else c,style)
         bounds = actor.getchannel("A").getbbox()
         if not bounds:
             raise ValueError(f"{shot['id']} — lớp {name} trống.")
