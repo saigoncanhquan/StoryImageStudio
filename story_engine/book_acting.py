@@ -286,4 +286,3 @@ def thicket(draw,x,y,w,h,night):
             leaf(draw,u,y-height*(.24+.53*(i%3)/2),-2.65+j*.69+.17*math.sin(i),h*(.135+.052*math.cos(i)),colors[(i+j)%4])
         if i%4==0:
             draw.ellipse((u-r*.18,y-height*.8,u+r*.18,y-height*.8+r*.36),"#f39b62")
-

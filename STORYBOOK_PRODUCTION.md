@@ -15,3 +15,9 @@ Xem đủ 12 khung trong index-storybook-premium và sáu hàng nhân vật củ
 | P1 | Địa điểm | Mới có bốn ID dùng landscape. Hai bến gần như giống nhau. Cần đối chiếu cả PLACES và các truyện mẫu. |
 | P2 | Chất liệu | Viền cổ, nếp gấu, vệt màu trên tóc, phản quang đồng, lá sát máy. |
 | BACKLOG | Tài nguyên, kịch bản | Không có pose an ủi riêng, không có trường vị trí ổ khóa. Tower s30 chỉ An có sit trong dữ liệu biên dịch. Không suy diễn từ lời dẫn. Không thêm rig, GLB hay sửa truyện. |
+
+## Đánh giá sớm trước khi mở rộng
+
+Project.render trên bản sao, cùng sáu cảnh × hai hướng. gate1 cho thấy vai cắt thẳng, bụi thành dãy hình trụ, tay xa ở s12 bị khuất. gate2 làm tròn vai và thay nhịp lá, nhưng tại s20 đường tay đi chéo từ vai còn dài. gate3 nối phần cẳng tay từ ngực và hạ nền bụi. 12/12 PNG đúng khổ và không có cảnh báo layout. Xem gate1 và gate3 trong gói kỹ thuật, từng cặp 5.2A.0 bên trái và 5.2A bên phải.
+
+Đủ cơ sở mở rộng kiểm thử. s07 đọc được hai cổ tay trên vòng khóa, s11 che thân dưới, s12 có hai bàn tay ở gối, s03 dễ thấy chênh lệch dáng và lông mày, s13 chuông lớn hơn, s20 đèn ngoài thân và tay đi qua ngực bạn. Còn vết nối trên tay Nâu, bóng đèn ước lượng, chân ngồi nhìn thẳng và ánh mắt Mi chưa theo sát Bấc. Chưa có quyết định duyệt mỹ thuật.
