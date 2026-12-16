@@ -111,6 +111,12 @@ def actor(profile, state, style, thumbnail=False):
     gold = "#ffda73"
     crouch = {"sit":91,"kneel":62,"take":67,"hide":48,"fear":15}.get(pose,0)
     cx = 300+{"run":32,"step":13,"listen":12,"hide":-14,"fear":-19,"take":29,"hug":7}.get(pose,0)
+    book = style == BOOK
+    if book:
+        from . import book_acting as acting
+        crouch, lean, tilt = acting.stance(state)
+        cx = 300+lean
+        bun = human and not elf and profile["name"].casefold()=="linh"
     cy = (297 if rabbit else 267)+crouch
     if style==TOON:
         cy += 8
@@ -128,18 +134,25 @@ def actor(profile, state, style, thumbnail=False):
     if human and not elf:
         shape([(232,chin),(370,chin),(419,hip-45),(449,hip+40),(307,hip+53),
                (154,hip+34),(195,hip-58)],shade)
-    for s in (-1,1):
-        x = 300+s*47
-        toe = x+s*{"step":48,"run":85,"sit":54,"kneel":38,"take":46}.get(pose,7)
-        y = 635-(58 if pose=="run" and s<0 else 0)
-        knee = (x+s*(51 if crouch>55 else 10),min(594,hip+58))
-        shoe = "#503147" if human else shade
-        brush.limb((x,hip-34),knee,(toe,y),(36,25),shade if human else coat)
-        shape([(toe-29,y-18),(toe+22,y-19),(toe+29,y-1),(toe+53,y+10),
-               (toe+48,y+30),(toe-27,y+31),(toe-33,y+13)],shoe)
-        line([(toe-23,y+22),(toe+12,y+24),(toe+43,y+20)],mix(shoe,cream,.44),4)
-        if human:
-            line([(toe-25,y-11),(toe,y-7),(toe+21,y-11)],gold,5)
+    if book:
+        acting.legs(brush,pose,hip,coat,human,shade)
+        arms = acting.arms(state,chin-21,hip,lean)
+        for arm in arms:
+            if arm[0]:
+                acting.sleeve(brush,arm,coat,scarf,skin,human,pose=="point")
+    else:
+        for s in (-1,1):
+            x = 300+s*47
+            toe = x+s*{"step":48,"run":85,"sit":54,"kneel":38,"take":46}.get(pose,7)
+            y = 635-(58 if pose=="run" and s<0 else 0)
+            knee = (x+s*(51 if crouch>55 else 10),min(594,hip+58))
+            shoe = "#503147" if human else shade
+            brush.limb((x,hip-34),knee,(toe,y),(36,25),shade if human else coat)
+            shape([(toe-29,y-18),(toe+22,y-19),(toe+29,y-1),(toe+53,y+10),
+                   (toe+48,y+30),(toe-27,y+31),(toe-33,y+13)],shoe)
+            line([(toe-23,y+22),(toe+12,y+24),(toe+43,y+20)],mix(shoe,cream,.44),4)
+            if human:
+                line([(toe-25,y-11),(toe,y-7),(toe+21,y-11)],gold,5)
 
     # Gấu áo choàng, lớp lót và viền áo.
     top = chin-21
@@ -156,6 +169,11 @@ def actor(profile, state, style, thumbnail=False):
     elif not back:
         shape([(255,top+66),(319,top+37),(370,top+77),(374,hip-8),
                (309,hip+19),(247,hip-6)],mix(cream,coat,.13),False)
+    if book:
+        acting.costume(brush,pose,hip,top,coat,human,shade,elf,bun,back)
+        if bun:
+            shape([(cx-112,cy-22),(cx-157,cy+81),(cx-142,cy+146),
+                   (cx-175,cy+157),(cx-97,cy+154),(cx-71,cy+52)],hair)
     shape([(265,top+4),(206,top+41),(154,top+67),(118,top+63),
            (142,top+88),(132,top+108),(214,top+94),(268,top+58)],dark)
     shape([(207,top+2),(304,top-14),(394,top+1),(382,top+45),
@@ -165,14 +183,17 @@ def actor(profile, state, style, thumbnail=False):
         oval(244,top+42,14,15,gold,True)
         oval(241,top+39,5,5,cream)
     # Đầu, tai và tóc được vẽ trong hệ tọa độ cục bộ.
+    def local(x,y):
+        return (cx+x-tilt*y,cy+y+tilt*x) if book else (cx+x,cy+y)
+
     def face(points, color, edge=True, smooth=True):
-        shape([(cx+x,cy+y) for x,y in points],color,edge,smooth)
+        shape([local(x,y) for x,y in points],color,edge,smooth)
 
     def mark(points,color=ink,width=4):
-        line([(cx+x,cy+y) for x,y in points],color,width)
+        line([local(x,y) for x,y in points],color,width)
 
     def dot(x,y,rx,ry,color,edge=False):
-        oval(cx+x,cy+y,rx,ry,color,edge)
+        oval(*local(x,y),rx,ry,color,edge)
 
     for s in (-1,1):
         if rabbit or fox or elf:
@@ -191,6 +212,17 @@ def actor(profile, state, style, thumbnail=False):
             dot(s*115,20,10,15,"#ec946d")
     head = [(-117,-43),(-79,-100),(6,-119),(91,-92),(120,-31),
             (125,32),(95,78),(31,103),(-53,95),(-112,59),(-129,17)]
+    if book:
+        if fox:
+            head = [(-117,-54),(-79,-101),(3,-120),(101,-87),(123,-27),
+                    (136,30),(98,62),(27,104),(-48,87),(-124,51),(-140,28)]
+        elif rabbit:
+            head = [(-104,-23),(-72,-97),(0,-124),(83,-87),(108,-23),
+                    (120,35),(93,80),(25,104),(-58,96),(-115,62),(-121,21)]
+        elif bun or elf:
+            head = [(x*.94,y) for x,y in head]
+        elif species=="bear":
+            head = [(x*1.07,y) for x,y in head]
     if style==CUT:
         head = [(-124,-38),(-87,-98),(3,-119),(86,-97),(122,-41),(128,38),
                 (90,82),(20,105),(-66,89),(-122,52)]
@@ -204,7 +236,7 @@ def actor(profile, state, style, thumbnail=False):
         face([(-118,23),(-74,77),(8,92),(86,71),(52,94),(-29,98),(-94,73)],
              mix(skin,"#b04453",.22),False)
     if human:
-        if not elf and ImageColor.getrgb(coat)[0]>ImageColor.getrgb(coat)[2]:
+        if (bun if book else not elf and ImageColor.getrgb(coat)[0]>ImageColor.getrgb(coat)[2]):
             dot(-106,-94,51,52,hair,True)
             mark([(-126,-71),(-98,-63),(-78,-76)],scarf,10)
         face([(-117,21),(-142,-43),(-119,-105),(-78,-124),(-97,-147),
@@ -212,6 +244,18 @@ def actor(profile, state, style, thumbnail=False):
               (80,-53),(57,-76),(27,-48),(-28,-29),(-14,-64),(-83,-25)],hair)
         mark([(-107,-68),(-69,-99),(-13,-112)],mix(hair,cream,.32),9)
         mark([(9,-117),(38,-126),(61,-119)],mix(hair,cream,.25),5)
+        if book and bun:
+            face([(-108,52),(-139,-54),(-98,-130),(-13,-151),(87,-121),
+                  (115,-28),(53,-81),(-12,-39),(-84,-19)],hair)
+            mark([(-122,-57),(-61,-118),(21,-127),(94,-93)],scarf,15)
+            for i in range(5):
+                dot(-111+14*cos(i*1.257),-70+14*sin(i*1.257),11,10,cream)
+            dot(-111,-70,9,9,gold)
+        elif book and not elf:
+            face([(-109,-48),(-53,-135),(33,-173),(15,-139),(86,-144),
+                  (53,-116)],hair,False)
+            for i in range(3):
+                mark([(-115+i*12,-62),(-85+i*12,-95),(-45+i*12,-111)],mix(hair,cream,.21),3)
         if elf:
             face([(-111,-90),(-73,-167),(-14,-215),(73,-217),(40,-173),
                   (103,-86),(13,-73)],coat)
@@ -224,6 +268,9 @@ def actor(profile, state, style, thumbnail=False):
                 face([(-116,6),(-48,23),(off,48),(107,8),(85,68),(11,96),(-76,73)],cream,False)
             else:
                 dot(off+4,52,54,39,cream)
+    if book and not back:
+        acting.expression(brush,dot,mark,mood,pose,front,side,off,skin,human,species)
+    elif not back:
         eye_y = 6
         for s in ([-1] if side else [-1,1]):
             ex = off+s*(49 if not side else 24)
@@ -260,53 +307,59 @@ def actor(profile, state, style, thumbnail=False):
             bend = -8 if mood in ("sad","worried") else (0 if mood=="determined" else 7)
             mark([(mx-17,56),(mx,56+bend),(mx+17,56)],ink,4)
 
-    if pose=="sit":
+    if book:
+        for arm in arms:
+            if not arm[0]:
+                acting.sleeve(brush,arm,coat,scarf,skin,human,pose=="point")
+        hand = arms[int(pose in ("hug","point") and bool(state.get("held")))][-1]
+    else:
+        if pose=="sit":
+            for s in (-1,1):
+                foot = 300+s*81
+                oval(foot,hip+5,40,43,shade,True)
+                oval(foot,hip+18,31,31,mix(coat,cream,.35),True)
+                line([(foot-15,hip+20),(foot,hip+25),(foot+17,hip+19)],cream,4)
+        hand = (300,top+101)
         for s in (-1,1):
-            foot = 300+s*81
-            oval(foot,hip+5,40,43,shade,True)
-            oval(foot,hip+18,31,31,mix(coat,cream,.35),True)
-            line([(foot-15,hip+20),(foot,hip+25),(foot+17,hip+19)],cream,4)
-    hand = (300,top+101)
-    for s in (-1,1):
-        lead = s==1
-        wrist = (300+s*127,hip-9)
-        joint = (300+s*123,hip-73)
-        if pose in ("step","run"):
-            wrist = (300+s*159,top+98-s*55)
-            joint = (300+s*127,top+107)
-        if pose in ("cheer","surprise","fear","hug"):
-            wrist = (300+s*181,top+{"cheer":-102,"surprise":-18,"fear":12,"hug":73}[pose])
-            joint = (300+s*148,top+(96 if pose=="hug" else 47))
-        if pose in ("sit","kneel","carry","hide"):
-            wrist = (300+s*41,top+(106 if pose!="hide" else 61))
-            joint = (300+s*107,top+105)
-        if pose=="hug":
-            wrist = (512,top+72) if lead else (323,top+98)
-            joint = (437,top+90) if lead else (214,top+106)
-        if lead and pose in ("reach","talk","point","listen","take"):
-            wrist = {"reach":(502,top+68),"point":(503,top+10),"listen":(444,top-37),
-                     "talk":(475,top+29),"take":(459,hip+26)}[pose]
-            joint = (432,top+(117 if pose=="take" else 78))
-        if pose=="hug" and not lead:
-            hand = (269,top+137)
-        if lead and pose not in ("carry","hug"):
-            hand = wrist
-        arm = coat if lead else mix(coat,shade,.35)
-        brush.limb((300+s*81,top+47),joint,wrist,(sleeve+6,sleeve-3),arm)
-        wx,wy = wrist
-        if human:
-            dx,dy = wx-joint[0],wy-joint[1]
-            norm = max(hypot(dx,dy),1)
-            dx,dy = dx/norm,dy/norm
-            line([(wx-dx*22-dy*21,wy-dy*22+dx*21),(wx-dx*22+dy*21,wy-dy*22-dx*21)],scarf,10)
-        shape([(wx+s*x,wy+y) for x,y in [(-20,13),(-23,-7),(-26,-19),(-18,-24),
-                                           (-10,-16),(5,-24),(21,-16),(24,3),(11,20),(-6,22)]],skin)
-        line([(wx+13*s,wy-11),(wx+18*s,wy-7)],mix(skin,ink,.34),3)
-        if lead and pose=="point":
-            line([(wx+10,wy-6),(wx+50,wy-17)],ink,21)
-            line([(wx+9,wy-6),(wx+48,wy-17)],skin,14)
-        else:
-            line([(wx+5*s,wy+11),(wx+14*s,wy+5)],mix(skin,ink,.37),3)
+            lead = s==1
+            wrist = (300+s*127,hip-9)
+            joint = (300+s*123,hip-73)
+            if pose in ("step","run"):
+                wrist = (300+s*159,top+98-s*55)
+                joint = (300+s*127,top+107)
+            if pose in ("cheer","surprise","fear","hug"):
+                wrist = (300+s*181,top+{"cheer":-102,"surprise":-18,"fear":12,"hug":73}[pose])
+                joint = (300+s*148,top+(96 if pose=="hug" else 47))
+            if pose in ("sit","kneel","carry","hide"):
+                wrist = (300+s*41,top+(106 if pose!="hide" else 61))
+                joint = (300+s*107,top+105)
+            if pose=="hug":
+                wrist = (512,top+72) if lead else (323,top+98)
+                joint = (437,top+90) if lead else (214,top+106)
+            if lead and pose in ("reach","talk","point","listen","take"):
+                wrist = {"reach":(502,top+68),"point":(503,top+10),"listen":(444,top-37),
+                         "talk":(475,top+29),"take":(459,hip+26)}[pose]
+                joint = (432,top+(117 if pose=="take" else 78))
+            if pose=="hug" and not lead:
+                hand = (269,top+137)
+            if lead and pose not in ("carry","hug"):
+                hand = wrist
+            arm = coat if lead else mix(coat,shade,.35)
+            brush.limb((300+s*81,top+47),joint,wrist,(sleeve+6,sleeve-3),arm)
+            wx,wy = wrist
+            if human:
+                dx,dy = wx-joint[0],wy-joint[1]
+                norm = max(hypot(dx,dy),1)
+                dx,dy = dx/norm,dy/norm
+                line([(wx-dx*22-dy*21,wy-dy*22+dx*21),(wx-dx*22+dy*21,wy-dy*22-dx*21)],scarf,10)
+            shape([(wx+s*x,wy+y) for x,y in [(-20,13),(-23,-7),(-26,-19),(-18,-24),
+                                               (-10,-16),(5,-24),(21,-16),(24,3),(11,20),(-6,22)]],skin)
+            line([(wx+13*s,wy-11),(wx+18*s,wy-7)],mix(skin,ink,.34),3)
+            if lead and pose=="point":
+                line([(wx+10,wy-6),(wx+50,wy-17)],ink,21)
+                line([(wx+9,wy-6),(wx+48,wy-17)],skin,14)
+            else:
+                line([(wx+5*s,wy+11),(wx+14*s,wy+5)],mix(skin,ink,.37),3)
     im = texture(im,style)
     flip = state["yaw"]<0
     if flip:
@@ -314,6 +367,9 @@ def actor(profile, state, style, thumbnail=False):
     if profile["build"]!=1:
         im = im.resize((round(im.width*profile["build"]),im.height),Image.Resampling.BICUBIC)
     points = dict(eyes=(cx+(0 if front else 22),cy+6),head=(cx,cy-116),hand=hand,belt=(300,hip-25))
+    if book:
+        points.update(eyes=local(0 if front else 69 if side else 22,6),
+                      shoulder=arms[1][2], chest=(300+lean//2,top+79), grip=hand)
     im.info["anchors"] = {k:((600-x if flip else x)*im.width/600,scale*y) for k,(x,y) in points.items()}
     return im
 

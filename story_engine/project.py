@@ -171,6 +171,9 @@ def scene_key(job,shot,settings,assets=None):
         for obj in [*snapshot[0].values(),*snapshot[1].values(),snapshot[2]]:
             for parent,key in asset_fields(obj):
                 parent[key] = assets[parent[key]]
+    # Phiên bản nét vẽ chỉ đổi khóa render. Khóa nội dung ảnh đã duyệt vẫn ổn định.
+    if settings and shot["direction"]["style"]=="storybook-premium":
+        settings = dict(settings, storybook_revision=2)
     return fingerprint([1,shot,snapshot,settings])
 
 
