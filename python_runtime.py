@@ -135,6 +135,7 @@ def select_runtime(paths, profile, *, fresh=False, backend=None):
             info=check_python(candidate,PROFILES[profile],pip_check=profile in {"openvino", "lcm-ir", "diffusers"})
         issues=runtime_issues(info,profile)
         if issues:
+            runtime_cache.invalidate(paths, candidate, profile)
             reports.append(f"{candidate}: {'; '.join(issues)}")
             continue
         if not fresh:

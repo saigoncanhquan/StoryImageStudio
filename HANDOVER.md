@@ -1,3 +1,7 @@
+## 5.3A.1 · Kiểm chứng độc lập · 17/12/2026
+
+Nhánh codex/phase53a1-fastpath-closure kế thừa fe18c228. Xác minh SHA, CRC, restore và fsck. Baseline độc lập 124/124, GUI 17/17. Giữ chuỗi lớp theo lô do sai khác RGB khi tráo lớp. Đọc REVIEW53A.md và FASTPATH_CLOSURE.md trước khi dùng số liệu. Dữ liệu thử trong runtime-data/closure531. Không triển khai 5.3B.
+
 ## 5.3A · Runtime & Cache-aware Composition Fast Path · 17/12/2026
 
 Nhánh `codex/phase53a-runtime-fastpath` từ `64e29894d5fa047bc3d1872f597ce82d822f01c6` (tree `f582789feb384c6620991d2792c53bb9648fe3be`) trong Git riêng `runtime-data/rtx501git`, work tree `D:\StoryImageStudio` (`.git` mặc định giữ nguyên tại `master`). Xem `RUNTIME_FASTPATH.md`, `CACHE_DEPENDENCY_MATRIX.md`, `FASTPATH_ACCEPTANCE.md` và `benchmarks/phase53a-rtx3060.json`. Dữ liệu đo cuối lưu tại `runtime-data/fast53/final`; gói bàn giao `D:\StoryImageStudio\StoryImageStudio_Review53A`. Triển khai runtime cache bền vững (`runtime-capability-v1.json` + kiểm tra `nvidia-smi` sống), `--project-worker` + `--direct-runtime` trong `studio.py` / `story_engine/project.py`, `_REVIEW_THUMBS` SHA LRU-128 và nhãn GUI (`Reused output`, `Composition only`, `Reused background`, `Rebuilt character layer`, `Full render`). Đạt **124/124** unit test (`71,848 s`), compileall OK, **84/84** RGB legacy, **120/120** archive + **12/12** live Storybook 5.2A.1, **480/480** Hybrid archive, ma trận **24/24** tổ hợp 6 backend khớp RGB forced. Dừng tại checkpoint ổn định để người dùng duyệt trước Phase 5.3B. **DELL_NOT_TESTED**.

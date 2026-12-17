@@ -12,7 +12,7 @@ from .scenes import fingerprint
 
 _cache = {}
 _lock = Lock()
-_TTL_SECONDS = 3600
+_TTL_SECONDS = 120
 
 
 def _stat(p):
@@ -39,7 +39,7 @@ def _read_disk(paths):
         data = json.loads(path.read_text(encoding="utf-8"))
         if isinstance(data, dict) and data.get("version") == 1 and isinstance(data.get("entries"), dict):
             return data["entries"]
-    except (OSError, ValueError, TypeError):
+    except (OSError, ValueError, TypeError, RecursionError):
         pass
     return {}
 
@@ -56,7 +56,10 @@ def _write_disk(paths, entries):
     except OSError:
         pass
     finally:
-        temp.unlink(missing_ok=True)
+        try:
+            temp.unlink(missing_ok=True)
+        except OSError:
+            pass  # Không chặn chạy thật nếu tệp tạm đang bị khóa.
 
 
 def _signature(paths, python, profile, backend, info):
@@ -66,7 +69,7 @@ def _signature(paths, python, profile, backend, info):
     files = [
         python, Path(info["prefix"]) / "pyvenv.cfg", paths.config,
         paths.source / "DOWNLOADS.json", paths.source / "python_runtime.py",
-        paths.source / "runtime_probe.py", paths.source / "dependencies.py",
+        paths.source / "runtime_probe.py", paths.source / "dependencies.py", Path(__file__),
         paths.data / "assets/registries.json", paths.data / "models", paths.data / "models/gpu",
     ]
     for item in info["packages"].values():
@@ -93,6 +96,19 @@ def _signature(paths, python, profile, backend, info):
     return fingerprint([profile, backend, str(paths.data), overrides, devices, [_stat(p) for p in files]])
 
 
+def invalidate(paths, python, profile):
+    """Một probe thất bại phủ định cả các backend dùng chung interpreter."""
+    prefix = f"{Path(python).resolve()}|{profile}|"
+    with _lock:
+        for key in list(_cache):
+            if key.startswith(prefix):
+                _cache.pop(key)
+    entries = _read_disk(paths)
+    kept = {k:v for k,v in entries.items() if not k.startswith(prefix)}
+    if len(kept) != len(entries):
+        _write_disk(paths, kept)
+
+
 def lookup(paths, python, profile, backend):
     key = _entry_key(python, profile, backend)
     now = time.time()
@@ -101,7 +117,11 @@ def lookup(paths, python, profile, backend):
     if item is None:
         disk = _read_disk(paths).get(key)
         if isinstance(disk, dict) and {"stamp", "signature", "info"} <= disk.keys():
-            item = (disk["stamp"], disk["signature"], disk["info"])
+            stamp, signature, info = disk["stamp"], disk["signature"], disk["info"]
+            if (type(stamp) in (int, float) and 0 < stamp <= now
+                    and isinstance(signature, str) and isinstance(info, dict)
+                    and disk.get("checksum") == fingerprint([key, stamp, signature, info])):
+                item = (stamp, signature, info)
     if item:
         stamp, signature, info = item
         if 0 <= now - stamp < _TTL_SECONDS:
@@ -110,7 +130,7 @@ def lookup(paths, python, profile, backend):
                     with _lock:
                         _cache[key] = (stamp, signature, deepcopy(info))
                     return deepcopy(info)
-            except (OSError, subprocess.SubprocessError):
+            except (OSError, subprocess.SubprocessError, AttributeError, ValueError, KeyError, TypeError):
                 pass
         with _lock:
             if _cache.get(key) is item:
@@ -132,5 +152,6 @@ def remember(paths, python, profile, backend, info):
         with _lock:
             _cache[key] = (now, signature, deepcopy(info))
         entries = _read_disk(paths)
-        entries[key] = dict(stamp=now, signature=signature, info=deepcopy(info))
+        entries[key] = dict(stamp=now, signature=signature, info=deepcopy(info),
+                            checksum=fingerprint([key, now, signature, info]))
         _write_disk(paths, entries)

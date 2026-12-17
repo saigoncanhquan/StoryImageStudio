@@ -8,7 +8,9 @@ import json
 import math
 import os
 import sys
+import time
 import zipfile
+import zlib
 
 from PIL import Image
 
@@ -32,6 +34,25 @@ def device_key():
                     values.append([winreg.QueryValueEx(sub,k)[0] for k in
                                    ("DriverDesc","DriverVersion","MatchingDeviceId")])
     return values or None
+
+
+def renderer_signature():
+    """L0 chạy trước worker, nên cũng phải nhận diện thay đổi Godot."""
+    from dependencies import godot_candidates
+    try:
+        binary = Path(godot_candidates()[0]).resolve(strict=True)
+        sibling = binary.with_name(binary.name.replace("_console.exe", ".exe"))
+        device = device_key()
+        if sys.platform == "win32" and not device:
+            return None
+        source = SOURCE_ROOT / "godot"
+        return fingerprint([metadata(binary), metadata(sibling), device,
+                            [hash_file(source / name, None) for name in
+                             ("batch.gd", "batch.tscn", "project.godot")],
+                            {k:v for k,v in os.environ.items() if
+                             k.startswith(("GODOT", "VK_", "NVIDIA", "__GL", "CUDA_"))}])
+    except (OSError, IndexError, ValueError):
+        return None
 
 
 def dependency_key(job, method, binary, msaa, root):
@@ -88,11 +109,24 @@ def decode(data, anchors, size):
 
 
 def restore(path, key, count, size):
-    with zipfile.ZipFile(path) as z:
-        info = json.loads(z.read("layers.json"))
+    # Windows có thể từ chối mở rất ngắn khi writer vừa đổi tên.
+    for attempt in range(4):
+        try:
+            archive = zipfile.ZipFile(path)
+            break
+        except PermissionError:
+            if sys.platform != "win32" or attempt == 3:
+                raise
+            time.sleep(.005 * (attempt + 1))
+    with archive as z:
+        manifest = z.getinfo("layers.json")
+        if (manifest.file_size > 1024**2 or manifest.compress_type != zipfile.ZIP_STORED
+                or len(z.infolist()) != count + 1):
+            raise ValueError("Manifest lớp bất thường.")
+        info = json.loads(z.read(manifest))
         if (not isinstance(info,dict) or info.get("key")!=key or
                 not isinstance(info.get("entries"),list) or len(info["entries"])!=count
-                or len(z.infolist())!=count+1 or info["checksum"]!=fingerprint(
+                or info["checksum"]!=fingerprint(
                     [key,info["entries"],info["version"],info["adapter"]])):
             raise ValueError("Sai manifest lớp.")
         layers = {}
@@ -134,7 +168,7 @@ def publish(path, key, folder, count, size, version, adapter):
 
 
 CACHE_ERRORS = (OSError,ValueError,TypeError,KeyError,IndexError,RuntimeError,zipfile.BadZipFile,
-                SyntaxError,OverflowError,EOFError,Image.DecompressionBombError)
+                SyntaxError,OverflowError,EOFError,Image.DecompressionBombError,zlib.error)
 
 
 class LayerBatch:

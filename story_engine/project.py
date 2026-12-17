@@ -9,6 +9,7 @@ import subprocess
 import sys
 import time
 from uuid import uuid4
+from threading import Lock
 
 from PIL import Image, ImageChops, ImageStat
 
@@ -179,6 +180,7 @@ def scene_key(job,shot,settings,assets=None):
 
 
 _REVIEW_THUMBS = {}
+_REVIEW_LOCK = Lock()
 
 
 def review(paths,destination,portrait,shas=None):
@@ -188,7 +190,8 @@ def review(paths,destination,portrait,shas=None):
     for i,(sid,path) in enumerate(paths.items()):
         sha = (shas or {}).get(sid)
         cache_key = (sha,tw,th) if sha else None
-        cached = _REVIEW_THUMBS.get(cache_key) if cache_key else None
+        with _REVIEW_LOCK:
+            cached = _REVIEW_THUMBS.get(cache_key) if cache_key else None
         if cached is not None:
             thumb,small = cached
         else:
@@ -196,9 +199,10 @@ def review(paths,destination,portrait,shas=None):
                 thumb = im.convert("RGB").resize((tw,th),Image.Resampling.LANCZOS)
             small = thumb.resize((48,48))
             if cache_key:
-                if len(_REVIEW_THUMBS)>=128:
-                    _REVIEW_THUMBS.pop(next(iter(_REVIEW_THUMBS)))
-                _REVIEW_THUMBS[cache_key] = (thumb.copy(),small.copy())
+                with _REVIEW_LOCK:
+                    if len(_REVIEW_THUMBS)>=128:
+                        _REVIEW_THUMBS.pop(next(iter(_REVIEW_THUMBS)))
+                    _REVIEW_THUMBS[cache_key] = (thumb.copy(),small.copy())
         sheet.paste(thumb,((i%cols)*(tw+4)+2,(i//cols)*(th+4)+2))
         for prev,prior in thumbnails.items():
             score = sum(ImageStat.Stat(ImageChops.difference(small,prior)).mean)/3
@@ -222,7 +226,13 @@ def recover_frame(root,row,portrait,sid,batches):
                 batches[run] = None
                 checksum = digest(run/"input.json")
                 shots = read(run/"input.json")["shots"]
-                _,files = verify_batch(run,shots,row["settings"]["engine"],portrait)
+                settings = row["settings"]
+                report,files = verify_batch(run,shots,settings["engine"],portrait)
+                if (row.get("expected_model") and
+                        report.get("model_fingerprint") != row["expected_model"]):
+                    return
+                if settings["engine"] in ("hybrid", "godot") and report.get("renderer") != settings["renderer"]:
+                    return
                 batches[run] = checksum,shots,files
             if batches[run] is None:
                 return
@@ -269,6 +279,9 @@ class Project:
         self._save()
 
     def _save(self):
+        # writer_lock bảo vệ các writer hợp tác. Kiểm tra lại sau cả job dài.
+        if self._revision and read(self.root/"project.json").get("revision", 0) != self._revision:
+            raise RenderError("conflict", "Project đã thay đổi trong lúc xử lý. Hãy nạp lại.")
         for group in ("characters","locations","props"):
             for item in self.data["storyboard"][group].values():
                 for parent,key in asset_fields(item):
@@ -495,6 +508,9 @@ class Project:
         tick = time.perf_counter()
         assets = prepare_assets(self.root,job)
         assets_s = time.perf_counter()-tick
+        from .layer_cache import renderer_signature
+        uses_godot = settings["engine"] in ("hybrid", "godot")
+        signature = renderer_signature() if uses_godot else None
         orientation = "portrait" if portrait else "wide"
         group = self.data["outputs"].setdefault(orientation,{})
         all_ids = [s["id"] for s in job["shots"]]
@@ -507,7 +523,10 @@ class Project:
             sid = shot["id"]
             key = keys[sid] = scene_key(job,shot,settings,assets)
             row = group.get(sid,{})
-            if row.get("key")==key:
+            compatible = not uses_godot or (
+                signature and row.get("renderer_signature") == signature
+                and settings["renderer"] != "auto")
+            if compatible and row.get("key")==key:
                 recover_frame(self.root,row,portrait,sid,batches)
             path = local(self.root,row.get("file",""))
             valid = row.get("status")=="done" and path.is_file() and digest(path)==row.get("sha256")
@@ -516,7 +535,7 @@ class Project:
                     raise ValueError(f"Cảnh khóa {sid} đã thay đổi hoặc mất ảnh. Cần kiểm tra.")
                 ready[sid] = path
                 verified_shas[sid] = row["sha256"]
-            elif valid and row["key"]==key and not (regenerate and sid in requested):
+            elif valid and compatible and row["key"]==key and not (regenerate and sid in requested):
                 ready[sid] = path
                 verified_shas[sid] = row["sha256"]
             elif sid in requested:
@@ -572,6 +591,10 @@ class Project:
             group[s["id"]] = dict(status="pending",job_id=task.id,input_sha256=input_hash,key=keys[s["id"]],frame=index,
                                   content=scene_key(job,s,{},assets),settings=settings,
                                   attempt=run.relative_to(self.root).as_posix())
+            if uses_godot:
+                group[s["id"]]["renderer_signature"] = signature
+            if "--expected-model" in cmd:
+                group[s["id"]]["expected_model"] = settings["model_fingerprint"]
             if before:
                 group[s["id"]]["before"] = before
         self._save()
@@ -592,7 +615,13 @@ class Project:
         hashes = {sid:digest(path) for sid,path in files.items()}
         task.check()
         task.emit("saving",len(todo))
+        if (any(digest(Path(path), task.check) != values[0] for path,values in assets.items())
+                or (uses_godot and signature != renderer_signature())):
+            raise RenderError("input", "Tài nguyên hoặc Godot đã thay đổi trong lúc dựng.")
+        task.check()
         for sid,path in files.items():
+            if uses_godot and report.get("renderer") != settings["renderer"]:
+                group[sid].pop("renderer_signature", None)
             group[sid].update(status="done",file=path.relative_to(self.root).as_posix(),sha256=hashes[sid])
             if "layout" in report:
                 group[sid]["warnings"] = report["layout"][group[sid]["frame"]-1]["warnings"]
