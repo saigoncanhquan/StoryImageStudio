@@ -1,0 +1,11 @@
+{
+  "branch": "codex/dell-cpu-acceptance-53a1",
+  "final_commit": "f7731c8d6b1eb0c629723c2899e2c90cad41f066",
+  "final_tree": "55331ab4cf91af65d92bd7ab52a4ac4005543a9a",
+  "checkpoint_commit": "ea85dfa57c6022b3de7fd63a90a347cb77c99ce2",
+  "checkpoint_tree": "84279cbc8ce51070943e2676be7459da546afb64",
+  "dell_backup_commit": "2455df037967e6a4a206216d10d2c83b7fee0564",
+  "dell_backup_tree": "23396267360db0a1d76dfae0abdbe3a1f2666c97",
+  "delivery_status": "PARTIAL",
+  "push": false
+}

@@ -1,0 +1,50 @@
+{
+  "final_commit": "f7731c8d6b1eb0c629723c2899e2c90cad41f066",
+  "final_tree": "55331ab4cf91af65d92bd7ab52a4ac4005543a9a",
+  "bundle_restore": "PASS",
+  "fsck": "PASS",
+  "zip_crc": {
+    "01_Source_Dell_Acceptance.zip": {
+      "entries": 171,
+      "crc": "PASS"
+    },
+    "02_Technical_Dell_Acceptance.zip": {
+      "entries": 14,
+      "crc": "PASS"
+    },
+    "03_GUI_Dell_Acceptance.zip": {
+      "entries": 2,
+      "crc": "PASS"
+    },
+    "04_Visual_Dell_Acceptance_Lite.zip": {
+      "entries": 249,
+      "crc": "PASS"
+    }
+  },
+  "artifacts": {
+    "01_Source_Dell_Acceptance.zip": {
+      "bytes": 616419,
+      "sha256": "d51e7a64ab947fab2640a9fa72b0bfcafe395d525cb9213ed0efa89ebb3e9e71"
+    },
+    "02_Technical_Dell_Acceptance.zip": {
+      "bytes": 29570,
+      "sha256": "0ebab7cd39ee58abfded5c9245eac2981c50abd4c7724707ce7546f4125337b8"
+    },
+    "03_GUI_Dell_Acceptance.zip": {
+      "bytes": 1391,
+      "sha256": "352193a07f44c5b0f644e6eb4186751f5e33d5436a1a0a8d874d5c962b8a51d6"
+    },
+    "04_Visual_Dell_Acceptance_Lite.zip": {
+      "bytes": 30952374,
+      "sha256": "1d923f99c084dad6f54bda224130c6b397bff5203811aee62c7614e44889eade"
+    },
+    "DELIVERY_METADATA.json": {
+      "bytes": 497,
+      "sha256": "9e265112756fb28bcd33d53b351574b8bc97bcdf84068bb012a48651d29e5494"
+    },
+    "DellAcceptance.bundle": {
+      "bytes": 643110,
+      "sha256": "f370b3434cd3e9761e4cff6cea1b310593b91ece631b3a045df027a1ec641406"
+    }
+  }
+}
