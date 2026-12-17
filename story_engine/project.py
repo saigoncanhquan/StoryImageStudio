@@ -4,6 +4,7 @@ from pathlib import Path, PureWindowsPath
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -454,7 +455,9 @@ class Project:
         task.emit("validating")
         full = override.pop("full_verify",False)
         task.emit("loading_runtime")
+        tick = time.perf_counter()
         settings = render_settings(job,self.data["settings"]|override,task.check,full)
+        settings_s = time.perf_counter()-tick
         if settings["engine"]!="hybrid":
             for shot in job["shots"]:
                 if selected is not None and shot["id"] not in selected:
@@ -476,7 +479,9 @@ class Project:
                     raise ValueError("Cảnh có chỉnh sửa diễn xuất 2D. Hãy chọn Sprite.")
         if settings["engine"]=="godot" and any(s.get("visual") for s in job["shots"] if selected is None or s["id"] in selected):
             raise ValueError("Bố cục trực quan cần Sprite hoặc Hybrid.")
+        tick = time.perf_counter()
         assets = prepare_assets(self.root,job)
+        assets_s = time.perf_counter()-tick
         orientation = "portrait" if portrait else "wide"
         group = self.data["outputs"].setdefault(orientation,{})
         all_ids = [s["id"] for s in job["shots"]]
@@ -510,7 +515,7 @@ class Project:
             task.emit("saving")
             self.data["last_job"] = dict(status="done",job_id=task.id,orientation=orientation)
             self._save()
-            return dict(job_id=task.id,rendered=[],ready=list(ready),settings=settings)
+            return dict(job_id=task.id,rendered=[],ready=list(ready),settings=settings,execution="exact")
         run = self.root/"outputs"/task.id
         run.mkdir(parents=True)
         job["shots"] = todo
@@ -522,6 +527,19 @@ class Project:
             cmd.append("--portrait")
         if settings["ai"]!="offline" and any("image" not in job["environments"][s["setting"]] for s in todo):
             cmd += ["--ai",settings["ai"],"--ai-cache",str(self.root/"cache")]
+        if settings["engine"]=="hybrid":
+            cmd += ["--layer-cache",str(self.root/"cache"/"layers-v1")]
+            if regenerate or full:
+                cmd.append("--force-layers")
+        if "--ai" in cmd and settings["ai"] in ("sdxs-cuda","lightning4"):
+            cmd += ["--expected-model",settings["model_fingerprint"]]
+        if settings["ai"] in ("offline","sdxs-cuda","lightning4"):
+            # Lệnh có interpreter chỉ định rõ chạy ngay dưới Job Object hiện có.
+            override_python = os.getenv("STORYIMAGESTUDIO_PYTHON")
+            if override_python:
+                exe = Path(shutil.which(override_python) or override_python).expanduser().absolute()
+                if exe.is_file():
+                    cmd[0] = str(exe)
         input_hash = digest(run/"input.json")
         self.data["last_job"] = dict(status="pending",job_id=task.id,orientation=orientation)
         for index,s in enumerate(todo,1):
@@ -533,7 +551,9 @@ class Project:
             if before:
                 group[s["id"]]["before"] = before
         self._save()
+        tick = time.perf_counter()
         task.run(cmd,run)
+        worker_s = time.perf_counter()-tick
         task.emit("verifying",len(todo))
         if digest(run/"input.json")!=input_hash:
             raise RenderError("input","Đầu vào worker đã thay đổi.")
@@ -543,6 +563,8 @@ class Project:
             raise
         except (ValueError,OSError,SyntaxError,KeyError,TypeError,IndexError) as exc:
             raise RenderError("manifest",str(exc)) from exc
+        if "--expected-model" in cmd and report.get("model_fingerprint")!=settings["model_fingerprint"]:
+            raise RenderError("manifest","Sai fingerprint nền worker.")
         hashes = {sid:digest(path) for sid,path in files.items()}
         task.check()
         task.emit("saving",len(todo))
@@ -552,7 +574,10 @@ class Project:
                 group[sid]["warnings"] = report["layout"][group[sid]["frame"]-1]["warnings"]
             ready[sid] = path
         self.data["last_job"]["status"] = "done"
+        tick = time.perf_counter()
         self._save()
+        report.update(project_commit_seconds=time.perf_counter()-tick,worker_process_seconds=worker_s,
+                      settings_seconds=settings_s,asset_hash_seconds=assets_s)
         ordered = {sid:ready[sid] for sid in all_ids if sid in ready}
         near = review(ordered,run/"contact.jpg",portrait)
         summary = dict(job_id=task.id,orientation=orientation,settings=settings,rendered=[s["id"] for s in todo],

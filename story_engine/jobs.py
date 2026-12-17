@@ -286,7 +286,7 @@ class RenderJob:
                 start_new_session=os.name != "nt",
                 # CREATE_SUSPENDED ngăn launcher chạy trước AssignProcessToJobObject.
                 creationflags=(subprocess.CREATE_NEW_PROCESS_GROUP | 0x4) if os.name == "nt" else 0,
-                env=dict(os.environ, STORYIMAGESTUDIO_PROGRESS=str(events), PYTHONIOENCODING="utf-8", PYTHONDONTWRITEBYTECODE="1"))
+                env=dict(os.environ, STORY_WORKER_CLOCK=str(time.perf_counter()), STORYIMAGESTUDIO_PROGRESS=str(events), PYTHONIOENCODING="utf-8", PYTHONDONTWRITEBYTECODE="1"))
             tree = start_tree(worker)
             process_ids = {worker.pid}
             log_event("engine_worker_started", worker_pid=worker.pid, project=directory.parent.parent,
