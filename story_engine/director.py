@@ -57,7 +57,7 @@ def prompt(text, *, board=None, target=None, orientation="wide", registry=None):
                    characters=bible(board), locations=list(board["locations"]),
                    props=list(board.get("props",{})),
                    assets={k:v[0] for k,v in registry.entries.items()} if registry else {})
-    context["profiles"] = {k:{f:p[f] for f in SCHEMA["properties"]["characters"]["additionalProperties"]["required"]}
+    context["profiles"] = {k:{f:p[f] for f in CHARACTER["required"]}
                            for k,p in board["characters"].items() if isinstance(p,dict)}
     context["places"] = {k:{f:p[f] for f in ("name","prompt","seed","ground") if f in p}
                          for k,p in board["locations"].items() if isinstance(p,dict)}
@@ -184,7 +184,7 @@ def draft(text,title="Truyện",srt=False,library=None,registry=None,*,target=No
         actors = mentioned or previous
         def warn(message):
             warnings.append(f"s{i:03} — {message}")
-        for key in provisional.intersection(mentioned):
+        for key in sorted(provisional.intersection(mentioned)):
             warn(f"{key} dùng tạo hình mẫu. Xác nhận ngoại hình và trang phục.")
             provisional.remove(key)
         if not mentioned:
@@ -206,11 +206,14 @@ def draft(text,title="Truyện",srt=False,library=None,registry=None,*,target=No
         if unsupported or not actions:
             warn("Hành động chưa hỗ trợ hoặc chưa nhận diện " + ", ".join(unsupported or [line]))
         action = actions[0] if actions else "look"
-        if action in ("give","take","put","carry") and (not mentioned or len(actions)>1
+        transfer = re.search(r"\b(?:trao|đưa)\b.*?\bcho\b",line,re.S)
+        ambiguous = action in ("give","take","put","carry") and (not mentioned or len(actions)>1
                 or (action!="give" and len(mentioned)!=1)
-                or (action=="give" and (len(mentioned)!=2 or not mentions("cho")))
-                or re.search(r"\b(không|chưa|đừng|định|muốn|sẽ|nếu)\b",line)
-                or len({kind for word,(kind,_) in items.items() if mentions(word)})!=1):
+                or (action=="give" and (len(names)!=2 or not transfer
+                    or names[0][0]>=transfer.start() or names[1][0]<transfer.end()))
+                or re.search(r"\b(không|chưa|đừng|định|muốn|sẽ|nếu|có thể)\b",line) or "?" in line
+                or len({kind for word,(kind,_) in items.items() if mentions(word)})!=1)
+        if ambiguous:
             warn("Chưa rõ thao tác hoặc chủ đạo cụ. Xác nhận người cầm và người nhận.")
             action = "look"
         camera = ("establishing" if i==1 else "action" if action in ("chase","run")
@@ -218,7 +221,7 @@ def draft(text,title="Truyện",srt=False,library=None,registry=None,*,target=No
                   else "close_up" if action in ("fear","surprise") else "medium")
         scene = dict(cue,id=f"s{i:03}",location=place,actors=actors,action=action,camera=camera)
         for word in sorted(items,key=len,reverse=True):
-            if mentions(word):
+            if mentions(word) and not ambiguous:
                 kind,item = items[word]
                 board["props"][kind] = deepcopy(item)
                 scene["prop"] = kind

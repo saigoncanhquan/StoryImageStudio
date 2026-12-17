@@ -41,7 +41,7 @@ def finding(sid,code,level,message,cause,hint,side=None,**extra):
     return dict(scene=sid,code=code,level=level,message=message,cause=cause,hint=hint,side=side,**extra)
 
 
-def identities(board, registry=None):
+def identities(board):
     seen = {}
     for key,profile in bible(board).items():
         sid = next((s["id"] for s in board["scenes"] if key in s["actors"]),None)
@@ -51,11 +51,6 @@ def identities(board, registry=None):
                 yield finding(sid,"identity","error",f"Tên hoặc bí danh trùng “{label}”",
                               f"{seen[normalized]} và {key}","Chọn một ID duy nhất cho mỗi tên.")
             seen[normalized] = key
-        asset = profile.get("asset")
-        if asset and registry is not None and (asset not in registry.entries or
-                                                registry.entries[asset][0]!="characters"):
-            yield finding(sid,"asset","error",f"Thiếu tài nguyên {asset}",key,
-                          "Nạp đúng thư viện hoặc chọn lại hồ sơ.")
     for key in board.get("director",{}).get("bible",{}).keys()-board["characters"].keys():
         yield finding(None,"identity","error","Hồ sơ không có vai",key,"Kiểm tra ID nhân vật.")
 
@@ -173,6 +168,17 @@ def inspect_board(board,locked=(),orientation="wide",registry=None,bindings=None
     issues = []
     try:
         if registry is not None:
+            for group,field in (("characters","actors"),("props","prop"),("locations","location")):
+                for key,profile in board[group].items():
+                    original = profile if isinstance(profile,str) else profile.get("asset",{}).get("id")
+                    asset = (bindings or {}).get(group+"."+key,original)
+                    if asset and (asset not in registry.entries or registry.entries[asset][0]!=group):
+                        sid = next((s["id"] for s in board["scenes"]
+                                    if (key in s[field] if field=="actors" else s.get(field)==key)),None)
+                        issues.append(finding(sid,"asset","error",f"Thiếu tài nguyên {asset}",
+                                              f"{group}.{key} → {asset}","Nạp thư viện hoặc chọn lại hồ sơ."))
+            if issues:
+                return dict(issues=issues,frames=[])
             board,_ = registry.resolve(board,bindings,validate=False)
         check(board.get("director",{}),DIRECTOR)
         result = validate(board,jobs=jobs)
@@ -192,7 +198,7 @@ def inspect_board(board,locked=(),orientation="wide",registry=None,bindings=None
                               "Kiểm tra vai, hành động, thời gian và đạo cụ ở cảnh này và cảnh trước.",
                               item["side"]))
     if not any(i["code"]=="schema" for i in issues):
-        issues.extend(identities(board,registry))
+        issues.extend(identities(board))
         issues.extend(continuity(board,jobs))
         for side,job in jobs.items():
             issues.extend(framing(job,side))
