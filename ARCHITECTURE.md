@@ -1,3 +1,9 @@
+## 5.4A · Story Director Lite
+
+studio_gui.services.parse_story dùng director.segment và draft, hoặc adapter JSON hiện có. story_engine.planning lấy hồ sơ từ characters, registry và ghi chú director. Registry.resolve có thể trì hoãn compile để story_validation.validate trả hai job ngay trong lần kiểm tra. Phân tích continuity, biên ảnh và góc máy đọc job trong bộ nhớ. Không khởi động AI hoặc Godot. Bước tạo dự án vẫn kiểm tài nguyên và fingerprint qua Registry.create trên worker.
+
+StoryEditor dùng PlanningPanel với ba tab, bảng chọn theo hàng và QUndoStack cục bộ. Thay đổi dự án hiện hữu qua Project.stage_update rồi luồng lưu có revision. source tách biệt caption. Khóa áp dụng cả hai khổ và không tạo đề xuất cho cảnh đã đặt bố cục thủ công. Renderer tiếp tục nhận danh sách cảnh theo thứ tự gốc. Không tách cache theo cảnh.
+
 ## 5.3A.1 · Ranh giới ghi và tái sử dụng
 
 Project kiểm revision trong khóa writer và kiểm lại ngay trước lưu khi tệp đã tồn tại. Save As ghi mới vào thư mục staging. Trước khi chấp nhận ảnh, kiểm lại asset chính và nhận diện renderer. Dấu renderer của L0 nằm ở từng output, tách khỏi content của ảnh khóa. Cache lớp chỉ theo chuỗi GLB. Chi tiết trong RUNTIME_FASTPATH.md và CACHE_SAFETY_REPORT.md.

@@ -1,3 +1,7 @@
+## Story Director Lite 5.4A · 18/12/2026
+
+Nhánh codex/phase54a-story-director-lite kế thừa Dell Final 6b3b5fc. Checkpoint lõi aba60b5, giao diện 5ef1fef, mã và kiểm thử fa93d87. Xem STORY_DIRECTOR_LITE.md và STORY_DIRECTOR_ACCEPTANCE.md. Dùng Ctrl+N để nhập truyện, Dự án → Kiểm tra truyện để xem lại. 148/148 PASS, 64 PNG mới tại runtime-data/director54A/run2/project. Mở gói 04 trong StoryImageStudio_Review54A để duyệt s006, s023, s026 và s027 cùng các ghi chú còn lại. Dell Final giữ PARTIAL, CPU AI giữ BLOCKED. Chờ review trước giai đoạn khác.
+
 ## Bàn giao 5.3A.1 · PARTIAL · 17/12/2026
 
 Checkpoint code 26fc97c, nhánh codex/phase53a1-fastpath-closure. 132/132, live 204/204, RGB 24/24 nhóm, RGBA 13/16. Đọc FASTPATH_CLOSURE.md, REVIEW53A.md và CACHE_SAFETY_REPORT.md. Thư mục StoryImageStudio_Review53A1. Không sử dụng lớp lô 30 để ghép riêng. Chờ người dùng duyệt, DELL_NOT_TESTED.

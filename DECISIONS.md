@@ -1,3 +1,7 @@
+## 5.4A · 18/12/2026
+
+Giữ schema v1. Ghi chú hồ sơ, khổ ưu tiên và số cảnh gợi ý là tùy chọn ở cấp storyboard. Không đưa chúng vào fingerprint ảnh. Giữ cue và thứ tự, chấp nhận số cảnh khác mục tiêu. Không xác định quan hệ, chủ vật hoặc rig bằng suy đoán. Kiểm tra giới hạn dựa trên khả năng đã khai báo. Người dùng chọn từng đề xuất và có thể hoàn tác cả nhóm trong hộp thoại. Chỉ hỗ trợ tự áp dụng góc máy chung đủ điều kiện. Không gửi prompt qua mạng.
+
 ## 5.3A.1 · 17/12/2026
 
 Không tách layers-v1 theo scene. Phép tráo lớp s12 giữa lô 30 và dựng riêng làm lệch 81 pixel RGB. Giữ thứ tự, giới hạn 12, fallback. Bổ sung xác minh renderer ở L0 ngoài khóa nội dung đã duyệt, kiểm revision lúc ghi và giảm TTL runtime xuống 120 giây. Dịch vụ GPU mới chỉ ở mức thiết kế.

@@ -1,3 +1,7 @@
+## 5.4A · 18/12/2026
+
+Story Director Lite đã có luồng nhập ngoại tuyến, hồ sơ, cảnh báo hai khổ, đề xuất có hoàn tác và xuất prompt. Kiểm chứng trên Dell bằng truyện 32 cảnh. Mốc hiện tại là duyệt storyboard và ảnh trong StoryImageStudio_Review54A. Chưa mở 5.5, Hybrid Premium, Persistent AI Worker hoặc vòng Dell Final mới.
+
 ## 5.3A.1 · PARTIAL · 17/12/2026
 
 Đã kiểm tra an toàn và sửa lỗi có bằng chứng. Chờ review FASTPATH_CLOSURE.md. Muốn chia sẻ lớp giữa các lô phải chứng minh tính độc lập của Godot, đặc biệt Tower s12. Chưa nghiệm thu Dell, chưa mở 5.3B. PERSISTENT_AI_WORKER_DESIGN.md chỉ là đề xuất.

@@ -1,0 +1,137 @@
+{
+  "phase": "5.4A",
+  "date": "2026-12-18",
+  "base": "6b3b5fcb1f14e9bb7466e3cd580a4ccea578965a",
+  "code": "fa93d87",
+  "environment": {
+    "device": "Dell OptiPlex 7450 AIO",
+    "cpu": "Intel Core i5-7500T",
+    "gpu": "Intel HD Graphics 630",
+    "ram_gb": 32,
+    "os": "Windows 10 19045",
+    "python": "3.13.6",
+    "qt": "PySide6 6.11.0",
+    "pillow": "13.0.0",
+    "runtime": "runtime-data/path-review/python/.venv",
+    "backend": "Sprite CPU offline",
+    "style": "storybook-premium",
+    "characters": [
+      "mi",
+      "bac",
+      "nau"
+    ],
+    "asset_type": "Sprite thủ tục, không dùng GLB trong truyện mẫu"
+  },
+  "method": "Mỗi cỡ chạy một lần trong phiên GUI Windows riêng, 26 câu đầu của fixture rồi xen kẽ cảnh Mi đi và ngồi. Đo đọc TXT, tách, lập nháp trên phân đoạn có sẵn, kiểm tra schema và biên dịch cả hai khổ, quét continuity trên job đã biên dịch, tạo đề xuất và inspect_board riêng. Các khoảng có phần trùng nhau. GUI build gồm kiểm tra. QTimer 10 ms đo khoảng ngắt, RSS và đỉnh bộ nhớ của tiến trình Qt gồm cả cửa sổ chính. Đo tại fa93d87, theo thứ tự tăng dần sau khi mở cửa sổ. Không cộng các phép đo riêng.",
+  "measurements": [
+    {
+      "scenes": 30,
+      "read_ms": 0.56,
+      "segmentation_ms": 1.54,
+      "planning_ms": 24.82,
+      "validation_compile_ms": 7.73,
+      "continuity_ms": 0.18,
+      "suggestions_ms": 0.06,
+      "validation_total_ms": 7.01,
+      "gui_build_ms": 65.83,
+      "gui_review_ms": 33.2,
+      "max_tick_gap_ms": 72.1,
+      "rss_mib": 147.45,
+      "peak_mib": 147.45
+    },
+    {
+      "scenes": 50,
+      "read_ms": 0.56,
+      "segmentation_ms": 0.74,
+      "planning_ms": 27.77,
+      "validation_compile_ms": 10.22,
+      "continuity_ms": 0.21,
+      "suggestions_ms": 0.1,
+      "validation_total_ms": 9.41,
+      "gui_build_ms": 99.12,
+      "gui_review_ms": 28.13,
+      "max_tick_gap_ms": 106.92,
+      "rss_mib": 148.33,
+      "peak_mib": 148.34
+    },
+    {
+      "scenes": 100,
+      "read_ms": 0.54,
+      "segmentation_ms": 1.09,
+      "planning_ms": 21.7,
+      "validation_compile_ms": 16.83,
+      "continuity_ms": 0.49,
+      "suggestions_ms": 0.27,
+      "validation_total_ms": 19.06,
+      "gui_build_ms": 119.35,
+      "gui_review_ms": 46.28,
+      "max_tick_gap_ms": 127.3,
+      "rss_mib": 150.3,
+      "peak_mib": 150.3
+    }
+  ],
+  "gui": {
+    "platform": "windows",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "logical_dpi": 96,
+    "device_pixel_ratio": 1,
+    "automation": "Qt + QWidget.grab",
+    "selected_scene": "s014",
+    "orientation": "portrait",
+    "render_selected_s": 26.755973899998935,
+    "actions": "Mở TXT, hồ sơ, kiểm tra, chọn s003, hoàn tác, làm lại, lưu, mở lại, dựng s014. Thử clipboard SRT và JSON cục bộ, áp dụng và hoàn tác 12 đề xuất trong phiên riêng."
+  },
+  "proof": {
+    "title": "Tiếng chuông giữa màn sương",
+    "fixture": "tests/fixtures/tieng_chuong.txt",
+    "target": 30,
+    "scenes": 32,
+    "wide": {
+      "size": [
+        1920,
+        1080
+      ],
+      "rendered": 32,
+      "seconds": 19.767235399998754
+    },
+    "portrait": {
+      "size": [
+        1080,
+        1920
+      ],
+      "rendered": 32,
+      "seconds": 20.084110100000544
+    },
+    "mode": "Project.render(regenerate=True), full, gồm kiểm tra lô và tạo bảng ảnh, không gồm xuất JPEG Lite",
+    "png_unique": 64,
+    "technical": "PASS",
+    "art": "NEEDS_REVIEW",
+    "validation": {
+      "errors": 0,
+      "warnings": 37,
+      "suggestions": 18,
+      "needs_review": [
+        "s006",
+        "s008",
+        "s012",
+        "s017",
+        "s025",
+        "s032"
+      ]
+    }
+  },
+  "checks": {
+    "tests": 148,
+    "pass": 148,
+    "skipped": 0,
+    "failed": 0,
+    "seconds": 145.078,
+    "compileall_files": 81,
+    "ai": "BLOCKED",
+    "cuda": "SKIPPED_UNSUPPORTED",
+    "external_llm": "NOT_TESTED"
+  }
+}

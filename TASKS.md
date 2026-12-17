@@ -1,3 +1,7 @@
+## Kết quả Story Director Lite · 18/12/2026
+
+Đã kiểm kê, mở rộng TXT/SRT/JSON, hồ sơ, continuity, đề xuất có Undo/Redo và prompt clipboard. Tower, Lantern kiểm dữ liệu hai khổ. Dell 7450 i5-7500T, LITE Sprite thủ tục, Storybook Premium offline. Tiếng chuông giữa màn sương 32 cảnh mới ở mỗi khổ Full HD, ngang 19,77 s và dọc 20,08 s. Qt Windows đã thử nhập, áp dụng, lưu, mở lại và dựng chọn. Kiểm tra 50 cảnh mất 9,41 ms. 148/148 PASS. Còn duyệt biên ảnh và vị trí chuông, xem STORY_DIRECTOR_ACCEPTANCE.md. LLM ngoài và thao tác chuột vật lý NOT_TESTED.
+
 ## Kết quả cuối 5.3A.1 · 17/12/2026
 
 Đã sửa lỗi Save As do kiểm revision lúc tạo bản sao. Windows RTX 3060, i5-12400, Hybrid người và động vật, Sprite, Storybook, hai hướng. 132/132, 78 tệp compileall, 60+24+120 RGB khớp, 480 SHA lưu trữ. Nền CUDA thật mỗi model một lần miss. GUI all → selected phải dựng lại GLB lần đầu, ghép nóng median 1,242 giây. PARTIAL do giới hạn batch và sai khác lớp. Xem benchmarks/phase53a1-rtx3060.json.
