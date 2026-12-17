@@ -79,11 +79,14 @@ SCENE = record(dict(id=ID,caption=TEXT,location=ID,actors=sequence(ID,1,3),durat
                     weather=TEXT,view=ID,state=catalog(STATE),prop=ID,replaces=ID,water_target=ID,
                     visual=VISUAL,transition={"type":"boolean"}),
                "id caption location actors duration action camera")
+BIBLE_NOTE = record(dict(aliases=sequence(TEXT), relationship=TEXT, style=STYLES))
+DIRECTOR = record(dict(bible=catalog(BIBLE_NOTE), orientation=choices("wide portrait"),
+                       target={"type":"integer","minimum":1,"maximum":999}))
 SCHEMA = {"$schema":"https://json-schema.org/draft/2020-12/schema",
           **record(dict(version={"type":"integer","enum":[1]},title=TEXT,source=TEXT,style=STYLES,
                         characters=catalog(CHARACTER,1),locations=catalog(LOCATION,1),
                         props=catalog(record(dict(name=TEXT,kind=ID,image=TEXT,asset=ASSET),"name kind")),
-                        warnings=sequence(TEXT),locks=sequence(TEXT),scenes=sequence(SCENE,1)),
+                        director=DIRECTOR,warnings=sequence(TEXT),locks=sequence(TEXT),scenes=sequence(SCENE,1)),
                    "version title source style characters locations props scenes")}
 
 

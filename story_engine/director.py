@@ -48,13 +48,26 @@ def character_library(*collections):
     return known
 
 
-def prompt(text):
+def prompt(text, *, board=None, target=None, orientation="wide", registry=None):
+    from .planning import bible
+    board = board or dict(characters=read(LIBRARY), style="storybook",
+                          locations={slug(k):dict(name=k,ground=g,prompt=p,seed=401)
+                                     for k,(g,p) in PLACES.items()})
+    context = dict(target=target, orientation=orientation, style=board["style"],
+                   characters=bible(board), locations=list(board["locations"]),
+                   props=list(board.get("props",{})),
+                   assets={k:v[0] for k,v in registry.entries.items()} if registry else {})
     return ("Chuyển nguyên văn truyện ở cuối thành một JSON đúng schema. Chỉ trả JSON. "
             "Không thêm sự kiện hay đổi lời. Giữ nguyên văn trong source. Dùng ID cố định, "
             "mô tả nền tiếng Anh, tách nhân vật khỏi nền. actors theo thứ tự chủ thể, đối tác. "
             "state chỉ ghi thay đổi theo ID. take nhặt prop, give trao prop đang giữ cho người thứ hai, "
             "put đặt xuống. Thời lượng tính bằng giây. Giữ mốc SRT nếu có. Không tự tạo đường dẫn tệp.\n"
-            +json.dumps(SCHEMA,ensure_ascii=False)+"\n\n"+text)
+            "Số cảnh chỉ là gợi ý. Tối đa ba vai mỗi cảnh. Không đổi ID, trang phục hoặc "
+            "chủ đạo cụ khi chưa có sự kiện. Giữ thứ tự, ngày đêm và thời gian. "
+            "Không bịa ngoại hình, quan hệ hay asset. Ghi điểm thiếu vào warnings. "
+            "Dùng hồ sơ nội tuyến đúng schema, không chèn tệp. Ghi gợi ý gán asset vào warnings. "
+            "Ưu tiên khổ đã chọn, giữ khoảng trống quanh nhân vật.\n"
+            +json.dumps(context,ensure_ascii=False)+"\n"+json.dumps(SCHEMA,ensure_ascii=False)+"\n\n"+text)
 
 
 def cues(text,srt):
@@ -100,7 +113,25 @@ ITEMS = {"diều":"kite","đèn":"lantern","giỏ":"basket","hạt":"seed","hoa"
          "bản đồ":"map","táo":"apple","lá thư":"letter","bình tưới":"watering_can","chuông":"bell","ngôi sao":"star"}
 
 
-def draft(text,title="Truyện",srt=False,library=None,registry=None):
+def segment(text, srt=False, target=None):
+    """Giữ nguyên cue SRT. Chỉ tách thêm mệnh đề độc lập có tín hiệu hành động."""
+    parts = list(cues(text,srt))
+    if target is None or srt or len(parts)>=target:
+        return parts
+    result = []
+    budget = target-len(parts)
+    for part in parts:
+        chunks = re.split(r"(?<=;)\s+(?=[A-ZÀ-Ỹ])",part["caption"])
+        if (1<len(chunks)<=budget+1 and all(any(re.search(r"\b"+w+r"\b",c,re.I)
+                                                for w in ACTIONS) for c in chunks)):
+            budget -= len(chunks)-1
+            result.extend(next(cues(c,False)) for c in chunks)
+        else:
+            result.append(part)
+    return result
+
+
+def draft(text,title="Truyện",srt=False,library=None,registry=None,*,target=None,bible=None,parts=None):
     """Bản nháp quy tắc. Đòi hỏi biên tập nếu chưa gán được nhân vật hoặc địa điểm."""
     library = character_library(library if library is not None else read(LIBRARY))
     prototypes = {p["species"]:p for p in read(LIBRARY).values()}
@@ -128,11 +159,17 @@ def draft(text,title="Truyện",srt=False,library=None,registry=None):
     board = dict(version=1,title=title,source=text,style="storybook",characters={},locations={},props={},scenes=[])
     previous,place = [],None
     warnings = []
-    for i,cue in enumerate(cues(text,srt),1):
+    for i,cue in enumerate(segment(text,srt,target) if parts is None else parts,1):
         line = cue["caption"].casefold()
         def mentions(word):
             return re.search(r"\b"+re.escape(word.casefold())+r"\b",line)
-        names = sorted((mentions(c["name"]).start(),key) for key,c in library.items() if mentions(c["name"]))
+        names = []
+        for key,c in library.items():
+            labels = [c["name"],*(bible or {}).get(key,{}).get("aliases",[])]
+            positions = [m.start() for label in labels if (m:=mentions(label))]
+            if positions:
+                names.append((min(positions),key))
+        names.sort()
         mentioned = [key for _,key in names]
         for key in mentioned:
             board["characters"][key] = deepcopy(library[key])
@@ -158,6 +195,12 @@ def draft(text,title="Truyện",srt=False,library=None,registry=None):
         if unsupported or not actions:
             warn("Hành động chưa hỗ trợ hoặc chưa nhận diện " + ", ".join(unsupported or [line]))
         action = actions[0] if actions else "look"
+        if action in ("give","take","put") and (not mentioned or len(actions)>1
+                or (action=="give" and (len(mentioned)!=2 or not mentions("cho")))
+                or re.search(r"\b(không|chưa|đừng|định|muốn|sẽ|nếu)\b",line)
+                or len({kind for word,(kind,_) in items.items() if mentions(word)})!=1):
+            warn("Chưa rõ thao tác hoặc chủ đạo cụ. Xác nhận người cầm và người nhận.")
+            action = "look"
         camera = ("establishing" if i==1 else "action" if action in ("chase","run")
                   else "group" if len(actors)>2 else "two_shot" if len(actors)==2
                   else "close_up" if action in ("fear","surprise") else "medium")
@@ -182,6 +225,11 @@ def draft(text,title="Truyện",srt=False,library=None,registry=None):
         raise ValueError("Truyện trống.")
     if warnings:
         board["warnings"] = warnings
+    if target or bible:
+        board["director"] = dict(bible={k:deepcopy(v) for k,v in (bible or {}).items()
+                                       if k in board["characters"]})
+        if target:
+            board["director"]["target"] = target
     # ID trong bản nháp được phân giải lúc create để đường dẫn luôn theo manifest.
     for group,key in external:
         if key in board[group] and "asset" in board[group][key]:

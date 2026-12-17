@@ -21,7 +21,7 @@ from story_engine.scenes import compile_board, direct_rigs, fingerprint
 from story_engine.schema import POSES, PROPS, VIEWS, EMOTIONS
 
 
-def parse_story(text, kind, title, repair=False, registry=None):
+def parse_story(text, kind, title, repair=False, registry=None, **options):
     if kind == "JSON":
         result = parse_json(text, repair)
         if isinstance(result, dict) and result.get("scenes"):
@@ -31,7 +31,7 @@ def parse_story(text, kind, title, repair=False, registry=None):
         keys = ", ".join(sorted(result)) if isinstance(result, dict) else type(result).__name__
         raise ValueError("Không nhận diện được schema JSON. Hỗ trợ storyboard v1 có scenes hoặc legacy shots "
                          f"(cast, environments, props, shots). Trường nhận được: {keys}.")
-    return draft(text, title, kind=="SRT", registry=registry)
+    return draft(text, title, kind=="SRT", registry=registry, **options)
 
 
 def adapt_legacy_shots(data, source_text, title=""):
@@ -321,14 +321,8 @@ def art_status(p, side, sid):
 
 
 def poses(profile, engine):
-    if engine=="sprite" or not profile.get("model"):
-        if not profile.get("sprites"):
-            return POSES["enum"]
-        supported = {s.split(":")[0] for s in profile["sprites"]}
-    else:
-        supported = set(profile.get("asset",{}).get("capabilities",[]))
-        supported.update(profile.get("adapter",{}).get("poses",{}))
-    return sorted(supported.intersection(POSES["enum"]))
+    from story_engine.planning import supported_poses
+    return supported_poses(profile,engine)
 
 
 def directions(board, side, settings, rows=None):

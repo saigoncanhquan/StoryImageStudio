@@ -7,7 +7,7 @@ from .scenes import PAIR, compile_board
 from .schema import check
 
 
-def validate(board):
+def validate(board, *, jobs=None):
     issues = []
     frames = []
 
@@ -39,6 +39,8 @@ def validate(board):
     for side in ("wide","portrait"):
         try:
             job = compile_board(board, side=="portrait")
+            if jobs is not None:
+                jobs[side] = job
         except ValueError as exc:
             # Chính bộ biên dịch kiểm tra quyền sở hữu, thứ tự trao, nhận và khóa.
             issue("continuity", str(exc), side=side)

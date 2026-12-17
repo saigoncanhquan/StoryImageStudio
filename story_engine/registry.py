@@ -66,7 +66,7 @@ class Registry:
                 profile["asset"] = dict(entry,fingerprint=actual)
                 self.entries[key] = group,profile,root,files
 
-    def resolve(self,board,bindings=None):
+    def resolve(self,board,bindings=None,*,validate=True):
         """Giữ ID vai, thay hồ sơ theo bindings hoặc chuỗi ID trong storyboard."""
         board = deepcopy(board)
         bindings = bindings or {}
@@ -93,7 +93,8 @@ class Registry:
                 board[group][name] = item
         if set(bindings)-assigned:
             raise ValueError(f"Ô tài nguyên không tồn tại {sorted(set(bindings)-assigned)}")
-        compile_board(board)
+        if validate:
+            compile_board(board)
         return board,copies
 
     def create(self,folder,board,bindings=None,*,cancel=None,**settings):
