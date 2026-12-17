@@ -139,3 +139,12 @@ Tài liệu này ghi nhận các quyết định kiến trúc cốt lõi của *
 ## 13. Chuẩn dịch vụ GUI và capability theo asset
 - **Quyết định**: Project render được gọi qua worker thread và phát stage có cấu trúc, hỗ trợ cancel, timeout, resume. Asset mô tả capability; rig thiếu hành động dùng fallback tương thích kèm cảnh báo. Giới hạn 3 nhân vật mỗi cảnh được hiển thị.
 - **Lý do**: Giữ UI phản hồi, không làm rơi vai âm thầm và tránh buộc sprite, humanoid 3D, động vật bốn chân thực hiện chung một bộ pose.
+
+## 14. Đồng bộ phục hồi Dell và nghiệm thu CPU 5.3A.1
+- **Quyết định**: Tạo nhánh nghiệm thu trong checkout riêng từ bundle đã xác minh, lưu ref backup trỏ đến HEAD Dell trước đồng bộ; không sửa/reset workspace Dell gốc.
+- **Lý do**: Giữ nguyên dữ liệu và lịch sử Dell, đồng thời chứng minh đúng commit/tree checkpoint trước các phép đo CPU.
+- **Trạng thái**: Bundle checksum, refs, restore, commit/tree và fsck PASS; nhánh Dell trước là ancestor. Xem `DELL_RECOVERY_REPORT.md`.
+
+## 15. Phân loại bằng chứng CPU
+- **Quyết định**: Tách fresh render khỏi exact reuse; số liệu tải benchmark tổng hợp không đại diện storyboard production. Số liệu AI Dell cũ không được tính là lần chạy sau checkpoint.
+- **Lý do**: Tránh coi cache hit là render mới và tránh gán bằng chứng lịch sử cho source vừa khôi phục.

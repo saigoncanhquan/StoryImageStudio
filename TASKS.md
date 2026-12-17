@@ -410,3 +410,14 @@ Các tệp hiện nằm trong workspace. Phiên này chỉ có quyền đọc .g
 - [ ] **Nội dung.** Thử truyện thật có 30–50 tình tiết, so dáng, biểu cảm, trang phục và bố cục. POC hiện dùng nhân vật hình học, danh tính và khăn cố định.
 - [ ] **Đồng bộ.** Đã cấu hình origin. Kiểm tra nhánh mặc định và lịch sử GitHub khi fetch được. Đồng bộ qua nhánh phù hợp trước khi cài lịch pull trên máy nhận. Proxy phiên này chặn cả git ls-remote.
 - [ ] **Engine C và UI.** Chờ kết quả hai engine và lô truyện thật theo ROADMAP.md.
+
+## Dell Recovery Synchronization & CPU Acceptance — 2026-12-17
+
+- [x] Đã xác minh bundle/ZIP, phục hồi Phase 5.3A.1 vào nhánh nghiệm thu cô lập; backup ref Dell cũ và lịch sử ancestry được ghi trong `DELL_RECOVERY_REPORT.md`.
+- [x] Unit suite 132 PASS, 1 SKIPPED; compileall và diff check PASS.
+- [x] Storybook Premium offline: 120/120 PNG hợp lệ; Hybrid Compatibility: 120/120 PNG hợp lệ. Lantern Hybrid ghi rõ capability fallback rig.
+- [x] Benchmark Sprite CPU fresh 12/30/50 ảnh ngang/dọc; 50 ảnh dưới 60 giây ở hai hướng.
+- [ ] GUI live canvas/DPI vật lý và studio thao tác thủ công: NOT_TESTED; GUI launch/close và Qt automated tests PASS.
+- [ ] CPU AI chạy lại sau restore: NOT_TESTED; doctor probe OpenVINO/LCM timeout, artifacts Dell cũ chỉ làm tham khảo.
+- [ ] Regression live Original/Cartoon/Paper-cut: NOT_TESTED trong lượt này.
+- Xem [nghiệm thu Dell](DELL_CPU_ACCEPTANCE.md), [khôi phục Dell](DELL_RECOVERY_REPORT.md) và [JSON benchmark](benchmarks/dell-cpu-acceptance-53a1.json). Chờ người dùng review trước Story Director Lite.

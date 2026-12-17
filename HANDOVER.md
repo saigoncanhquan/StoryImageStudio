@@ -268,3 +268,12 @@ git log -n 5 --oneline
 python -B -m unittest discover -s tests -v
 python -B studio.py doctor
 ```
+
+## Dell Recovery Synchronization & CPU Acceptance — 2026-12-17
+
+- Checkpoint RTX đã xác minh: `ea85dfa57c6022b3de7fd63a90a347cb77c99ce2` / tree `84279cbc8ce51070943e2676be7459da546afb64`; nhánh nghiệm thu cô lập `codex/dell-cpu-acceptance-53a1`.
+- Dell cũ được giữ bằng `refs/backup/dell-before-53a1` tại `2455df037967e6a4a206216d10d2c83b7fee0564`; checkpoint cũ là ancestor nên thay đổi riêng đã nằm trong lịch sử khôi phục.
+- Báo cáo: [DELL_RECOVERY_REPORT.md](DELL_RECOVERY_REPORT.md), [DELL_CPU_ACCEPTANCE.md](DELL_CPU_ACCEPTANCE.md), [benchmark JSON](benchmarks/dell-cpu-acceptance-53a1.json).
+- Test 132 PASS / 1 SKIPPED; Storybook offline 120/120 PNG hợp lệ; Hybrid Compatibility 120/120 với fallback hành động Lantern đã ghi rõ. 50 ảnh CPU đạt 21.52 s wide và 25.57 s portrait end-to-end trên tải tổng hợp.
+- GUI mở/đóng và Qt suite PASS; GUI live, DPI vật lý, CPU AI chạy lại và visual regression các profile khác vẫn PARTIAL/NOT_TESTED theo báo cáo.
+- Tiếp tục từ acceptance branch. Không reset/clean repo Dell gốc, không push. Chờ người dùng review trước Story Director Lite.

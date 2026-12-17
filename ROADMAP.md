@@ -71,3 +71,9 @@ Phase 5.0.1 đã hoàn tất hardening/UX trên Dell Windows và toàn bộ unit
 
 - Chạy benchmark Phase 4.2 trên RTX 3060 với cùng storyboard và asset đã đăng ký: Hybrid Compatibility, Forward+, SDXS CUDA, SDXL-Lightning và hai Hybrid AI, cả ngang/dọc. Ghi cold start, model load, inference, composition, cache, RAM, VRAM, tổng thời gian và sheet trước/sau.
 - Tiếp tục duyệt mù khả năng hiểu truyện và tài nguyên rig sản xuất khi sẵn sàng; đây không phải điều kiện mở Phase 5.
+
+## Phase 5.3A.1 — Dell Recovery & CPU Acceptance (2026-12-17)
+
+Đã khôi phục checkpoint RTX `ea85dfa57c6022b3de7fd63a90a347cb77c99ce2` (tree `84279cbc8ce51070943e2676be7459da546afb64`) trên nhánh nghiệm thu cô lập. Test 132 PASS/1 SKIPPED; Storybook CPU offline và Hybrid Compatibility mỗi backend dựng 120 PNG mới. Benchmark tổng hợp đạt 50 ảnh trong 21.52 s ngang và 25.57 s dọc end-to-end.
+
+Nghiệm thu ở trạng thái PARTIAL vì GUI live/DPI vật lý, CPU AI chạy lại và visual regression các profile khác chưa được xác nhận trong lượt này. Lantern Hybrid dùng fallback capability rig có cảnh báo. Không bắt đầu Phase 5.3B, Persistent AI Worker hoặc Story Director Lite. Chi tiết: [DELL_CPU_ACCEPTANCE.md](DELL_CPU_ACCEPTANCE.md).

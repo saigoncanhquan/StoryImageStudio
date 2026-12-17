@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-17",
+  "status": "PARTIAL",
+  "host": {
+    "model": "Dell OptiPlex 7450 AIO",
+    "cpu": "Intel Core i5-7500T",
+    "logical_cpus": 4,
+    "ram_bytes": 34036035584,
+    "gpu": "Intel HD Graphics 630",
+    "cuda": false,
+    "os": "Windows 10 build 19045",
+    "python": "3.13.6",
+    "godot": "4.8.stable.official.6b1d9928d"
+  },
+  "source": {
+    "checkpoint_commit": "ea85dfa57c6022b3de7fd63a90a347cb77c99ce2",
+    "checkpoint_tree": "84279cbc8ce51070943e2676be7459da546afb64",
+    "acceptance_branch": "codex/dell-cpu-acceptance-53a1",
+    "dell_backup_commit": "2455df037967e6a4a206216d10d2c83b7fee0564",
+    "dell_backup_tree": "23396267360db0a1d76dfae0abdbe3a1f2666c97"
+  },
+  "tests": {"unittest_passed": 132, "skipped": 1, "failed": 0, "compileall": "PASS", "diff_check": "PASS"},
+  "library41": {"glb_count": 10, "valid_headers": 10, "manifest_sha256_matches": 10},
+  "storybook_cpu_offline": {"stories": ["Tower", "Lantern"], "scenes_each": 30, "orientations": ["1920x1080", "1080x1920"], "png_count": 120, "corrupt": 0, "sha_mismatches": 0, "ai_background": false},
+  "hybrid_compatibility": {"stories": ["Tower", "Lantern"], "scenes_each": 30, "orientations": ["1920x1080", "1080x1920"], "png_count": 120, "corrupt": 0, "sha_mismatches": 0, "lantern_action_fallbacks_per_orientation": 18},
+  "fast_path": {"sprite_selected_rerender": {"execution": "exact", "rendered": 0}, "hybrid_selected_rerender": {"execution": "exact", "rendered": 0}, "l1_l3_live_gui": "NOT_TESTED; covered by unit suite"},
+  "benchmarks": {
+    "renderer": "Pillow CPU",
+    "profile": "LITE",
+    "ai": "offline",
+    "storyboard": "synthetic repeated valid scene for load only",
+    "stage_breakdown": "NOT_MEASURED",
+    "live_rgba_fps": "NOT_TESTED",
+    "preview_latency": "NOT_TESTED",
+    "runs": [
+      {"count": 12, "orientation": "wide", "fresh_worker_seconds": 5.8238983, "fresh_end_to_end_seconds": 6.0827703, "fresh_peak_process_tree_rss_bytes": 122458112, "warm_exact_seconds": 0.3577182, "fresh_rendered": 12, "warm_rendered": 0},
+      {"count": 12, "orientation": "portrait", "fresh_worker_seconds": 6.5724812, "fresh_end_to_end_seconds": 6.8252132, "fresh_peak_process_tree_rss_bytes": 123265024, "warm_exact_seconds": 0.392231, "fresh_rendered": 12, "warm_rendered": 0},
+      {"count": 30, "orientation": "wide", "fresh_worker_seconds": 15.0981966, "fresh_end_to_end_seconds": 15.3924629, "fresh_peak_process_tree_rss_bytes": 124506112, "warm_exact_seconds": 0.5212582, "fresh_rendered": 30, "warm_rendered": 0},
+      {"count": 30, "orientation": "portrait", "fresh_worker_seconds": 14.1356274, "fresh_end_to_end_seconds": 14.4191674, "fresh_peak_process_tree_rss_bytes": 123072512, "warm_exact_seconds": 0.5255057, "fresh_rendered": 30, "warm_rendered": 0},
+      {"count": 50, "orientation": "wide", "fresh_worker_seconds": 21.2497088, "fresh_end_to_end_seconds": 21.5163186, "fresh_peak_process_tree_rss_bytes": 123596800, "warm_exact_seconds": 0.6454566, "fresh_rendered": 50, "warm_rendered": 0},
+      {"count": 50, "orientation": "portrait", "fresh_worker_seconds": 25.2712141, "fresh_end_to_end_seconds": 25.5662346, "fresh_peak_process_tree_rss_bytes": 123772928, "warm_exact_seconds": 0.6712355, "fresh_rendered": 50, "warm_rendered": 0}
+    ]
+  },
+  "cpu_ai": {"status": "NOT_TESTED_AFTER_CHECKPOINT", "reason": "current doctor OpenVINO/LCM probes timed out after 30s; older Dell artifacts exist but are historical", "old_sdxs_cold_image_seconds": 47.2789573, "old_sdxs_warm_median_seconds": 11.7002178, "old_sdxs_peak_rss_bytes": 7876894720, "old_lcm_cold_image_seconds": 69.2958629, "old_lcm_peak_rss_bytes": 7599603712},
+  "gui": {"startup": "PASS", "close": "PASS", "automated_qt_suite": "PASS", "live_screen_and_physical_dpi": "NOT_TESTED; screenshot capture selected terminal"},
+  "limitations": ["CUDA SKIPPED_UNSUPPORTED", "doctor WMI access denied", "Lantern compatibility action fallbacks", "physical GUI DPI and manual studio controls not tested", "CPU AI miss/hit not repeated after source restore", "original/cartoon/paper-cut live visual regression not run"]
+}
