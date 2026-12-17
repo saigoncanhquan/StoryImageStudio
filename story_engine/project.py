@@ -259,6 +259,7 @@ class Project:
         self.root = Path(root).resolve()
         self.data = data
         self._revision = data.get("revision",0)
+        self._persisted = (self.root/"project.json").is_file()
         if data.get("version")!=1:
             raise ValueError("Phiên bản project chưa hỗ trợ.")
 
@@ -280,7 +281,9 @@ class Project:
 
     def _save(self):
         # writer_lock bảo vệ các writer hợp tác. Kiểm tra lại sau cả job dài.
-        if self._revision and read(self.root/"project.json").get("revision", 0) != self._revision:
+        # Save As sao chép revision sang thư mục tạm chưa có project.json.
+        path = self.root/"project.json"
+        if self._persisted and (not path.is_file() or read(path).get("revision", 0) != self._revision):
             raise RenderError("conflict", "Project đã thay đổi trong lúc xử lý. Hãy nạp lại.")
         for group in ("characters","locations","props"):
             for item in self.data["storyboard"][group].values():
@@ -289,6 +292,7 @@ class Project:
         revision = self._revision+1
         write_json(self.root/"project.json",dict(self.data,revision=revision))
         self.data["revision"] = self._revision = revision
+        self._persisted = True
 
     @exclusive
     def update(self,board):
