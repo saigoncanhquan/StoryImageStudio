@@ -114,15 +114,21 @@ def runtime_issues(info, profile):
     return issues
 
 
-def select_runtime(paths, profile):
-    candidates=python_candidates(paths)
+def select_runtime(paths, profile, *, fresh=False, backend=None):
+    from story_engine import runtime_cache
     override=os.getenv("STORYIMAGESTUDIO_PYTHON")
     if override:
         candidates=[Path(shutil.which(override) or override).expanduser().absolute()]
     if os.environ.get("STORYIMAGESTUDIO_RUNTIME_SELECTED"):
         candidates=[Path(sys.executable).absolute()]
+    elif not override:
+        candidates=python_candidates(paths)
     reports=[]
     for candidate in candidates:
+        if not fresh:
+            cached = runtime_cache.lookup(paths,candidate,profile,backend)
+            if cached is not None:
+                return candidate,cached
         # Kiểm tra nhanh metadata trước khi import torch và các package native.
         info=check_python(candidate,(),pip_check=False)
         if "error" not in info and all(info["packages"][name]["status"]!="missing" for name in PROFILES[profile]):
@@ -131,12 +137,14 @@ def select_runtime(paths, profile):
         if issues:
             reports.append(f"{candidate}: {'; '.join(issues)}")
             continue
+        if not fresh:
+            runtime_cache.remember(paths,candidate,profile,backend,info)
         return candidate, info
     raise ValueError("Không tìm thấy Python phù hợp cho "+profile+".\n"+"\n".join(reports))
 
 
-def ensure_runtime(paths, profile, entrypoint, args):
-    candidate, _ = select_runtime(paths, profile)
+def ensure_runtime(paths, profile, entrypoint, args, *, selected=None):
+    candidate = selected or select_runtime(paths, profile)[0]
     if candidate != Path(sys.executable).absolute():
         env = dict(os.environ, STORYIMAGESTUDIO_RUNTIME_SELECTED="1")
         print(f"Dùng Python {candidate} cho profile {profile}.",file=sys.stderr,flush=True)

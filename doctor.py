@@ -259,7 +259,7 @@ if __name__=="__main__":
     from paths import PathManager
     name = sys.argv[1]
     try:
-        python,info = select_runtime(PathManager(),name)
+        python,info = select_runtime(PathManager(),name,fresh=True)
         packages = info["packages"]
         result = dict(available=True,python=str(python),status="đã qua smoke test")
         if name=="cuda":

@@ -45,9 +45,9 @@ def choose(settings):
         runtime = None
         for candidate in options[profile] if engine!="godot" else []:
             try:
-                gpu_model(candidate,paths=paths)
+                model = gpu_model(candidate,paths=paths)
                 if runtime is None:
-                    _,info = select_runtime(paths,"cuda")
+                    _,info = select_runtime(paths,"cuda",backend=(candidate,str(model.path)))
                     runtime = hardware_profile(info["packages"]["torch"]["details"])
                 if candidate!="lightning4" or runtime=="NVIDIA_RTX_12GB":
                     ai = candidate

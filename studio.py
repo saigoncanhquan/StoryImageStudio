@@ -176,7 +176,7 @@ def main():
                     else:
                         snapshot = model_path(choice, paths=paths, check_runtime=False)
                         runtime = "lcm-ir" if choice == "lcm" and is_flat_lcm(snapshot) else "openvino"
-                    _, info = select_runtime(paths, runtime)
+                    candidate, info = select_runtime(paths, runtime)
                     if choice == "lightning4":
                         from doctor import hardware_profile
                         if hardware_profile(info["packages"]["torch"]["details"]) != "NVIDIA_RTX_12GB":
@@ -184,7 +184,7 @@ def main():
                 except ValueError:
                     continue
                 args.ai = choice
-                ensure_runtime(paths,runtime,__file__,sys.argv[1:])
+                ensure_runtime(paths,runtime,__file__,sys.argv[1:],selected=candidate)
                 break
         elif args.ai:
             if args.ai in GPU_MODELS:
