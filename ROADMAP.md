@@ -1,3 +1,15 @@
+## 5.3A.1 · PARTIAL · 17/12/2026
+
+Đã kiểm tra an toàn và sửa lỗi có bằng chứng. Chờ review FASTPATH_CLOSURE.md. Muốn chia sẻ lớp giữa các lô phải chứng minh tính độc lập của Godot, đặc biệt Tower s12. Chưa nghiệm thu Dell, chưa mở 5.3B. PERSISTENT_AI_WORKER_DESIGN.md chỉ là đề xuất.
+
+## 5.3A · Runtime & Cache-aware Composition Fast Path · 17/12/2026
+
+Hoàn thành nghiệm thu kỹ thuật Fast Path 4 cấp (`exact`, `composition`, `layers`/`reused_background`, `full`) và Runtime Discovery Cache trên RTX 3060 Windows (`DELL_NOT_TESTED`). Mở backlog **Phase 5.3B** (sau khi người dùng duyệt `StoryImageStudio_Review53A`): tách khóa `layers-v1` từ mức dãy batch sang mức từng cảnh để lần sửa đơn lẻ đầu tiên sau batch đa cảnh cũng đạt Composition only; đánh giá Persistent AI Worker nếu cần tối ưu lạnh AI; chuẩn bị nghiệm thu Dell 7450 CPU khi chuyển máy.
+
+## 5.2A.1 · Storybook · 17/12/2026
+
+Khép lại vòng chỉnh thủ tục. Chờ người dùng xét bộ ảnh và quyết định có nghiệm thu CPU Dell hay không. DELL_NOT_TESTED. Chưa lập lịch triển khai. Nếu cần ôm có bàn tay khuất đúng lớp, hốc đá hoặc điểm sáng xa, cần quyết định về tranh mẫu, lớp nền và dữ liệu tác giả trước.
+
 ## 5.2A · Storybook Premium · 16/12/2026
 
 Đã gửi 5.2A để xem tranh. Chờ xét mỹ thuật và thử máy Dell. Còn giới hạn vòng tay, ngón, góc nghiêng, vật nằm trên sàn và điểm neo trong kiến trúc cảnh. Không mở giai đoạn mới.

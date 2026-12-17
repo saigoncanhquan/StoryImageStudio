@@ -1,4 +1,5 @@
 """Suy luận nền CUDA từ snapshot cục bộ."""
+from io import BytesIO
 import gc
 import hashlib
 from story_engine.model_cache import model_fingerprint
@@ -150,19 +151,56 @@ class CudaImageEngine:
         self.torch.cuda.empty_cache()
 
 
+class BackgroundMiss(Exception):
+    """Dừng kiểm tra nhanh trước khi nhập torch."""
+
+
+def read_plate(path, dimensions):
+    data = path.read_bytes()
+    stamp = path.with_suffix(".sha256")
+    checksum = hashlib.sha256(path.stem.encode()+data).hexdigest()
+    if stamp.exists() and stamp.read_text(encoding="ascii")!=checksum:
+        raise ValueError("Sai SHA nền.")
+    with Image.open(BytesIO(data)) as original:
+        if original.format!="PNG" or original.size!=dimensions or original.mode!="RGB":
+            raise ValueError("Sai thông số nền.")
+        original.verify()
+    with Image.open(BytesIO(data)) as original:
+        image = original.copy()
+    if not stamp.exists():
+        # Nền v2 cũ chưa có SHA riêng. Chỉ lập dấu sau khi giải mã và kiểm CRC.
+        try:
+            seal(path,checksum)
+        except OSError:
+            pass
+    return image
+
+
+def seal(path, checksum):
+    temp = path.with_suffix("."+uuid4().hex+".tmp")
+    try:
+        temp.write_text(checksum,encoding="ascii")
+        temp.replace(path.with_suffix(".sha256"))
+    finally:
+        temp.unlink(missing_ok=True)
+
+
 def generate(profile, model, environments, keys, target, cache, batch, sample_memory, dimensions=None,
-             milestones=None):
+             milestones=None, *, cache_only=False, expected_hash=None):
     started = time.perf_counter()
     dimensions = dimensions or native_size(profile, target)
     cache.mkdir(parents=True, exist_ok=True)
     model_hash = model_fingerprint(model.path,model.files)
+    if expected_hash is not None and expected_hash!=model_hash:
+        raise ValueError("Model đã thay đổi từ lúc tạo job.")
     fingerprint_seconds = time.perf_counter()-started
     versions = {name: importlib.metadata.version(name) for name in ("torch", "diffusers", "transformers")}
     images, checkpoints = {}, {}
     hits = 0
+    lookup_seconds = 0.0
     metrics = dict(model_loading_seconds=0, runtime_import_seconds=0, peak_vram_bytes=None)
     stages = []
-    engine = None
+    engine = lease = None
     boundaries = sorted({len(keys), *(n for n in milestones or () if 0 < n < len(keys))})
     try:
         for start, end in zip([0,*boundaries], boundaries):
@@ -172,30 +210,45 @@ def generate(profile, model, environments, keys, target, cache, batch, sample_me
                 request = (env["prompt"], env["seed"])
                 fingerprint = [2, profile, model_hash, versions, dimensions, batch, request]
                 path = cache/(hashlib.sha256(json.dumps(fingerprint).encode()).hexdigest()+".png")
+                lookup = time.perf_counter()
                 try:
-                    with Image.open(path) as image:
-                        if image.format == "PNG" and image.size == dimensions and image.mode == "RGB":
-                            images[key] = image.copy()
-                            hits += 1
-                            continue
-                except OSError:
-                    pass
-                pending.append((key, path, request))
+                    images[key] = read_plate(path,dimensions)
+                    hits += 1
+                except (OSError,ValueError,SyntaxError,EOFError,Image.DecompressionBombError) as exc:
+                    if cache_only:
+                        raise BackgroundMiss(type(exc).__name__) from exc
+                    pending.append((key,path,request))
+                finally:
+                    lookup_seconds += time.perf_counter()-lookup
             if pending:
-                if engine is None:
-                    worker_stage("loading_model")
-                    engine = CudaImageEngine(model, profile, batch)
-                    sample_memory()
+                if os.environ.get("STORY_GPU_TICKET") and expected_hash is not None:
+                    from story_engine.gpu_protocol import fetch, pictures as staged
+                    answer, remote, folder = fetch(pending,profile,model_hash,versions,dimensions,batch)
+                    metrics.update(remote)
+                    batches = staged(answer,folder)
+                else:
+                    if engine is None:
+                        worker_stage("loading_model")
+                        if os.name=="nt":
+                            from story_engine.gpu_session import device_lease
+                            guard = device_lease()
+                            guard.__enter__()
+                            lease = guard
+                        engine = CudaImageEngine(model, profile, batch)
+                        sample_memory()
+                    worker_stage("generating_background")
+                    batches = engine.batches([row[2] for row in pending], dimensions)
                 position = 0
-                worker_stage("generating_background")
-                for pictures, seconds in engine.batches([row[2] for row in pending], dimensions):
+                for pictures, seconds in batches:
                     tick = time.perf_counter()
                     for (key, path, _), image in zip(pending[position:position+len(pictures)], pictures):
                         images[key] = image
                         temporary = cache/f"{uuid4().hex}.tmp"
                         try:
                             image.save(temporary, format="PNG", compress_level=2)
+                            checksum = hashlib.sha256(path.stem.encode()+temporary.read_bytes()).hexdigest()
                             temporary.replace(path)
+                            seal(path,checksum)
                         finally:
                             temporary.unlink(missing_ok=True)
                     sample_memory()
@@ -206,14 +259,18 @@ def generate(profile, model, environments, keys, target, cache, batch, sample_me
         if engine is not None:
             metrics.update(engine.metrics())
     finally:
-        if engine is not None:
-            engine.close()
+        try:
+            if engine is not None:
+                engine.close()
+        finally:
+            if lease is not None:
+                lease.__exit__(None,None,None)
     tick = time.perf_counter()
     if target:
         images = {key: ImageOps.fit(image, target, Image.Resampling.LANCZOS) for key, image in images.items()}
     return images, dict(metrics, ai_profile=profile, native_size=dimensions, ai_stages=stages,
                         model_fingerprint=model_hash, model_fingerprint_seconds=fingerprint_seconds, ai_upscale_seconds=time.perf_counter()-tick,
-                        background_cache_hits=hits, background_cache_requests=len(keys),
+                        background_lookup_seconds=lookup_seconds, background_cache_hits=hits, background_cache_requests=len(keys),
                         ai_inference_seconds=sum(row["inference_seconds"] for row in stages),
                         first_inference_seconds=stages[0]["inference_seconds"] if stages else None,
                         warm_inference_seconds=sum(row["inference_seconds"] for row in stages[1:]),

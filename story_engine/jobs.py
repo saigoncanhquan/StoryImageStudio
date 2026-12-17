@@ -39,12 +39,27 @@ class RenderService:
         self._lock = RLock()
         self._active = {}
         self._closed = False
+        self.gpu = None
+
+    def persistent(self, enabled, idle=120):
+        """Luôn gọi release qua hàng đợi nền, kể cả khi đóng Qt."""
+        with self._lock:
+            if self._closed:
+                raise RuntimeError("Dịch vụ đã đóng.")
+            if enabled and self.gpu is None:
+                from .gpu_session import GpuSession
+                self.gpu = GpuSession(idle)
+            elif not enabled and self.gpu:
+                old, self.gpu = self.gpu, None
+                return self.pool.submit(old.release, "disabled")
 
     def submit(self,project,**options):
         with self._lock:
             if self._closed:
                 raise RuntimeError("Dịch vụ đã đóng.")
             cancel = Event()
+            if self.gpu:
+                options["gpu_session"] = self.gpu
             future = self.pool.submit(project.render,progress=self.events.put,cancel=cancel,**options)
             self._active[future] = cancel
             future.add_done_callback(self._finished)
@@ -56,10 +71,14 @@ class RenderService:
 
     def close(self):
         with self._lock:
+            if self._closed:
+                return
             self._closed = True
             for event in self._active.values():
                 event.set()
-        self.pool.shutdown(wait=False,cancel_futures=True)
+            if self.gpu:
+                self.pool.submit(self.gpu.release, "shutdown")
+        self.pool.shutdown(wait=False)
 
 
 class RenderError(ValueError):
@@ -250,6 +269,7 @@ class RenderJob:
         self.timeout = timeout
         self.started = time.monotonic()
         self.total = 0
+        self.gpu_env, self.gpu_poll = {}, None
 
     def emit(self, stage, completed=0, **extra):
         if stage not in STAGES:
@@ -286,7 +306,7 @@ class RenderJob:
                 start_new_session=os.name != "nt",
                 # CREATE_SUSPENDED ngăn launcher chạy trước AssignProcessToJobObject.
                 creationflags=(subprocess.CREATE_NEW_PROCESS_GROUP | 0x4) if os.name == "nt" else 0,
-                env=dict(os.environ, STORYIMAGESTUDIO_PROGRESS=str(events), PYTHONIOENCODING="utf-8", PYTHONDONTWRITEBYTECODE="1"))
+                env=dict(os.environ, **self.gpu_env, STORY_WORKER_CLOCK=str(time.perf_counter()), STORYIMAGESTUDIO_PROGRESS=str(events), PYTHONIOENCODING="utf-8", PYTHONDONTWRITEBYTECODE="1"))
             tree = start_tree(worker)
             process_ids = {worker.pid}
             log_event("engine_worker_started", worker_pid=worker.pid, project=directory.parent.parent,
@@ -300,8 +320,10 @@ class RenderJob:
                         process_ids.update(snapshot)
                     drain()
                     self.check()
+                    if self.gpu_poll:
+                        self.gpu_poll(worker)
                     try:
-                        worker.wait(timeout=0.2)
+                        worker.wait(timeout=0.05 if self.gpu_poll else 0.2)
                     except subprocess.TimeoutExpired:
                         pass
                 drain()

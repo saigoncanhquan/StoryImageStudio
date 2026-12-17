@@ -4,10 +4,12 @@ from pathlib import Path, PureWindowsPath
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
 from uuid import uuid4
+from threading import Lock
 
 from PIL import Image, ImageChops, ImageStat
 
@@ -45,9 +47,9 @@ def choose(settings):
         runtime = None
         for candidate in options[profile] if engine!="godot" else []:
             try:
-                gpu_model(candidate,paths=paths)
+                model = gpu_model(candidate,paths=paths)
                 if runtime is None:
-                    _,info = select_runtime(paths,"cuda")
+                    _,info = select_runtime(paths,"cuda",backend=(candidate,str(model.path)))
                     runtime = hardware_profile(info["packages"]["torch"]["details"])
                 if candidate!="lightning4" or runtime=="NVIDIA_RTX_12GB":
                     ai = candidate
@@ -173,19 +175,35 @@ def scene_key(job,shot,settings,assets=None):
                 parent[key] = assets[parent[key]]
     # Phiên bản nét vẽ chỉ đổi khóa render. Khóa nội dung ảnh đã duyệt vẫn ổn định.
     if settings and shot["direction"]["style"]=="storybook-premium":
-        settings = dict(settings, storybook_revision=3)
+        settings = dict(settings, storybook_revision=4)
     return fingerprint([1,shot,snapshot,settings])
 
 
-def review(paths,destination,portrait):
+_REVIEW_THUMBS = {}
+_REVIEW_LOCK = Lock()
+
+
+def review(paths,destination,portrait,shas=None):
     tw,th,cols = (162,288,6) if portrait else (320,180,5)
     sheet = Image.new("RGB",((tw+4)*cols,(th+4)*((len(paths)+cols-1)//cols)),"#202330")
     thumbnails,near = {},[]
     for i,(sid,path) in enumerate(paths.items()):
-        with Image.open(path) as im:
-            thumb = im.convert("RGB").resize((tw,th),Image.Resampling.LANCZOS)
+        sha = (shas or {}).get(sid)
+        cache_key = (sha,tw,th) if sha else None
+        with _REVIEW_LOCK:
+            cached = _REVIEW_THUMBS.get(cache_key) if cache_key else None
+        if cached is not None:
+            thumb,small = cached
+        else:
+            with Image.open(path) as im:
+                thumb = im.convert("RGB").resize((tw,th),Image.Resampling.LANCZOS)
+            small = thumb.resize((48,48))
+            if cache_key:
+                with _REVIEW_LOCK:
+                    if len(_REVIEW_THUMBS)>=128:
+                        _REVIEW_THUMBS.pop(next(iter(_REVIEW_THUMBS)))
+                    _REVIEW_THUMBS[cache_key] = (thumb.copy(),small.copy())
         sheet.paste(thumb,((i%cols)*(tw+4)+2,(i//cols)*(th+4)+2))
-        small = thumb.resize((48,48))
         for prev,prior in thumbnails.items():
             score = sum(ImageStat.Stat(ImageChops.difference(small,prior)).mean)/3
             if score<3:
@@ -208,7 +226,13 @@ def recover_frame(root,row,portrait,sid,batches):
                 batches[run] = None
                 checksum = digest(run/"input.json")
                 shots = read(run/"input.json")["shots"]
-                _,files = verify_batch(run,shots,row["settings"]["engine"],portrait)
+                settings = row["settings"]
+                report,files = verify_batch(run,shots,settings["engine"],portrait)
+                if (row.get("expected_model") and
+                        report.get("model_fingerprint") != row["expected_model"]):
+                    return
+                if settings["engine"] in ("hybrid", "godot") and report.get("renderer") != settings["renderer"]:
+                    return
                 batches[run] = checksum,shots,files
             if batches[run] is None:
                 return
@@ -235,6 +259,7 @@ class Project:
         self.root = Path(root).resolve()
         self.data = data
         self._revision = data.get("revision",0)
+        self._persisted = (self.root/"project.json").is_file()
         if data.get("version")!=1:
             raise ValueError("Phiên bản project chưa hỗ trợ.")
 
@@ -255,6 +280,11 @@ class Project:
         self._save()
 
     def _save(self):
+        # writer_lock bảo vệ các writer hợp tác. Kiểm tra lại sau cả job dài.
+        # Save As sao chép revision sang thư mục tạm chưa có project.json.
+        path = self.root/"project.json"
+        if self._persisted and (not path.is_file() or read(path).get("revision", 0) != self._revision):
+            raise RenderError("conflict", "Project đã thay đổi trong lúc xử lý. Hãy nạp lại.")
         for group in ("characters","locations","props"):
             for item in self.data["storyboard"][group].values():
                 for parent,key in asset_fields(item):
@@ -262,6 +292,7 @@ class Project:
         revision = self._revision+1
         write_json(self.root/"project.json",dict(self.data,revision=revision))
         self.data["revision"] = self._revision = revision
+        self._persisted = True
 
     @exclusive
     def update(self,board):
@@ -422,6 +453,7 @@ class Project:
     def render(self,portrait=False,selected=None,regenerate=False,*,progress=None,cancel=None,
                timeout=None,**override):
         task = RenderJob("portrait" if portrait else "wide",progress,cancel,timeout)
+        task.gpu = override.pop("gpu_session", None)
         if selected is not None:
             selected = list(selected)
         task.emit("preparing")
@@ -454,7 +486,9 @@ class Project:
         task.emit("validating")
         full = override.pop("full_verify",False)
         task.emit("loading_runtime")
+        tick = time.perf_counter()
         settings = render_settings(job,self.data["settings"]|override,task.check,full)
+        settings_s = time.perf_counter()-tick
         if settings["engine"]!="hybrid":
             for shot in job["shots"]:
                 if selected is not None and shot["id"] not in selected:
@@ -476,20 +510,28 @@ class Project:
                     raise ValueError("Cảnh có chỉnh sửa diễn xuất 2D. Hãy chọn Sprite.")
         if settings["engine"]=="godot" and any(s.get("visual") for s in job["shots"] if selected is None or s["id"] in selected):
             raise ValueError("Bố cục trực quan cần Sprite hoặc Hybrid.")
+        tick = time.perf_counter()
         assets = prepare_assets(self.root,job)
+        assets_s = time.perf_counter()-tick
+        from .layer_cache import renderer_signature
+        uses_godot = settings["engine"] in ("hybrid", "godot")
+        signature = renderer_signature() if uses_godot else None
         orientation = "portrait" if portrait else "wide"
         group = self.data["outputs"].setdefault(orientation,{})
         all_ids = [s["id"] for s in job["shots"]]
         requested = set(all_ids if selected is None else selected)
         if not requested or requested-set(all_ids):
             raise ValueError("Danh sách cảnh trống hoặc chứa ID lạ.")
-        todo,keys,ready,batches = [],{},{},{}
+        todo,keys,ready,batches,verified_shas = [],{},{},{},{}
         for shot in job["shots"]:
             task.check()
             sid = shot["id"]
             key = keys[sid] = scene_key(job,shot,settings,assets)
             row = group.get(sid,{})
-            if row.get("key")==key:
+            compatible = not uses_godot or (
+                signature and row.get("renderer_signature") == signature
+                and settings["renderer"] != "auto")
+            if compatible and row.get("key")==key:
                 recover_frame(self.root,row,portrait,sid,batches)
             path = local(self.root,row.get("file",""))
             valid = row.get("status")=="done" and path.is_file() and digest(path)==row.get("sha256")
@@ -497,8 +539,10 @@ class Project:
                 if not valid or row.get("content")!=scene_key(job,shot,{},assets):
                     raise ValueError(f"Cảnh khóa {sid} đã thay đổi hoặc mất ảnh. Cần kiểm tra.")
                 ready[sid] = path
-            elif valid and row["key"]==key and not (regenerate and sid in requested):
+                verified_shas[sid] = row["sha256"]
+            elif valid and compatible and row["key"]==key and not (regenerate and sid in requested):
                 ready[sid] = path
+                verified_shas[sid] = row["sha256"]
             elif sid in requested:
                 todo.append(shot)
             elif row and row.get("status")=="done" and not valid:
@@ -510,18 +554,40 @@ class Project:
             task.emit("saving")
             self.data["last_job"] = dict(status="done",job_id=task.id,orientation=orientation)
             self._save()
-            return dict(job_id=task.id,rendered=[],ready=list(ready),settings=settings)
+            return dict(job_id=task.id,rendered=[],ready=list(ready),settings=settings,execution="exact")
         run = self.root/"outputs"/task.id
         run.mkdir(parents=True)
         job["shots"] = todo
         write_json(run/"input.json",job)
         cmd = [sys.executable,"-B",str(SOURCE_ROOT/"studio.py"),settings["engine"],
                "--story",str(run/"input.json"),"--output",str(run),"--renderer",settings["renderer"],
-               "--match-light","--msaa","2"]
+               "--match-light","--msaa","2","--project-worker"]
         if portrait:
             cmd.append("--portrait")
         if settings["ai"]!="offline" and any("image" not in job["environments"][s["setting"]] for s in todo):
             cmd += ["--ai",settings["ai"],"--ai-cache",str(self.root/"cache")]
+        if settings["engine"]=="hybrid":
+            cmd += ["--layer-cache",str(self.root/"cache"/"layers-v1")]
+            if regenerate or full:
+                cmd.append("--force-layers")
+        if "--ai" in cmd and settings["ai"] in ("sdxs-cuda","lightning4"):
+            cmd += ["--expected-model",settings["model_fingerprint"]]
+        if settings["ai"] in ("offline","sdxs-cuda","lightning4"):
+            # Lệnh có interpreter chỉ định rõ chạy ngay dưới Job Object hiện có.
+            override_python = os.getenv("STORYIMAGESTUDIO_PYTHON")
+            if override_python:
+                exe = Path(shutil.which(override_python) or override_python).expanduser().absolute()
+                if exe.is_file():
+                    cmd[0] = str(exe)
+                    if "--ai" in cmd:
+                        cmd.append("--direct-runtime")
+            elif "--ai" in cmd and settings["ai"] in ("sdxs-cuda","lightning4"):
+                try:
+                    cuda_exe, _ = select_runtime(PathManager(),"cuda",backend=settings["ai"])
+                    cmd[0] = str(cuda_exe)
+                    cmd.append("--direct-runtime")
+                except ValueError:
+                    pass
         input_hash = digest(run/"input.json")
         self.data["last_job"] = dict(status="pending",job_id=task.id,orientation=orientation)
         for index,s in enumerate(todo,1):
@@ -530,10 +596,24 @@ class Project:
             group[s["id"]] = dict(status="pending",job_id=task.id,input_sha256=input_hash,key=keys[s["id"]],frame=index,
                                   content=scene_key(job,s,{},assets),settings=settings,
                                   attempt=run.relative_to(self.root).as_posix())
+            if uses_godot:
+                group[s["id"]]["renderer_signature"] = signature
+            if "--expected-model" in cmd:
+                group[s["id"]]["expected_model"] = settings["model_fingerprint"]
             if before:
                 group[s["id"]]["before"] = before
         self._save()
-        task.run(cmd,run)
+        tick = time.perf_counter()
+        if task.gpu and "--direct-runtime" in cmd and "--expected-model" in cmd:
+            with task.gpu.bridge(task,cmd[0],self._revision,settings["model_fingerprint"],
+                                 settings["ai"],uses_godot,self.root/"project.json") as link:
+                task.gpu_env, task.gpu_poll = link
+                task.run(cmd,run)
+        else:
+            if task.gpu and (uses_godot or "--ai" in cmd):
+                task.gpu.release("other-backend")
+            task.run(cmd,run)
+        worker_s = time.perf_counter()-tick
         task.emit("verifying",len(todo))
         if digest(run/"input.json")!=input_hash:
             raise RenderError("input","Đầu vào worker đã thay đổi.")
@@ -543,20 +623,33 @@ class Project:
             raise
         except (ValueError,OSError,SyntaxError,KeyError,TypeError,IndexError) as exc:
             raise RenderError("manifest",str(exc)) from exc
+        if "--expected-model" in cmd and report.get("model_fingerprint")!=settings["model_fingerprint"]:
+            raise RenderError("manifest","Sai fingerprint nền worker.")
         hashes = {sid:digest(path) for sid,path in files.items()}
         task.check()
         task.emit("saving",len(todo))
+        if (any(digest(Path(path), task.check) != values[0] for path,values in assets.items())
+                or (uses_godot and signature != renderer_signature())):
+            raise RenderError("input", "Tài nguyên hoặc Godot đã thay đổi trong lúc dựng.")
+        task.check()
         for sid,path in files.items():
+            if uses_godot and report.get("renderer") != settings["renderer"]:
+                group[sid].pop("renderer_signature", None)
             group[sid].update(status="done",file=path.relative_to(self.root).as_posix(),sha256=hashes[sid])
             if "layout" in report:
                 group[sid]["warnings"] = report["layout"][group[sid]["frame"]-1]["warnings"]
             ready[sid] = path
+            verified_shas[sid] = hashes[sid]
         self.data["last_job"]["status"] = "done"
+        tick = time.perf_counter()
         self._save()
+        report.update(project_commit_seconds=time.perf_counter()-tick,worker_process_seconds=worker_s,
+                      settings_seconds=settings_s,asset_hash_seconds=assets_s)
         ordered = {sid:ready[sid] for sid in all_ids if sid in ready}
-        near = review(ordered,run/"contact.jpg",portrait)
+        near = review(ordered,run/"contact.jpg",portrait,shas=verified_shas)
         summary = dict(job_id=task.id,orientation=orientation,settings=settings,rendered=[s["id"] for s in todo],
                        ready=list(ordered),near=near,report=report,seconds=time.perf_counter()-started,
+                       execution=report.get("execution","full"),
                        sheet=(run/"contact.jpg").relative_to(self.root).as_posix())
         write_json(run/"summary.json",summary)
         return summary

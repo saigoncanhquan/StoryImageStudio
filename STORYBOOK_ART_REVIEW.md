@@ -1,3 +1,19 @@
+# Phiếu xem tranh · 5.2A.1
+
+Trong gói 02 xem gate/sheets/pairs-tower-portrait.jpg, pairs-lantern-portrait.jpg rồi so với bản ngang và gate/360. Các cặp cùng tỷ lệ, bản 5.2A bên trái. Xem cả production/sheets và thư mục limitations. Kết quả dưới đây chỉ là tự đánh giá.
+
+| Tiêu chí | 5.2A | 5.2A.1 | Minh chứng và phần còn vướng |
+|---|---:|---:|---|
+| Nhân vật /25 | 21 | 21 | Tower s11 giữ tóc và hoa. Góc nghiêng vẫn dựa trên một hình đầu. |
+| Diễn xuất /20 | 16 | 16 | Tay Nâu s20 ngắn và cong hơn, cổ tay s28 còn giống đặt lên ngực. |
+| Màu và sáng /15 | 14 | 14 | Đèn và nền lạnh s20 giữ tương phản. S17 chưa có điểm sáng được kể. |
+| Bố cục /15 | 13 | 13 | Tower s19 tách nhóm, nhưng Bấc ở Lantern s26 dọc nhỏ hơn. Vẫn lặp nền. |
+| Nhất quán /15 | 13 | 14 | Chuông và đèn ở Lantern s26–30 giữ phía, không đổi chủ. Chưa có tọa độ thế giới. |
+| Điện thoại /10 | 8 | 9 | Thấy răng chìa Tower s11 và phân biệt hai vật Lantern s21 ở 360 px. |
+| Tổng | 85 | 87 | Chờ người dùng duyệt. |
+
+Đếm một vấn đề chính mỗi cảnh, gồm cả hai khổ. 2 FIXED, 5 IMPROVED, 0 UNCHANGED, 0 REGRESSION, 4 DATA_LIMITATION, 1 ARCHITECTURE_LIMITATION. Đây không phải kết luận mọi chi tiết trong cả 120 ảnh đã tốt hơn. Xem tiêu chí và ngoại lệ trong STORYBOOK_POLISH.md.
+
 # Phiếu xem tranh · 5.2A
 
 ## Nên xem trước

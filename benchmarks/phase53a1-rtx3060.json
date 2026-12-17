@@ -1,0 +1,984 @@
+{
+  "phase": "5.3A.1",
+  "source": "26fc97c",
+  "date": "2026-12-17",
+  "host": "Windows i5-12400 / RTX 3060 12 GB / RAM 32 GB",
+  "dell": "DELL_NOT_TESTED",
+  "status": "PARTIAL",
+  "unit_tests": {
+    "baseline": 124,
+    "current": 132,
+    "failed": 0
+  },
+  "seconds": "Wall seconds. 3 samples per edit and exact. One operation per worker except exact. Rebuild forces GLB, not background inference.",
+  "archive_52a1": {
+    "move": 77.49070890000075,
+    "scale": 29.302597500000047,
+    "animation": 29.40804339999886,
+    "camera": 29.208422699999574,
+    "attachment": 29.014235499998904,
+    "combined": 29.532954899999822
+  },
+  "baseline_53a": {
+    "timing": {
+      "cold_layers": 4.574811899999986,
+      "reuse": {
+        "runs": [
+          0.0709,
+          0.0662,
+          0.0712
+        ],
+        "median": 0.0709,
+        "min": 0.0662,
+        "max": 0.0712
+      },
+      "move": {
+        "runs": [
+          0.9848,
+          0.9725,
+          0.9663
+        ],
+        "median": 0.9725,
+        "min": 0.9663,
+        "max": 0.9848
+      },
+      "scale": {
+        "runs": [
+          0.9849,
+          1.0133,
+          0.9846
+        ],
+        "median": 0.9849,
+        "min": 0.9846,
+        "max": 1.0133
+      },
+      "animation": {
+        "runs": [
+          2.8382,
+          2.7342,
+          2.6293
+        ],
+        "median": 2.7342,
+        "min": 2.6293,
+        "max": 2.8382
+      },
+      "camera": {
+        "runs": [
+          2.9009,
+          2.6758,
+          2.6507
+        ],
+        "median": 2.6758,
+        "min": 2.6507,
+        "max": 2.9009
+      },
+      "attachment": {
+        "runs": [
+          3.1221,
+          2.8892,
+          3.5993
+        ],
+        "median": 3.1221,
+        "min": 2.8892,
+        "max": 3.5993
+      },
+      "combined": {
+        "runs": [
+          3.1389,
+          3.1021,
+          3.0157
+        ],
+        "median": 3.1021,
+        "min": 3.0157,
+        "max": 3.1389
+      }
+    },
+    "counters": {
+      "worker": 25,
+      "model_load": 0,
+      "inference": 0,
+      "godot": 19,
+      "bg_hits": 25,
+      "bg_reqs": 25,
+      "layer_hits": 12
+    },
+    "rss_peak_worker": 400670720,
+    "samples": 28
+  },
+  "closure": {
+    "timing": {
+      "cold_layers": 2.9681838000001335,
+      "reuse": {
+        "runs": [
+          0.0787,
+          0.3657,
+          0.0702
+        ],
+        "median": 0.0787,
+        "min": 0.0702,
+        "max": 0.3657
+      },
+      "move": {
+        "runs": [
+          0.9923,
+          0.9738,
+          0.9552
+        ],
+        "median": 0.9738,
+        "min": 0.9552,
+        "max": 0.9923
+      },
+      "scale": {
+        "runs": [
+          0.9843,
+          0.9655,
+          0.9519
+        ],
+        "median": 0.9655,
+        "min": 0.9519,
+        "max": 0.9843
+      },
+      "animation": {
+        "runs": [
+          2.8718,
+          2.6649,
+          2.942
+        ],
+        "median": 2.8718,
+        "min": 2.6649,
+        "max": 2.942
+      },
+      "camera": {
+        "runs": [
+          3.1568,
+          2.919,
+          3.6877
+        ],
+        "median": 3.1568,
+        "min": 2.919,
+        "max": 3.6877
+      },
+      "attachment": {
+        "runs": [
+          2.7936,
+          2.9005,
+          2.8467
+        ],
+        "median": 2.8467,
+        "min": 2.7936,
+        "max": 2.9005
+      },
+      "combined": {
+        "runs": [
+          2.8425,
+          3.0928,
+          2.8735
+        ],
+        "median": 2.8735,
+        "min": 2.8425,
+        "max": 3.0928
+      }
+    },
+    "counters": {
+      "worker": 25,
+      "model_load": 0,
+      "inference": 0,
+      "godot": 19,
+      "bg_hits": 25,
+      "bg_reqs": 25,
+      "layer_hits": 12
+    },
+    "rss_peak_worker": 340221952,
+    "samples": 28
+  },
+  "concurrent_53a": {
+    "timing": {
+      "cold_layers": 4.345995900000162,
+      "reuse": {
+        "runs": [
+          0.0782,
+          0.1036,
+          0.0824
+        ],
+        "median": 0.0824,
+        "min": 0.0782,
+        "max": 0.1036
+      },
+      "move": {
+        "runs": [
+          1.088,
+          0.9128,
+          0.8942
+        ],
+        "median": 0.9128,
+        "min": 0.8942,
+        "max": 1.088
+      },
+      "scale": {
+        "runs": [
+          0.9738,
+          0.8479,
+          0.9305
+        ],
+        "median": 0.9305,
+        "min": 0.8479,
+        "max": 0.9738
+      },
+      "animation": {
+        "runs": [
+          2.9877,
+          2.5596,
+          2.8976
+        ],
+        "median": 2.8976,
+        "min": 2.5596,
+        "max": 2.9877
+      },
+      "camera": {
+        "runs": [
+          3.0149,
+          2.5813,
+          2.8996
+        ],
+        "median": 2.8996,
+        "min": 2.5813,
+        "max": 3.0149
+      },
+      "attachment": {
+        "runs": [
+          3.0206,
+          2.6663,
+          2.6986
+        ],
+        "median": 2.6986,
+        "min": 2.6663,
+        "max": 3.0206
+      },
+      "combined": {
+        "runs": [
+          2.9316,
+          2.5302,
+          3.0801
+        ],
+        "median": 2.9316,
+        "min": 2.5302,
+        "max": 3.0801
+      }
+    },
+    "counters": {
+      "worker": 25,
+      "model_load": 0,
+      "inference": 0,
+      "godot": 19,
+      "bg_hits": 25,
+      "bg_reqs": 25,
+      "layer_hits": 12
+    },
+    "rss_peak_worker": 404914176,
+    "samples": 28
+  },
+  "concurrent_53a1": {
+    "timing": {
+      "cold_layers": 5.513713599999846,
+      "reuse": {
+        "runs": [
+          0.0865,
+          0.0956,
+          0.1161
+        ],
+        "median": 0.0956,
+        "min": 0.0865,
+        "max": 0.1161
+      },
+      "move": {
+        "runs": [
+          1.0673,
+          1.0594,
+          1.6946
+        ],
+        "median": 1.0673,
+        "min": 1.0594,
+        "max": 1.6946
+      },
+      "scale": {
+        "runs": [
+          1.0857,
+          1.3802,
+          1.01
+        ],
+        "median": 1.0857,
+        "min": 1.01,
+        "max": 1.3802
+      },
+      "animation": {
+        "runs": [
+          2.8356,
+          3.1408,
+          2.8265
+        ],
+        "median": 2.8356,
+        "min": 2.8265,
+        "max": 3.1408
+      },
+      "camera": {
+        "runs": [
+          2.8955,
+          2.9821,
+          3.3524
+        ],
+        "median": 2.9821,
+        "min": 2.8955,
+        "max": 3.3524
+      },
+      "attachment": {
+        "runs": [
+          3.1095,
+          2.8269,
+          2.8697
+        ],
+        "median": 2.8697,
+        "min": 2.8269,
+        "max": 3.1095
+      },
+      "combined": {
+        "runs": [
+          3.3722,
+          2.7235,
+          2.9633
+        ],
+        "median": 2.9633,
+        "min": 2.7235,
+        "max": 3.3722
+      }
+    },
+    "counters": {
+      "worker": 25,
+      "model_load": 0,
+      "inference": 0,
+      "godot": 19,
+      "bg_hits": 25,
+      "bg_reqs": 25,
+      "layer_hits": 12
+    },
+    "rss_peak_worker": 393449472,
+    "samples": 28
+  },
+  "discovery": {
+    "base": {
+      "cold_fresh_s": {
+        "runs": [
+          65.3879,
+          13.0435,
+          12.3823
+        ],
+        "median": 13.0435,
+        "min": 12.3823,
+        "max": 65.3879
+      },
+      "warm_in_process_s": {
+        "runs": [
+          0.0609,
+          0.1383,
+          0.0788,
+          0.0783,
+          0.064
+        ],
+        "median": 0.0783,
+        "min": 0.0609,
+        "max": 0.1383
+      },
+      "warm_cross_process_s": {
+        "runs": [
+          0.1623,
+          0.0901,
+          0.14,
+          0.0812,
+          0.0847
+        ],
+        "median": 0.0901,
+        "min": 0.0812,
+        "max": 0.1623
+      },
+      "doctor_full_s": 15.3591,
+      "doctor_cuda_ok": "đã qua smoke test"
+    },
+    "final": {
+      "cold_fresh_s": {
+        "runs": [
+          14.0571,
+          14.0618,
+          13.9005
+        ],
+        "median": 14.0571,
+        "min": 13.9005,
+        "max": 14.0618
+      },
+      "warm_in_process_s": {
+        "runs": [
+          0.0809,
+          0.0759,
+          0.1253,
+          0.0892,
+          0.0721
+        ],
+        "median": 0.0809,
+        "min": 0.0721,
+        "max": 0.1253
+      },
+      "warm_cross_process_s": {
+        "runs": [
+          0.0851,
+          0.0891,
+          0.096,
+          0.0965,
+          0.1751
+        ],
+        "median": 0.096,
+        "min": 0.0851,
+        "max": 0.1751
+      },
+      "doctor_full_s": 18.0978,
+      "doctor_cuda_ok": "đã qua smoke test"
+    }
+  },
+  "gui": {
+    "storybook_compat": {
+      "local_light_s13_initial": {
+        "render_s": 1.0296,
+        "reuse_s": 0.0392,
+        "rgb_sha": "f51f576128553b3e6f5fd0cd23ceebf8cb0059f4e1a1b03860d56abc9e80945d",
+        "execution": "full"
+      },
+      "local_light_s13_moved": {
+        "render_s": 1.8373,
+        "reuse_s": 0.0691,
+        "rgb_sha": "29f7428e626a5209a069718fc987d7034bc7c5ba0e32023110fec7bf4750862e",
+        "execution": "full"
+      },
+      "interaction_hug_s20_initial": {
+        "render_s": 1.061,
+        "reuse_s": 0.0462,
+        "rgb_sha": "8419a4e36d95709d6185115d3053dd549f2a1f2af7af3d9fdf00d9014bef50e6",
+        "execution": "full"
+      },
+      "interaction_hug_s20_moved": {
+        "render_s": 0.9801,
+        "reuse_s": 0.0464,
+        "rgb_sha": "7e7cc4c649dfb3ca913330c4bdc7c5655257b6b5b6c63e56e23f858e1d0d813d",
+        "execution": "full"
+      }
+    },
+    "live_rgba": {
+      "cold_preview_s": 1.5099,
+      "warm_preview_s": [
+        0.0907,
+        0.1098,
+        0.1084
+      ],
+      "warm_preview_median_s": 0.1084,
+      "drag_frames": 48,
+      "drag_fps": 69.6,
+      "undo_stack_count": 4
+    },
+    "gui_paths": {
+      "cold_regenerate": "layers",
+      "cold_label": "25d4ba65e   ·   Reused background · Rebuilt character layer   ·   2 ảnh mới   ·   1 dùng lại   ·   3.7 s",
+      "warm_composition": "layers",
+      "warm_composition_label": "3162f3a23   ·   Reused background · Rebuilt character layer   ·   1 ảnh mới   ·   2 dùng lại   ·   3.3 s",
+      "exact_reuse": "exact",
+      "exact_reuse_label": "27d00f2e8   ·   Reused output   ·   0 ảnh mới   ·   3 dùng lại   ·   0.1 s"
+    },
+    "gui_timings_s": {
+      "cold": 3.714,
+      "warm_composition": 3.3378,
+      "exact_reuse": 0.1616
+    },
+    "locked_preserved": true,
+    "portrait_isolated": true,
+    "project_switch_stale_ignored": 1,
+    "safety": [
+      {
+        "target": "composing",
+        "close": false,
+        "stop_s": 0.2146,
+        "seen": {
+          "5196": "python.exe",
+          "6172": "python.exe"
+        },
+        "remaining": [],
+        "resumed_execution": "composition",
+        "resumed_rendered": [
+          "s11"
+        ]
+      },
+      {
+        "target": "rendering_character",
+        "close": false,
+        "stop_s": 0.201,
+        "seen": {
+          "11228": "python.exe",
+          "29316": "python.exe",
+          "27768": "Godot_v4.8-stable_win64_console.exe",
+          "32608": "Godot_v4.8-stable_win64.exe",
+          "30932": "Godot_v4.8-stable_win64_console.exe",
+          "25748": "Godot_v4.8-stable_win64.exe"
+        },
+        "remaining": [],
+        "resumed_execution": "layers",
+        "resumed_rendered": [
+          "s11"
+        ]
+      },
+      {
+        "target": "rendering_character",
+        "close": true,
+        "stop_s": 0.2764,
+        "seen": {
+          "20704": "python.exe",
+          "24288": "python.exe",
+          "1948": "Godot_v4.8-stable_win64_console.exe",
+          "29844": "Godot_v4.8-stable_win64.exe",
+          "10564": "Godot_v4.8-stable_win64_console.exe",
+          "4296": "Godot_v4.8-stable_win64.exe"
+        },
+        "remaining": []
+      }
+    ]
+  },
+  "gui_all": [
+    {
+      "mode": "all",
+      "label": "all-30",
+      "elapsed": 20.275802599999906,
+      "status": "b3dccac90   ·   Reused background   ·   30 ảnh mới   ·   0 dùng lại   ·   20.3 s",
+      "path": "reused_background",
+      "rendered": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s05",
+        "s06",
+        "s07",
+        "s08",
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s30"
+      ],
+      "godot": 1,
+      "bg": 4,
+      "model": 0,
+      "inference": 0,
+      "cache": "disabled",
+      "rss": 435806208
+    },
+    {
+      "mode": "selected",
+      "label": "selected-0",
+      "elapsed": 3.1295505000000503,
+      "status": "5a895b43b   ·   Reused background · Rebuilt character layer   ·   1 ảnh mới   ·   29 dùng lại   ·   3.1 s",
+      "path": "layers",
+      "rendered": [
+        "s11"
+      ],
+      "godot": 1,
+      "bg": 1,
+      "model": 0,
+      "inference": 0,
+      "cache": "miss",
+      "rss": 337420288
+    },
+    {
+      "mode": "selected",
+      "label": "selected-1",
+      "elapsed": 1.2417202999999972,
+      "status": "f933b181c   ·   Composition only   ·   1 ảnh mới   ·   29 dùng lại   ·   1.2 s",
+      "path": "composition",
+      "rendered": [
+        "s11"
+      ],
+      "godot": 0,
+      "bg": 1,
+      "model": 0,
+      "inference": 0,
+      "cache": "hit",
+      "rss": 72990720
+    },
+    {
+      "mode": "selected",
+      "label": "selected-2",
+      "elapsed": 1.2316462999999658,
+      "status": "108f86378   ·   Composition only   ·   1 ảnh mới   ·   29 dùng lại   ·   1.2 s",
+      "path": "composition",
+      "rendered": [
+        "s11"
+      ],
+      "godot": 0,
+      "bg": 1,
+      "model": 0,
+      "inference": 0,
+      "cache": "hit",
+      "rss": 73052160
+    },
+    {
+      "mode": "selected",
+      "label": "selected-3",
+      "elapsed": 1.7464034000001902,
+      "status": "3eb33bf2f   ·   Composition only   ·   1 ảnh mới   ·   29 dùng lại   ·   1.7 s",
+      "path": "composition",
+      "rendered": [
+        "s11"
+      ],
+      "godot": 0,
+      "bg": 1,
+      "model": 0,
+      "inference": 0,
+      "cache": "hit",
+      "rss": 72843264
+    },
+    {
+      "mode": "selected",
+      "label": "exact",
+      "elapsed": 0.20734139999990475,
+      "status": "2ff49fb9d   ·   Reused output   ·   0 ảnh mới   ·   30 dùng lại   ·   0.2 s",
+      "path": "exact",
+      "rendered": [],
+      "godot": 0,
+      "bg": 0,
+      "model": 0,
+      "inference": 0,
+      "cache": null,
+      "rss": null
+    },
+    {
+      "mode": "regenerate",
+      "label": "forced",
+      "elapsed": 3.389294399999926,
+      "status": "a22b795a4   ·   Reused background · Rebuilt character layer   ·   1 ảnh mới   ·   29 dùng lại   ·   3.4 s",
+      "path": "layers",
+      "rendered": [
+        "s11"
+      ],
+      "godot": 1,
+      "bg": 1,
+      "model": 0,
+      "inference": 0,
+      "cache": "forced",
+      "rss": 333201408
+    }
+  ],
+  "gui_composition": {
+    "n": 3,
+    "min": 1.2316462999999658,
+    "median": 1.2417202999999972,
+    "max": 1.7464034000001902
+  },
+  "single_vs_batch": {
+    "changed_pixels": 81,
+    "max_channel_delta": 9,
+    "solo": "c9df7f2bfd76ba0f8258913965ca322fecf6b6b1c2cc47892c852789448e8867",
+    "batch": "5ebbf8b370a9ef3ed3dd873d7139d88508f9777f844af015a71c78dff8d7bba9"
+  },
+  "archive_integrity": {
+    "hybrid_sha256": 480
+  },
+  "live_render_regression": {
+    "original": 60,
+    "cartoon_papercut": 24,
+    "storybook": 120,
+    "forced_rgb_groups": 24,
+    "forced_rgb_frames": 60,
+    "rgba_equal": 13,
+    "rgba_groups": 16,
+    "rgba_deltas": [
+      {
+        "backend": 0,
+        "side": "portrait",
+        "story": "tower",
+        "layers": {
+          "001.png": {
+            "changed": 0,
+            "maximum": 0,
+            "alpha": 0
+          },
+          "002.png": {
+            "changed": 1,
+            "maximum": 1,
+            "alpha": 0
+          },
+          "003.png": {
+            "changed": 0,
+            "maximum": 0,
+            "alpha": 0
+          }
+        },
+        "forced_repeat": {
+          "001.png": {
+            "changed": 0,
+            "maximum": 0,
+            "alpha": 0
+          },
+          "002.png": {
+            "changed": 0,
+            "maximum": 0,
+            "alpha": 0
+          },
+          "003.png": {
+            "changed": 0,
+            "maximum": 0,
+            "alpha": 0
+          }
+        }
+      },
+      {
+        "backend": 2,
+        "side": "portrait",
+        "story": "tower",
+        "layers": {
+          "001.png": {
+            "changed": 0,
+            "maximum": 0,
+            "alpha": 0
+          },
+          "002.png": {
+            "changed": 1,
+            "maximum": 1,
+            "alpha": 0
+          },
+          "003.png": {
+            "changed": 0,
+            "maximum": 0,
+            "alpha": 0
+          }
+        },
+        "forced_repeat": {
+          "001.png": {
+            "changed": 0,
+            "maximum": 0,
+            "alpha": 0
+          },
+          "002.png": {
+            "changed": 1,
+            "maximum": 1,
+            "alpha": 0
+          },
+          "003.png": {
+            "changed": 0,
+            "maximum": 0,
+            "alpha": 0
+          }
+        }
+      },
+      {
+        "backend": 3,
+        "side": "portrait",
+        "story": "tower",
+        "layers": {
+          "001.png": {
+            "changed": 0,
+            "maximum": 0,
+            "alpha": 0
+          },
+          "002.png": {
+            "changed": 1,
+            "maximum": 1,
+            "alpha": 0
+          },
+          "003.png": {
+            "changed": 0,
+            "maximum": 0,
+            "alpha": 0
+          }
+        },
+        "forced_repeat": {
+          "001.png": {
+            "changed": 0,
+            "maximum": 0,
+            "alpha": 0
+          },
+          "002.png": {
+            "changed": 1,
+            "maximum": 1,
+            "alpha": 0
+          },
+          "003.png": {
+            "changed": 0,
+            "maximum": 0,
+            "alpha": 0
+          }
+        }
+      }
+    ]
+  },
+  "actual_cuda": [
+    {
+      "model": "sdxs-cuda",
+      "case": "cached",
+      "elapsed": 5.428381899999977,
+      "model_s": 0,
+      "inference_s": 0,
+      "inference_calls": 0,
+      "bg_hits": 1,
+      "godot": 1,
+      "worker_count": 1,
+      "vram_system_mib": [
+        1639,
+        1723,
+        1639
+      ],
+      "rss_bytes": 399429632,
+      "vram_allocated": null
+    },
+    {
+      "model": "sdxs-cuda",
+      "case": "corrupt",
+      "elapsed": 160.81363740000006,
+      "model_s": 124.36429899999985,
+      "inference_s": 8.622794500000055,
+      "inference_calls": 1,
+      "bg_hits": 0,
+      "godot": 1,
+      "worker_count": 1,
+      "vram_system_mib": [
+        1639,
+        3372,
+        1640
+      ],
+      "rss_bytes": 2449596416,
+      "vram_allocated": 1529451520
+    },
+    {
+      "model": "sdxs-cuda",
+      "case": "warm",
+      "elapsed": 1.352610899999945,
+      "model_s": 0,
+      "inference_s": 0,
+      "inference_calls": 0,
+      "bg_hits": 1,
+      "godot": 0,
+      "worker_count": 1,
+      "vram_system_mib": [
+        1640,
+        1640,
+        1640
+      ],
+      "rss_bytes": 72404992,
+      "vram_allocated": null
+    },
+    {
+      "model": "sdxs-cuda",
+      "case": "forced-layers",
+      "elapsed": 2.9110628999999335,
+      "model_s": 0,
+      "inference_s": 0,
+      "inference_calls": 0,
+      "bg_hits": 1,
+      "godot": 1,
+      "worker_count": 1,
+      "vram_system_mib": [
+        1640,
+        1717,
+        1640
+      ],
+      "rss_bytes": 317923328,
+      "vram_allocated": null
+    },
+    {
+      "model": "lightning4",
+      "case": "cached",
+      "elapsed": 2.816307399999914,
+      "model_s": 0,
+      "inference_s": 0,
+      "inference_calls": 0,
+      "bg_hits": 1,
+      "godot": 1,
+      "worker_count": 1,
+      "vram_system_mib": [
+        1640,
+        1723,
+        1640
+      ],
+      "rss_bytes": 313020416,
+      "vram_allocated": null
+    },
+    {
+      "model": "lightning4",
+      "case": "empty",
+      "elapsed": 148.83112699999992,
+      "model_s": 112.46012289999999,
+      "inference_s": 9.752173999999968,
+      "inference_calls": 1,
+      "bg_hits": 0,
+      "godot": 1,
+      "worker_count": 1,
+      "vram_system_mib": [
+        1640,
+        12037,
+        939
+      ],
+      "rss_bytes": 4548931584,
+      "vram_allocated": 11236156416
+    },
+    {
+      "model": "lightning4",
+      "case": "warm",
+      "elapsed": 1.1521385999999438,
+      "model_s": 0,
+      "inference_s": 0,
+      "inference_calls": 0,
+      "bg_hits": 1,
+      "godot": 0,
+      "worker_count": 1,
+      "vram_system_mib": [
+        939,
+        939,
+        939
+      ],
+      "rss_bytes": 72667136,
+      "vram_allocated": null
+    },
+    {
+      "model": "lightning4",
+      "case": "forced-layers",
+      "elapsed": 2.8768941000000723,
+      "model_s": 0,
+      "inference_s": 0,
+      "inference_calls": 0,
+      "bg_hits": 1,
+      "godot": 1,
+      "worker_count": 1,
+      "vram_system_mib": [
+        941,
+        1025,
+        939
+      ],
+      "rss_bytes": 338358272,
+      "vram_allocated": null
+    }
+  ],
+  "limits": [
+    "Ordered batch retained",
+    "No assertion of cold AI equivalence across different batch populations",
+    "System VRAM sampled; not per-process peak",
+    "No new Dell evidence"
+  ]
+}

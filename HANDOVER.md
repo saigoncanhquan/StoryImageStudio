@@ -1,3 +1,23 @@
+## Bàn giao 5.3A.1 · PARTIAL · 17/12/2026
+
+## 5.3B · Kết nối dịch vụ CUDA theo phiên
+
+Kho runtime-data/rtx501git, nhánh codex/phase53b-persistent-ai-worker từ ea85dfa. Hệ thống → Giữ model CUDA trong phiên (thử nghiệm), mặc định tắt. Thử i5-12400 và RTX 3060, Tower s11 ngang Sprite SDXS và Lightning với cache rỗng, cùng RGB khi nạp mới, dùng lại model và tắt dịch vụ. Hybrid GLB hai renderer dùng nền đã có. Nhật ký ngoài Git trong runtime-data/rtx53b. 144 bài qua lượt đầu, compileall 82 tệp. Phải đối chiếu lại đóng Qt, thu hồi PID, ảnh hồi quy và thời gian trước khi chốt. Dell chưa thử.
+
+Checkpoint code 26fc97c, nhánh codex/phase53a1-fastpath-closure. 132/132, live 204/204, RGB 24/24 nhóm, RGBA 13/16. Đọc FASTPATH_CLOSURE.md, REVIEW53A.md và CACHE_SAFETY_REPORT.md. Thư mục StoryImageStudio_Review53A1. Không sử dụng lớp lô 30 để ghép riêng. Chờ người dùng duyệt, DELL_NOT_TESTED.
+
+## 5.3A.1 · Kiểm chứng độc lập · 17/12/2026
+
+Nhánh codex/phase53a1-fastpath-closure kế thừa fe18c228. Xác minh SHA, CRC, restore và fsck. Baseline độc lập 124/124, GUI 17/17. Giữ chuỗi lớp theo lô do sai khác RGB khi tráo lớp. Đọc REVIEW53A.md và FASTPATH_CLOSURE.md trước khi dùng số liệu. Dữ liệu thử trong runtime-data/closure531. Không triển khai 5.3B.
+
+## 5.3A · Runtime & Cache-aware Composition Fast Path · 17/12/2026
+
+Nhánh `codex/phase53a-runtime-fastpath` từ `64e29894d5fa047bc3d1872f597ce82d822f01c6` (tree `f582789feb384c6620991d2792c53bb9648fe3be`) trong Git riêng `runtime-data/rtx501git`, work tree `D:\StoryImageStudio` (`.git` mặc định giữ nguyên tại `master`). Xem `RUNTIME_FASTPATH.md`, `CACHE_DEPENDENCY_MATRIX.md`, `FASTPATH_ACCEPTANCE.md` và `benchmarks/phase53a-rtx3060.json`. Dữ liệu đo cuối lưu tại `runtime-data/fast53/final`; gói bàn giao `D:\StoryImageStudio\StoryImageStudio_Review53A`. Triển khai runtime cache bền vững (`runtime-capability-v1.json` + kiểm tra `nvidia-smi` sống), `--project-worker` + `--direct-runtime` trong `studio.py` / `story_engine/project.py`, `_REVIEW_THUMBS` SHA LRU-128 và nhãn GUI (`Reused output`, `Composition only`, `Reused background`, `Rebuilt character layer`, `Full render`). Đạt **124/124** unit test (`71,848 s`), compileall OK, **84/84** RGB legacy, **120/120** archive + **12/12** live Storybook 5.2A.1, **480/480** Hybrid archive, ma trận **24/24** tổ hợp 6 backend khớp RGB forced. Dừng tại checkpoint ổn định để người dùng duyệt trước Phase 5.3B. **DELL_NOT_TESTED**.
+
+## 5.2A.1 · Storybook · 17/12/2026
+
+Nhánh codex/phase52a1-storybook-polish từ 7aaf609 trong Git riêng runtime-data/rtx501git, work tree D:\StoryImageStudio. Giữ nguyên nhánh trước. Xem STORYBOOK_POLISH.md, STORYBOOK_ART_REVIEW.md, STORYBOARD_VALIDATION.md. Gói bàn giao StoryImageStudio_Review52A1, dữ liệu đo runtime-data/polish521. Vòng cuối gate2, không chạy thêm vòng chỉnh. 115/115 test, 84 RGB cũ, 120 ảnh Storybook đạt kỹ thuật. Còn bốn tình huống thiếu dữ liệu và một giới hạn ôm. Dừng chờ người dùng duyệt tranh. DELL_NOT_TESTED.
+
 ## 5.2A · Storybook Premium · 16/12/2026
 
 Nhánh codex/phase52a-storybook-production từ bec9289, Git riêng runtime-data/rtx501git. Dữ liệu cuối ở runtime-data/book52/production3. Thư mục StoryImageStudio_Review52A trong project vì ACL ổ D. Đọc STORYBOOK_PRODUCTION.md và STORYBOOK_ART_REVIEW.md. Đã bàn giao để xem tranh, chưa duyệt mỹ thuật. Dừng chờ phản hồi. DELL_NOT_TESTED.

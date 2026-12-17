@@ -150,7 +150,7 @@ def is_flat_lcm(path):
                for part in ("unet","text_encoder","vae_decoder") for ext in ("xml","bin"))
 
 
-def godot_binary(custom=None, paths=None):
+def godot_candidates(custom=None, paths=None):
     paths = paths or PathManager()
     explicit = custom or os.getenv("GODOT_BIN")
     candidates = [shutil.which(explicit) or explicit] if explicit else [
@@ -158,7 +158,12 @@ def godot_binary(custom=None, paths=None):
           for path in sorted(folder.glob(pattern),reverse=True)),
         shutil.which("godot"), shutil.which("godot4"),
     ]
-    for candidate in filter(None, candidates):
+    return list(filter(None,candidates))
+
+
+def godot_binary(custom=None, paths=None):
+    paths = paths or PathManager()
+    for candidate in godot_candidates(custom,paths):
         try:
             path = Path(candidate).resolve(strict=True)
             version = subprocess.check_output([str(path), "--version"], text=True, timeout=10).strip()

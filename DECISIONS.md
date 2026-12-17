@@ -1,3 +1,15 @@
+## 5.3A.1 · 17/12/2026
+
+Không tách layers-v1 theo scene. Phép tráo lớp s12 giữa lô 30 và dựng riêng làm lệch 81 pixel RGB. Giữ thứ tự, giới hạn 12, fallback. Bổ sung xác minh renderer ở L0 ngoài khóa nội dung đã duyệt, kiểm revision lúc ghi và giảm TTL runtime xuống 120 giây. Dịch vụ GPU mới chỉ ở mức thiết kế.
+
+## 5.3A · Runtime & Cache-aware Composition Fast Path · 17/12/2026
+
+Không viết lại renderer hay GUI, không triển khai Persistent AI Worker hay Story Director. Giới hạn danh sách cho phép trong `layer_cache.dependency_key()` ở đúng 4 thuộc tính ghép 2D `("dx", "dy", "order", "scale")`; mọi trường khác (`depth`, `camera`, `facing`, `pose`, `expression`, `animation`, `attachment`, `lighting`, thay đổi `.glb`/asset/driver) đều giữ trong hash để invalidate về Godot (`layers`) hoặc pipeline đầy đủ (`full`). Original Sprite & Storybook Premium chủ đích giữ L0 (`exact`) và L3 (`full`) — trừ L2 `reused_background` cho nền AI khi dùng Sprite+CUDA — vì `local light`, `contact shadow`, `interaction resolver` và `cross-character occlusion` phụ thuộc tọa độ 2D của diễn viên. Lưu cache runtime capability trên đĩa (`runtime-capability-v1.json`) kèm kiểm tra lại toàn bộ `_signature()` + `nvidia-smi` sống mỗi lần `lookup()`, tách biệt khóa theo `python|profile|backend` và không ghi lỗi tạm thời. `layers-v1` tiếp tục khóa theo dãy `job["frames"]` theo thứ tự để bảo đảm determinism; tách key theo từng cảnh độc lập chuyển vào backlog Phase 5.3B.
+
+## 5.2A.1 · Storybook · 17/12/2026
+
+Dừng sau gate2. Giữ schema v1, không sửa truyện. Chỉ đổi khóa render Storybook lên revision 4, khóa nội dung duyệt không đổi. Xếp ba vai theo chiều sâu dọc khi bố cục tự do. Mốc hiển thị vật theo thứ tự trên sàn, ưu tiên neo và transform. Không suy ra tọa độ thế giới từ lời kể. Validator đọc cấu trúc và dùng compiler sẵn có, các nhận xét về ngữ nghĩa do người xem đối chiếu. Không thêm rig, model hoặc backend.
+
 ## 5.2A · Storybook Premium · 16/12/2026
 
 Chỉ nâng Storybook Premium theo lựa chọn C. Phiên bản nét vẽ đi vào khóa render có settings, giữ nguyên khóa nội dung và ảnh đã khóa. Chỉ giải tương tác tự động khi đủ dữ liệu. Không lấy lời dẫn làm lệnh sửa cảnh. Hai style thử nghiệm còn lại giữ ID và RGB.

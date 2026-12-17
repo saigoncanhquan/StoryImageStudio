@@ -1,4 +1,6 @@
 """CLI dựng truyện và đo thời gian xuất toàn bộ lô PNG."""
+import time
+_ENTRY = time.perf_counter()
 import argparse
 import hashlib
 import json
@@ -8,7 +10,6 @@ import re
 import shutil
 import subprocess
 import sys
-import time
 from datetime import datetime
 from uuid import uuid4
 
@@ -135,6 +136,11 @@ def main():
     parser.add_argument("--prepare", action="store_true", help="Tạo venv kế thừa cho lệnh runtime")
     parser.add_argument("--cuda-env", action="store_true", help="Chọn venv riêng cho CUDA khi dùng runtime --prepare")
     parser.add_argument("--base-python", type=Path, help="Python gốc dùng với runtime --prepare")
+    parser.add_argument("--layer-cache",type=Path,help=argparse.SUPPRESS)
+    parser.add_argument("--force-layers",action="store_true",help=argparse.SUPPRESS)
+    parser.add_argument("--expected-model",help=argparse.SUPPRESS)
+    parser.add_argument("--project-worker",action="store_true",help=argparse.SUPPRESS)
+    parser.add_argument("--direct-runtime",action="store_true",help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.engine=="gui":
         from studio_gui.window import main as run_gui
@@ -161,6 +167,12 @@ def main():
             parser.error(str(error))
         return
     ai_auto = args.ai == "auto"
+    runtime_t = time.perf_counter()
+    cached_ai = None
+    miss = None
+    override = os.getenv("STORYIMAGESTUDIO_PYTHON")
+    direct = bool(args.direct_runtime or (override and Path(shutil.which(override) or override).expanduser().absolute()==Path(sys.executable).absolute()))
+    preflight = args.ai in GPU_MODELS and args.expected_model and args.ai_cache and direct
     if args.lightning_unet and args.ai != "lightning4":
         parser.error("--lightning-unet cần --ai lightning4.")
     try:
@@ -176,7 +188,7 @@ def main():
                     else:
                         snapshot = model_path(choice, paths=paths, check_runtime=False)
                         runtime = "lcm-ir" if choice == "lcm" and is_flat_lcm(snapshot) else "openvino"
-                    _, info = select_runtime(paths, runtime)
+                    candidate, info = select_runtime(paths, runtime)
                     if choice == "lightning4":
                         from doctor import hardware_profile
                         if hardware_profile(info["packages"]["torch"]["details"]) != "NVIDIA_RTX_12GB":
@@ -184,7 +196,7 @@ def main():
                 except ValueError:
                     continue
                 args.ai = choice
-                ensure_runtime(paths,runtime,__file__,sys.argv[1:])
+                ensure_runtime(paths,runtime,__file__,sys.argv[1:],selected=candidate)
                 break
         elif args.ai:
             if args.ai in GPU_MODELS:
@@ -193,8 +205,9 @@ def main():
             else:
                 snapshot = model_path(args.ai,args.model,paths,check_runtime=False)
                 runtime = "lcm-ir" if args.ai == "lcm" and is_flat_lcm(snapshot) else "openvino"
-            ensure_runtime(paths,runtime,__file__,sys.argv[1:])
-        elif os.getenv("STORYIMAGESTUDIO_PYTHON"):
+            if not preflight:
+                ensure_runtime(paths,runtime,__file__,sys.argv[1:])
+        elif override and not direct:
             ensure_runtime(paths,"core",__file__,sys.argv[1:])
         try:
             from PIL import Image, ImageOps
@@ -203,6 +216,7 @@ def main():
             from PIL import Image, ImageOps
     except (ImportError,OSError,ValueError) as error:
         parser.error(str(error))
+    runtime_seconds = time.perf_counter()-runtime_t
     import production
     import sprite
     story_path = args.story or SOURCE_ROOT/"examples/beacon.json"
@@ -230,11 +244,19 @@ def main():
         parser.error("--count phải từ 1 đến 999")
     size = (1080,1920) if args.portrait else (1920,1080)
     frames = [shots[i*len(shots)//n] for i in range(n)]
-    if args.engine in {"godot","hybrid"}:
+    if preflight:
+        from gpu_ai import generate, BackgroundMiss
+        needed = list(dict.fromkeys(s["setting"] for s in frames
+                                    if "image" not in story["environments"][s["setting"]]))
         try:
-            binary, version = godot_binary(args.godot,paths)
-        except ValueError as error:
-            parser.error(str(error))
+            cached_ai = generate(args.ai,snapshot,story["environments"],needed,size,args.ai_cache,
+                                 args.ai_batch,memory.sample,cache_only=True,expected_hash=args.expected_model)
+        except (BackgroundMiss,ImportError) as exc:
+            miss = str(exc)
+            probe = time.perf_counter()
+            if not os.environ.get("STORY_GPU_TICKET"):
+                ensure_runtime(paths,"cuda",__file__,sys.argv[1:])
+            runtime_seconds += time.perf_counter()-probe
     out = (output_base/f"{args.engine}-{datetime.now():%Y%m%d-%H%M%S}-{uuid4().hex[:8]}").resolve()
     out.mkdir(parents=True)
     directed = story.get("story_version")==1
@@ -249,11 +271,30 @@ def main():
     manifest = out/"job.json"
     manifest.write_text(json.dumps(job,ensure_ascii=False,indent=2),encoding="utf-8")
     start = time.perf_counter()
-    extra = {}
-    if args.engine in {"godot","hybrid"}:
+    extra = dict(runtime_selection_seconds=runtime_seconds,entry_import_seconds=started-_ENTRY,
+                 python_start_seconds=_ENTRY-float(os.getenv("STORY_WORKER_CLOCK",_ENTRY)),
+                 background_fallback=miss,godot_launches=0,layer_hits=0)
+    layer_ids = {}
+    batch = None
+    if directed and args.engine=="hybrid":
+        from story_engine.layer_cache import LayerBatch
+        tick = time.perf_counter()
+        batch = LayerBatch(args,paths,job)
+        extra.update(layer_lookup_seconds=time.perf_counter()-tick,layer_cache=batch.status,
+                     layer_requests=batch.count,layer_key=batch.key)
+    if batch and batch.layers:
+        layer_ids = {k:i for i,k in enumerate(
+            ((idx,actor) for idx,s in enumerate(frames) for actor in s["actors"]),1)}
+        extra.update(godot_version=batch.version,renderer=args.renderer,renderer_attempts=[],
+                     adapter=batch.adapter,worker_msaa=args.msaa,worker_wall_seconds=0,
+                     worker_draw_seconds=0,worker_png_seconds=0,layer_hits=batch.count)
+    elif args.engine in {"godot","hybrid"}:
+        try:
+            binary, version = godot_binary(args.godot,paths)
+        except ValueError as error:
+            parser.error(str(error))
         worker_stage("rendering_character")
         worker_frames = frames
-        layer_ids = {}
         if directed and args.engine=="hybrid":
             worker_frames = []
             for i,shot in enumerate(frames):
@@ -261,6 +302,7 @@ def main():
                     worker_frames.append(dict(shot,actors=[name]))
                     layer_ids[i,name] = len(worker_frames)
         environment = paths.godot_environment(out if args.output else None)
+        environment.pop("STORY_GPU_TICKET",None)
         renderer = args.renderer
         if renderer == "auto":
             renderer = "forward_plus" if nvidia_devices() else "gl_compatibility"
@@ -275,6 +317,7 @@ def main():
                                               msaa=args.msaa),ensure_ascii=False),encoding="utf-8")
             try:
                 first_image = worker_dir/"001.png" if method == "forward_plus" else None
+                extra["godot_launches"] += 1
                 launch_worker([str(binary),"--path",str(SOURCE_ROOT/"godot"),"--rendering-method",method,
                                "--log-file",str(out/f"{method}.log"),"--",str(worker)],
                               600,memory,environment,first_image)
@@ -311,7 +354,7 @@ def main():
                      renderer=metrics["renderer"],renderer_attempts=attempts,adapter=metrics.get("adapter"),
                      worker_msaa=args.msaa,worker_wall_seconds=time.perf_counter()-worker_start,
                      worker_draw_seconds=metrics["draw_seconds"],
-                     worker_png_seconds=metrics["png_seconds"])
+                     worker_png_seconds=metrics["png_seconds"],glb_load_ms=metrics.get("glb_load_ms"))
     if args.engine != "godot":
         backgrounds = {}
         settings = list(dict.fromkeys(s["setting"] for s in frames))
@@ -319,7 +362,10 @@ def main():
             settings = [s for s in settings if "image" not in story["environments"][s]]
             if not settings:
                 args.ai = None
-        if args.ai in GPU_MODELS:
+        if cached_ai is not None:
+            backgrounds, ai_metrics = cached_ai
+            extra.update(ai_metrics)
+        elif args.ai in GPU_MODELS:
             from gpu_ai import generate
             candidates = [args.ai]
             if ai_auto and args.ai == "lightning4":
@@ -331,7 +377,7 @@ def main():
                     model = snapshot if choice == selected else gpu_model(choice,paths=paths)
                     backgrounds, ai_metrics = generate(choice,model,story["environments"],settings,size,
                                                        args.ai_cache or paths.background_roots(args.output)[0],
-                                                       args.ai_batch,memory.sample)
+                                                       args.ai_batch,memory.sample,expected_hash=args.expected_model)
                 except (OSError, ValueError, RuntimeError) as error:
                     if not ai_auto:
                         parser.error(str(error))
@@ -371,6 +417,9 @@ def main():
                 layers = {}
                 if args.engine=="hybrid":
                     for name in shot["actors"]:
+                        if batch.layers:
+                            layers[name] = batch.layers[layer_ids[i,name]]
+                            continue
                         with Image.open(worker_dir/f"{layer_ids[i,name]:03}.png") as layer:
                             layers[name] = layer.convert("RGBA")
                         anchors = worker_dir/f"{layer_ids[i,name]:03}.anchors.json"
@@ -393,6 +442,11 @@ def main():
         cache = production.pose_sprite.cache_info() if extended else sprite.character.cache_info()
         extra.update(composition_seconds=compose_seconds,png_seconds=png_seconds,
                      sprite_cache_hits=cache.hits,sprite_cache_requests=cache.hits+cache.misses)
+    bg_reused = bool(extra.get("background_cache_hits",0) > 0 and not extra.get("ai_stages"))
+    extra["execution"] = ("composition" if batch and batch.layers and not extra.get("ai_stages")
+                           else "layers" if batch and batch.key and not batch.layers and not extra.get("ai_stages")
+                           else "reused_background" if bg_reused
+                           else "full")
     elapsed = time.perf_counter()-start
     hashes = set()
     for i in range(n):
@@ -402,6 +456,9 @@ def main():
             if im.format != "PNG" or im.size != size or darkest == brightest:
                 raise ValueError(f"Ảnh {i+1} sai kích thước, định dạng hoặc trống.")
             hashes.add(hashlib.sha256(im.tobytes()).digest())
+    if batch and not batch.layers:
+        batch.save(worker_dir,binary,version,metrics)
+        extra["layer_cache"] = batch.status
     report = dict(engine=args.engine,frames=n,size=size,render_seconds=round(elapsed,3),
                   seconds_per_frame=round(elapsed/n,4),unique_images=len(hashes),
                   cached=args.engine=="sprite" and not args.no_cache,plates=str(args.plates) if args.plates else None,
@@ -409,13 +466,15 @@ def main():
                   sampled_peak_rss_bytes=memory.peak, **({"peak_vram_bytes": None} | extra))
     if ai_auto:
         report["ai_auto_selected"] = args.ai or "offline"
-    if extended:
+    if extended and not args.project_worker:
         production.contact_sheet(out,frames)
     if args.atlas:
         production.sprite_sheet(worker_dir,out,frames)
     (out/"output-manifest.json").write_text(json.dumps([
         dict(scene=shot.get("id",i+1),image=f"{i+1:03}.png",caption=shot["caption"],engine=args.engine)
         for i,shot in enumerate(frames)],ensure_ascii=False,indent=2),encoding="utf-8")
+    report["worker_cpu_seconds"] = time.process_time()
+    report["until_report_seconds"] = time.perf_counter()-_ENTRY
     (out/"benchmark.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
     if args.ai and report.get("ai_inference_seconds",0)>0:
         from story_engine.project import write_json

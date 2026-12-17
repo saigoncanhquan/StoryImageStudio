@@ -171,7 +171,9 @@ def compose(job,shot,plates,layers,objects=None,capture=None):
     illustrated = style in premium.STYLES and not layers
     book = illustrated and style==premium.BOOK
     if book:
-        from . import book_acting, book_light, book_places
+        from . import book_acting, book_light, book_places, book_layout
+        free_stage = book_layout.free_stage(shot,env)
+        floor_layers = []
         pair = book_acting.pair_mode(shot,env,job["cast"])
         lights = []
     places = book_places.LOCATIONS if book else ("pier","wharf","marsh","wood")
@@ -184,7 +186,15 @@ def compose(job,shot,plates,layers,objects=None,capture=None):
                  scenery(env["location"],env["tone"],size,env["seed"]))
     horizon = env.get("horizon",.47)+shot["direction"]["horizon"]-.47
     zoom = shot["zoom"]
-    left = (w-w/zoom)*(1+shot["pan"])/2
+    pan = shot["pan"]
+    if book and painted and free_stage and not env.get("pin_view"):
+        # Gần hơn ở tương tác, giữ mốc kiến trúc trong góc toàn.
+        if shot["action"] in ("hug","give","talk","hide") and shot["camera"] in ("two_shot","medium"):
+            zoom *= 1.088 if h>w else 1.052
+            pan = max(-.83,min(.83,pan*1.55))
+        elif h>w and len(shot["actors"])==3 and shot["camera"]!="establishing":
+            zoom *= 1.13
+    left = (w-w/zoom)*(1+pan)/2
     top = max(0,min(h-h/zoom,h*.47-h*horizon/zoom))
     crop = (left,top,left+w/zoom,top+h/zoom)
     image = plate.resize(size,Image.Resampling.BICUBIC,box=crop)
@@ -252,6 +262,8 @@ def compose(job,shot,plates,layers,objects=None,capture=None):
     occupied = [c["x"] for c in placement.values()]
     anchors = {}
     putting = shot["prop"] if shot["action"]=="put" and shot["prop"] not in env.get("anchors",{}) else ""
+    landing = (book_layout.floor_x(shot,env,putting,h>w)
+               if book and putting and free_stage and placement[actors[0]]["yaw"]>=0 else None)
     kneel_item = shot["prop"] if placement[actors[0]].get("kneeling") else ""
     for i,item in enumerate(shot["ground_props"]):
         if item==kneel_item and item not in env.get("anchors",{}):
@@ -269,13 +281,21 @@ def compose(job,shot,plates,layers,objects=None,capture=None):
                 and not env.get("forbidden_zones") and len(actors)==1):
             # Chừa khoảng cho vật vừa hạ ở bên tay thuận.
             free = .19 if placement[actors[0]]["yaw"]>=0 else .81
+        slot_x = book_layout.floor_x(shot,env,item,h>w) if book else None
+        if slot_x is not None:
+            free = slot_x
         occupied.append(free)
         x,y = w*free, h*(.938+.033*(i//2))
         radius = min(w,h)*(.081 if book and len(actors)==1 and not i else .062)
+        if slot_x is not None:
+            radius = min(w,h)*(.081 if h>w else .075)
         x,center,length = prop_position(item,x,y-radius,2*radius)
         anchors[item] = (x,center)
         if item in visual.get("props",{}):
             y = center+length/2
+        if slot_x is not None:
+            floor_layers.append((item,x,center,length,y))
+            continue
         shadow(("props",item),x,y,length,length)
         draw_item(item,x,center,length,positioned=True)
     for name in sorted(actors,key=lambda k:(transforms.get(k,{}).get("order",0),-placement[k]["depth"])):
@@ -286,7 +306,10 @@ def compose(job,shot,plates,layers,objects=None,capture=None):
         actor = layers.get(name)
         if actor is None:
             tucked = book and pair=="hug" and name==actors[1] and not transforms
-            actor = sprite_actor(profile|variant,dict(c,embraced=True) if tucked else c,style)
+            drawing = c
+            if book:
+                drawing = dict(c,embraced=tucked,eye_line=book_layout.eye_line(shot,name,job["cast"]))
+            actor = sprite_actor(profile|variant,drawing,style)
         bounds = actor.getchannel("A").getbbox()
         if not bounds:
             raise ValueError(f"{shot['id']} — lớp {name} trống.")
@@ -320,6 +343,12 @@ def compose(job,shot,plates,layers,objects=None,capture=None):
                 y -= round(h*.07)
                 if profile["species"]=="rabbit":
                     target = min(target, w*.67*c["scale"]*ratio)
+        if book and h>w and free_stage:
+            x,y,target,limit = book_layout.portrait(shot,name,w,h,x,y,target,limit)
+        if landing is not None and name==actors[0]:
+            if h>w:
+                limit = min(limit,w*(.56 if landing<.65 else .815))
+            y = round(h*.861)
         if illustrated and automatic:
             # Chừa cả phần bóng giấy trong lề 5%. Transform thủ công vẫn áp dụng sau.
             usable = 2*(min(x,w-x)-.052*w)
@@ -377,6 +406,9 @@ def compose(job,shot,plates,layers,objects=None,capture=None):
             y = max(y,ah+round(.052*h))
         if book and pair:
             x,y = book_acting.align(pair,actors.index(name),w,h,x,y,aw,ah,points,bounds)
+        if landing is not None and name==actors[0] and "grip" in points:
+            wrist = (points["grip"][0]-bounds[0])*aw/(bounds[2]-bounds[0])
+            x = round(max(aw/2+.052*w,min(w*.948-aw/2,landing*w+aw/2-wrist)))
         change = transforms.get(name,{})
         if illustrated and style==premium.CUT:
             y += (ah-rh)//2
@@ -426,6 +458,8 @@ def compose(job,shot,plates,layers,objects=None,capture=None):
             prop_x = x+direction*aw*(.36 if back_view else .24)
             prop_y = y-ah*(.40 if back_view else (.49 if c["pose"] in ("reach","cheer") else .34))
             length = min(aw*.52,ah*.245)
+            if book and h>w and len(actors)==3 and free_stage:
+                length = min(aw*.48,max(length,w*.132))
             if not back_view:
                 prop_x,prop_y = sockets[name].get("hand",(prop_x,prop_y))
                 if "hand" not in sockets[name] and "head" in sockets[name] and profile.get("asset",{}).get("type")=="animal":
@@ -513,6 +547,9 @@ def compose(job,shot,plates,layers,objects=None,capture=None):
                 v = y-length*.32
             else:
                 v = min(y-length/2,max(v,y-length*.66))
+            if landing is not None:
+                length = min(w,h)*(.162 if h>w else .15)*factor
+                v = y-length*.32
             u,v,length = prop_position(putting,u,v,length)
             shadow(("props",putting),u,v+length/2 if putting in visual.get("props",{}) else y,length,length)
             draw_item(putting,u,v,length,positioned=True)
@@ -532,6 +569,8 @@ def compose(job,shot,plates,layers,objects=None,capture=None):
             baseline = min(h,y)
             height_factor = visual.get("grass",1)
             if book and height_factor:
+                if c["held"] and "grass" not in visual:
+                    height_factor *= .65
                 book_acting.thicket(d,px,baseline,aw,min(ah,(baseline-py)*.86 if close else ah)*height_factor,shot["world"]["time"]=="night")
             elif illustrated and height_factor:
                 premium.bushes(d,px,baseline,aw,ah*height_factor)
@@ -543,6 +582,10 @@ def compose(job,shot,plates,layers,objects=None,capture=None):
             if capture is not None:
                 image.paste(grass,(0,0),grass)
     if book:
+        owner = None
+        for item,x,center,length,baseline in floor_layers:
+            shadow(("props",item),x,baseline,length,length)
+            draw_item(item,x,center,length,positioned=True)
         # Không tự nối lại tay khi người dùng tách hai vai hoặc đổi thứ tự.
         if pair=="hug" and not transforms and not placement[actors[0]]["held"]:
             wrap = book_acting.embrace(shot,job["cast"],boxes,sockets)

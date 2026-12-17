@@ -146,6 +146,10 @@ class Window(QMainWindow):
         self.action(tools,"Nạp registry…",self.load_registry)
         self.action(tools,"Đối chiếu cảnh báo Lantern · Dell 4.2",self.reference)
         diag = menu.addMenu("Hệ thống")
+        self.gpu_mode = self.action(diag,"Giữ model CUDA trong phiên (thử nghiệm)",
+                                    lambda:self.jobs.render.persistent(self.gpu_mode.isChecked()))
+        self.gpu_mode.setCheckable(True)
+        self.gpu_mode.setStatusTip("Chỉ nạp khi thiếu nền. Tắt để giải phóng VRAM và dùng worker một lần.")
         for label,key,fn in [
             ("Doctor nhanh","quick",lambda:services.doctor(False)),
             ("Doctor đầy đủ","full",lambda:services.doctor(True)),
@@ -681,6 +685,9 @@ class Window(QMainWindow):
             return
         side, sid = self.state.side, self.sid
         project = self.state.project
+        if self.jobs.render.gpu and project.data["settings"]["engine"]=="hybrid":
+            # Hàng đợi một luồng cũng chạy yêu cầu preview tiếp theo.
+            self.jobs.worker.submit(self.jobs.render.gpu.release,"before-preview")
         editor = VisualEditor(self,self.jobs.worker,self.state.project.root,
                               self.state.board,side,sid,preferred,hybrid=self.state.project.data["settings"]["engine"]=="hybrid")
         try:
@@ -1055,13 +1062,26 @@ class Window(QMainWindow):
         elif name=="render":
             n = len(value["rendered"])
             hits = len(value["ready"])-n
+            mode = value.get("execution") or value.get("report",{}).get("execution","full" if n else "exact")
+            bg_hits = value.get("report",{}).get("background_cache_hits",0)
+            status_label = {
+                "exact": "Reused output",
+                "composition": "Composition only",
+                "reused_background": "Reused background",
+                "layers": "Reused background · Rebuilt character layer" if bg_hits else "Rebuilt character layer",
+                "full": "Full render",
+            }.get(mode,"Full render")
+            gpu_hit = value.get("report",{}).get("gpu_resident_hit")
+            if gpu_hit is not None:
+                status_label += " · CUDA dùng lại model" if gpu_hit else " · CUDA nạp model"
             path = self.state.project.root/"outputs"/value["job_id"] if n else self.state.project.root/"outputs"
-            text = f'{value["job_id"][:9]}   ·   {n} ảnh mới   ·   {hits} dùng lại   ·   {monotonic()-self.jobs.start_time:.1f} s'
+            text = f'{value["job_id"][:9]}   ·   {status_label}   ·   {n} ảnh mới   ·   {hits} dùng lại   ·   {monotonic()-self.jobs.start_time:.1f} s'
             self.job_line.setText(text)
             self.job_line.setToolTip(text+"\n"+str(path))
             self.events.append(dict(job_id=value["job_id"],path=str(path),settings=value["settings"],
                                     rendered=value["rendered"],ready=value["ready"],warnings=self.messages,
-                                    background_cache_hits=value.get("report",{}).get("background_cache_hits")))
+                                    execution=mode,status_label=status_label,
+                                    background_cache_hits=bg_hits))
             self.show_info(str(path))
         elif name=="preview":
             self.quick,self.before = value,False
@@ -1121,7 +1141,8 @@ class Window(QMainWindow):
                 self.show_info("Đang chờ kết thúc an toàn")
                 QTimer.singleShot(15000,self,self.close_timeout)
             return
-        if self.pending or self.state.dirty:
+        # Khi chờ GPU, lựa chọn lưu hoặc bỏ thay đổi đã được xử lý một lần.
+        if (self.pending or self.state.dirty) and not getattr(self,"gpu_drain",None):
             self.closing = False
             b = QMessageBox.StandardButton
             choice = QMessageBox.question(self,"Chưa lưu","Lưu thay đổi trước khi thoát?",b.Save|b.Discard|b.Cancel,b.Save)
@@ -1138,6 +1159,15 @@ class Window(QMainWindow):
         self.prefs.setValue("rows",self.rows.saveState())
         self.prefs.setValue("dark",self.dark)
         self.prefs.sync()
+        if self.jobs.render.gpu is not None:
+            self.gpu_mode.setChecked(False)
+            self.gpu_drain = self.jobs.render.persistent(False)
+        if getattr(self,"gpu_drain",None) and not self.gpu_drain.done():
+            event.ignore()
+            self.setEnabled(False)
+            self.show_info("Đang giải phóng GPU…")
+            QTimer.singleShot(60,self,self.close)
+            return
         log_event("gui_shutdown", project=self.state.project.root if self.state.project else None)
         self.jobs.close()
         self.reader.shutdown(wait=False,cancel_futures=True)

@@ -136,6 +136,8 @@ class Controller(QObject):
         return context[1] == self.generation and context[2] == root
 
     def adopt(self, project):
+        if self.jobs.busy and self.jobs.task=="render" and self.jobs.render.gpu:
+            self.jobs.cancel()
         self.generation += 1
         self.state.project = project
         self.state.dirty = False

@@ -1,3 +1,23 @@
+## Kết quả cuối 5.3A.1 · 17/12/2026
+
+## 5.3B · Kết nối dịch vụ CUDA theo phiên
+
+Kho runtime-data/rtx501git, nhánh codex/phase53b-persistent-ai-worker từ ea85dfa. Hệ thống → Giữ model CUDA trong phiên (thử nghiệm), mặc định tắt. Thử i5-12400 và RTX 3060, Tower s11 ngang Sprite SDXS và Lightning với cache rỗng, cùng RGB khi nạp mới, dùng lại model và tắt dịch vụ. Hybrid GLB hai renderer dùng nền đã có. Nhật ký ngoài Git trong runtime-data/rtx53b. 144 bài qua lượt đầu, compileall 82 tệp. Phải đối chiếu lại đóng Qt, thu hồi PID, ảnh hồi quy và thời gian trước khi chốt. Dell chưa thử.
+
+Đã sửa lỗi Save As do kiểm revision lúc tạo bản sao. Windows RTX 3060, i5-12400, Hybrid người và động vật, Sprite, Storybook, hai hướng. 132/132, 78 tệp compileall, 60+24+120 RGB khớp, 480 SHA lưu trữ. Nền CUDA thật mỗi model một lần miss. GUI all → selected phải dựng lại GLB lần đầu, ghép nóng median 1,242 giây. PARTIAL do giới hạn batch và sai khác lớp. Xem benchmarks/phase53a1-rtx3060.json.
+
+## 5.3A.1 · RTX Windows · 17/12/2026
+
+Đã đo lại Tower s11 SDXS ở khổ ngang, cache nền nóng. Kiểm tra A–F và H trên bản sao Hybrid Compatibility. Cùng đầu vào ghép s12, thay lớp lô 30 làm đổi 81 pixel RGB. Giữ ranh giới thứ tự. Sửa xác minh runtime, cache ZIP, revision, tài nguyên và nhận diện renderer. 17/17 test Fast Path sau sửa. Dell chưa thử.
+
+## 5.3A · Runtime & Cache-aware Composition Fast Path · 17/12/2026
+
+Windows 11, Intel Core i5-12400, RAM 32 GB, NVIDIA GeForce RTX 3060 12 GB, offline, nhánh `codex/phase53a-runtime-fastpath` (`runtime-data/rtx501git`). Runtime discovery từ `9,1685 s` (cold) / `9,9582 s` (doctor full đã qua smoke test) xuống median **`0,0505 s`** trong tiến trình và **`0,0577 s`** xuyên tiến trình (mục tiêu `<= 0,200 s`). Benchmark `Tower s11` Hybrid SDXS CUDA (median 3 lần, 100% khớp RGB forced): `exact` **`0,0449 s`**; L1 `composition` `move` từ `77,4907 s` xuống **`0,7059 s`** (`cpu=0,125 s`, `109,8x`), `scale` từ `29,3026 s` xuống **`0,7018 s`** (`41,8x`, `0` Godot, `0` AI); L2 `layers` (cached bg, `0` inference) `animation` `29,408 s` → **`2,3388 s`**, `camera` `29,2084 s` → **`2,4356 s`**, `attachment` `29,0142 s` → **`2,4296 s`**, `combined` `29,533 s` → **`2,4666 s`**; Sprite + SDXS CUDA `reused_background` median **`0,6965 s`**. Ma trận 6 backend × `{tower, lantern}` × `{wide, portrait}`: **24/24** PASS khớp RGB forced (`0` Godot ở warm Hybrid, `0` inference; lô 3 cảnh `Lantern` Hybrid mất `0,9267–1,3416 s` tổng cộng tức `~0,31–0,45 s/cảnh`). Storybook local light `s13` (`0,6322–0,6530 s`) & 2-actor hug `s20` (`0,7239–0,7701 s`) chạy L3 `full` khớp `art.compose()` trực tiếp. Live RGBA `VisualEditor` Hybrid: cold `1,7101 s`, warm preview median **`0,0889 s`**, kéo **`81,4 FPS`**, `undo_stack_count=4`. GUI thật `s11`: `Rebuilt character layer` `2,6464 s`, `Composition only` `0,8748 s`, `Reused output` `0,0938 s`; `locked_preserved=True`, `portrait_isolated=True`, stale project switch bị bỏ qua (`1`), cancel/close giữa `composing`/`rendering_character` dọn sạch PID (`stop_s=0,142–0,2739 s`, `remaining=[]`, resume đúng `composition`/`layers`). Full unit tests **124/124** (`71,848 s`), compileall & `diff --check` OK, **84/84** legacy RGB, **120/120** archive + **12/12** live Storybook 5.2A.1, **480/480** Hybrid archive SHA khớp. Xem `benchmarks/phase53a-rtx3060.json` và `FASTPATH_ACCEPTANCE.md`. **DELL_NOT_TESTED**.
+
+## 5.2A.1 · Storybook · 17/12/2026
+
+Windows i5-12400, RAM 32 GB, RTX 3060, Sprite Storybook Premium LITE CPU offline, người và thú nhân hóa, không inference. Đã kiểm 120 hàng cũ, dựng gate0 và hai lượt chỉnh, chốt 24 ảnh gate2. Dựng lại Tower và Lantern mỗi truyện 30 ngang và 30 dọc Full HD. 120/120 qua kỹ thuật, 24 khớp RGB gate, 12 khớp lô đo. 60 Original và 24 Cartoon/Paper-cut giữ RGB. Focused 6 Polish, 9 Storybook, 5 Hybrid Studio. Full 115/115 trong 86,765 s. Compileall 74 tệp. Đã thử kéo, cache mẫu, Undo/Redo, lưu mở lại, khóa cũ và mới, tách cảnh và khổ. Có kiểm hủy và đóng trong bộ test. Không chạy lại ma trận Hybrid, CUDA hoặc Dell. Xem benchmarks/phase52a1-rtx3060.json. Chờ duyệt mỹ thuật.
+
 ## 5.2A · Storybook Premium · 16/12/2026
 
 i5-12400, 32 GB, RTX 3060, Windows. Sprite CPU LITE offline, người, tiên và thú nhân hóa. 120 PNG mới, 30 mỗi hướng mỗi truyện, không cảnh báo kỹ thuật. 109/109 test, compileall 71 file, 84/84 RGB ngoài phạm vi. Kéo An 58,72 FPS. Mẫu 50 ảnh ngang 28,78 giây ngoài worker trên máy này, thông báo adapter lưu riêng. Xem benchmarks/phase52a-rtx3060.json. Chưa đo Dell hoặc duyệt thương mại.

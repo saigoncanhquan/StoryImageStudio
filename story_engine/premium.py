@@ -227,7 +227,10 @@ def actor(profile, state, style, thumbnail=False):
         head = [(-124,-38),(-87,-98),(3,-119),(86,-97),(122,-41),(128,38),
                 (90,82),(20,105),(-66,89),(-122,52)]
     if side:
-        head[5:6]=[(124,1),(149,25),(122,46)]
+        if book:
+            head[5:7] = [(119,-4),(137,19),(128,32),(118,37),(112,63),(85,85)]
+        else:
+            head[5:6]=[(124,1),(149,25),(122,46)]
     face(head,hair if back and human else skin,True,style!=CUT)
     if back and human:
         for x in (-65,-20,25,62):
@@ -262,14 +265,14 @@ def actor(profile, state, style, thumbnail=False):
             mark([(-98,-107),(4,-93),(88,-103)],scarf,13)
             dot(72,-216,15,15,gold,True)
     if not back:
-        off = 0 if front else (69 if side else 22)
+        off = 0 if front else (69 if side else 32 if book else 22)
         if not human:
             if fox:
                 face([(-116,6),(-48,23),(off,48),(107,8),(85,68),(11,96),(-76,73)],cream,False)
             else:
                 dot(off+4,52,54,39,cream)
     if book and not back:
-        acting.expression(brush,dot,mark,mood,pose,front,side,off,skin,human,species)
+        acting.expression(brush,dot,mark,mood,pose,front,side,off,skin,human,species,state.get("eye_line",0))
     elif not back:
         eye_y = 6
         for s in ([-1] if side else [-1,1]):
@@ -368,7 +371,7 @@ def actor(profile, state, style, thumbnail=False):
         im = im.resize((round(im.width*profile["build"]),im.height),Image.Resampling.BICUBIC)
     points = dict(eyes=(cx+(0 if front else 22),cy+6),head=(cx,cy-116),hand=hand,belt=(300,hip-25))
     if book:
-        points.update(eyes=local(0 if front else 69 if side else 22,6),
+        points.update(eyes=local(0 if front else 69 if side else 32,6),
                       shoulder=arms[1][2], chest=(300+lean//2,top+79), grip=hand)
     im.info["anchors"] = {k:((600-x if flip else x)*im.width/600,scale*y) for k,(x,y) in points.items()}
     return im

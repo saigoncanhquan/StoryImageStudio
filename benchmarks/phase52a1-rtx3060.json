@@ -1,0 +1,227 @@
+{
+  "hardware": "Windows / i5-12400 / 32 GB / RTX 3060",
+  "device_target": "DELL_NOT_TESTED",
+  "mode": "Sprite Storybook Premium LITE CPU offline, Full HD 16:9 + 9:16",
+  "base": "7aaf609afacb9cae2018412f85ac6f08f17a635c",
+  "jobs": [
+    {
+      "story": "tower",
+      "side": "wide",
+      "n": 30,
+      "render_s": 7.055,
+      "wall_s": 13.9458,
+      "png_s": 2.4882,
+      "peak_sample_MiB": 83.62
+    },
+    {
+      "story": "tower",
+      "side": "portrait",
+      "n": 30,
+      "render_s": 7.308,
+      "wall_s": 14.0071,
+      "png_s": 2.5412,
+      "peak_sample_MiB": 85.72
+    },
+    {
+      "story": "lantern",
+      "side": "wide",
+      "n": 30,
+      "render_s": 8.085,
+      "wall_s": 14.6718,
+      "png_s": 2.7605,
+      "peak_sample_MiB": 82.16
+    },
+    {
+      "story": "lantern",
+      "side": "portrait",
+      "n": 30,
+      "render_s": 8.553,
+      "wall_s": 15.1965,
+      "png_s": 3.009,
+      "peak_sample_MiB": 82.19
+    }
+  ],
+  "gate24": {
+    "n": 24,
+    "render_s": 7.404,
+    "wall_s": 14.9715,
+    "png_s": 2.1036,
+    "peak_sample_MiB": 72.56
+  },
+  "ui": {
+    "previews": [
+      {
+        "scene": "tower-07",
+        "side": "wide",
+        "cold": 166.74710000006598,
+        "warm": 137.82999999966705
+      },
+      {
+        "scene": "tower-11",
+        "side": "wide",
+        "cold": 156.43869999985327,
+        "warm": 130.92989999950078
+      },
+      {
+        "scene": "tower-12",
+        "side": "wide",
+        "cold": 97.44239999963611,
+        "warm": 73.78789999984292
+      },
+      {
+        "scene": "tower-07",
+        "side": "portrait",
+        "cold": 155.51270000014483,
+        "warm": 133.20430000021588
+      },
+      {
+        "scene": "tower-11",
+        "side": "portrait",
+        "cold": 157.3897999996916,
+        "warm": 130.3225999999995
+      },
+      {
+        "scene": "tower-12",
+        "side": "portrait",
+        "cold": 101.13900000033027,
+        "warm": 79.49290000033216
+      },
+      {
+        "scene": "lantern-03",
+        "side": "wide",
+        "cold": 188.78229999972973,
+        "warm": 173.368699999628
+      },
+      {
+        "scene": "lantern-13",
+        "side": "wide",
+        "cold": 115.78439999993861,
+        "warm": 106.68050000003859
+      },
+      {
+        "scene": "lantern-20",
+        "side": "wide",
+        "cold": 184.8493999996208,
+        "warm": 170.3492999995433
+      },
+      {
+        "scene": "lantern-03",
+        "side": "portrait",
+        "cold": 189.45720000010624,
+        "warm": 168.52550000021438
+      },
+      {
+        "scene": "lantern-13",
+        "side": "portrait",
+        "cold": 127.89639999937208,
+        "warm": 104.66120000000956
+      },
+      {
+        "scene": "lantern-20",
+        "side": "portrait",
+        "cold": 176.18560000028083,
+        "warm": 178.9123999997173
+      }
+    ],
+    "cold_ms": 151.46874999989754,
+    "warm_ms": 132.3387666665591,
+    "warm_max_ms": 178.9123999997173,
+    "tick_count": 26,
+    "max_interval_ms": 34.06199999972159,
+    "dialog_with_80ms_settle_ms": 466.6627000005974
+  },
+  "drag": [
+    {
+      "scene": "storybook-premium",
+      "key": [
+        "actors",
+        "an"
+      ],
+      "resize": false,
+      "dpr": 1.0,
+      "frames": 48,
+      "events": 48,
+      "paint_fps": 58.60126353280586,
+      "interval": 0.8190949666661861,
+      "median_ms": 1.9030000003112946,
+      "p95_ms": 4.711300000053598,
+      "release_ms": 223.7286999998105,
+      "zoom": 0.8125,
+      "scroll": [
+        0,
+        0
+      ],
+      "undo": 1
+    }
+  ],
+  "gallery": [
+    {
+      "story": "tower",
+      "scene": "s11",
+      "gallery_first": {
+        "seconds": 0.19859360000009474,
+        "hits": 1,
+        "misses": 22
+      },
+      "gallery_cached": {
+        "seconds": 7.569999979750719e-05,
+        "hits": 23,
+        "misses": 0
+      }
+    },
+    {
+      "story": "lantern",
+      "scene": "s03",
+      "gallery_first": {
+        "seconds": 0.18760289999954693,
+        "hits": 1,
+        "misses": 22
+      },
+      "gallery_cached": {
+        "seconds": 5.140000030223746e-05,
+        "hits": 23,
+        "misses": 0
+      }
+    }
+  ],
+  "max_box_delta_px": 3,
+  "max_item_delta_px": 4,
+  "regression": {
+    "original": 60,
+    "cartoon": 12,
+    "paper_cut": 12,
+    "gate_rgb": 24,
+    "perf_rgb": 12
+  },
+  "notes": [
+    "Cùng sáu cảnh Tower 07,11,12 và Lantern 03,13,20 ở hai khổ cho fresh12. Mỗi lần Project.render có khởi động riêng.",
+    "RSS lấy mẫu worker. Thời gian PNG nằm trong render. Wall đo trong Project.render. Cold chỉ xóa cache nền trong tiến trình đã nạp.",
+    "Qt đo kéo An trên Tower s11 ngang, không đại diện mọi thao tác. Điểm ảnh là biên hộp và tâm vật sau quy đổi preview 1:2 ở 24 ảnh thử."
+  ],
+  "fresh12": {
+    "n": 12,
+    "render_s": 4.185,
+    "wall_s": 8.7036,
+    "png_s": 1.4337,
+    "peak_sample_MiB": 65.66,
+    "previous_render_s": 3.917,
+    "ratio_render_s": 1.0684,
+    "previous_wall_s": 8.6215,
+    "ratio_wall_s": 1.0095,
+    "previous_peak_sample_MiB": 65.21,
+    "ratio_peak_sample_MiB": 1.0069
+  },
+  "batch120": {
+    "n": 120,
+    "render_s": 31.001,
+    "wall_s": 57.8212,
+    "png_s": 10.7989,
+    "peak_sample_MiB": 85.72,
+    "previous_render_s": 30.78,
+    "ratio_render_s": 1.0072,
+    "previous_wall_s": 55.7982,
+    "ratio_wall_s": 1.0363,
+    "previous_peak_sample_MiB": 86.56,
+    "ratio_peak_sample_MiB": 0.9903
+  }
+}
