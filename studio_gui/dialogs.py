@@ -8,12 +8,12 @@ from PySide6.QtWidgets import (
     QApplication, QDialog, QFileDialog, QLineEdit, QLabel, QInputDialog, QPlainTextEdit,
     QTableWidget, QTableWidgetItem, QVBoxLayout, QCheckBox, QAbstractItemView, QHeaderView,
     QListWidget, QListWidgetItem, QHBoxLayout, QFormLayout, QSizePolicy)
-from story_engine.director import LIBRARY, PLACES, ITEMS, prompt, read, slug
+from story_engine.director import LIBRARY, PLACES, ITEMS, read, slug
 from story_engine.registry import Registry
 from story_engine.schema import SCENE, VIEWS
-from story_engine.scenes import compile_board
+from .planning import PlanningPanel, SceneChoices, cell
 from .services import parse_story, local
-from .widgets import row, button, combo, note, header, STYLES_UI, ACTION_UI, CAMERA_UI
+from .widgets import row, button, combo, note, header, STYLES_UI
 from story_engine.project import ENGINES, BACKENDS, PROFILES
 
 
@@ -35,41 +35,49 @@ def choose_target(parent):
     return Path(path) if path else None
 
 
-class StoryEditor(QDialog):
-    def __init__(self,parent,registry=None):
+class StoryEditor(PlanningPanel,QDialog):
+    def __init__(self,parent,registry=None,project=None):
         super().__init__(parent)
-        self.setWindowTitle("Story Director   /   Tạo dự án")
-        self.resize(1080,640)
+        self.project = project
+        self.locked = set(project.data["locked"]) if project else set()
+        self.raw = None
+        self.setWindowTitle("Story Director Lite   /   "+("Kiểm tra truyện" if project else "Tạo dự án"))
+        self.resize(1220,820)
         self.registry = registry or Registry()
         self.board = None
         self.bindings = {}
         layout = QVBoxLayout(self)
+        source = self.init_pages(layout)
         self.title = QLineEdit("Truyện mới")
         self.kind = combo(["TXT","SRT","JSON"])
         self.repair = QCheckBox("Sửa hàng rào Markdown và dấu phẩy cuối JSON")
-        layout.addLayout(row(header("TÊN TRUYỆN"),self.title,self.kind,self.repair))
+        source.addLayout(row(header("TÊN TRUYỆN"),self.title,self.kind,self.repair))
         self.text = QPlainTextEdit()
         self.text.setPlaceholderText("Dán văn bản hoặc mở TXT, SRT, storyboard JSON của LLM. Ví dụ “Mi đi đến bến cá.”")
-        layout.addWidget(self.text,2)
-        layout.addLayout(row(button("Mở tệp…",self.browse),button("Dán",self.paste),
+        source.addWidget(self.text,2)
+        source.addLayout(row(button("Mở tệp…",self.browse),button("Dán",self.paste),
                              button("Xuất prompt…",self.export_prompt),None,
                              button("Tạo nháp / Đọc JSON",self.build,primary=True)))
         self.notes = QPlainTextEdit()
         self.notes.setReadOnly(True)
-        self.notes.setMaximumHeight(78)
+        self.notes.setMaximumHeight(44)
         layout.addWidget(self.notes)
         self.style_box = combo(STYLES_UI)
-        self.style_box.setMinimumWidth(155)
+        self.style_box.setMinimumWidth(198)
         self.engine_box = combo(["auto","sprite","hybrid","godot"])
         self.engine_box.setMinimumWidth(105)
         layout.addLayout(row(button("Thêm vai…",self.add_role),button("Thêm địa điểm…",self.add_place),None,
                              QLabel("Phong cách"),self.style_box,QLabel("Engine"),self.engine_box))
-        self.table = QTableWidget(0,9)
-        self.table.setHorizontalHeaderLabels(["ID","Lời kể","Vai 1","Vai 2","Vai 3","Địa điểm","Hành động","Góc máy","Đạo cụ"])
-        self.table.horizontalHeader().setSectionResizeMode(1,QHeaderView.ResizeMode.Stretch)
+        self.table = QTableWidget(0,14)
+        self.table.setItemDelegate(SceneChoices(self))
+        self.table.currentCellChanged.connect(self.edit_row)
+        self.table.setHorizontalHeaderLabels(["ID","Lời kể","Vai 1","Vai 2","Vai 3","Địa điểm","Hành động","Góc máy","Đạo cụ",
+                                              "Ánh sáng","Thời điểm","Nền","Chuyển ngày","Cảm xúc vai 1"])
+        self.table.setColumnWidth(1,265)
+        self.table.setColumnWidth(7,135)
         self.table.setColumnWidth(0,65)
         layout.addWidget(self.table,3)
-        self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
+        self.table.setEditTriggers(QAbstractItemView.EditTrigger.DoubleClicked|QAbstractItemView.EditTrigger.EditKeyPressed)
         self.slots_box = combo([])
         self.asset_box = combo([])
         self.slots_box.currentIndexChanged.connect(self.load_assets)
@@ -77,13 +85,39 @@ class StoryEditor(QDialog):
         self.slots_box.setMinimumWidth(155)
         self.asset_box.setMinimumWidth(148)
         layout.addLayout(row(QLabel("Gán từ thư viện"),self.slots_box,self.asset_box,None,
-                             button("Kiểm tra",self.validate),button("Hủy",self.reject),
-                             button("Tạo dự án…",self.create,primary=True)))
+                             button("Kiểm tra truyện",self.review_story),button("Hủy",self.reject),
+                             button("Áp dụng vào dự án" if project else "Tạo dự án…",self.create,primary=True)))
         self.text.textChanged.connect(self.invalidate)
         self.kind.currentIndexChanged.connect(self.invalidate)
         self.repair.toggled.connect(self.invalidate)
 
+        self.tabs.currentChanged.connect(lambda index: self.validate() if index==2 else None)
+        if project:
+            self.match_button.hide()
+            for widget in (self.slots_box,self.asset_box,self.engine_box):
+                widget.setEnabled(False)
+            self.kind.setCurrentText("JSON")
+            self.text.setPlainText(json.dumps(project.data["storyboard"],ensure_ascii=False))
+            self.build()
+            self.tabs.setTabEnabled(0,False)
+            self.tabs.setCurrentIndex(2)
+
+    def review_story(self):
+        if self.tabs.currentIndex()==2:
+            self.validate()
+        else:
+            self.tabs.setCurrentIndex(2)
+
     def invalidate(self):
+        self.raw = None
+        self.bindings.clear()
+        self.roles.setRowCount(0)
+        self.history.clear()
+        self.ignored.clear()
+        self.visible_items.clear()
+        self.findings.setRowCount(0)
+        self.summary.clear()
+        self.caps.clear()
         self.board = None
         self.table.setRowCount(0)
         self.slots_box.clear()
@@ -94,22 +128,29 @@ class StoryEditor(QDialog):
         if path:
             try:
                 file = Path(path)
-                self.text.setPlainText(file.read_text(encoding="utf-8-sig"))
+                raw = file.read_bytes().decode("utf-8-sig")
+                self.text.setPlainText(raw)
                 self.kind.setCurrentText(file.suffix[1:].upper())
                 self.title.setText(file.stem)
+                self.raw = raw
             except (OSError,ValueError) as error:
                 self.notes.setPlainText(str(error))
 
     def paste(self):
-        self.text.setPlainText(QApplication.clipboard().text())
+        raw = QApplication.clipboard().text()
+        self.text.setPlainText(raw)
+        self.raw = raw
+
+    def original(self):
+        return self.raw if self.raw is not None else self.text.toPlainText()
 
     def export_prompt(self):
         path,_ = QFileDialog.getSaveFileName(self,"Xuất prompt","prompt.txt","Văn bản (*.txt)")
         if path:
             try:
                 with Path(path).open("x",encoding="utf-8") as file:
-                    file.write(prompt(self.text.toPlainText()))
-            except OSError as error:
+                    file.write(self.prompt_text())
+            except (OSError,KeyError,TypeError,ValueError) as error:
                 self.notes.setPlainText(str(error))
 
     def load_assets(self):
@@ -128,6 +169,7 @@ class StoryEditor(QDialog):
             self.bindings[key] = self.asset_box.currentData()
         else:
             self.bindings.pop(key,None)
+        self.show_caps()
 
     def add_role(self):
         if not self.board:
@@ -148,9 +190,9 @@ class StoryEditor(QDialog):
             self.library[key] = dict(deepcopy(options[label]),name=name)
             self.board["characters"][key] = self.library[key]
             self.slots_box.addItem("characters."+key)
-            for i in range(self.table.rowCount()):
-                for j in range(2,5):
-                    self.table.cellWidget(i,j).addItem(key,key)
+            self.insert_role(key)
+            for j in range(2,5):
+                self.add_choice(j,key)
             self.notes.setPlainText("Đã thêm "+name+" · chọn "+key+" trong cột vai.")
 
     def add_place(self):
@@ -169,18 +211,30 @@ class StoryEditor(QDialog):
             self.places[key] = dict(name=name,prompt=desc,ground="natural",seed=401+len(self.places))
             self.board["locations"][key] = self.places[key]
             self.slots_box.addItem("locations."+key)
-            for i in range(self.table.rowCount()):
-                self.table.cellWidget(i,5).addItem(key,key)
+            self.add_choice(5,key)
             self.notes.setPlainText("Đã thêm "+key+". Nền offline dùng cảnh trí chung.")
 
     def build(self):
+        raw = self.original()
         self.invalidate()
+        self.raw = raw
         try:
-            b = parse_story(self.text.toPlainText(),self.kind.currentText(),self.title.text(),
-                            self.repair.isChecked(),self.registry)
+            b = parse_story(raw,self.kind.currentText(),self.title.text(),
+                            self.repair.isChecked(),self.registry,target=self.target_count())
             if self.kind.currentText()=="JSON":
+                from story_engine.schema import DIRECTOR, check
+                check(b.get("director",{}),DIRECTOR)
                 self.title.setText(b["title"])
-            self.bindings = {}
+            else:
+                b["style"] = "storybook-premium"
+            meta = b.get("director",{})
+            self.start_count = meta.get("target",self.target_count())
+            self.start_side = meta.get("orientation",self.orientation.currentData())
+            idx = self.count_box.findText(str(self.start_count))
+            self.count_box.setCurrentIndex(idx if idx>=0 else 4)
+            if idx<0:
+                self.custom.setValue(self.start_count)
+            self.orientation.setCurrentIndex(self.orientation.findData(self.start_side))
             self.style_box.setCurrentIndex(self.style_box.findData(b["style"]))
             self.library = read(LIBRARY) | b["characters"]
             self.props = {key:dict(name=word,kind=key) for word,key in ITEMS.items()} | b["props"]
@@ -189,61 +243,32 @@ class StoryEditor(QDialog):
             for group in ("characters","locations","props"):
                 for key in b[group]:
                     self.slots_box.addItem(group+"."+key)
+            self.setup_choices()
             self.table.setRowCount(len(b["scenes"]))
             for i,s in enumerate(b["scenes"]):
                 if len(s["actors"])>3:
                     raise ValueError(f'{s["id"]} vượt 3 vai · {s["actors"]}. Hãy chia cảnh trong nguồn.')
-                self.table.setItem(i,0,QTableWidgetItem(s["id"]))
-                self.table.setItem(i,1,QTableWidgetItem(s["caption"]))
-                for j,key in enumerate(s["actors"]+[None]*(3-len(s["actors"]))):
-                    self.table.setCellWidget(i,j+2,combo(list(self.library),key,True))
-                self.table.setCellWidget(i,5,combo(list(self.places),s["location"],True))
-                self.table.setCellWidget(i,6,combo(ACTION_UI,s["action"]))
-                self.table.setCellWidget(i,7,combo(CAMERA_UI,s["camera"]))
-                self.table.setCellWidget(i,8,combo(list(self.props),s.get("prop"),True))
+                self.table.setItem(i,0,cell(s["id"]))
+                self.table.setItem(i,1,cell(s["caption"],True))
+                self.setup_details(i,s)
+            self.table.setCurrentCell(0,1)
             self.board = b
+            self.fill_roles()
             self.validate()
-        except (ValueError,KeyError,TypeError,AttributeError,OSError) as error:
+        except (ValueError,KeyError,TypeError,AttributeError,OSError,IndexError,OverflowError) as error:
+            self.board = None
             self.notes.setPlainText(str(error))
-
-    def validate(self):
-        if not self.board:
-            self.notes.setPlainText("Hãy tạo nháp hoặc đọc JSON trước.")
-            return False
-        b = deepcopy(self.board)
-        b["title"] = self.title.text()
-        b["style"] = self.style_box.currentData()
-        warnings = "\n".join(map(str,b.get("warnings",[]) or []))
-        try:
-            for i,s in enumerate(b["scenes"]):
-                values = [self.table.cellWidget(i,c).currentData() for c in range(2,7)]
-                s["actors"] = [v for v in values[:3] if v]
-                s["location"],s["action"] = values[3:]
-                s["camera"] = self.table.cellWidget(i,7).currentData()
-                prop = self.table.cellWidget(i,8).currentData()
-                if prop:
-                    s["prop"] = prop
-                    b["props"].setdefault(prop,self.props[prop])
-                else:
-                    s.pop("prop",None)
-                for k in s["actors"]:
-                    b["characters"].setdefault(k,self.library[k])
-                if s["location"]:
-                    b["locations"].setdefault(s["location"],self.places[s["location"]])
-            resolved,_ = self.registry.resolve(b,self.bindings)
-            compile_board(resolved,True)
-            self.validated = b
-            self.notes.setPlainText(f'{len(b["scenes"])} cảnh hợp lệ · Cảnh báo từ nguồn và bản nháp\n'+warnings)
-            return True
-        except (ValueError,KeyError,TypeError,OSError) as error:
-            self.notes.setPlainText(str(error)+"\n"+warnings)
-            return False
 
     def create(self):
         if self.validate():
+            if self.project:
+                self.accept()
+                return
             self.target = choose_target(self)
             if self.target:
                 self.accept()
+        elif self.board:
+            self.review_story()
 
 
 class AssetBrowser(QDialog):

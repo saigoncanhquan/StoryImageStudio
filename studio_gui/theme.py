@@ -12,6 +12,10 @@ def stylesheet(dark):
     QMainWindow,QSplitter,QStatusBar {{background:{base};}}
     QWidget#panel,QMenuBar,QMenu,QToolBar,QDialog,QScrollArea,QScrollArea>QWidget>QWidget {{background:{panel};}}
     QMenuBar::item:selected,QMenu::item:selected {{background:{highlight};}}
+    QTabWidget#storyPages::pane {{background:{panel};border:1px solid {border};}}
+    QTabWidget#storyPages QTabBar::tab {{background:{field};color:{muted};padding:7px 14px;}}
+    QTabWidget#storyPages QTabBar::tab:selected {{background:{highlight};color:{text};border-bottom:2px solid {accent};}}
+    QTabWidget#storyPages QTabBar::tab:hover {{color:{accent};}}
     QMenu::item {{padding:6px 24px;}}
     QToolBar {{border:0;border-bottom:1px solid {border};spacing:6px;padding:5px;}}
     QPushButton,QToolButton,QComboBox,QLineEdit,QDoubleSpinBox,QPlainTextEdit,QTableWidget {{

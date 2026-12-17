@@ -57,6 +57,10 @@ def prompt(text, *, board=None, target=None, orientation="wide", registry=None):
                    characters=bible(board), locations=list(board["locations"]),
                    props=list(board.get("props",{})),
                    assets={k:v[0] for k,v in registry.entries.items()} if registry else {})
+    context["profiles"] = {k:{f:p[f] for f in SCHEMA["properties"]["characters"]["additionalProperties"]["required"]}
+                           for k,p in board["characters"].items() if isinstance(p,dict)}
+    context["places"] = {k:{f:p[f] for f in ("name","prompt","seed","ground") if f in p}
+                         for k,p in board["locations"].items() if isinstance(p,dict)}
     return ("Chuyển nguyên văn truyện ở cuối thành một JSON đúng schema. Chỉ trả JSON. "
             "Không thêm sự kiện hay đổi lời. Giữ nguyên văn trong source. Dùng ID cố định, "
             "mô tả nền tiếng Anh, tách nhân vật khỏi nền. actors theo thứ tự chủ thể, đối tác. "
@@ -66,6 +70,8 @@ def prompt(text, *, board=None, target=None, orientation="wide", registry=None):
             "chủ đạo cụ khi chưa có sự kiện. Giữ thứ tự, ngày đêm và thời gian. "
             "Không bịa ngoại hình, quan hệ hay asset. Ghi điểm thiếu vào warnings. "
             "Dùng hồ sơ nội tuyến đúng schema, không chèn tệp. Ghi gợi ý gán asset vào warnings. "
+            "Dùng profiles cho characters, places cho locations. Ghi target (nếu có), orientation "
+            "và bí danh, quan hệ, phong cách trong director.bible theo schema. "
             "Ưu tiên khổ đã chọn, giữ khoảng trống quanh nhân vật.\n"
             +json.dumps(context,ensure_ascii=False)+"\n"+json.dumps(SCHEMA,ensure_ascii=False)+"\n\n"+text)
 
@@ -148,6 +154,7 @@ def draft(text,title="Truyện",srt=False,library=None,registry=None,*,target=No
                 (items if group=="props" else places)[word] = key,profile
             external.add((group,key))
     species = {"thỏ":"rabbit","cáo":"fox","gấu":"bear"}
+    provisional = set()
     for match in re.finditer(r"\b(thỏ|cáo|gấu)\s+(\w+)",text,re.I):
         name = match[2]
         if not name.istitle() or any(p["name"].casefold()==name.casefold() for p in library.values()):
@@ -156,6 +163,7 @@ def draft(text,title="Truyện",srt=False,library=None,registry=None,*,target=No
         key = slug(name)
         if key and key not in library:
             library[key] = dict(deepcopy(prototypes[kind]),name=name)
+            provisional.add(key)
     board = dict(version=1,title=title,source=text,style="storybook",characters={},locations={},props={},scenes=[])
     previous,place = [],None
     warnings = []
@@ -176,6 +184,9 @@ def draft(text,title="Truyện",srt=False,library=None,registry=None,*,target=No
         actors = mentioned or previous
         def warn(message):
             warnings.append(f"s{i:03} — {message}")
+        for key in provisional.intersection(mentioned):
+            warn(f"{key} dùng tạo hình mẫu. Xác nhận ngoại hình và trang phục.")
+            provisional.remove(key)
         if not mentioned:
             warn("Không nhận diện được nhân vật" + (", dùng vai cảnh trước." if previous else "."))
         if len(actors)>3:
@@ -195,7 +206,8 @@ def draft(text,title="Truyện",srt=False,library=None,registry=None,*,target=No
         if unsupported or not actions:
             warn("Hành động chưa hỗ trợ hoặc chưa nhận diện " + ", ".join(unsupported or [line]))
         action = actions[0] if actions else "look"
-        if action in ("give","take","put") and (not mentioned or len(actions)>1
+        if action in ("give","take","put","carry") and (not mentioned or len(actions)>1
+                or (action!="give" and len(mentioned)!=1)
                 or (action=="give" and (len(mentioned)!=2 or not mentions("cho")))
                 or re.search(r"\b(không|chưa|đừng|định|muốn|sẽ|nếu)\b",line)
                 or len({kind for word,(kind,_) in items.items() if mentions(word)})!=1):

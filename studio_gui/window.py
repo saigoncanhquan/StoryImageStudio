@@ -117,6 +117,7 @@ class Window(QMainWindow):
         self.action(file,"Mở dự án…",self.browse,"Ctrl+O")
         self.recent_menu = file.addMenu("Gần đây")
         self.save_action=self.action(file,"Lưu",self.save,"Ctrl+S")
+        self.story_action=self.action(file,"Kiểm tra truyện…",self.review_story)
         self.action(file,"Lưu thành…",lambda:self.save(True),"Ctrl+Shift+S")
         self.settings_action=self.action(file,"Thiết lập toàn dự án…",self.project_settings)
         self.action(file,"Đóng dự án",lambda:self.guard(lambda:self.ctrl.adopt(None)),"Ctrl+W")
@@ -293,6 +294,7 @@ class Window(QMainWindow):
         project=self.state.project is not None
         idle=not self.jobs.busy
         self.save_action.setEnabled(project and idle)
+        self.story_action.setEnabled(project and idle)
         self.settings_action.setEnabled(project and idle)
         self.export_action.setEnabled(project and idle)
         selected_ids=self.selected() if project else []
@@ -456,7 +458,29 @@ class Window(QMainWindow):
         dialog = StoryEditor(self,self.registry)
         if dialog.exec():
             self.guard(lambda:self.ctrl.create(dialog.target,dialog.validated,self.registry,dialog.bindings,
-                                               engine=dialog.engine_box.currentData()))
+                                               engine=dialog.engine_box.currentData(),ai="offline"))
+
+    def review_story(self):
+        if self.jobs.busy or not self.state.project or not self.apply():
+            return
+        dialog = StoryEditor(self,self.registry,self.state.project)
+        if "orientation" not in self.state.board.get("director",{}):
+            dialog.start_side = self.state.side
+            dialog.orientation.setCurrentIndex(dialog.orientation.findData(self.state.side))
+        for i,scene in enumerate(self.state.board["scenes"]):
+            if self.sid==scene["id"]:
+                dialog.table.setCurrentCell(i,7)
+        if dialog.exec():
+            try:
+                if self.state.board!=dialog.validated:
+                    self.state.edit(dialog.validated)
+                if dialog.table.currentRow()>=0:
+                    self.sid = dialog.table.item(dialog.table.currentRow(),0).text()
+                self.side.setCurrentIndex(self.side.findData(dialog.orientation.currentData()))
+                self.refresh()
+            except (ValueError,KeyError,TypeError) as error:
+                QMessageBox.warning(self,"Cần chỉnh lại",str(error))
+        dialog.deleteLater()
 
     def save(self,copy=False):
         if not self.state.project or not self.apply():
@@ -475,6 +499,11 @@ class Window(QMainWindow):
             self.filter.blockSignals(False)
             self.sid = None
             self.last_root = p.root if p else None
+            if p and "orientation" in self.state.board.get("director",{}):
+                self.state.side = self.state.board["director"]["orientation"]
+                self.side.blockSignals(True)
+                self.side.setCurrentIndex(self.side.findData(self.state.side))
+                self.side.blockSignals(False)
         if p:
             recent = self.prefs.value("recent",[],type=list)
             self.prefs.setValue("recent",[str(p.root)]+[r for r in recent if r!=str(p.root)][:9])
