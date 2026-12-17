@@ -1,3 +1,7 @@
+## 5.2A.1 · Storybook · 17/12/2026
+
+Khép lại vòng chỉnh thủ tục. Chờ người dùng xét bộ ảnh và quyết định có nghiệm thu CPU Dell hay không. DELL_NOT_TESTED. Chưa lập lịch triển khai. Nếu cần ôm có bàn tay khuất đúng lớp, hốc đá hoặc điểm sáng xa, cần quyết định về tranh mẫu, lớp nền và dữ liệu tác giả trước.
+
 ## 5.2A · Storybook Premium · 16/12/2026
 
 Đã gửi 5.2A để xem tranh. Chờ xét mỹ thuật và thử máy Dell. Còn giới hạn vòng tay, ngón, góc nghiêng, vật nằm trên sàn và điểm neo trong kiến trúc cảnh. Không mở giai đoạn mới.

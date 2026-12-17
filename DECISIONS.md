@@ -1,3 +1,7 @@
+## 5.2A.1 · Storybook · 17/12/2026
+
+Dừng sau gate2. Giữ schema v1, không sửa truyện. Chỉ đổi khóa render Storybook lên revision 4, khóa nội dung duyệt không đổi. Xếp ba vai theo chiều sâu dọc khi bố cục tự do. Mốc hiển thị vật theo thứ tự trên sàn, ưu tiên neo và transform. Không suy ra tọa độ thế giới từ lời kể. Validator đọc cấu trúc và dùng compiler sẵn có, các nhận xét về ngữ nghĩa do người xem đối chiếu. Không thêm rig, model hoặc backend.
+
 ## 5.2A · Storybook Premium · 16/12/2026
 
 Chỉ nâng Storybook Premium theo lựa chọn C. Phiên bản nét vẽ đi vào khóa render có settings, giữ nguyên khóa nội dung và ảnh đã khóa. Chỉ giải tương tác tự động khi đủ dữ liệu. Không lấy lời dẫn làm lệnh sửa cảnh. Hai style thử nghiệm còn lại giữ ID và RGB.

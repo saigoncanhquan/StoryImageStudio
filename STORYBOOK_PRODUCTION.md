@@ -1,3 +1,7 @@
+# Storybook Premium · 5.2A.1
+
+Trạng thái mới nhất nằm trong STORYBOOK_POLISH.md. Phiên bản 4 của khóa dựng Storybook làm mới kết quả chưa khóa khi dựng lại. Không chuyển đổi file dự án. Layout dọc nhóm, đặt vật, cận cảnh tương tác và hình nhân vật đi qua art.compose cho cả preview và xuất. Mốc neo địa điểm ưu tiên hơn vị trí sàn dự phòng. Không sửa lớp 3D, nền CUDA hoặc tài nguyên. 27 địa điểm giữ mã cũ. 120 ảnh mới đạt kiểm tra kỹ thuật. Phần dưới ghi lại mốc 5.2A.
+
 # Storybook Premium · 5.2A
 
 ## Khảo sát trước khi sửa mã · bec9289

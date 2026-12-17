@@ -1,3 +1,7 @@
+## 5.2A.1 · Storybook · 17/12/2026
+
+Nhánh codex/phase52a1-storybook-polish từ 7aaf609 trong Git riêng runtime-data/rtx501git, work tree D:\StoryImageStudio. Giữ nguyên nhánh trước. Xem STORYBOOK_POLISH.md, STORYBOOK_ART_REVIEW.md, STORYBOARD_VALIDATION.md. Gói bàn giao StoryImageStudio_Review52A1, dữ liệu đo runtime-data/polish521. Vòng cuối gate2, không chạy thêm vòng chỉnh. 115/115 test, 84 RGB cũ, 120 ảnh Storybook đạt kỹ thuật. Còn bốn tình huống thiếu dữ liệu và một giới hạn ôm. Dừng chờ người dùng duyệt tranh. DELL_NOT_TESTED.
+
 ## 5.2A · Storybook Premium · 16/12/2026
 
 Nhánh codex/phase52a-storybook-production từ bec9289, Git riêng runtime-data/rtx501git. Dữ liệu cuối ở runtime-data/book52/production3. Thư mục StoryImageStudio_Review52A trong project vì ACL ổ D. Đọc STORYBOOK_PRODUCTION.md và STORYBOOK_ART_REVIEW.md. Đã bàn giao để xem tranh, chưa duyệt mỹ thuật. Dừng chờ phản hồi. DELL_NOT_TESTED.

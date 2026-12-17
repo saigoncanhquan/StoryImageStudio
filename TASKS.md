@@ -1,3 +1,7 @@
+## 5.2A.1 · Storybook · 17/12/2026
+
+Windows i5-12400, RAM 32 GB, RTX 3060, Sprite Storybook Premium LITE CPU offline, người và thú nhân hóa, không inference. Đã kiểm 120 hàng cũ, dựng gate0 và hai lượt chỉnh, chốt 24 ảnh gate2. Dựng lại Tower và Lantern mỗi truyện 30 ngang và 30 dọc Full HD. 120/120 qua kỹ thuật, 24 khớp RGB gate, 12 khớp lô đo. 60 Original và 24 Cartoon/Paper-cut giữ RGB. Focused 6 Polish, 9 Storybook, 5 Hybrid Studio. Full 115/115 trong 86,765 s. Compileall 74 tệp. Đã thử kéo, cache mẫu, Undo/Redo, lưu mở lại, khóa cũ và mới, tách cảnh và khổ. Có kiểm hủy và đóng trong bộ test. Không chạy lại ma trận Hybrid, CUDA hoặc Dell. Xem benchmarks/phase52a1-rtx3060.json. Chờ duyệt mỹ thuật.
+
 ## 5.2A · Storybook Premium · 16/12/2026
 
 i5-12400, 32 GB, RTX 3060, Windows. Sprite CPU LITE offline, người, tiên và thú nhân hóa. 120 PNG mới, 30 mỗi hướng mỗi truyện, không cảnh báo kỹ thuật. 109/109 test, compileall 71 file, 84/84 RGB ngoài phạm vi. Kéo An 58,72 FPS. Mẫu 50 ảnh ngang 28,78 giây ngoài worker trên máy này, thông báo adapter lưu riêng. Xem benchmarks/phase52a-rtx3060.json. Chưa đo Dell hoặc duyệt thương mại.

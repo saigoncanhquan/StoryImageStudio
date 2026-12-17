@@ -149,7 +149,7 @@ def sleeve(b, arm, coat, scarf, skin, human, point):
     paw(b,wrist,s,skin,point and s>0)
 
 
-def expression(b, dot, mark, mood, pose, front, side, off, skin, human, species):
+def expression(b, dot, mark, mood, pose, front, side, off, skin, human, species, eye_line=0):
     ink = "#492a39"
     for s in ([-1] if side else [-1,1]):
         ex = off+s*(24 if side else 46 if species=="rabbit" else 51)
@@ -164,7 +164,7 @@ def expression(b, dot, mark, mood, pose, front, side, off, skin, human, species)
         else:
             dot(ex,7,rx+4,ry+1,"#fffcf1")
             px = ex+(0 if front else 5)
-            py = 7+({"sad":5,"worried":2}.get(mood,0))+(5 if pose in ("take","sit","kneel") else 0)
+            py = 7+eye_line+({"sad":5,"worried":2}.get(mood,0))+(5 if not eye_line and pose in ("take","sit","kneel") else 0)
             iris = "#366970" if species in ("fantasy","fox") else "#8d4735"
             r = rx-(6 if mood in ("surprised","afraid") else 2)
             eye = min(ry-1,r+6)
@@ -179,13 +179,13 @@ def expression(b, dot, mark, mood, pose, front, side, off, skin, human, species)
         mark([(ex-17,by-s*slope),(ex,by-6),(ex+16,by+s*slope)],ink,6)
         if mood=="sad":
             dot(ex+s*8,31,5,9,"#a1e5ed")
-    nx = off+(55 if side else 4)
+    nx = off+(54 if side else 5)
     if human:
         mark([(nx,20),(nx+6,26),(nx-3,28)],"#be644f",4)
     else:
         dot(nx,32,15,10,ink)
         dot(nx-4,28,5,2,"#fbd9b1")
-    x = off+(32 if side else 0)
+    x = off+(19 if side else 0)
     if mood in ("afraid","surprised","happy") or pose=="talk":
         r = 12 if mood=="surprised" else 26 if mood=="happy" else 18
         dot(x,59,r,18 if mood!="afraid" else 10,ink)
@@ -243,8 +243,9 @@ def embrace(shot, cast, boxes, sockets):
     layer = Image.new("RGBA",(round(u-px+width*.16),round(max(v,y)-py+width*.32)))
     brush = Brush(layer,BOOK,scale)
     start = ((x-px)/scale-20,(y-py)/scale+36)
-    end = ((u-px)/scale-14,(v-py)/scale+3)
-    elbow = ((start[0]+end[0])*.5,max(start[1],end[1])+4)
+    # Giới hạn tầm với ở phần ngực gần, không kéo giãn bàn tay.
+    end = (min(start[0]+184,(u-px)/scale-43),(v-py)/scale-9)
+    elbow = (start[0]+(end[0]-start[0])*.47,max(start[1],end[1])+18)
     sleeve(brush,(False,1,start,elbow,end),profile["coat"],profile["scarf"],
            "#ffcea1" if human else profile["coat"],human,False)
     return layer,(px,py)
