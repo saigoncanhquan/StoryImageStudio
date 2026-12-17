@@ -1055,13 +1055,23 @@ class Window(QMainWindow):
         elif name=="render":
             n = len(value["rendered"])
             hits = len(value["ready"])-n
+            mode = value.get("execution") or value.get("report",{}).get("execution","full" if n else "exact")
+            bg_hits = value.get("report",{}).get("background_cache_hits",0)
+            status_label = {
+                "exact": "Reused output",
+                "composition": "Composition only",
+                "reused_background": "Reused background",
+                "layers": "Reused background · Rebuilt character layer" if bg_hits else "Rebuilt character layer",
+                "full": "Full render",
+            }.get(mode,"Full render")
             path = self.state.project.root/"outputs"/value["job_id"] if n else self.state.project.root/"outputs"
-            text = f'{value["job_id"][:9]}   ·   {n} ảnh mới   ·   {hits} dùng lại   ·   {monotonic()-self.jobs.start_time:.1f} s'
+            text = f'{value["job_id"][:9]}   ·   {status_label}   ·   {n} ảnh mới   ·   {hits} dùng lại   ·   {monotonic()-self.jobs.start_time:.1f} s'
             self.job_line.setText(text)
             self.job_line.setToolTip(text+"\n"+str(path))
             self.events.append(dict(job_id=value["job_id"],path=str(path),settings=value["settings"],
                                     rendered=value["rendered"],ready=value["ready"],warnings=self.messages,
-                                    background_cache_hits=value.get("report",{}).get("background_cache_hits")))
+                                    execution=mode,status_label=status_label,
+                                    background_cache_hits=bg_hits))
             self.show_info(str(path))
         elif name=="preview":
             self.quick,self.before = value,False

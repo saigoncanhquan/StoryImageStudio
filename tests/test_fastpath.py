@@ -11,7 +11,7 @@ from PIL import Image
 import gpu_ai
 import python_runtime
 from paths import PathManager
-from story_engine import layer_cache, runtime_cache
+from story_engine import layer_cache, project as project_mod, runtime_cache
 
 
 class LayerTests(TestCase):
@@ -144,3 +144,87 @@ class RuntimeTests(TestCase):
                     with self.assertRaises(ValueError):
                         python_runtime.select_runtime(PathManager(folder),"core")
                 self.assertEqual(probe.call_count,2)
+
+    def test_persistent_disk_cache_and_registry_invalidation(self):
+        with TemporaryDirectory() as folder,patch.dict(runtime_cache._cache,{},clear=True):
+            root = Path(folder)
+            cache_dir = root/"cache"
+            cache_dir.mkdir()
+            exe = root/"python.exe"
+            exe.touch()
+            module = root/"module.py"
+            module.touch()
+            info = dict(is_venv=True,system_site_packages=False,prefix=folder,
+                        packages={"Pillow":dict(status="ok",module_file=str(module),location=folder)})
+            with patch.dict(os.environ,STORYIMAGESTUDIO_PYTHON=str(exe),STORYIMAGESTUDIO_CACHE_DIR=str(cache_dir)), \
+                    patch.object(python_runtime,"check_python",return_value=info) as probe:
+                paths = PathManager(folder)
+                python_runtime.select_runtime(paths,"core")
+                self.assertEqual(probe.call_count,2)
+                self.assertTrue((cache_dir/"runtime-capability-v1.json").is_file())
+                # Mô phỏng tiến trình mới bằng cách xóa cache RAM.
+                runtime_cache._cache.clear()
+                python_runtime.select_runtime(paths,"core")
+                self.assertEqual(probe.call_count,2)
+                python_runtime.select_runtime(paths,"core",fresh=True)
+                self.assertEqual(probe.call_count,4)
+                module.write_bytes(b"modified")
+                runtime_cache._cache.clear()
+                python_runtime.select_runtime(paths,"core")
+                self.assertEqual(probe.call_count,6)
+
+    def test_review_sha_thumbnail_cache_identical_and_invalidates(self):
+        with TemporaryDirectory() as folder,patch.dict(project_mod._REVIEW_THUMBS,{},clear=True):
+            root = Path(folder)
+            p1,p2 = root/"a.png",root/"b.png"
+            Image.new("RGB",(320,180),"#336699").save(p1)
+            Image.new("RGB",(320,180),"#cc8844").save(p2)
+            shas = {"s01":"sha1","s02":"sha2"}
+            base_sheet,cached_sheet,hit_sheet = root/"base.jpg",root/"cached.jpg",root/"hit.jpg"
+            near_base = project_mod.review({"s01":p1,"s02":p2},base_sheet,False)
+            near_cached = project_mod.review({"s01":p1,"s02":p2},cached_sheet,False,shas=shas)
+            self.assertEqual(near_base,near_cached)
+            self.assertEqual(base_sheet.read_bytes(),cached_sheet.read_bytes())
+            with patch.object(Image,"open",wraps=Image.open) as opener:
+                near_hit = project_mod.review({"s01":p1,"s02":p2},hit_sheet,False,shas=shas)
+                self.assertEqual(opener.call_count,0)
+            self.assertEqual(near_hit,near_base)
+            self.assertEqual(hit_sheet.read_bytes(),base_sheet.read_bytes())
+            Image.new("RGB",(320,180),"#112233").save(p2)
+            updated_sheet = root/"updated.jpg"
+            project_mod.review({"s01":p1,"s02":p2},updated_sheet,False,shas={"s01":"sha1","s02":"sha2-v2"})
+            self.assertNotEqual(updated_sheet.read_bytes(),base_sheet.read_bytes())
+
+    def test_gui_window_fastpath_status_labels(self):
+        from PySide6.QtCore import QSettings
+        from PySide6.QtWidgets import QApplication
+        from studio_gui.window import Window
+
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            settings_ini = root/"gui.ini"
+            with patch.dict(os.environ,QT_QPA_PLATFORM="offscreen"):
+                app = QApplication.instance() or QApplication([])
+                with patch("studio_gui.window.QSettings",lambda *a,**k:QSettings(str(settings_ini),QSettings.Format.IniFormat)):
+                    win = Window()
+                    proj = project_mod.Project.create(root/"proj", {
+                        "version":1,"title":"T","source":"Mi nhìn.","style":"storybook",
+                        "characters":{"mi":{"name":"Mi","species":"rabbit","appearance":"Thỏ","coat":"#FFEDD4","scarf":"#DC4544","outfit":"Khăn","scale":0.9,"build":0.9,"rig":"r"}},
+                        "locations":{"p":{"name":"P","prompt":"park","seed":1,"ground":"grass"}},
+                        "props":{},
+                        "scenes":[{"id":"s01","caption":"Mi nhìn.","location":"p","actors":["mi"],"duration":2,"action":"look","camera":"wide"}]
+                    })
+                    win.ctrl.adopt(proj)
+                    for mode,expected in [
+                        ("exact","Reused output"),
+                        ("composition","Composition only"),
+                        ("reused_background","Reused background"),
+                        ("layers","Rebuilt character layer"),
+                        ("full","Full render"),
+                    ]:
+                        win.jobs.start_time = 0.0
+                        win.finished("render",dict(job_id="123456789abc",rendered=[] if mode=="exact" else ["s01"],
+                                                   ready=["s01"],settings={},execution=mode,report={"execution":mode,"background_cache_hits":0}))
+                        self.assertIn(expected,win.job_line.text())
+                    win.close()
+                    app.processEvents()

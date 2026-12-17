@@ -178,15 +178,28 @@ def scene_key(job,shot,settings,assets=None):
     return fingerprint([1,shot,snapshot,settings])
 
 
-def review(paths,destination,portrait):
+_REVIEW_THUMBS = {}
+
+
+def review(paths,destination,portrait,shas=None):
     tw,th,cols = (162,288,6) if portrait else (320,180,5)
     sheet = Image.new("RGB",((tw+4)*cols,(th+4)*((len(paths)+cols-1)//cols)),"#202330")
     thumbnails,near = {},[]
     for i,(sid,path) in enumerate(paths.items()):
-        with Image.open(path) as im:
-            thumb = im.convert("RGB").resize((tw,th),Image.Resampling.LANCZOS)
+        sha = (shas or {}).get(sid)
+        cache_key = (sha,tw,th) if sha else None
+        cached = _REVIEW_THUMBS.get(cache_key) if cache_key else None
+        if cached is not None:
+            thumb,small = cached
+        else:
+            with Image.open(path) as im:
+                thumb = im.convert("RGB").resize((tw,th),Image.Resampling.LANCZOS)
+            small = thumb.resize((48,48))
+            if cache_key:
+                if len(_REVIEW_THUMBS)>=128:
+                    _REVIEW_THUMBS.pop(next(iter(_REVIEW_THUMBS)))
+                _REVIEW_THUMBS[cache_key] = (thumb.copy(),small.copy())
         sheet.paste(thumb,((i%cols)*(tw+4)+2,(i//cols)*(th+4)+2))
-        small = thumb.resize((48,48))
         for prev,prior in thumbnails.items():
             score = sum(ImageStat.Stat(ImageChops.difference(small,prior)).mean)/3
             if score<3:
@@ -488,7 +501,7 @@ class Project:
         requested = set(all_ids if selected is None else selected)
         if not requested or requested-set(all_ids):
             raise ValueError("Danh sách cảnh trống hoặc chứa ID lạ.")
-        todo,keys,ready,batches = [],{},{},{}
+        todo,keys,ready,batches,verified_shas = [],{},{},{},{}
         for shot in job["shots"]:
             task.check()
             sid = shot["id"]
@@ -502,8 +515,10 @@ class Project:
                 if not valid or row.get("content")!=scene_key(job,shot,{},assets):
                     raise ValueError(f"Cảnh khóa {sid} đã thay đổi hoặc mất ảnh. Cần kiểm tra.")
                 ready[sid] = path
+                verified_shas[sid] = row["sha256"]
             elif valid and row["key"]==key and not (regenerate and sid in requested):
                 ready[sid] = path
+                verified_shas[sid] = row["sha256"]
             elif sid in requested:
                 todo.append(shot)
             elif row and row.get("status")=="done" and not valid:
@@ -522,7 +537,7 @@ class Project:
         write_json(run/"input.json",job)
         cmd = [sys.executable,"-B",str(SOURCE_ROOT/"studio.py"),settings["engine"],
                "--story",str(run/"input.json"),"--output",str(run),"--renderer",settings["renderer"],
-               "--match-light","--msaa","2"]
+               "--match-light","--msaa","2","--project-worker"]
         if portrait:
             cmd.append("--portrait")
         if settings["ai"]!="offline" and any("image" not in job["environments"][s["setting"]] for s in todo):
@@ -540,6 +555,15 @@ class Project:
                 exe = Path(shutil.which(override_python) or override_python).expanduser().absolute()
                 if exe.is_file():
                     cmd[0] = str(exe)
+                    if "--ai" in cmd:
+                        cmd.append("--direct-runtime")
+            elif "--ai" in cmd and settings["ai"] in ("sdxs-cuda","lightning4"):
+                try:
+                    cuda_exe, _ = select_runtime(PathManager(),"cuda",backend=settings["ai"])
+                    cmd[0] = str(cuda_exe)
+                    cmd.append("--direct-runtime")
+                except ValueError:
+                    pass
         input_hash = digest(run/"input.json")
         self.data["last_job"] = dict(status="pending",job_id=task.id,orientation=orientation)
         for index,s in enumerate(todo,1):
@@ -573,15 +597,17 @@ class Project:
             if "layout" in report:
                 group[sid]["warnings"] = report["layout"][group[sid]["frame"]-1]["warnings"]
             ready[sid] = path
+            verified_shas[sid] = hashes[sid]
         self.data["last_job"]["status"] = "done"
         tick = time.perf_counter()
         self._save()
         report.update(project_commit_seconds=time.perf_counter()-tick,worker_process_seconds=worker_s,
                       settings_seconds=settings_s,asset_hash_seconds=assets_s)
         ordered = {sid:ready[sid] for sid in all_ids if sid in ready}
-        near = review(ordered,run/"contact.jpg",portrait)
+        near = review(ordered,run/"contact.jpg",portrait,shas=verified_shas)
         summary = dict(job_id=task.id,orientation=orientation,settings=settings,rendered=[s["id"] for s in todo],
                        ready=list(ordered),near=near,report=report,seconds=time.perf_counter()-started,
+                       execution=report.get("execution","full"),
                        sheet=(run/"contact.jpg").relative_to(self.root).as_posix())
         write_json(run/"summary.json",summary)
         return summary

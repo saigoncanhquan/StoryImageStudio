@@ -139,6 +139,8 @@ def main():
     parser.add_argument("--layer-cache",type=Path,help=argparse.SUPPRESS)
     parser.add_argument("--force-layers",action="store_true",help=argparse.SUPPRESS)
     parser.add_argument("--expected-model",help=argparse.SUPPRESS)
+    parser.add_argument("--project-worker",action="store_true",help=argparse.SUPPRESS)
+    parser.add_argument("--direct-runtime",action="store_true",help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.engine=="gui":
         from studio_gui.window import main as run_gui
@@ -169,7 +171,7 @@ def main():
     cached_ai = None
     miss = None
     override = os.getenv("STORYIMAGESTUDIO_PYTHON")
-    direct = bool(override and Path(shutil.which(override) or override).expanduser().absolute()==Path(sys.executable).absolute())
+    direct = bool(args.direct_runtime or (override and Path(shutil.which(override) or override).expanduser().absolute()==Path(sys.executable).absolute()))
     preflight = args.ai in GPU_MODELS and args.expected_model and args.ai_cache and direct
     if args.lightning_unet and args.ai != "lightning4":
         parser.error("--lightning-unet cần --ai lightning4.")
@@ -438,8 +440,10 @@ def main():
         cache = production.pose_sprite.cache_info() if extended else sprite.character.cache_info()
         extra.update(composition_seconds=compose_seconds,png_seconds=png_seconds,
                      sprite_cache_hits=cache.hits,sprite_cache_requests=cache.hits+cache.misses)
+    bg_reused = bool(extra.get("background_cache_hits",0) > 0 and not extra.get("ai_stages"))
     extra["execution"] = ("composition" if batch and batch.layers and not extra.get("ai_stages")
                            else "layers" if batch and batch.key and not batch.layers and not extra.get("ai_stages")
+                           else "reused_background" if bg_reused
                            else "full")
     elapsed = time.perf_counter()-start
     hashes = set()
@@ -460,7 +464,7 @@ def main():
                   sampled_peak_rss_bytes=memory.peak, **({"peak_vram_bytes": None} | extra))
     if ai_auto:
         report["ai_auto_selected"] = args.ai or "offline"
-    if extended:
+    if extended and not args.project_worker:
         production.contact_sheet(out,frames)
     if args.atlas:
         production.sprite_sheet(worker_dir,out,frames)
