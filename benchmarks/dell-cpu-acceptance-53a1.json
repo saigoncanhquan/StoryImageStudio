@@ -19,7 +19,7 @@
     "dell_backup_commit": "2455df037967e6a4a206216d10d2c83b7fee0564",
     "dell_backup_tree": "23396267360db0a1d76dfae0abdbe3a1f2666c97"
   },
-  "tests": {"unittest_passed": 132, "skipped": 1, "failed": 0, "compileall": "PASS", "diff_check": "PASS"},
+  "tests": {"total": 132, "passed": 131, "skipped": 1, "failed": 0, "compileall": "PASS", "diff_check": "PASS"},
   "library41": {"glb_count": 10, "valid_headers": 10, "manifest_sha256_matches": 10},
   "storybook_cpu_offline": {"stories": ["Tower", "Lantern"], "scenes_each": 30, "orientations": ["1920x1080", "1080x1920"], "png_count": 120, "corrupt": 0, "sha_mismatches": 0, "ai_background": false},
   "hybrid_compatibility": {"stories": ["Tower", "Lantern"], "scenes_each": 30, "orientations": ["1920x1080", "1080x1920"], "png_count": 120, "corrupt": 0, "sha_mismatches": 0, "lantern_action_fallbacks_per_orientation": 18},

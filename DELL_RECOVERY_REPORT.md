@@ -23,7 +23,7 @@ Ngày kiểm tra: 17-12-2026. Phạm vi này khôi phục checkpoint 5.3A.1 đ�
 
 ## Kiểm thử và GUI
 
-- Full unittest: 132 test, `OK`, 1 skipped do fixture manifest không có trong kiểm thử batch GLB. Các kiểm tra Windows cancel/resume/process cleanup và Qt được chạy trong suite.
+- Full unittest: 132 test tổng cộng, `OK`, gồm 131 PASS và 1 skipped do fixture manifest không có trong kiểm thử batch GLB. Các kiểm tra Windows cancel/resume/process cleanup và Qt được chạy trong suite.
 - `compileall` qua `story_engine`, `tests`, `story.py`, `studio.py`, benchmark scripts: PASS. `git diff --check`: PASS.
 - GUI tiến trình mở được và accessibility tree nhận diện cửa sổ StoryImageStudio 5.0 cùng menu, toolbar, trạng thái “Chưa mở dự án”; đã yêu cầu đóng và cửa sổ biến mất khỏi inventory. Các GUI QTest trong suite PASS.
 - Ảnh chụp màn hình live bị CUA chụp nhầm cửa sổ terminal, vì vậy duyệt trực quan màn hình vật lý, DPI vật lý và các thao tác trong live canvas được đánh `NOT_TESTED`. Không suy diễn từ DPI mô phỏng.

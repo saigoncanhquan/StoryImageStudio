@@ -8,7 +8,7 @@ Ngày chạy: 17-12-2026. Renderer chạy offline trên i5-7500T; không gọi A
 |---|---|---|
 | Khôi phục source | PASS | Bundle SHA/refs/fsck, commit và tree khớp checkpoint RTX |
 | CPU runtime, Registry, Library41 | PASS | Doctor/manifest; 10 GLB và 10 SHA hợp lệ |
-| Full unit suite | PASS | 132 chạy, 1 skipped có giải thích |
+| Full unit suite | PASS | 132 test tổng cộng: 131 PASS, 1 skipped có giải thích |
 | Compileall, diff check | PASS | Hoàn tất trên checkpoint đã khôi phục |
 | CLI startup, GUI startup/close | PASS | GUI mở cửa sổ và đóng được; Qt QTest PASS |
 | GUI live canvas, DPI vật lý, studio thao tác bằng chuột | NOT_TESTED | CUA screenshot trỏ nhầm terminal; không nhận dạng DPI vật lý |
@@ -63,7 +63,7 @@ Data dir Dell đã có output SDXS OpenVINO/SD15 LCM INT8 từ trước. Các lo
 
 ## Regression, an toàn và bước còn lại
 
-- 132 test PASS, 1 skipped fixture GLB; compileall và `git diff --check` PASS. Không thay đổi mã để che lỗi.
+- 132 test tổng cộng: 131 PASS, 1 skipped fixture GLB; compileall và `git diff --check` PASS. Không thay đổi mã để che lỗi.
 - GUI live startup/close được; GUI automation test PASS. Kiểm tra thủ công New/Open/Save As/import storyboard/preview/render selected/render all/cancel/resume và các studio chưa được xác nhận trên màn hình vật lý.
 - Original, Cartoon Premium, Paper-cut Premium regression live: NOT_TESTED trong lượt này; không có thay đổi renderer/code. Archive integrity/PNG validity được kiểm tra cho 240 đầu ra Storybook và Hybrid mới.
 - Điểm cần xử lý tiếp: lặp lại CPU AI probe nếu cần xác nhận phiên bản này; duyệt live GUI/DPI; giải quyết capability rig Lantern nếu người dùng yêu cầu. Chờ người dùng review trước Story Director Lite.
