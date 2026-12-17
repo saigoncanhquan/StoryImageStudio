@@ -77,3 +77,9 @@ Phase 5.0.1 đã hoàn tất hardening/UX trên Dell Windows và toàn bộ unit
 Đã khôi phục checkpoint RTX `ea85dfa57c6022b3de7fd63a90a347cb77c99ce2` (tree `84279cbc8ce51070943e2676be7459da546afb64`) trên nhánh nghiệm thu cô lập. Full suite có 132 test tổng cộng: 131 PASS, 1 SKIPPED; Storybook CPU offline và Hybrid Compatibility mỗi backend dựng 120 PNG mới. Benchmark tổng hợp đạt 50 ảnh trong 21.52 s ngang và 25.57 s dọc end-to-end.
 
 Nghiệm thu ở trạng thái PARTIAL vì GUI live/DPI vật lý, CPU AI chạy lại và visual regression các profile khác chưa được xác nhận trong lượt này. Lantern Hybrid dùng fallback capability rig có cảnh báo. Không bắt đầu Phase 5.3B, Persistent AI Worker hoặc Story Director Lite. Chi tiết: [DELL_CPU_ACCEPTANCE.md](DELL_CPU_ACCEPTANCE.md).
+
+## Dell Final Closure · 17/12/2026
+
+Checkpoint closure bắt đầu từ f7731c8 đã chuẩn hóa ở workspace chính. Giữ CPU AI optional; thiếu dependency metadata không chặn Sprite/Hybrid offline. Các phép GUI studios/Fast Path L1–L3 live còn lại là backlog nghiệm thu, không thay đổi kiến trúc.
+
+Story Director Lite ở trạng thái khảo sát trong `STORY_DIRECTOR_NEXT.md`. Chờ review của người dùng trước khi lập pha triển khai. Không mở Persistent AI Worker, Hybrid Premium hay Production Workflow.

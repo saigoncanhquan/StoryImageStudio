@@ -421,3 +421,18 @@ Các tệp hiện nằm trong workspace. Phiên này chỉ có quyền đọc .g
 - [ ] CPU AI chạy lại sau restore: NOT_TESTED; doctor probe OpenVINO/LCM timeout, artifacts Dell cũ chỉ làm tham khảo.
 - [ ] Regression live Original/Cartoon/Paper-cut: NOT_TESTED trong lượt này.
 - Xem [nghiệm thu Dell](DELL_CPU_ACCEPTANCE.md), [khôi phục Dell](DELL_RECOVERY_REPORT.md) và [JSON benchmark](benchmarks/dell-cpu-acceptance-53a1.json). Chờ người dùng review trước Story Director Lite.
+
+## Dell Final Closure & Workspace Normalization — 17/12/2026
+
+- [x] Đồng bộ an toàn workspace chính sang nhánh `codex/dell-final-closure` kế thừa f7731c8; backup ref Dell cũ và recovery repo giữ nguyên.
+- [x] Xác nhận runtime/data dir/Godot hiện có; không tạo venv, sửa Python dùng chung, cài package hay tải model.
+- [x] GUI live: Tower JSON → 30 scene hợp lệ → project test riêng → edit caption/save → Preview Sprite; Qt grab 1280×705 trên màn hình 1920×1080.
+- [x] Fixture GLB: `test_hybrid_studio.py` 5/5 PASS; Fast Path Sprite exact reuse + forced full fallback đã đo trên project test.
+- [ ] GUI Save As/open/reopen, edit studio, lock/orientation, cancel/resume, measured Live RGBA FPS/preview latency/GUI RAM: NOT_TESTED.
+- [ ] Fast Path Hybrid L1–L3, corruption, undo/redo và safety khi worker chạy: NOT_TESTED live.
+- [ ] CPU AI SDXS/LCM model load/inference/cache miss-hit: BLOCKED trước model load do NumPy metadata/Transformers, không sửa shared env.
+- [ ] Live Original/Cartoon/Paper-cut regression: NOT_TESTED; không rerender 240 ảnh đã nghiệm thu.
+- [x] Khảo sát Story Director hiện hữu và ghi `STORY_DIRECTOR_NEXT.md`; không triển khai chức năng mới.
+- [x] Bàn giao PARTIAL tại `StoryImageStudio_Dell_Final`; kiểm tra package/bundle nằm trong gói xác minh.
+
+Xem `DELL_FINAL_CLOSURE.md` và `benchmarks/dell-final-closure.json`. Dừng chờ review trước Story Director Lite.

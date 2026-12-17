@@ -277,3 +277,13 @@ python -B studio.py doctor
 - Full unittest có 132 test, 131 PASS / 1 SKIPPED; Storybook offline 120/120 PNG hợp lệ; Hybrid Compatibility 120/120 với fallback hành động Lantern đã ghi rõ. 50 ảnh CPU đạt 21.52 s wide và 25.57 s portrait end-to-end trên tải tổng hợp.
 - GUI mở/đóng và Qt suite PASS; GUI live, DPI vật lý, CPU AI chạy lại và visual regression các profile khác vẫn PARTIAL/NOT_TESTED theo báo cáo.
 - Tiếp tục từ acceptance branch. Không reset/clean repo Dell gốc, không push. Chờ người dùng review trước Story Director Lite.
+
+## Dell Final Closure & Workspace Normalization — PARTIAL · 17/12/2026
+
+Workspace chính đã chuyển an toàn từ 2455df0 sang `codex/dell-final-closure`, kế thừa checkpoint Dell đã nghiệm thu f7731c8 (tree 55331ab4). Recovery repo, backup ref, acceptance delivery và toàn bộ runtime/user data được giữ nguyên. Runtime Dell cũ được tái sử dụng; không cài package.
+
+Live GUI: import Tower 30 cảnh, tạo project thử riêng, sửa/lưu caption và gọi Preview Sprite đạt. Ảnh Qt grab thật, màn hình 1920×1080, DPI do Qt báo chưa hiệu chuẩn, được đóng gói trong `03_GUI_Dell_Final.zip`. Live RGBA FPS, studios, Save As/open/reopen và các tình huống worker đang chạy còn NOT_TESTED.
+
+Fast Path Sprite test-only: full 0.749s → exact 0.0216s (0 ảnh mới) → forced full 0.6861s. Hybrid focused test 5/5 PASS; fixture GLB trước đó skip đã chạy được. Full baseline Dell vẫn 131/132 PASS, 1 SKIPPED; không chạy lại vì code không đổi. CPU AI bị lỗi metadata NumPy/Transformers trước model load; optional, không sửa môi trường.
+
+Đọc `DELL_FINAL_CLOSURE.md`, `STORY_DIRECTOR_NEXT.md`, `benchmarks/dell-final-closure.json`. Chờ người dùng review trước Story Director Lite.

@@ -1,0 +1,154 @@
+﻿{
+    "date":  "2026-12-17",
+    "status":  "PARTIAL",
+    "source":  {
+                   "branch":  "codex/dell-final-closure",
+                   "starting_commit":  "f7731c8d6b1eb0c629723c2899e2c90cad41f066",
+                   "starting_tree":  "55331ab4cf91af65d92bd7ab52a4ac4005543a9a",
+                   "previous_dell_commit":  "2455df037967e6a4a206216d10d2c83b7fee0564",
+                   "previous_dell_tree":  "23396267360db0a1d76dfae0abdbe3a1f2666c97"
+               },
+    "host":  {
+                 "model":  "Dell OptiPlex 7450 AIO",
+                 "cpu":  "Intel Core i5-7500T",
+                 "logical_cpus":  4,
+                 "ram_bytes":  34036035584,
+                 "gpu":  "Intel HD Graphics 630",
+                 "cuda":  false,
+                 "os":  "Windows 10 build 19045",
+                 "python":  "3.13.6",
+                 "godot":  "4.8.stable.official.6b1d9928d"
+             },
+    "runtime":  {
+                    "python":  "D:/StoryImageStudio/runtime-data/path-review/python/.venv/Scripts/python.exe",
+                    "python_shared_or_global_modified":  false,
+                    "data_dir":  "D:/StoryImageStudio/runtime-data/path-review",
+                    "godot":  "D:/StoryImageStudio/tools/godot/Godot_v4.8-stable_win64.exe",
+                    "doctor_quick":  "PASS at Dell recovery checkpoint",
+                    "library41_glb":  "10/10 validated at Dell recovery checkpoint"
+                },
+    "tests":  {
+                  "previous_full_suite":  {
+                                              "total":  132,
+                                              "passed":  131,
+                                              "skipped":  1,
+                                              "failed":  0,
+                                              "status":  "PASS"
+                                          },
+                  "focused_hybrid_studio_rerun":  {
+                                                      "total":  5,
+                                                      "passed":  5,
+                                                      "skipped":  0,
+                                                      "failed":  0,
+                                                      "elapsed_seconds":  24.807,
+                                                      "status":  "PASS",
+                                                      "glb_fixture_test":  "test_glb_batch_order_does_not_change_lighting PASS"
+                                                  },
+                  "compileall":  "PASS at prior source-identical checkpoint",
+                  "git_diff_check":  "PASS"
+              },
+    "gui":  {
+                "window":  "StoryImageStudio 5.0",
+                "interaction":  "Windows accessibility/clipboard automation; no physical mouse input",
+                "new_import_storyboard_create":  "PASS; Tower JSON parsed as 30 valid scenes",
+                "save_caption":  "PASS",
+                "preview":  {
+                                "status":  "PASS",
+                                "ui_reported_worker_elapsed_seconds":  0.1,
+                                "end_to_end_seconds":  "NOT_TESTED"
+                            },
+                "screenshot":  {
+                                   "status":  "PASS",
+                                   "method":  "QScreen.grabWindow(window.winId()) inside Qt process",
+                                   "file":  "gui-tower-live-qt.png",
+                                   "window_px":  [
+                                                     1280,
+                                                     705
+                                                 ],
+                                   "screen_px":  [
+                                                     1920,
+                                                     1080
+                                                 ],
+                                   "available_px":  [
+                                                        1920,
+                                                        1050
+                                                    ],
+                                   "logical_dpi_reported":  [
+                                                                96.0,
+                                                                96.0
+                                                            ],
+                                   "physical_dpi_reported_by_qt_uncalibrated":  [
+                                                                                    95.6235,
+                                                                                    95.5819
+                                                                                ],
+                                   "device_pixel_ratio":  1.0,
+                                   "loaded_project_preview":  true
+                               },
+                "save_as_open_reopen_studios_orientation_lock_cancel_resume":  "NOT_TESTED",
+                "live_rgba_fps":  "NOT_TESTED",
+                "preview_warm_cold_end_to_end":  "NOT_TESTED",
+                "gui_ram_peak":  "NOT_TESTED"
+            },
+    "fast_path_live_smoke":  {
+                                 "project":  "test-only GUI Tower copy; Sprite CPU; selected s01",
+                                 "first_fresh":  {
+                                                     "execution":  "full",
+                                                     "rendered":  [
+                                                                      "s01"
+                                                                  ],
+                                                     "elapsed_seconds":  0.749
+                                                 },
+                                 "second_selected":  {
+                                                         "execution":  "exact",
+                                                         "rendered":  [
+
+                                                                      ],
+                                                         "elapsed_seconds":  0.0216
+                                                     },
+                                 "forced_regenerate":  {
+                                                           "execution":  "full",
+                                                           "rendered":  [
+                                                                            "s01"
+                                                                        ],
+                                                           "elapsed_seconds":  0.6861
+                                                       },
+                                 "composition_only_partial_cache_corruption_hybrid_live":  "NOT_TESTED",
+                                 "previous_checkpoint_exact_sprite_and_hybrid":  "PASS; retained without rerendering"
+                             },
+    "offline_storybook_hybrid_baseline":  {
+                                              "storybook_png":  120,
+                                              "hybrid_png":  120,
+                                              "repeated":  false,
+                                              "source_unchanged":  true,
+                                              "library41":  "10/10"
+                                          },
+    "cpu_ai":  {
+                   "status":  "BLOCKED_OPTIONAL",
+                   "sdxs_model_discovery_seconds":  0.006,
+                   "lcm_model_discovery_seconds":  0.007,
+                   "sdxs_engine_init_seconds_before_failure":  10.505,
+                   "lcm_engine_init_seconds_before_failure":  9.882,
+                   "blocker":  "Transformers cannot compare numpy\u003e=1.17 because importlib.metadata returns numpy version None; temporary path reorder finds incompatible tokenizers 0.22.2 where \u003e=0.23.1,\u003c0.24.0 required",
+                   "model_load_inference_cache_miss_hit":  "NOT_TESTED",
+                   "shared_python_changed":  false,
+                   "packages_installed":  false,
+                   "models_downloaded":  false
+               },
+    "completed_elsewhere_and_retained":  {
+                                             "bundle_zip_hash_crc_restore_fsck_review":  "PASS at prior Dell acceptance handoff",
+                                             "storybook_cpu":  "120/120 PNG; Tower/Lantern, two orientations, offline",
+                                             "hybrid_compatibility":  "120/120 PNG; Tower/Lantern, two orientations",
+                                             "fullhd_50_wide_seconds":  21.516,
+                                             "fullhd_50_portrait_seconds":  25.566,
+                                             "fast_path_l0":  "PASS"
+                                         },
+    "not_tested_or_remaining":  [
+                                    "GUI Visual Scene Editor, Character \u0026 Acting Studio, Hybrid Studio controls and real drag",
+                                    "Live RGBA measured paint FPS; cold/warm end-to-end preview latency; GUI RAM peak",
+                                    "Save As/open/reopen, project switch, locked output and orientation isolation live GUI",
+                                    "Cancel/resume and close while active worker, stale result, child cleanup and cache corruption live",
+                                    "Fast Path L1-L3 composition/partial/cache corruption on Hybrid Compatibility",
+                                    "CPU AI model loading, inference, cache miss/hit and SD15 LCM inference",
+                                    "Live Original, Cartoon Premium and Paper-cut Premium regressions"
+                                ]
+}

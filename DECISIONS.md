@@ -148,3 +148,11 @@ Tài liệu này ghi nhận các quyết định kiến trúc cốt lõi của *
 ## 15. Phân loại bằng chứng CPU
 - **Quyết định**: Tách fresh render khỏi exact reuse; số liệu tải benchmark tổng hợp không đại diện storyboard production. Số liệu AI Dell cũ không được tính là lần chạy sau checkpoint.
 - **Lý do**: Tránh coi cache hit là render mới và tránh gán bằng chứng lịch sử cho source vừa khôi phục.
+
+## Dell Final Closure · 17/12/2026
+
+- Chọn workspace normalization qua Git bundle vào nhánh mới; giữ checkpoint Dell cũ bằng backup ref và giữ repository recovery độc lập. Không reset, clean, merge hoặc push.
+- Không đổi renderer/GUI/cache. Bằng chứng Fast Path hiện live chỉ xác nhận Sprite exact và forced full; không mở cache độc lập hoặc thay quy tắc thứ tự batch.
+- CPU AI giữ optional cho tới khi metadata NumPy và dải phiên bản Transformers/tokenizers tương thích trong môi trường tách riêng được chủ động xác minh; không sửa Python chung trong closure.
+- Story Director Lite chỉ được khảo sát, không triển khai. Tiếp tục tái dùng director/schema/compile/Registry/Project hiện hành.
+- Trạng thái bàn giao PARTIAL vì thiếu live GUI studios/safety và OpenVINO inference; không suy diễn PASS từ ảnh baseline hoặc preview time UI.
