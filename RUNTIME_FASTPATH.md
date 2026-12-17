@@ -1,3 +1,9 @@
+## Hiệu chỉnh 5.3A.1 · ưu tiên hơn mô tả lịch sử
+
+TTL gợi ý runtime dương 120 giây. Bản ghi đĩa gắn checksum với khóa, stamp, signature và info. Dữ liệu thiếu checksum chuyển sang probe lại. Probe thật thất bại thu hồi gợi ý theo interpreter/profile. Doctor vẫn fresh. Không giữ torch hay model sống. Không xóa cache cũ hàng loạt.
+
+L0 của Godot/Hybrid cần renderer_signature trùng, renderer tường minh và SHA hợp lệ. Nếu thiếu dấu, đổi driver/binary/script hay chạy fallback khác yêu cầu, lần kế sẽ kiểm lại bằng dựng. Ảnh khóa được bảo toàn. Không thêm schema bắt buộc. Manifest ZIP lớp phải stored và ≤1 MiB, lỗi mở tạm thời Windows thử lại ba lần rồi miss. Ghi nhớ thumbnail có khóa riêng. Báo cáo phân biệt cold key, cold process và cache nền. Xem FASTPATH_CLOSURE.md.
+
 # RUNTIME_FASTPATH — Phase 5.3A Runtime & Cache-aware Composition Fast Path
 
 > Trạng thái: **VERIFIED** trên RTX 3060 12 GB (Windows, Core i5-12400, RAM 32 GB) · `DELL_NOT_TESTED`

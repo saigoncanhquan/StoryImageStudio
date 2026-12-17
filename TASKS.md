@@ -1,3 +1,7 @@
+## Kết quả cuối 5.3A.1 · 17/12/2026
+
+Đã sửa lỗi Save As do kiểm revision lúc tạo bản sao. Windows RTX 3060, i5-12400, Hybrid người và động vật, Sprite, Storybook, hai hướng. 132/132, 78 tệp compileall, 60+24+120 RGB khớp, 480 SHA lưu trữ. Nền CUDA thật mỗi model một lần miss. GUI all → selected phải dựng lại GLB lần đầu, ghép nóng median 1,242 giây. PARTIAL do giới hạn batch và sai khác lớp. Xem benchmarks/phase53a1-rtx3060.json.
+
 ## 5.3A.1 · RTX Windows · 17/12/2026
 
 Đã đo lại Tower s11 SDXS ở khổ ngang, cache nền nóng. Kiểm tra A–F và H trên bản sao Hybrid Compatibility. Cùng đầu vào ghép s12, thay lớp lô 30 làm đổi 81 pixel RGB. Giữ ranh giới thứ tự. Sửa xác minh runtime, cache ZIP, revision, tài nguyên và nhận diện renderer. 17/17 test Fast Path sau sửa. Dell chưa thử.

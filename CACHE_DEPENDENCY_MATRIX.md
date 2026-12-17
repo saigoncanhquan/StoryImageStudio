@@ -1,3 +1,15 @@
+## 5.3A.1 · Bằng chứng bổ sung
+
+| Đầu vào | Phạm vi | Kiểm tra |
+|---|---|---|
+| Renderer, bản executable, driver, Godot project, biến môi trường | Dấu riêng L0, khóa chuỗi lớp | test_l0_rechecks_godot_identity và hai renderer thật |
+| Profile, model hash, phiên bản engine/composer, asset, style | L0. Nền dùng fingerprint riêng. Lớp GLB không đọc trọng số AI | test_renderer_and_background_inputs, test_dependency_boundary và gpu/cuda.json |
+| Prompt, seed, negative_prompt | Khóa cảnh chứa môi trường. GPU hiện chỉ tiêu thụ prompt và seed. Không có negative prompt riêng cho pipeline này | dependencies.json kiểm đột biến dữ liệu, không coi là capability |
+| Pose, animation, gaze, hướng, interaction, orbit, attachment, camera, scale 3D, chiều sâu, ánh sáng, đạo cụ, bóng | Chuỗi sau direct_rigs và bước ghép | 34 phép thay đổi/kiểm soát trên job thật trong dependencies.json và test_fastpath.py. Trường giả định chỉ kiểm biên khóa |
+| dx/dy/order/scale hiển thị | Chỉ loại khỏi khóa lớp, vẫn ghép lại ở độ phân giải cuối | time1/raw.json, RGBA và forced trên hai hướng |
+| Project, revision, kích thước, alpha | Khóa theo root, cấm writer cũ, kiểm PNG và anchor | repro2, test_alpha_anchor_and_corruption, cancel, broken |
+| Thứ tự và số frame | Giữ toàn chuỗi tối đa 12 lớp | last/delta.json, last/cross.json. Không suy rộng lớp lẻ |
+
 # CACHE_DEPENDENCY_MATRIX — Phase 5.3A Dependency Graph & Invalidation Matrix
 
 > Trạng thái: **VERIFIED** trên RTX 3060 · Bảo toàn 100% quy tắc mỹ thuật Storybook Phase 5.2A.1 & determinism Phase 5.1/5.2

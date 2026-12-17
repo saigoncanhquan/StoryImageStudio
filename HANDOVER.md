@@ -1,3 +1,7 @@
+## Bàn giao 5.3A.1 · PARTIAL · 17/12/2026
+
+Checkpoint code 26fc97c, nhánh codex/phase53a1-fastpath-closure. 132/132, live 204/204, RGB 24/24 nhóm, RGBA 13/16. Đọc FASTPATH_CLOSURE.md, REVIEW53A.md và CACHE_SAFETY_REPORT.md. Thư mục StoryImageStudio_Review53A1. Không sử dụng lớp lô 30 để ghép riêng. Chờ người dùng duyệt, DELL_NOT_TESTED.
+
 ## 5.3A.1 · Kiểm chứng độc lập · 17/12/2026
 
 Nhánh codex/phase53a1-fastpath-closure kế thừa fe18c228. Xác minh SHA, CRC, restore và fsck. Baseline độc lập 124/124, GUI 17/17. Giữ chuỗi lớp theo lô do sai khác RGB khi tráo lớp. Đọc REVIEW53A.md và FASTPATH_CLOSURE.md trước khi dùng số liệu. Dữ liệu thử trong runtime-data/closure531. Không triển khai 5.3B.

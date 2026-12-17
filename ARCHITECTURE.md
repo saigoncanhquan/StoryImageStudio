@@ -1,3 +1,7 @@
+## 5.3A.1 · Ranh giới ghi và tái sử dụng
+
+Project kiểm revision trong khóa writer và kiểm lại ngay trước lưu khi tệp đã tồn tại. Save As ghi mới vào thư mục staging. Trước khi chấp nhận ảnh, kiểm lại asset chính và nhận diện renderer. Dấu renderer của L0 nằm ở từng output, tách khỏi content của ảnh khóa. Cache lớp chỉ theo chuỗi GLB. Chi tiết trong RUNTIME_FASTPATH.md và CACHE_SAFETY_REPORT.md.
+
 ## 5.3A · Runtime & Cache-aware Composition Fast Path · 17/12/2026
 
 `story_engine/runtime_cache.py` cache capability vào `<cache>/runtime-capability-v1.json` (khóa `python|profile|backend`, re-validate `_signature()` + `nvidia-smi` mỗi lần tra, bỏ qua khi `bypass_cache=True`). `story_engine/layer_cache.py` giữ `dependency_key()` trừ đúng `dx`/`dy`/`order`/`scale` để khôi phục ZIP RGBA `layers-v1` khi `gl_compatibility`/`forward_plus` giữ nguyên khóa 3D. `studio.py` hỗ trợ `--project-worker` (bỏ `production.contact_sheet()` dư) và `--direct-runtime`, phân loại `extra["execution"]` (`composition`, `layers`, `reused_background`, `full`). `story_engine/project.py` dùng `_REVIEW_THUMBS` (SHA-256 LRU-128) cho `review()`, tự kích hoạt `--project-worker --direct-runtime` cho CUDA runtime hợp lệ và trả về `execution` cho `studio_gui/window.py` hiển thị lên `job_line`. Chi tiết xem `RUNTIME_FASTPATH.md` và `CACHE_DEPENDENCY_MATRIX.md`.
